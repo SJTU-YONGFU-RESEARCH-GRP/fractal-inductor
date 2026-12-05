@@ -194,9 +194,30 @@ def fit_scaling_laws(
 ) -> Dict[str, Any]:
     """Regress closed-form geometric scaling laws against openEMS and evaluate unseen holdout error."""
     data = json.loads(Path(sweep_cache_path).read_text(encoding="utf-8"))
-    rows = list(data.values())
+    rows = [
+        r for r in data.values()
+        if r["openems"]["l_at_1ghz_nh"] < 1000.0 and r["openems"]["r_eff_ohm"][0] < 1000.0
+    ]
     train_rows = [r for r in rows if r["point"]["split"] == "train"]
     test_rows = [r for r in rows if r["point"]["split"] == "test"]
+
+    def _skin_slope(r: Dict[str, Any]) -> float:
+        em = r["openems"]
+        freqs = np.asarray(em["freqs_ghz"], dtype=float)
+        reff = np.asarray(em["r_eff_ohm"], dtype=float)
+        f_srf = r["fitted_pi"]["f_srf_ghz"]
+        # Measure skin-effect slope well below f_SRF (<= 0.4 * f_SRF, or <= 12 GHz)
+        f_hi = min(12.0, 0.4 * f_srf) if f_srf > 0 else 12.0
+        idx = int(np.argmin(np.abs(freqs - max(freqs[1], f_hi))))
+        idx = max(idx, 1)
+        dr = max(0.0, float(reff[idx] - reff[0]))
+        df = max(1e-3, float(math.sqrt(freqs[idx]) - math.sqrt(freqs[0])))
+        return dr / df
+
+    def _ceff_ff(r: Dict[str, Any]) -> float:
+        l_h = r["openems"]["l_at_1ghz_nh"] * 1e-9
+        f_hz = max(r["fitted_pi"]["f_srf_ghz"], 0.1) * 1e9
+        return 1.0 / ((2.0 * math.pi * f_hz) ** 2 * max(l_h, 1e-15)) * 1e15
 
     def extract_arrays(rs: List[Dict[str, Any]]) -> Dict[str, np.ndarray]:
         return {
@@ -214,12 +235,11 @@ def fit_scaling_laws(
             "eps_ox": np.array([r["features"]["ox_eps_r"] for r in rs], dtype=float),
             "via_cnt": np.array([r["features"]["via_count"] for r in rs], dtype=float),
             "is_abut": np.array([1.0 if r["point"]["topology"] == "Abutted_2x2_Spiral" else 0.0 for r in rs], dtype=float),
-            # Targets from openEMS-fitted pi-model
-            "y_ls": np.array([r["fitted_pi"]["l_s_nh"] for r in rs], dtype=float),
+            # Targets from openEMS
+            "y_ls": np.array([r["openems"]["l_at_1ghz_nh"] for r in rs], dtype=float),
             "y_rdc": np.array([r["fitted_pi"]["r_dc_ohm"] for r in rs], dtype=float),
-            "y_rsk": np.array([r["fitted_pi"]["r_skin_ohm_per_sqrt_ghz"] for r in rs], dtype=float),
-            "y_cp": np.array([r["fitted_pi"]["c_p_ff"] for r in rs], dtype=float),
-            "y_cox": np.array([r["fitted_pi"]["c_ox_ff"] for r in rs], dtype=float),
+            "y_rsk": np.array([_skin_slope(r) for r in rs], dtype=float),
+            "y_ceff": np.array([_ceff_ff(r) for r in rs], dtype=float),
             "y_fsrf": np.array([r["fitted_pi"]["f_srf_ghz"] for r in rs], dtype=float),
         }
 
@@ -228,19 +248,18 @@ def fit_scaling_laws(
 
     # 1. Inductance Ls(w, s, N, D_out): modified Mohan current-sheet law
     def pred_ls(c: np.ndarray, a: Dict[str, np.ndarray]) -> np.ndarray:
-        # Ls_nH = c0 * 0.5 * mu0 * N^2 * d_avg_m * (ln(c1 / rho) + c2 * rho + c3 * rho^2) * 1e9 * (1 + c4 * is_abut)
         d_m = a["d_avg"] * 1e-6
-        core = np.maximum(0.1, np.log(np.maximum(c[1] / a["rho"], 1.05)) + c[2] * a["rho"] + c[3] * a["rho"] ** 2)
+        core = np.maximum(0.15, np.log(np.maximum(c[1] / a["rho"], 1.05)) + c[2] * a["rho"] + c[3] * a["rho"] ** 2)
         return c[0] * 0.5 * MU0 * (a["n"] ** 2) * d_m * core * 1e9 * (1.0 + c[4] * a["is_abut"])
 
     sol_ls = least_squares(
         lambda c: (pred_ls(c, tr) - tr["y_ls"]) / np.maximum(tr["y_ls"], 0.05),
         x0=np.array([1.0, 2.46, 0.0, 0.2, 0.0]),
-        bounds=([0.1, 1.1, -2.0, -2.0, -0.5], [5.0, 10.0, 2.0, 2.0, 1.0]),
+        bounds=([0.2, 1.2, -1.5, -1.5, -0.5], [3.0, 8.0, 1.5, 1.5, 1.0]),
     )
     c_ls = sol_ls.x
 
-    # 2. DC resistance Rdc(w, L_wire): Rdc = c0 * rsq * (L_wire / w) + c1 * (1 / max(via_cnt, 1)) + c2
+    # 2. DC resistance Rdc(w, L_wire): Rdc = c0 * rsq * (L_wire / w) + c1 / max(via_cnt, 1) + c2
     def pred_rdc(c: np.ndarray, a: Dict[str, np.ndarray]) -> np.ndarray:
         return c[0] * a["rsq"] * (a["l_wire"] / a["w"]) + c[1] / np.maximum(a["via_cnt"], 1.0) + c[2]
 
@@ -251,40 +270,35 @@ def fit_scaling_laws(
     )
     c_rdc = sol_rdc.x
 
-    # 3. Skin-effect resistance Rskin(w, t, f=1GHz): Rsk = c0 * (L_wire / (2*(w+t))) + c1 * (N - 1)
+    # 3. Skin-effect resistance Rskin(w, t, f): Rsk(1GHz) = c0 * (L_wire / (2*(w+t))) + c1 * (N - 1) + c2
     def pred_rsk(c: np.ndarray, a: Dict[str, np.ndarray]) -> np.ndarray:
         return c[0] * (a["l_wire"] / (2.0 * (a["w"] + a["t"]))) + c[1] * np.maximum(a["n"] - 1.0, 0.0) + c[2]
 
     sol_rsk = least_squares(
         lambda c: (pred_rsk(c, tr) - tr["y_rsk"]) / np.maximum(tr["y_rsk"], 0.05),
-        x0=np.array([0.02, 0.05, 0.01]),
-        bounds=([0.0, 0.0, 0.0], [1.0, 5.0, 2.0]),
+        x0=np.array([0.005, 0.02, 0.01]),
+        bounds=([0.0, 0.0, 0.0], [0.5, 2.0, 1.0]),
     )
     c_rsk = sol_rsk.x
 
-    # 4. Parasitic turn-to-turn / underpass capacitance Cp(s, N, w, d_out)
+    # 4 & 5. Effective parasitic capacitance Ceff = Cp(s, N) + 0.5 * Cox(A, z_bot)
     def pred_cp(c: np.ndarray, a: Dict[str, np.ndarray]) -> np.ndarray:
-        # Parallel-plate + fringe between adjacent turns & underpass overlap
         return c[0] * (a["l_wire"] * a["t"] / a["s"]) * 1e-3 + c[1] * (a["n"] * a["w"] * a["w"] * 1e-3) + c[2]
 
-    sol_cp = least_squares(
-        lambda c: (pred_cp(c, tr) - tr["y_cp"]) / np.maximum(tr["y_cp"], 0.5),
-        x0=np.array([0.05, 0.05, 1.0]),
-        bounds=([0.0, 0.0, 0.0], [5.0, 5.0, 50.0]),
-    )
-    c_cp = sol_cp.x
-
-    # 5. Oxide-to-substrate capacitance Cox(A, z_bot)
     def pred_cox(c: np.ndarray, a: Dict[str, np.ndarray]) -> np.ndarray:
         eps0_ff_per_um = 8.854e-3
-        return c[0] * eps0_ff_per_um * a["eps_ox"] * (a["area"] / a["zbot"]) + c[1]
+        return c[0] * eps0_ff_per_um * a["eps_ox"] * (a["area"] / a["zbot"])
 
-    sol_cox = least_squares(
-        lambda c: (pred_cox(c, tr) - tr["y_cox"]) / np.maximum(tr["y_cox"], 1.0),
-        x0=np.array([1.0, 2.0]),
-        bounds=([0.1, 0.0], [5.0, 100.0]),
+    def pred_ceff(c: np.ndarray, a: Dict[str, np.ndarray]) -> np.ndarray:
+        return pred_cp(c[:3], a) + 0.5 * pred_cox(c[3:4], a)
+
+    sol_ceff = least_squares(
+        lambda c: (pred_ceff(c, tr) - tr["y_ceff"]) / np.maximum(tr["y_ceff"], 1.0),
+        x0=np.array([0.2, 0.2, 2.0, 0.6]),
+        bounds=([0.0, 0.0, 0.0, 0.05], [5.0, 5.0, 30.0, 3.0]),
     )
-    c_cox = sol_cox.x
+    c_cp = sol_ceff.x[:3]
+    c_cox = np.array([sol_ceff.x[3], 0.0])
 
     # 6. Self-resonant frequency f_SRF from regressed Ls, Cp, Cox
     def pred_fsrf(a: Dict[str, np.ndarray]) -> np.ndarray:
@@ -296,8 +310,7 @@ def fit_scaling_laws(
         "ls_nh": {"train_mape_pct": round(_mape(tr["y_ls"], pred_ls(c_ls, tr)), 2), "test_mape_pct": round(_mape(te["y_ls"], pred_ls(c_ls, te)), 2)},
         "r_dc_ohm": {"train_mape_pct": round(_mape(tr["y_rdc"], pred_rdc(c_rdc, tr)), 2), "test_mape_pct": round(_mape(te["y_rdc"], pred_rdc(c_rdc, te)), 2)},
         "r_skin_ohm": {"train_mape_pct": round(_mape(tr["y_rsk"], pred_rsk(c_rsk, tr)), 2), "test_mape_pct": round(_mape(te["y_rsk"], pred_rsk(c_rsk, te)), 2)},
-        "c_p_ff": {"train_mape_pct": round(_mape(tr["y_cp"], pred_cp(c_cp, tr)), 2), "test_mape_pct": round(_mape(te["y_cp"], pred_cp(c_cp, te)), 2)},
-        "c_ox_ff": {"train_mape_pct": round(_mape(tr["y_cox"], pred_cox(c_cox, tr)), 2), "test_mape_pct": round(_mape(te["y_cox"], pred_cox(c_cox, te)), 2)},
+        "c_eff_ff": {"train_mape_pct": round(_mape(tr["y_ceff"], pred_ceff(sol_ceff.x, tr)), 2), "test_mape_pct": round(_mape(te["y_ceff"], pred_ceff(sol_ceff.x, te)), 2)},
         "f_srf_ghz": {"train_mape_pct": round(_mape(tr["y_fsrf"], pred_fsrf(tr)), 2), "test_mape_pct": round(_mape(te["y_fsrf"], pred_fsrf(te)), 2)},
     }
 
@@ -308,6 +321,7 @@ def fit_scaling_laws(
     rsk_p = pred_rsk(c_rsk, all_arr)
     cp_p = pred_cp(c_cp, all_arr)
     cox_p = pred_cox(c_cox, all_arr)
+    ceff_p = pred_ceff(sol_ceff.x, all_arr)
     fsrf_p = pred_fsrf(all_arr)
 
     points_table = []
@@ -330,9 +344,9 @@ def fit_scaling_laws(
             "rdc_pred_ohm": round(float(rdc_p[i]), 4),
             "rsk_em_ohm": round(float(all_arr["y_rsk"][i]), 4),
             "rsk_pred_ohm": round(float(rsk_p[i]), 4),
-            "cp_em_ff": round(float(all_arr["y_cp"][i]), 2),
+            "ceff_em_ff": round(float(all_arr["y_ceff"][i]), 2),
+            "ceff_pred_ff": round(float(ceff_p[i]), 2),
             "cp_pred_ff": round(float(cp_p[i]), 2),
-            "cox_em_ff": round(float(all_arr["y_cox"][i]), 2),
             "cox_pred_ff": round(float(cox_p[i]), 2),
             "fsrf_em_ghz": round(float(all_arr["y_fsrf"][i]), 2),
             "fsrf_pred_ghz": round(float(fsrf_p[i]), 2),
