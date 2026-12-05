@@ -553,7 +553,8 @@ function openDetailModal(itemId) {
   document.getElementById("modal-body").innerHTML = `
     <div class="modal-grid">
       <div class="modal-preview-wrap">
-        <p style="font-size:0.86rem; color:var(--ink-light); margin:0 0 8px; text-align:center;">${it.description}</p>
+        <div class="svg-frame">${renderSVG(it)}</div>
+        <p style="font-size:0.86rem; color:var(--ink-light); margin:10px 0 8px; text-align:center;">${it.description}</p>
         <div style="font-size:0.78rem; font-family:var(--font-mono); background:#fff; border:var(--border-ink); border-radius:8px; padding:10px;">
           <div><strong>Class:</strong> ${it.id}</div>
           <div><strong>Footprint:</strong> ${it.cell_size_um[0]} &times; ${it.cell_size_um[1]} &micro;m (${it.grid[0]}&times;${it.grid[1]})</div>
