@@ -1,0 +1,264 @@
+"""Abuttable 100um x 100um motif PCells (incomplete alone, valid upon abutment)."""
+
+from __future__ import annotations
+
+from typing import List, Optional
+from ..geometry import BendStyle, PCellSpec, Port, TracePath, ViaArray
+from ..pcell import PCell
+from ..stackup import GENERIC_2L_10U_1U, Stackup
+
+
+class QuarterSpiralTile(PCell):
+    """90-degree quarter-turn motif (South <-> East). Four rotated tiles form a closed spiral."""
+
+    def __init__(
+        self,
+        turns: int = 2,
+        open_end: bool = False,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.turns = turns
+        self.open_end = open_end
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        # Track offsets measured from outer corner (0, ch) or inner corner (cw, 0)
+        # In local tile placed at (row=0, col=0) [bottom-left quadrant]:
+        # South edge is outer/bottom, East edge connects to bottom-right quadrant, North edge connects to top-left quadrant.
+        # Here we connect West-top? Better: connect N <-> E so:
+        # (row=1, col=0) rot=0: N<->E? Wait: for bottom-left (row=0, col=0), inner corner is (cw, ch).
+        # Tracks enter from North (top-left tile) and exit to East (bottom-right tile)!
+        # Let's verify 2x2 rotations around (cw, ch) center:
+        # - (row=0, col=0) rot=0:   N (x, ch) -> E (cw, y)
+        # - (row=0, col=1) rot=90:  N -> W, E -> N  => connects W (from col=0 E) to N (to row=1,col=1 S)
+        # - (row=1, col=1) rot=180: N -> S, E -> W  => connects S (from row=0,col=1 N) to W (to row=1,col=0 E)
+        # - (row=1, col=0) rot=270: N -> E, E -> S  => connects E (from row=1,col=1 W) to S (to row=0,col=0 N)
+        # That forms a 100% symmetric closed 2x2 ring/spiral!
+        traces: List[TracePath] = []
+        ports: List[Port] = []
+
+        for t in range(self.turns):
+            d = 0.5 * w + 2.0 + t * pitch  # distance from outer edge (0) or (ch)
+            # N port at (d, ch), E port at (cw, ch - d) -> wait: under rot=90:
+            # (d, ch) -> (ch - ch, d) = (0, d) on W edge!
+            # And (cw, ch - d) -> (ch - (ch - d), cw) = (d, cw) on N edge? No:
+            # Let's make the port offset symmetric from the inner corner (cw, ch):
+            # Let offset from inner corner be u = cw - (0.5 * w + 2.0 + t * pitch).
+            #Wait: on (row=0,col=0), N edge is y=ch, inner corner is x=cw.
+            # Distance from inner corner (cw, ch):
+            # N port: (cw - r, ch)  ; E port: (cw, ch - r)
+            # Let's check rot=90: (x, y) -> (ch - y, x):
+            # N port (cw - r, ch) -> (0, cw - r) [on W edge at y = cw - r]!
+            # Matches E port of (0,0) which is at (cw, ch - r) = (cw, cw - r) when cw==ch!
+            # Let's check E port (cw, ch - r) under rot=90: -> (r, cw) [on N edge at x = r].
+            # Wait: on (1,1) rot=180: (x, y) -> (cw - x, ch - y):
+            # N port (cw - r, ch) -> (r, 0) [on S edge at x = r]! Matches (0,1) E->N port at (r, cw)!
+            # That means N(cw - r, ch) <-> E(cw, ch - r) matches ALL 4 quadrants seamlessly!
+            r = cw - (0.5 * w + 2.0 + t * pitch)
+            if r <= 0.5 * w:
+                break
+
+            p_n = (cw - r, ch)
+            p_e = (cw, ch - r)
+
+            if self.open_end and t == 0:
+                # Break out to South external ports P1 and P2 instead of connecting N<->E directly
+                # Wait: to step between turns in a spiral, one tile steps r_t -> r_{t+1}
+                # For open_end, N port exits to S edge as P1, and E port exits to S edge as P2!
+                p_s1 = (cw - r, 0.0)
+                p_s2 = (cw - r + pitch, 0.0) if cw - r + pitch <= cw - 0.5 * w else (cw - 0.5 * w - 1.0, 0.0)
+                traces.append(
+                    TracePath(points=(p_n, p_s1), width_um=w, layer=stackup.primary_layer, net_name=f"turn{t}_a", bend_style=self.bend_style)
+                )
+                traces.append(
+                    TracePath(points=(p_e, (cw - r + pitch, ch - r) if self.turns == 1 else (p_s2[0], ch - r), p_s2), width_um=w, layer=stackup.primary_layer, net_name=f"turn{t}_b", bend_style=self.bend_style)
+                )
+                ports.append(Port(name=f"N{t}", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name=f"turn{t}_a"))
+                ports.append(Port(name=f"E{t}", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name=f"turn{t}_b"))
+                ports.append(Port(name="P1", side="S", xy=p_s1, layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name=f"turn{t}_a"))
+                ports.append(Port(name="P2", side="S", xy=p_s2, layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name=f"turn{t}_b"))
+            else:
+                corner = (cw - r, ch - r)
+                traces.append(
+                    TracePath(
+                        points=(p_n, corner, p_e),
+                        width_um=w,
+                        layer=stackup.primary_layer,
+                        net_name=f"turn{t}",
+                        bend_style=self.bend_style,
+                    )
+                )
+                ports.append(Port(name=f"N{t}", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name=f"turn{t}"))
+                ports.append(Port(name=f"E{t}", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name=f"turn{t}"))
+
+        return PCellSpec(
+            name=f"QuarterSpiralTile_{self.turns}T_{'open' if self.open_end else 'closed'}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "quarter_spiral", "open_end": self.open_end},
+        )
+
+
+class SymmetricHalfTurnTile(PCell):
+    """Left-half differential loop motif; mirroring 2x1 forms a complete 1-port inductor."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        x_in = cw - 0.5 * w - 2.0
+        x_out = 0.5 * w + 2.0
+        y_b = 0.5 * w + 2.0
+        y_t = ch - 0.5 * w - 2.0
+
+        trace = TracePath(
+            points=((x_in, 0.0), (x_in, y_b), (x_out, y_b), (x_out, y_t), (cw, y_t)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="half",
+            bend_style=self.bend_style,
+        )
+        ports = [
+            Port(name="P", side="S", xy=(x_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="half"),
+            Port(name="ABUT_E", side="E", xy=(cw, y_t), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="half"),
+        ]
+        return PCellSpec(
+            name=f"SymmetricHalfTurnTile_{self.bend_style}",
+            traces=[trace],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "symmetric_half_turn"},
+        )
+
+
+class CoupledSegmentTile(PCell):
+    """2-layer broadside-coupled straight segment with W/E abutment ports."""
+
+    def __init__(self, width_um: Optional[float] = None) -> None:
+        self.width_um = width_um
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        cw, ch = stackup.default_cell_size_um
+        ym = 0.5 * ch
+
+        traces = [
+            TracePath(points=((0.0, ym), (cw, ym)), width_um=w, layer=stackup.primary_layer, net_name="pri"),
+            TracePath(points=((0.0, ym), (cw, ym)), width_um=w, layer=stackup.secondary_layer, net_name="sec"),
+        ]
+        ports = [
+            Port(name="PRI_W", side="W", xy=(0.0, ym), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="pri"),
+            Port(name="PRI_E", side="E", xy=(cw, ym), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri"),
+            Port(name="SEC_W", side="W", xy=(0.0, ym), layer=stackup.secondary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="sec"),
+            Port(name="SEC_E", side="E", xy=(cw, ym), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec"),
+        ]
+        return PCellSpec(
+            name="CoupledSegmentTile",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "coupled_segment"},
+        )
+
+
+class CrossoverBridgeTile(PCell):
+    """2-layer M2<->M1 swap tile for multi-tile differential/transformer routing."""
+
+    def __init__(self, width_um: Optional[float] = None, space_um: Optional[float] = None) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        y_top = 0.5 * ch + pitch
+        y_bot = 0.5 * ch - pitch
+
+        # Top-W -> Bot-E on M2; Bot-W -> Top-E on M1
+        t_m2 = TracePath(
+            points=((0.0, y_top), (0.3 * cw, y_top), (0.7 * cw, y_bot), (cw, y_bot)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="net_a",
+            bend_style="octagonal",
+        )
+        t_m1 = TracePath(
+            points=((0.0, y_bot), (0.3 * cw, y_bot), (0.7 * cw, y_top), (cw, y_top)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="net_b",
+            bend_style="octagonal",
+        )
+        ports = [
+            Port(name="AW", side="W", xy=(0.0, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="net_a"),
+            Port(name="AE", side="E", xy=(cw, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="net_a"),
+            Port(name="BW", side="W", xy=(0.0, y_bot), layer=stackup.secondary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="net_b"),
+            Port(name="BE", side="E", xy=(cw, y_top), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="net_b"),
+        ]
+        return PCellSpec(
+            name="CrossoverBridgeTile",
+            traces=[t_m2, t_m1],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "crossover_bridge"},
+        )
+
+
+class TapJunctionTile(PCell):
+    """T-junction tile with W/E abutment ports and a South center-tap port."""
+
+    def __init__(self, width_um: Optional[float] = None) -> None:
+        self.width_um = width_um
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        cw, ch = stackup.default_cell_size_um
+        xm, ym = 0.5 * cw, 0.5 * ch
+
+        traces = [
+            TracePath(points=((0.0, ym), (cw, ym)), width_um=w, layer=stackup.primary_layer, net_name="main"),
+            TracePath(points=((xm, ym), (xm, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="main"),
+        ]
+        vias = [ViaArray(center=(xm, ym), via_name=stackup.default_via, net_name="main")]
+        ports = [
+            Port(name="W", side="W", xy=(0.0, ym), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="main"),
+            Port(name="E", side="E", xy=(cw, ym), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="main"),
+            Port(name="TAP", side="S", xy=(xm, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="main"),
+        ]
+        return PCellSpec(
+            name="TapJunctionTile",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "tap_junction"},
+        )
