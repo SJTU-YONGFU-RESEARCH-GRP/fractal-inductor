@@ -37,10 +37,11 @@ class SingleLayerSpiral(PCell):
         x_p2 = 0.5 * cw + 0.5 * pitch
         pts.append((x_p1, 0.0))
 
-        left = 0.5 * w + 1.0
-        right = cw - 0.5 * w - 1.0
-        bottom = 0.5 * w + 1.0
-        top = ch - 0.5 * w - 1.0
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
 
         for t in range(self.turns):
             l_t = left + t * pitch
@@ -127,11 +128,15 @@ class DifferentialSymmetricInductor(PCell):
         cx = 0.5 * cw
         x_p1 = cx - 0.6 * pitch
         x_p2 = cx + 0.6 * pitch
-        x_left = 0.5 * w + 1.0
-        x_right = cw - 0.5 * w - 1.0
-        y_bot = 0.5 * w + 2.0
-        y_top = ch - 0.5 * w - 2.0
-        y_cross = y_top - pitch
+        margin_x = max(1.0, 0.5 * s)
+        margin_y = max(2.0, s)
+        x_left = 0.5 * w + margin_x
+        x_right = cw - 0.5 * w - margin_x
+        y_bot = 0.5 * w + margin_y
+        y_top = ch - 0.5 * w - margin_y
+        y_cross = y_top - 1.5 * pitch
+        dx_cross = pitch
+        cross_chamfer = 0.4 * w if self.bend_style == "octagonal" else None
 
         # Continuous M2 path: P1 -> left outer -> top -> M2 crossover -> inner right -> inner bottom -> inner left
         x_in_l = x_left + pitch
@@ -144,8 +149,8 @@ class DifferentialSymmetricInductor(PCell):
                 (x_p1, y_bot),
                 (x_left, y_bot),
                 (x_left, y_top),
-                (cx - 0.8 * pitch, y_top),
-                (cx + 0.8 * pitch, y_cross),
+                (cx - dx_cross, y_top),
+                (cx + dx_cross, y_cross),
                 (x_in_r, y_cross),
                 (x_in_r, y_in_b),
                 (x_in_l, y_in_b),
@@ -155,27 +160,29 @@ class DifferentialSymmetricInductor(PCell):
             layer=stackup.primary_layer,
             net_name="coil",
             bend_style=self.bend_style,
+            chamfer_um=cross_chamfer,
         )
         # Right half outer -> top crossover entry (continuous M2 up to via drop)
         right_outer = TracePath(
-            points=((x_p2, 0.0), (x_p2, y_bot), (x_right, y_bot), (x_right, y_top), (cx + 0.8 * pitch, y_top)),
+            points=((x_p2, 0.0), (x_p2, y_bot), (x_right, y_bot), (x_right, y_top), (cx + dx_cross, y_top)),
             width_um=w,
             layer=stackup.primary_layer,
             net_name="coil",
             bend_style=self.bend_style,
+            chamfer_um=cross_chamfer,
         )
         # M1 underpass bridge connecting right_outer to inner left
         cross_m1 = TracePath(
-            points=((cx + 0.8 * pitch, y_top), (cx - 0.8 * pitch, y_cross), (x_in_l, y_cross)),
+            points=((cx + dx_cross, y_top), (cx - dx_cross, y_cross), (x_in_l, y_cross)),
             width_um=w,
             layer=stackup.secondary_layer,
             net_name="coil",
-            bend_style=self.bend_style,
+            bend_style="manhattan",
         )
 
         vspec = stackup.get_via(stackup.default_via)
         vias = [
-            max_via_array((cx + 0.8 * pitch, y_top), w, vspec, net_name="coil"),
+            max_via_array((cx + dx_cross, y_top), w, vspec, net_name="coil"),
             max_via_array((x_in_l, y_cross), w, vspec, net_name="coil"),
         ]
         traces = [m2_continuous, right_outer, cross_m1]
@@ -229,10 +236,11 @@ class InterleavedTransformer(PCell):
         pitch = w + s
 
         # Primary (outer ring, South ports)
-        p_l = 0.5 * w + 1.0
-        p_r = cw - 0.5 * w - 1.0
-        p_b = 0.5 * w + 1.0
-        p_t = ch - 0.5 * w - 1.0
+        margin = max(1.0, 0.5 * s)
+        p_l = 0.5 * w + margin
+        p_r = cw - 0.5 * w - margin
+        p_b = 0.5 * w + margin
+        p_t = ch - 0.5 * w - margin
         px1 = 0.5 * cw - 0.6 * pitch
         px2 = 0.5 * cw + 0.6 * pitch
 
@@ -314,10 +322,11 @@ class BroadsideStackedTransformer(PCell):
         cw, ch = stackup.default_cell_size_um
         pitch = w + s
 
-        l = 0.5 * w + 2.0
-        r = cw - 0.5 * w - 2.0
-        b = 0.5 * w + 2.0
-        t = ch - 0.5 * w - 2.0
+        edge_margin = max(2.0, s)
+        l = 0.5 * w + edge_margin
+        r = cw - 0.5 * w - edge_margin
+        b = 0.5 * w + edge_margin
+        t = ch - 0.5 * w - edge_margin
         x1 = 0.5 * cw - 0.6 * pitch
         x2 = 0.5 * cw + 0.6 * pitch
 

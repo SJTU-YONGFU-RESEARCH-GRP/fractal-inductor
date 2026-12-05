@@ -22,7 +22,7 @@ from .catalog import (
 )
 from .compose import AbutmentComposer, TilePlacement
 from .pcell import PCell
-from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK
+from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B
 
 
 def build_demo_gallery() -> List[Tuple[str, PCell]]:
@@ -71,12 +71,18 @@ def build_demo_gallery() -> List[Tuple[str, PCell]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate demo GDSII and PNG previews.")
     parser.add_argument("--out", default="outputs", help="Output directory")
-    parser.add_argument("--stackup", choices=["generic", "ihp"], default="generic")
+    parser.add_argument("--stackup", choices=["generic", "ihp", "fr4", "rogers"], default="generic")
     args = parser.parse_args()
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    stackup = GENERIC_2L_10U_1U if args.stackup == "generic" else IHP_SG13G2_THICK
+    stackup_map = {
+        "generic": GENERIC_2L_10U_1U,
+        "ihp": IHP_SG13G2_THICK,
+        "fr4": PCB_FR4_2L,
+        "rogers": PCB_ROGERS_RO4350B,
+    }
+    stackup = stackup_map[args.stackup]
 
     gallery = build_demo_gallery()
     fig, axes = plt.subplots(2, 4, figsize=(18, 9))

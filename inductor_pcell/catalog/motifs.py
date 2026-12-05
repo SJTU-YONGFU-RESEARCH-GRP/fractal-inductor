@@ -63,7 +63,8 @@ class QuarterSpiralTile(PCell):
             # Wait: on (1,1) rot=180: (x, y) -> (cw - x, ch - y):
             # N port (cw - r, ch) -> (r, 0) [on S edge at x = r]! Matches (0,1) E->N port at (r, cw)!
             # That means N(cw - r, ch) <-> E(cw, ch - r) matches ALL 4 quadrants seamlessly!
-            r = cw - (0.5 * w + 2.0 + t * pitch)
+            edge_margin = max(2.0, s)
+            r = cw - (0.5 * w + edge_margin + t * pitch)
             if r <= 0.5 * w:
                 break
 
@@ -129,10 +130,11 @@ class SymmetricHalfTurnTile(PCell):
         cw, ch = stackup.default_cell_size_um
         pitch = w + s
 
-        x_in = cw - 0.5 * w - 2.0
-        x_out = 0.5 * w + 2.0
-        y_b = 0.5 * w + 2.0
-        y_t = ch - 0.5 * w - 2.0
+        edge_margin = max(2.0, s)
+        x_in = cw - 0.5 * w - edge_margin
+        x_out = 0.5 * w + edge_margin
+        y_b = 0.5 * w + edge_margin
+        y_t = ch - 0.5 * w - edge_margin
 
         trace = TracePath(
             points=((x_in, 0.0), (x_in, y_b), (x_out, y_b), (x_out, y_t), (cw, y_t)),
@@ -286,7 +288,8 @@ class QuarterBroadsideTile(PCell):
         cw, ch = stackup.default_cell_size_um
         pitch = w + s
 
-        r = cw - (0.5 * w + 2.0)
+        edge_margin = max(2.0, s)
+        r = cw - (0.5 * w + edge_margin)
         px = cw - r
         py = ch - r
 

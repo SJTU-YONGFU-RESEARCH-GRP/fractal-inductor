@@ -26,7 +26,13 @@ from .compose import AbutmentComposer, TilePlacement
 from .pcell import PCell
 from .physics import extract_pi_model, sweep_sparameters
 from .rules import write_klayout_drc_deck
-from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK, Stackup
+from .stackup import (
+    GENERIC_2L_10U_1U,
+    IHP_SG13G2_THICK,
+    PCB_FR4_2L,
+    PCB_ROGERS_RO4350B,
+    Stackup,
+)
 
 
 def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
@@ -158,7 +164,12 @@ def _serialize_pcell(
 
     # Compute genuine geometric & electrical scaling metrics from traces and polygons
     pi = extract_pi_model(spec, stackup)
-    sparam = sweep_sparameters(pi)
+    if stackup.substrate.kind.startswith("pcb"):
+        import numpy as np
+        freqs_pcb = tuple(float(f) for f in np.linspace(0.05, 5.0, 16).round(3))
+        sparam = sweep_sparameters(pi, freqs_ghz=freqs_pcb)
+    else:
+        sparam = sweep_sparameters(pi)
     footprint_um2 = spec.cell_size_um[0] * spec.cell_size_um[1]
 
     cache_key = f"{item_id}__{stackup.name}"
@@ -177,17 +188,20 @@ def _serialize_pcell(
             "k_coupling": fpi["k_coupling"],
             "f_srf_ghz": fpi["f_srf_ghz"],
         }
+        has_2port_s21 = em.get("s21_db") is not None
         sparam_dict = {
             "freqs_ghz": em["freqs_ghz"],
             "s11_db": em["s11_db"],
-            "s21_db": cached["fitted_s11_db"],
+            "s21_db": em["s21_db"] if has_2port_s21 else cached["fitted_s11_db"],
+            "s11_fit_db": cached["fitted_s11_db"],
             "q": em["q"],
             "q_fit": cached["fitted_q"],
             "has_openems_fit": True,
+            "is_2port_em": has_2port_s21,
         }
         l_metric = em["l_at_1ghz_nh"]
         q_peak = em["q_peak"]
-        f_srf = fpi["f_srf_ghz"]
+        f_srf = em["f_srf_ghz"] if em.get("f_srf_ghz") is not None else fpi["f_srf_ghz"]
     else:
         em_source = "Analytical pi-Model (openEMS pending)"
         pi_dict = {
@@ -266,17 +280,20 @@ def export_website_data(out_dir: str | Path = "websites") -> Path:
 
     write_klayout_drc_deck(rules_dir / "generic_2l_10u_1u.drc", GENERIC_2L_10U_1U)
     write_klayout_drc_deck(rules_dir / "ihp_sg13g2_thick.drc", IHP_SG13G2_THICK)
+    write_klayout_drc_deck(rules_dir / "pcb_fr4_2l.drc", PCB_FR4_2L)
+    write_klayout_drc_deck(rules_dir / "pcb_rogers_ro4350b.drc", PCB_ROGERS_RO4350B)
 
     cache_file = Path("outputs/openems_cache.json")
     openems_cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
 
+    all_stackups = (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B)
     items: List[Dict[str, Any]] = []
-    for stackup in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK):
+    for stackup in all_stackups:
         for item_id, display_name, category, desc, pcell in _catalog_entries():
             items.append(_serialize_pcell(item_id, display_name, category, desc, pcell, stackup, gds_dir, openems_cache))
 
     stackup_info = []
-    for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK):
+    for st in all_stackups:
         stackup_info.append(
             {
                 "name": st.name,

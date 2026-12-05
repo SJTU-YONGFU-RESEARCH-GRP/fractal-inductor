@@ -200,13 +200,20 @@ function openDetailModal(itemId) {
   const pi = it.pi_model;
   const sp = it.sparameters;
   const hasFit = Boolean(sp.has_openems_fit);
+  const is2Port = Boolean(sp.is_2port_em);
   const sCurves = renderCurveSVG(
     sp.freqs_ghz,
     hasFit
-      ? [
-          { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
-          { color: "#151b20", values: sp.s21_db, label: "Fitted pi-Model", dashed: true },
-        ]
+      ? is2Port
+        ? [
+            { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
+            { color: "#22bfd7", values: sp.s21_db, label: "openEMS S21" },
+            { color: "#151b20", values: sp.s11_fit_db, label: "Fit S11", dashed: true },
+          ]
+        : [
+            { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
+            { color: "#151b20", values: sp.s21_db, label: "Fitted pi-Model", dashed: true },
+          ]
       : [
           { color: "#f38469", values: sp.s11_db, label: "Model S11" },
           { color: "#22bfd7", values: sp.s21_db, label: "Model S21" },
@@ -249,7 +256,8 @@ function openDetailModal(itemId) {
           <div class="kv-box"><div class="kv-label">R<sub>skin</sub></div><div class="kv-val">${pi.r_skin_ohm_per_sqrt_ghz} &Omega;/&radic;GHz</div></div>
           <div class="kv-box"><div class="kv-label">C<sub>p</sub> / C<sub>ox</sub></div><div class="kv-val">${pi.c_p_ff} / ${pi.c_ox_ff} fF</div></div>
           <div class="kv-box"><div class="kv-label">Q<sub>peak</sub></div><div class="kv-val">${it.metrics.q_peak}</div></div>
-          <div class="kv-box"><div class="kv-label">f<sub>SRF</sub></div><div class="kv-val">${pi.f_srf_ghz} GHz</div></div>
+          <div class="kv-box"><div class="kv-label">f<sub>SRF</sub></div><div class="kv-val">${it.metrics.f_srf_ghz} GHz</div></div>
+          ${pi.k_coupling > 0 ? `<div class="kv-box"><div class="kv-label">Coupling k</div><div class="kv-val">${pi.k_coupling}</div></div>` : ""}
         </div>
       </div>
 

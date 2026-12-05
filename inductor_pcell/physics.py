@@ -28,6 +28,7 @@ class PiModelParams:
     f_srf_ghz: float
     wire_length_um: float
     metal_area_um2: float
+    tan_delta: float = 0.0
 
 
 def extract_pi_model(spec: PCellSpec, stackup: Stackup) -> PiModelParams:
@@ -48,9 +49,13 @@ def extract_pi_model(spec: PCellSpec, stackup: Stackup) -> PiModelParams:
         )
         wire_length_um += seg_len
         widths.append(trace.width_um)
-        r_dc_ohm += lspec.sheet_ohm_per_sq * (seg_len / max(trace.width_um, 1e-6))
-        # Skin-effect multiplier scaled by sheet resistance & thickness
-        r_skin_coeff += 0.12 * lspec.sheet_ohm_per_sq * (seg_len / max(trace.width_um, 1e-6))
+        r_sq_seg = lspec.sheet_ohm_per_sq * (seg_len / max(trace.width_um, 1e-6))
+        r_dc_ohm += r_sq_seg
+        # Skin-effect multiplier from 1 GHz skin depth vs metal thickness
+        rho_ohm_m = lspec.sheet_ohm_per_sq * (lspec.thickness_um * 1e-6)
+        delta_1ghz_um = math.sqrt(max(rho_ohm_m, 1e-12) / (math.pi * 1e9 * MU0)) * 1e6
+        skin_factor = max(0.12, (lspec.thickness_um / max(2.0 * delta_1ghz_um, 1e-6)) - 1.0)
+        r_skin_coeff += skin_factor * r_sq_seg
         metal_area_um2 += sum(
             p.area() for p in trace.to_polygons(lspec.gds_layer, lspec.gds_datatype)
         )
@@ -58,11 +63,11 @@ def extract_pi_model(spec: PCellSpec, stackup: Stackup) -> PiModelParams:
     if widths:
         avg_width_um = sum(widths) / len(widths)
 
-    # Via ESR contribution (~0.08 Ohm per via cut in parallel)
-    vspec = stackup.get_via()
+    sub = stackup.substrate
+    # Via ESR contribution
     for via in spec.vias:
         n_cuts = max(1, via.rows * via.cols)
-        r_dc_ohm += 0.08 / n_cuts
+        r_dc_ohm += sub.via_resistance_ohm / n_cuts
 
     # Modified Grover/Wheeler-style inductance estimate for planar/loop traces
     l_m = wire_length_um * 1e-6
@@ -74,12 +79,26 @@ def extract_pi_model(spec: PCellSpec, stackup: Stackup) -> PiModelParams:
         l_h = 1e-12
     l_s_nh = max(0.01, l_h * 1e9)
 
-    # Oxide capacitance (parallel-plate to substrate with eps_r=4.0)
-    z_avg_um = stackup.get_layer(stackup.primary_layer).z_bottom_um
-    c_ox_ff = (EPS0 * 4.0 * (metal_area_um2 * 1e-12) / max(z_avg_um * 1e-6, 1e-9)) * 1e15
-    # Inter-turn / M1-M2 fringing & overlap capacitance
-    c_p_ff = max(1.0, 0.25 * c_ox_ff)
-    r_sub_ohm = 250.0
+    # Dielectric / oxide capacitance & substrate loss from Stackup.substrate
+    pri_l = stackup.get_layer(stackup.primary_layer)
+    sec_l = stackup.get_layer(stackup.secondary_layer)
+    if sub.kind.startswith("pcb"):
+        z_diel_um = max(sub.substrate_thickness_um, abs(pri_l.z_bottom_um - sec_l.z_bottom_um))
+        c_plate_ff = (EPS0 * sub.dielectric_eps_r * (metal_area_um2 * 1e-12) / max(z_diel_um * 1e-6, 1e-9)) * 1e15
+        if sub.has_bottom_ground:
+            c_ox_ff = max(1.0, c_plate_ff)
+            c_p_ff = max(1.0, 0.35 * c_ox_ff)
+        else:
+            c_ox_ff = max(1.0, 0.25 * c_plate_ff)
+            c_p_ff = max(1.0, 0.85 * c_plate_ff)
+        r_sub_ohm = 0.0
+    else:
+        z_avg_um = pri_l.z_bottom_um
+        c_ox_ff = (EPS0 * sub.dielectric_eps_r * (metal_area_um2 * 1e-12) / max(z_avg_um * 1e-6, 1e-9)) * 1e15
+        c_p_ff = max(1.0, 0.25 * c_ox_ff)
+        r_sub_ohm = 250.0 * (10.0 / max(sub.substrate_sigma_s_per_m, 0.1)) if sub.substrate_sigma_s_per_m > 0 else 0.0
+
+    tan_delta = sub.dielectric_loss_tangent
 
     # Coupling estimate for multi-winding devices
     nets = {t.net_name for t in spec.traces}
@@ -99,6 +118,7 @@ def extract_pi_model(spec: PCellSpec, stackup: Stackup) -> PiModelParams:
         f_srf_ghz=round(f_srf_ghz, 2),
         wire_length_um=round(wire_length_um, 2),
         metal_area_um2=round(metal_area_um2, 2),
+        tan_delta=round(tan_delta, 5),
     )
 
 
@@ -121,10 +141,12 @@ def sweep_sparameters(
         w = 2.0 * math.pi * f_ghz * 1e9
         r_s = params.r_dc_ohm + params.r_skin_ohm_per_sqrt_ghz * math.sqrt(f_ghz)
         z_series = complex(r_s, w * l_h)
-        y_series = (1.0 / z_series) + complex(0.0, w * c_p)
+        y_cp = complex(w * c_p * params.tan_delta, w * c_p)
+        y_series = (1.0 / z_series) + y_cp
 
-        # Substrate shunt branch per port
-        y_sub = 1.0 / (complex(0.0, -1.0 / max(w * c_ox, 1e-18)) + params.r_sub_ohm)
+        # Substrate / dielectric shunt branch per port
+        y_cox = complex(w * c_ox * params.tan_delta, max(w * c_ox, 1e-18))
+        y_sub = 1.0 / ((1.0 / y_cox) + params.r_sub_ohm)
         # 2-port pi network Y-matrix
         y11 = y_series + y_sub
         y12 = -y_series

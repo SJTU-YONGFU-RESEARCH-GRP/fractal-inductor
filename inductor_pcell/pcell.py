@@ -30,6 +30,12 @@ class PCell(ABC):
         spec = self.build(stackup)
         return write_spec_gds(spec, stackup, path)
 
+    def write_gerber(self, out_dir: str | Path, stackup: Stackup = GENERIC_2L_10U_1U):
+        from .gerber import write_spec_gerber
+
+        spec = self.build(stackup)
+        return write_spec_gerber(spec, stackup, out_dir)
+
     def plot(self, stackup: Stackup = GENERIC_2L_10U_1U, ax=None, title: Optional[str] = None):
         spec = self.build(stackup)
         return plot_spec(spec, stackup, ax=ax, title=title)
@@ -65,8 +71,9 @@ def spec_to_gdstk(
 
     # Boundary outline on layer 255/0 for visual reference
     w, h = spec.cell_size_um
+    border_w = max(0.2, 0.002 * min(w, h))
     cell.add(
-        gdstk.FlexPath([(0, 0), (w, 0), (w, h), (0, h), (0, 0)], 0.2, layer=255, datatype=0)
+        gdstk.FlexPath([(0, 0), (w, 0), (w, h), (0, h), (0, 0)], border_w, layer=255, datatype=0)
     )
 
     for port in spec.ports:

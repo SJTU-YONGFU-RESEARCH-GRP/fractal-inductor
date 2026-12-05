@@ -1,0 +1,19 @@
+# Auto-generated KLayout DRC deck for PCB_ROGERS_RO4350B
+report("PCB_ROGERS_RO4350B Basic DRC")
+
+b_cu = input(10, 0)
+f_cu = input(20, 0)
+pth = input(15, 0)
+
+# Minimum width checks
+b_cu.width(100.0.um).output("B_Cu_MIN_WIDTH", "B_Cu width < 100.0 um")
+f_cu.width(100.0.um).output("F_Cu_MIN_WIDTH", "F_Cu width < 100.0 um")
+
+# Minimum spacing checks
+b_cu.space(100.0.um).output("B_Cu_MIN_SPACE", "B_Cu space < 100.0 um")
+f_cu.space(100.0.um).output("F_Cu_MIN_SPACE", "F_Cu space < 100.0 um")
+
+# Via spacing and metal enclosure checks
+pth.space(200.0.um).output("PTH_MIN_SPACE", "PTH space < 200.0 um")
+pth.enclosing(b_cu, 100.0.um).output("PTH_ENC_B_Cu", "PTH enclosure by B_Cu < 100.0 um")
+pth.enclosing(f_cu, 100.0.um).output("PTH_ENC_F_Cu", "PTH enclosure by F_Cu < 100.0 um")
