@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import List, Optional, Tuple
-from ..geometry import BendStyle, PCellSpec, Point2D, Port, TracePath, ViaArray
+from ..geometry import BendStyle, PCellSpec, Point2D, Port, TracePath, ViaArray, max_via_array
 from ..pcell import PCell
 from ..stackup import GENERIC_2L_10U_1U, Stackup
 
@@ -76,7 +76,8 @@ class SingleLayerSpiral(PCell):
 
         if self.exit_via_underpass:
             exit_x = 0.5 * cw + 0.5 * pitch
-            vias.append(ViaArray(center=inner_pt, via_name=stackup.default_via, net_name="coil"))
+            vspec = stackup.get_via(stackup.default_via)
+            vias.append(max_via_array(inner_pt, w, vspec, net_name="coil"))
             traces.append(
                 TracePath(
                     points=(inner_pt, (exit_x, inner_pt[1]), (exit_x, 0.0)),
@@ -180,9 +181,10 @@ class DifferentialSymmetricInductor(PCell):
             bend_style=self.bend_style,
         )
 
+        vspec = stackup.get_via(stackup.default_via)
         vias = [
-            ViaArray(center=(cx + 0.8 * pitch, y_top), via_name=stackup.default_via, net_name="coil"),
-            ViaArray(center=(x_in_l, y_cross), via_name=stackup.default_via, net_name="coil"),
+            max_via_array((cx + 0.8 * pitch, y_top), w, vspec, net_name="coil"),
+            max_via_array((x_in_l, y_cross), w, vspec, net_name="coil"),
         ]
         traces = [left_outer, right_outer, cross_m2, cross_m1, inner_loop]
         ports = [
@@ -200,7 +202,7 @@ class DifferentialSymmetricInductor(PCell):
                     bend_style="manhattan",
                 )
             )
-            vias.append(ViaArray(center=(cx, y_in_b), via_name=stackup.default_via, net_name="coil"))
+            vias.append(max_via_array((cx, y_in_b), w, vspec, net_name="coil"))
             ports.append(
                 Port(name="CT", side="N", xy=(cx, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil")
             )
@@ -279,9 +281,10 @@ class InterleavedTransformer(PCell):
             net_name="sec",
         )
 
+        vspec = stackup.get_via(stackup.default_via)
         vias = [
-            ViaArray(center=(sx1, s_t), via_name=stackup.default_via, net_name="sec"),
-            ViaArray(center=(sx2, s_t), via_name=stackup.default_via, net_name="sec"),
+            max_via_array((sx1, s_t), w, vspec, net_name="sec"),
+            max_via_array((sx2, s_t), w, vspec, net_name="sec"),
         ]
         ports = [
             Port(name="P1_P", side="S", xy=(px1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="pri"),

@@ -2,7 +2,7 @@
 
 from .compose import AbutmentComposer, TilePlacement
 from .drc import VerificationReport, verify_pcell
-from .geometry import PCellSpec, Port, TracePath, ViaArray
+from .geometry import PCellSpec, Port, TracePath, ViaArray, max_via_array
 from .lvs import LVSReport, verify_lvs
 from .pcell import PCell, plot_spec, spec_to_gdstk, write_spec_gds
 from .rules import generate_klayout_drc_deck, write_klayout_drc_deck
@@ -24,6 +24,7 @@ __all__ = [
     "ViaArray",
     "ViaSpec",
     "generate_klayout_drc_deck",
+    "max_via_array",
     "plot_spec",
     "spec_to_gdstk",
     "verify_lvs",

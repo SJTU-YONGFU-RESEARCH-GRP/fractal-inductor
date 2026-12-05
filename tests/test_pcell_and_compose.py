@@ -16,9 +16,11 @@ from inductor_pcell import (
 from inductor_pcell.catalog import (
     BroadsideStackedTransformer,
     CoupledSegmentTile,
+    CrossoverBridgeTile,
     DifferentialSymmetricInductor,
     InterleavedTransformer,
     MultiPortCoupledArray,
+    QuarterBroadsideTile,
     QuarterSpiralTile,
     SingleLayerSpiral,
     SymmetricHalfTurnTile,
@@ -205,3 +207,42 @@ def test_lvs_detects_open_and_physical_short(tmp_path):
     drc_path = write_klayout_drc_deck(tmp_path / "generic.drc", GENERIC_2L_10U_1U)
     text = drc_path.read_text(encoding="utf-8")
     assert "M2_MIN_WIDTH" in text and "VIA12_ENC_M2" in text
+
+
+def test_max_via_array_esr_optimization_and_new_abutted_types():
+    from inductor_pcell import max_via_array
+
+    v_gen = max_via_array((50.0, 50.0), 10.0, GENERIC_2L_10U_1U.get_via())
+    v_ihp = max_via_array((50.0, 50.0), 10.0, IHP_SG13G2_THICK.get_via())
+    assert v_gen.rows * v_gen.cols == 4  # 2x2
+    assert v_ihp.rows * v_ihp.cols == 25  # 5x5 cuts for lower ESR on 10um trace
+
+    # 2x2 Broadside Transformer from QuarterBroadsideTile
+    qb_closed = QuarterBroadsideTile(open_end=False)
+    qb_open = QuarterBroadsideTile(open_end=True)
+    assert not qb_closed.verify(GENERIC_2L_10U_1U).is_complete_device
+    xfmr = AbutmentComposer(
+        "Broadside2x2",
+        [
+            TilePlacement(qb_open, row=0, col=0, rot_deg=0),
+            TilePlacement(qb_closed, row=0, col=1, rot_deg=90),
+            TilePlacement(qb_closed, row=1, col=1, rot_deg=180),
+            TilePlacement(qb_closed, row=1, col=0, rot_deg=270),
+        ],
+    )
+    r_xfmr = xfmr.verify(GENERIC_2L_10U_1U)
+    assert r_xfmr.passed and r_xfmr.lvs_passed and r_xfmr.is_complete_device
+    assert r_xfmr.device_kind == "2-port"
+    assert r_xfmr.num_external_ports == 4
+
+    # 2x1 Twisted Coupler from CrossoverBridgeTile (mirror_y aligns M2<->M2 and M1<->M1)
+    twisted = AbutmentComposer(
+        "Twisted2x1",
+        [
+            TilePlacement(CrossoverBridgeTile(), row=0, col=0),
+            TilePlacement(CrossoverBridgeTile(), row=0, col=1, mirror_y=True),
+        ],
+    )
+    r_tw = twisted.verify(GENERIC_2L_10U_1U)
+    assert r_tw.passed and r_tw.lvs_passed and r_tw.is_complete_device
+    assert r_tw.device_kind == "2-port"

@@ -180,6 +180,22 @@ class ViaArray:
         return via_polys, bot_pad, top_pad
 
 
+def max_via_array(
+    center: Point2D,
+    trace_width_um: float,
+    via_spec: "ViaSpec",
+    net_name: str = "net0",
+    length_um: Optional[float] = None,
+) -> ViaArray:
+    """Return the densest ViaArray that fits within trace_width_um (and optional length_um) to minimize via ESR."""
+    avail_y = trace_width_um - 2.0 * via_spec.enclosure_um
+    avail_x = (length_um if length_um is not None else trace_width_um) - 2.0 * via_spec.enclosure_um
+    pitch = via_spec.width_um + via_spec.space_um
+    rows = max(1, int((avail_y + via_spec.space_um + 1e-6) // pitch))
+    cols = max(1, int((avail_x + via_spec.space_um + 1e-6) // pitch))
+    return ViaArray(center=center, via_name=via_spec.name, rows=rows, cols=cols, net_name=net_name)
+
+
 @dataclass(frozen=True)
 class Port:
     """Typed electrical/abutment port on a PCell."""

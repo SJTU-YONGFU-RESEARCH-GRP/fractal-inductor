@@ -16,6 +16,7 @@ from .catalog import (
     DifferentialSymmetricInductor,
     InterleavedTransformer,
     MultiPortCoupledArray,
+    QuarterBroadsideTile,
     QuarterSpiralTile,
     SingleLayerSpiral,
     SymmetricHalfTurnTile,
@@ -58,16 +59,48 @@ def _catalog_entries() -> List[Tuple[str, str, str, PCell]]:
         ],
     )
 
+    qb_closed = QuarterBroadsideTile(open_end=False)
+    qb_open = QuarterBroadsideTile(open_end=True)
+    xfmr_2x2 = AbutmentComposer(
+        "Abutted_2x2_BroadsideTransformer",
+        [
+            TilePlacement(qb_open, row=0, col=0, rot_deg=0),
+            TilePlacement(qb_closed, row=0, col=1, rot_deg=90),
+            TilePlacement(qb_closed, row=1, col=1, rot_deg=180),
+            TilePlacement(qb_closed, row=1, col=0, rot_deg=270),
+        ],
+    )
+
+    twisted_2x1 = AbutmentComposer(
+        "Abutted_2x1_TwistedCoupler",
+        [
+            TilePlacement(CrossoverBridgeTile(), row=0, col=0),
+            TilePlacement(CrossoverBridgeTile(), row=0, col=1, mirror_y=True),
+        ],
+    )
+
+    tapped_2x1 = AbutmentComposer(
+        "Abutted_2x1_TappedLine",
+        [
+            TilePlacement(TapJunctionTile(), row=0, col=0),
+            TilePlacement(TapJunctionTile(), row=0, col=1),
+        ],
+    )
+
     return [
-        ("SingleLayerSpiral_2T", "standalone", "2-turn planar spiral with M1 underpass exit", SingleLayerSpiral(turns=2, exit_via_underpass=True)),
+        ("SingleLayerSpiral_2T", "standalone", "2-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=2, exit_via_underpass=True)),
         ("DiffSymInductor", "standalone", "Symmetric differential 2-layer inductor with crossover and center tap", DifferentialSymmetricInductor(center_tap=True)),
         ("InterleavedTransformer", "standalone", "Planar interleaved 2-port transformer with M1 exit bridges", InterleavedTransformer()),
         ("BroadsideTransformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
         ("MultiPortCoupled_3L", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
         ("Abutted_2x1_SymInductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
-        ("Abutted_2x2_Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um spiral", spiral_2x2),
+        ("Abutted_2x2_Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um 1-port spiral", spiral_2x2),
+        ("Abutted_2x2_BroadsideTransformer", "abutted", "2x2 rotated QuarterBroadsideTile array forming a 200x200um 2-port transformer", xfmr_2x2),
         ("Abutted_3x1_CoupledLine", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
+        ("Abutted_2x1_TwistedCoupler", "abutted", "2x1 chained CrossoverBridgeTile twisted differential coupler", twisted_2x1),
+        ("Abutted_2x1_TappedLine", "abutted", "2x1 chained TapJunctionTile multi-tap line", tapped_2x1),
         ("QuarterSpiralTile", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
+        ("QuarterBroadsideTile", "motif", "Incomplete 2-layer broadside quarter-turn motif (valid upon 2x2 abutment)", qb_closed),
         ("SymmetricHalfTurnTile", "motif", "Left-half differential loop motif (valid upon 2x1 mirror)", half_tile),
         ("CrossoverBridgeTile", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
         ("TapJunctionTile", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),

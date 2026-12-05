@@ -3,6 +3,7 @@
 from .motifs import (
     CoupledSegmentTile,
     CrossoverBridgeTile,
+    QuarterBroadsideTile,
     QuarterSpiralTile,
     SymmetricHalfTurnTile,
     TapJunctionTile,
@@ -22,6 +23,7 @@ __all__ = [
     "DifferentialSymmetricInductor",
     "InterleavedTransformer",
     "MultiPortCoupledArray",
+    "QuarterBroadsideTile",
     "QuarterSpiralTile",
     "SingleLayerSpiral",
     "SymmetricHalfTurnTile",
