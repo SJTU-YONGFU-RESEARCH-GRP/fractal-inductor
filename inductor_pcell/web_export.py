@@ -1,0 +1,220 @@
+"""Export the PCell catalog (vector polygons, DRC/LVS status, GDS files) to websites/data/."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+from .catalog import (
+    BroadsideStackedTransformer,
+    CoupledSegmentTile,
+    CrossoverBridgeTile,
+    DifferentialSymmetricInductor,
+    InterleavedTransformer,
+    MultiPortCoupledArray,
+    QuarterSpiralTile,
+    SingleLayerSpiral,
+    SymmetricHalfTurnTile,
+    TapJunctionTile,
+)
+from .compose import AbutmentComposer, TilePlacement
+from .pcell import PCell
+from .rules import write_klayout_drc_deck
+from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK, Stackup
+
+
+def _catalog_entries() -> List[Tuple[str, str, str, PCell]]:
+    half_tile = SymmetricHalfTurnTile()
+    sym_2x1 = AbutmentComposer(
+        "Abutted_2x1_SymInductor",
+        [
+            TilePlacement(half_tile, row=0, col=0, rot_deg=0),
+            TilePlacement(half_tile, row=0, col=1, mirror_x=True),
+        ],
+    )
+
+    q_closed = QuarterSpiralTile(turns=1, open_end=False)
+    q_open = QuarterSpiralTile(turns=1, open_end=True)
+    spiral_2x2 = AbutmentComposer(
+        "Abutted_2x2_Spiral",
+        [
+            TilePlacement(q_open, row=0, col=0, rot_deg=0),
+            TilePlacement(q_closed, row=0, col=1, rot_deg=90),
+            TilePlacement(q_closed, row=1, col=1, rot_deg=180),
+            TilePlacement(q_closed, row=1, col=0, rot_deg=270),
+        ],
+    )
+
+    coupled_3x1 = AbutmentComposer(
+        "Abutted_3x1_CoupledLine",
+        [
+            TilePlacement(CoupledSegmentTile(), row=0, col=0),
+            TilePlacement(CoupledSegmentTile(), row=0, col=1),
+            TilePlacement(CoupledSegmentTile(), row=0, col=2),
+        ],
+    )
+
+    return [
+        ("SingleLayerSpiral_2T", "standalone", "2-turn planar spiral with M1 underpass exit", SingleLayerSpiral(turns=2, exit_via_underpass=True)),
+        ("DiffSymInductor", "standalone", "Symmetric differential 2-layer inductor with crossover and center tap", DifferentialSymmetricInductor(center_tap=True)),
+        ("InterleavedTransformer", "standalone", "Planar interleaved 2-port transformer with M1 exit bridges", InterleavedTransformer()),
+        ("BroadsideTransformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
+        ("MultiPortCoupled_3L", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
+        ("Abutted_2x1_SymInductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
+        ("Abutted_2x2_Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um spiral", spiral_2x2),
+        ("Abutted_3x1_CoupledLine", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
+        ("QuarterSpiralTile", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
+        ("SymmetricHalfTurnTile", "motif", "Left-half differential loop motif (valid upon 2x1 mirror)", half_tile),
+        ("CrossoverBridgeTile", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
+        ("TapJunctionTile", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),
+    ]
+
+
+def _serialize_pcell(
+    item_id: str,
+    category: str,
+    description: str,
+    pcell: PCell,
+    stackup: Stackup,
+    gds_dir: Path,
+) -> Dict[str, Any]:
+    spec = pcell.build(stackup)
+    report = pcell.verify(stackup)
+    gds_filename = f"{item_id}_{stackup.name}.gds"
+    pcell.write_gds(gds_dir / gds_filename, stackup)
+
+    sec_polys: List[List[List[float]]] = []
+    pri_polys: List[List[List[float]]] = []
+    via_polys: List[List[List[float]]] = []
+
+    for trace in spec.traces:
+        lspec = stackup.get_layer(trace.layer)
+        polys = [
+            [[round(float(x), 3), round(float(y), 3)] for x, y in p.points]
+            for p in trace.to_polygons(lspec.gds_layer, lspec.gds_datatype)
+        ]
+        if lspec.name == stackup.secondary_layer:
+            sec_polys.extend(polys)
+        else:
+            pri_polys.extend(polys)
+
+    for via in spec.vias:
+        vspec = stackup.get_via(via.via_name)
+        bot_l = stackup.get_layer(vspec.bottom_layer)
+        top_l = stackup.get_layer(vspec.top_layer)
+        vp, bp, tp = via.to_polygons(
+            vspec.gds_pair,
+            bot_l.gds_pair,
+            top_l.gds_pair,
+            vspec.width_um,
+            vspec.space_um,
+            vspec.enclosure_um,
+        )
+        sec_polys.extend([[[round(float(x), 3), round(float(y), 3)] for x, y in p.points] for p in bp])
+        pri_polys.extend([[[round(float(x), 3), round(float(y), 3)] for x, y in p.points] for p in tp])
+        via_polys.extend([[[round(float(x), 3), round(float(y), 3)] for x, y in p.points] for p in vp])
+
+    return {
+        "id": item_id,
+        "stackup": stackup.name,
+        "category": category,
+        "description": description,
+        "device_kind": report.device_kind,
+        "drc_passed": report.drc_passed,
+        "lvs_passed": report.lvs_passed,
+        "is_complete_device": report.is_complete_device,
+        "num_external_ports": report.num_external_ports,
+        "num_abut_ports": report.num_abut_ports,
+        "cell_size_um": list(spec.cell_size_um),
+        "grid": list(spec.metadata.get("grid", [1, 1])),
+        "gds_url": f"assets/gds/{gds_filename}",
+        "layers": {
+            "secondary_name": stackup.secondary_layer,
+            "primary_name": stackup.primary_layer,
+            "via_name": stackup.default_via,
+            "secondary": sec_polys,
+            "primary": pri_polys,
+            "via": via_polys,
+        },
+        "ports": [
+            {
+                "name": p.name,
+                "xy": [round(p.xy[0], 3), round(p.xy[1], 3)],
+                "role": p.role,
+                "layer": stackup.get_layer(p.layer).name,
+                "net": p.net_name,
+            }
+            for p in spec.ports
+        ],
+    }
+
+
+def export_website_data(out_dir: str | Path = "websites") -> Path:
+    out = Path(out_dir)
+    data_dir = out / "data"
+    gds_dir = out / "assets" / "gds"
+    rules_dir = out / "assets" / "rules"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    gds_dir.mkdir(parents=True, exist_ok=True)
+    rules_dir.mkdir(parents=True, exist_ok=True)
+
+    write_klayout_drc_deck(rules_dir / "generic_2l_10u_1u.drc", GENERIC_2L_10U_1U)
+    write_klayout_drc_deck(rules_dir / "ihp_sg13g2_thick.drc", IHP_SG13G2_THICK)
+
+    items: List[Dict[str, Any]] = []
+    for stackup in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK):
+        for item_id, category, desc, pcell in _catalog_entries():
+            items.append(_serialize_pcell(item_id, category, desc, pcell, stackup, gds_dir))
+
+    stackup_info = []
+    for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK):
+        stackup_info.append(
+            {
+                "name": st.name,
+                "default_width_um": st.default_width_um,
+                "default_space_um": st.default_space_um,
+                "cell_size_um": list(st.default_cell_size_um),
+                "layers": [
+                    {
+                        "name": l.name,
+                        "gds": f"{l.gds_layer}/{l.gds_datatype}",
+                        "thickness_um": l.thickness_um,
+                        "z_bottom_um": l.z_bottom_um,
+                        "min_width_um": l.min_width_um,
+                        "min_space_um": l.min_space_um,
+                        "sheet_ohm_per_sq": l.sheet_ohm_per_sq,
+                    }
+                    for l in st.layers.values()
+                ],
+                "vias": [
+                    {
+                        "name": v.name,
+                        "gds": f"{v.gds_layer}/{v.gds_datatype}",
+                        "connects": f"{v.bottom_layer} <-> {v.top_layer}",
+                        "width_um": v.width_um,
+                        "space_um": v.space_um,
+                        "enclosure_um": v.enclosure_um,
+                    }
+                    for v in st.vias.values()
+                ],
+            }
+        )
+
+    payload = {"items": items, "stackups": stackup_info}
+    out_json = data_dir / "catalog.json"
+    out_json.write_text(json.dumps(payload), encoding="utf-8")
+    return out_json
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Export PCell catalog JSON/GDS for GitHub Pages.")
+    parser.add_argument("--out", default="websites", help="Website root directory")
+    args = parser.parse_args()
+    out_json = export_website_data(args.out)
+    print(f"Exported website catalog to {out_json}")
+
+
+if __name__ == "__main__":
+    main()

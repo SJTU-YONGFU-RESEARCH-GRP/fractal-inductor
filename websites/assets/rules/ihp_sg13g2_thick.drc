@@ -1,0 +1,19 @@
+# Auto-generated KLayout DRC deck for IHP_SG13G2_THICK
+report("IHP_SG13G2_THICK Basic DRC")
+
+topmetal1 = input(126, 0)
+topmetal2 = input(134, 0)
+topvia2 = input(133, 0)
+
+# Minimum width checks
+topmetal1.width(1.64.um).output("TopMetal1_MIN_WIDTH", "TopMetal1 width < 1.64 um")
+topmetal2.width(2.0.um).output("TopMetal2_MIN_WIDTH", "TopMetal2 width < 2.0 um")
+
+# Minimum spacing checks
+topmetal1.space(1.64.um).output("TopMetal1_MIN_SPACE", "TopMetal1 space < 1.64 um")
+topmetal2.space(2.0.um).output("TopMetal2_MIN_SPACE", "TopMetal2 space < 2.0 um")
+
+# Via spacing and metal enclosure checks
+topvia2.space(1.06.um).output("TopVia2_MIN_SPACE", "TopVia2 space < 1.06 um")
+topvia2.enclosing(topmetal1, 0.5.um).output("TopVia2_ENC_TopMetal1", "TopVia2 enclosure by TopMetal1 < 0.5 um")
+topvia2.enclosing(topmetal2, 0.5.um).output("TopVia2_ENC_TopMetal2", "TopVia2 enclosure by TopMetal2 < 0.5 um")

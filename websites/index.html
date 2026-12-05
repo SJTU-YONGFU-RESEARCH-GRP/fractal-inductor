@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRACTAL-INDUCTOR — Parametric Vector &amp; Abuttable Inductor/Transformer PCells</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-group" href="#gallery">
+        <div class="brand-badge">
+          <span>INDUCTOR</span>
+        </div>
+        <div class="brand-meta">
+          <span class="brand-name">Fractal &amp; Modular Inductor/Transformer PCells</span>
+          <span class="brand-sub">Non-pixelated 1–2 layer vector topologies &bull; DRC &amp; LVS clean</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="btn-neo btn-cyan" href="https://github.com/SJTU-YONGFU-RESEARCH-GRP/fractal-inductor" target="_blank"
+          rel="noopener noreferrer">
+          <span>&#9733; GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Primary Navigation">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="gallery">Topology Gallery</button>
+      <button class="tab-btn" data-tab="catalog">Catalog &amp; DRC/LVS</button>
+      <button class="tab-btn" data-tab="stackups">Stackups &amp; Rules</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: TOPOLOGY GALLERY -->
+    <section id="tab-gallery" class="tab-panel active">
+      <div class="section-card">
+        <h2>Vector PCell &amp; Abutment Gallery</h2>
+        <p class="section-sub">
+          Explore standalone 1-port, 2-port, and <i>N</i>-port topologies alongside modular 100&micro;m&times;100&micro;m
+          abuttable motifs. Toggle layers below to inspect underpasses, vias, and tile seams.
+        </p>
+
+        <div class="toolbar">
+          <input id="search-input" class="search-input" type="text"
+            placeholder="Search topology (e.g., Spiral, Broadside, Abutted, QuarterSpiral)...">
+          <button class="filter-btn cat-btn active" data-cat="all">All</button>
+          <button class="filter-btn cat-btn" data-cat="standalone">Standalone</button>
+          <button class="filter-btn cat-btn" data-cat="abutted">Abutted</button>
+          <button class="filter-btn cat-btn" data-cat="motif">Motifs</button>
+        </div>
+
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span style="font-weight:800; font-size:0.84rem;">Stackup:</span>
+            <button class="filter-btn stackup-btn active" data-stackup="GENERIC_2L_10U_1U">Generic (10&micro;m / 1&micro;m)</button>
+            <button class="filter-btn stackup-btn" data-stackup="IHP_SG13G2_THICK">IHP SG13G2 (TopMetal1/2)</button>
+          </div>
+          <div class="layer-toggles">
+            <label class="toggle-chip"><input type="checkbox" id="tog-pri" checked><span class="swatch" style="background:#f38469"></span>Primary (M2/TM2)</label>
+            <label class="toggle-chip"><input type="checkbox" id="tog-sec" checked><span class="swatch" style="background:#22bfd7"></span>Secondary (M1/TM1)</label>
+            <label class="toggle-chip"><input type="checkbox" id="tog-via" checked><span class="swatch" style="background:#ffc83e"></span>Vias</label>
+            <label class="toggle-chip"><input type="checkbox" id="tog-ports" checked><span class="swatch" style="background:#b7df69"></span>Ports</label>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CATALOG TABLE -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="section-card">
+        <h2>DRC &amp; LVS Verification Matrix</h2>
+        <p class="section-sub">
+          Every PCell is verified with polygon-level <code>gdstk</code> DRC and polygon-extracted LVS.
+        </p>
+        <div class="table-wrap">
+          <table id="catalog-table">
+            <thead>
+              <tr>
+                <th>Topology</th>
+                <th>Category</th>
+                <th>Kind</th>
+                <th>Footprint (&micro;m)</th>
+                <th>Ext Ports</th>
+                <th>Abut Pins</th>
+                <th>DRC</th>
+                <th>LVS</th>
+                <th>GDSII</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STACKUPS & RULES -->
+    <section id="tab-stackups" class="tab-panel">
+      <div class="section-card">
+        <h2>Process Stackups &amp; KLayout DRC Decks</h2>
+        <p class="section-sub">
+          Parameterized stackup definitions for rapid exploration and thick-metal PDK targeting.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+          <a class="btn-neo btn-yellow" href="assets/rules/generic_2l_10u_1u.drc" download>Download Generic KLayout .drc</a>
+          <a class="btn-neo btn-lime" href="assets/rules/ihp_sg13g2_thick.drc" download>Download IHP SG13G2 KLayout .drc</a>
+        </div>
+        <div id="stackups-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
