@@ -413,7 +413,16 @@ def export_website_data(out_dir: str | Path = "websites") -> Path:
             }
         )
 
-    payload = {"items": items, "stackups": stackup_info}
+    scaling_regression = None
+    reg_path = Path("outputs/sizing_regression.json")
+    if reg_path.exists():
+        scaling_regression = json.loads(reg_path.read_text(encoding="utf-8"))
+
+    payload = {
+        "items": items,
+        "stackups": stackup_info,
+        "scaling_regression": scaling_regression,
+    }
     out_json = data_dir / "catalog.json"
     out_json.write_text(json.dumps(payload), encoding="utf-8")
     return out_json

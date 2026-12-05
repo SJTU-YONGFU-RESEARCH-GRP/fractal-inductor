@@ -144,6 +144,31 @@
           <div id="scaling-chart-wrap"></div>
         </div>
 
+        <div id="scaling-regression-card" style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:16px; box-shadow:var(--hard-shadow); margin-bottom:20px; display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1.05rem;">Closed-Form Scaling Laws vs. <i>openEMS</i> 3D FDTD (Train &amp; Unseen Holdout)</h3>
+            <div id="scaling-mape-badges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+          </div>
+          <div id="scaling-laws-chart-wrap" style="margin-bottom:14px;"></div>
+          <div class="table-wrap">
+            <table id="scaling-regression-table">
+              <thead>
+                <tr>
+                  <th>Sweep Point</th>
+                  <th>Split</th>
+                  <th><i>N</i></th>
+                  <th><i>w</i> / <i>s</i> (&micro;m)</th>
+                  <th><i>D</i><sub>out</sub> (&micro;m)</th>
+                  <th><i>L</i><sub>s</sub> EM / Pred (nH)</th>
+                  <th><i>R</i><sub>DC</sub> EM / Pred (&Omega;)</th>
+                  <th><i>f</i><sub>SRF</sub> EM / Pred (GHz)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table id="pareto-table">
             <thead>

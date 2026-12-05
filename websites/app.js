@@ -841,6 +841,102 @@ function renderParetoAndScaling() {
     bindHoverPreview(tr, tr.dataset.itemId);
     tr.addEventListener("click", () => openDetailModal(tr.dataset.itemId));
   });
+
+  // 4. Phase 3 Closed-Form Scaling Laws vs. openEMS
+  renderScalingRegression();
+}
+
+function renderScalingRegression() {
+  const card = document.getElementById("scaling-regression-card");
+  const reg = catalogData && catalogData.scaling_regression;
+  if (!card || !reg) {
+    if (card) card.style.display = "none";
+    return;
+  }
+  card.style.display = "block";
+
+  const m = reg.metrics || {};
+  const badgeSpecs = [
+    ["L_s Unseen MAPE", m.ls_nh ? `${m.ls_nh.test_mape_pct}%` : "N/A", "pill-yellow"],
+    ["R_DC Unseen MAPE", m.r_dc_ohm ? `${m.r_dc_ohm.test_mape_pct}%` : "N/A", "pill-lime"],
+    ["f_SRF Unseen MAPE", m.f_srf_ghz ? `${m.f_srf_ghz.test_mape_pct}%` : "N/A", "pill-cyan"],
+    ["Samples", `${reg.num_train} train / ${reg.num_test} unseen`, ""],
+  ];
+  document.getElementById("scaling-mape-badges").innerHTML = badgeSpecs
+    .map(([lbl, val, cls]) => `<span class="pill ${cls}">${lbl}: <b>${val}</b></span>`)
+    .join("");
+
+  // SVG: Regressed Ls(D_out, N) curves + openEMS points
+  const w = 880, h = 300, ml = 68, mr = 32, mt = 24, mb = 46;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const curves = reg.scaling_curves || {};
+  const pts = reg.points || [];
+  const allD = [80, 280, ...pts.map((p) => p.d_out_um)];
+  const minD = 75, maxD = Math.max(250, ...allD) + 10;
+  const allL = [
+    ...pts.map((p) => p.ls_em_nh),
+    ...Object.values(curves).flat().map((c) => c.ls_nh),
+  ];
+  const maxL = Math.max(0.5, ...allL) * 1.12;
+  const sx = (d) => ml + ((d - minD) / (maxD - minD)) * pw;
+  const sy = (l) => mt + ph - (l / maxL) * ph;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">`;
+  svg += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.8"/>`;
+  for (let i = 0; i <= 5; i++) {
+    const frac = i / 5;
+    const gx = ml + frac * pw;
+    const gy = mt + ph - frac * ph;
+    svg += `<line x1="${gx}" y1="${mt}" x2="${gx}" y2="${mt + ph}" stroke="#eee4c8" stroke-width="1"/>`;
+    svg += `<line x1="${ml}" y1="${gy}" x2="${ml + pw}" y2="${gy}" stroke="#eee4c8" stroke-width="1"/>`;
+    svg += `<text x="${gx}" y="${mt + ph + 16}" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${(minD + frac * (maxD - minD)).toFixed(0)}</text>`;
+    svg += `<text x="${ml - 8}" y="${gy + 3.5}" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${(frac * maxL).toFixed(2)}</text>`;
+  }
+
+  const colors = { "N=1": "#22bfd7", "N=2": "#8275e8", "N=3": "#f38469" };
+  Object.entries(curves).forEach(([label, arr]) => {
+    const poly = arr.map((c) => `${sx(c.d_out_um).toFixed(1)},${sy(c.ls_nh).toFixed(1)}`).join(" ");
+    const col = colors[label] || "#151b20";
+    svg += `<polyline points="${poly}" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+    const last = arr[arr.length - 1];
+    if (last) {
+      svg += `<text x="${sx(last.d_out_um) + 6}" y="${sy(last.ls_nh) + 4}" font-size="10.5" font-weight="800" fill="${col}">${label}</text>`;
+    }
+  });
+
+  pts.forEach((p) => {
+    const cx = sx(p.d_out_um);
+    const cy = sy(p.ls_em_nh);
+    const col = colors[`N=${p.turns}`] || "#151b20";
+    if (p.split === "test") {
+      svg += `<polygon points="${cx},${cy - 6} ${cx + 6},${cy} ${cx},${cy + 6} ${cx - 6},${cy}" fill="#ffc83e" stroke="#151b20" stroke-width="1.5"><title>${p.key} (Unseen): EM=${p.ls_em_nh}nH, Pred=${p.ls_pred_nh}nH</title></polygon>`;
+    } else {
+      svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="#151b20" stroke-width="1.4"><title>${p.key} (Train): EM=${p.ls_em_nh}nH, Pred=${p.ls_pred_nh}nH</title></circle>`;
+    }
+  });
+
+  svg += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20">Outer Footprint D_out (&micro;m) &mdash; Lines: Regressed Mohan Law | Circles: openEMS Train | Diamonds: Unseen Test</text>`;
+  svg += `<text x="18" y="${mt + ph / 2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20" transform="rotate(-90, 18, ${mt + ph / 2})">Inductance L_s (nH)</text>`;
+  svg += `</svg>`;
+  document.getElementById("scaling-laws-chart-wrap").innerHTML = svg;
+
+  const rtbody = document.querySelector("#scaling-regression-table tbody");
+  rtbody.innerHTML = pts
+    .map(
+      (p) => `
+      <tr>
+        <td style="font-weight:800;">${p.key}</td>
+        <td><span class="pill ${p.split === "test" ? "pill-yellow" : ""}">${p.split === "test" ? "Unseen Test" : "Train"}</span></td>
+        <td class="mono">${p.turns}</td>
+        <td class="mono">${p.width_um} / ${p.space_um}</td>
+        <td class="mono">${p.d_out_um}</td>
+        <td class="mono">${p.ls_em_nh} / ${p.ls_pred_nh}</td>
+        <td class="mono">${p.rdc_em_ohm} / ${p.rdc_pred_ohm}</td>
+        <td class="mono">${p.fsrf_em_ghz} / ${p.fsrf_pred_ghz}</td>
+      </tr>
+    `
+    )
+    .join("");
 }
 
 async function init() {
