@@ -14,7 +14,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from .geometry import PCellSpec, Port
-from .physics import EPS0, PiModelParams, extract_pi_model
+from .physics import EPS0, PiModelParams, TransformerModelParams, extract_pi_model
 from .stackup import GENERIC_2L_10U_1U, Stackup
 
 
@@ -39,6 +39,12 @@ class OpenEMSResult:
     mesh_cells: Tuple[int, int, int]
     s21_db: Optional[List[float]] = None
     k_coupling: Optional[float] = None
+    s21_re: Optional[List[float]] = None
+    s21_im: Optional[List[float]] = None
+    z21_re: Optional[List[float]] = None
+    z21_im: Optional[List[float]] = None
+    z22_re: Optional[List[float]] = None
+    z22_im: Optional[List[float]] = None
 
 
 def default_freq_sweep(stackup: Stackup) -> Tuple[float, float, Tuple[float, ...]]:
@@ -308,12 +314,14 @@ def _finalize_mesh(
 
     x_core = SmoothMeshLines(_dedup(x_key_lines), max_res=core_res, ratio=1.3)
     y_core = SmoothMeshLines(_dedup(y_key_lines), max_res=core_res, ratio=1.3)
+    z_mid_diel = 0.5 * ((sec_l.z_bottom_um + sec_l.thickness_um) + pri_l.z_bottom_um)
     z_core = np.unique(
         np.round(
             z_core_mesh
             + [
                 sec_l.z_bottom_um,
                 sec_l.z_bottom_um + sec_l.thickness_um,
+                z_mid_diel,
                 pri_l.z_bottom_um,
                 pri_l.z_bottom_um + pri_l.thickness_um,
             ],
@@ -340,8 +348,8 @@ def run_openems_1port(
     substrate_sigma: Optional[float] = None,
     substrate_eps_r: Optional[float] = None,
     oxide_eps_r: Optional[float] = None,
-    end_criteria: float = 1e-4,
-    max_timesteps: int = 300000,
+    end_criteria: float = 1e-5,
+    max_timesteps: int = 500000,
     work_dir: Optional[str | Path] = None,
 ) -> OpenEMSResult:
     """Run a 3D openEMS FDTD simulation for a 2-terminal (1-port) PCellSpec."""
@@ -361,7 +369,7 @@ def run_openems_1port(
 
     f0 = 0.5 * (f_lo + f_hi)
     fc = 0.5 * (f_hi - f_lo)
-    eff_end = min(end_criteria, 1e-5) if stackup.substrate.kind.startswith("pcb") else end_criteria
+    eff_end = min(end_criteria, 3e-6) if stackup.substrate.kind.startswith("pcb") else end_criteria
 
     FDTD = openEMS.openEMS(NrTS=max_timesteps, EndCriteria=eff_end)
     FDTD.SetGaussExcite(f0, fc)
@@ -458,8 +466,8 @@ def run_openems_2port(
     substrate_sigma: Optional[float] = None,
     substrate_eps_r: Optional[float] = None,
     oxide_eps_r: Optional[float] = None,
-    end_criteria: float = 1e-4,
-    max_timesteps: int = 300000,
+    end_criteria: float = 1e-5,
+    max_timesteps: int = 500000,
     work_dir: Optional[str | Path] = None,
 ) -> OpenEMSResult:
     """Run a 3D openEMS FDTD simulation for a 4-terminal (2-port) transformer/coupler PCellSpec."""
@@ -476,7 +484,7 @@ def run_openems_2port(
 
     f0 = 0.5 * (f_lo + f_hi)
     fc = 0.5 * (f_hi - f_lo)
-    eff_end = min(end_criteria, 1e-5) if stackup.substrate.kind.startswith("pcb") else end_criteria
+    eff_end = min(end_criteria, 3e-6) if stackup.substrate.kind.startswith("pcb") else end_criteria
 
     FDTD = openEMS.openEMS(NrTS=max_timesteps, EndCriteria=eff_end)
     FDTD.SetGaussExcite(f0, fc)
@@ -554,6 +562,10 @@ def run_openems_2port(
         mesh_cells=mesh_cells,
         s21_db=[round(float(v), 3) for v in s21_db],
         k_coupling=round(k_val, 3),
+        s21_re=[round(float(v), 5) for v in s21.real],
+        s21_im=[round(float(v), 5) for v in s21.imag],
+        z21_re=[round(float(v), 4) for v in z21.real],
+        z21_im=[round(float(v), 4) for v in z21.imag],
     )
 
 
@@ -566,51 +578,22 @@ class FittedPiReport:
     q_rmse: float
     fitted_s11_db: List[float]
     fitted_q: List[float]
+    s11_rmse_pct: float = 0.0
 
 
 def fit_pi_model_to_openems(
     em: OpenEMSResult,
     init_guess: Optional[PiModelParams] = None,
 ) -> FittedPiReport:
-    """Fit 1-port pi-model (Ls, Rdc, Rskin, Cp, Cox, Rsub, tan_delta) to openEMS broadband data."""
+    """Fit 2-RL pi-model (or 2-section coupled pi-ladder for in-band SRF) to openEMS data."""
     freqs = np.asarray(em.freqs_ghz, dtype=float)
     z_target = np.asarray(em.z11_re, dtype=float) + 1j * np.asarray(em.z11_im, dtype=float)
     s11_target = np.asarray(em.s11_re, dtype=float) + 1j * np.asarray(em.s11_im, dtype=float)
     omega = 2.0 * math.pi * freqs * 1e9
 
-    l0 = max(0.05, em.l_at_1ghz_nh) if init_guess is None else max(0.05, init_guess.l_s_nh)
-    if em.l_at_1ghz_nh > 0.05:
-        l0 = em.l_at_1ghz_nh
-    r0 = max(0.01, em.r_eff_ohm[0]) if init_guess is None else max(0.01, init_guess.r_dc_ohm)
+    l0 = max(0.05, em.l_eff_nh[0] if em.l_eff_nh else em.l_at_1ghz_nh)
+    r0 = max(0.005, init_guess.r_dc_ohm) if init_guess is not None else max(0.01, em.r_eff_ohm[0])
     td0 = init_guess.tan_delta if init_guess is not None else 0.005
-
-    if em.f_srf_ghz is not None and em.f_srf_ghz > 0.1:
-        c_eff_ff = 1.0 / ((2.0 * math.pi * em.f_srf_ghz * 1e9) ** 2 * (l0 * 1e-9)) * 1e15
-        cp0 = max(0.5, 0.7 * c_eff_ff)
-        cox0 = max(0.5, 0.6 * c_eff_ff)
-    else:
-        cp0 = init_guess.c_p_ff if init_guess is not None else 5.0
-        cox0 = init_guess.c_ox_ff if init_guess is not None else 10.0
-
-    rsub0 = init_guess.r_sub_ohm if (init_guess is not None and init_guess.r_sub_ohm > 0) else 200.0
-    x0 = np.array([l0, r0, 0.15, cp0, cox0, rsub0, max(1e-4, td0)], dtype=float)
-    lb = np.array([0.01, 0.001, 0.0, 0.05, 0.05, 1.0, 0.0], dtype=float)
-    ub = np.array([500.0, 50.0, 20.0, 50000.0, 50000.0, 10000.0, 0.08], dtype=float)
-
-    def eval_z_in(x: np.ndarray) -> np.ndarray:
-        l_h = x[0] * 1e-9
-        r_dc, r_sk = x[1], x[2]
-        c_p = x[3] * 1e-15
-        c_ox = x[4] * 1e-15
-        r_sub = x[5]
-        tan_d = x[6]
-        z_ser = (r_dc + r_sk * np.sqrt(freqs)) + 1j * omega * l_h
-        y_cp = omega * c_p * tan_d + 1j * omega * c_p
-        y_ser = 1.0 / z_ser + y_cp
-        y_cox = omega * c_ox * tan_d + 1j * omega * c_ox
-        y_sub = 1.0 / (1.0 / y_cox + r_sub)
-        y11 = y_ser + y_sub
-        return 1.0 / y11
 
     sub_srf_mask = np.ones(len(freqs), dtype=bool)
     if em.f_srf_ghz is not None:
@@ -618,50 +601,437 @@ def fit_pi_model_to_openems(
         if np.sum(sub_srf_mask) < 4:
             sub_srf_mask = np.ones(len(freqs), dtype=bool)
 
-    def residual(x: np.ndarray) -> np.ndarray:
-        z_pred = eval_z_in(x)
-        s11_pred = (z_pred - 50.0) / (z_pred + 50.0)
-        res_s = np.concatenate([(s11_pred.real - s11_target.real), (s11_pred.imag - s11_target.imag)])
-        z_sub_p = z_pred[sub_srf_mask]
-        z_sub_t = z_target[sub_srf_mask]
-        scale = np.maximum(np.abs(z_sub_t), 1.0)
-        res_z = np.concatenate([(z_sub_p.real - z_sub_t.real) / scale, (z_sub_p.imag - z_sub_t.imag) / scale])
-        return np.concatenate([res_s, 0.5 * res_z])
+    use_two_sec = (em.f_srf_ghz is not None and em.f_srf_ghz > 0.1) or (freqs[-1] <= 6.0 and l0 > 2.0)
+    if use_two_sec:
+        f_srf_est = em.f_srf_ghz if (em.f_srf_ghz is not None and em.f_srf_ghz > 0.1) else (freqs[-1] * 1.15)
+        c_tot_ff = 1.0 / ((2.0 * math.pi * f_srf_est * 1e9) ** 2 * (l0 * 1e-9)) * 1e15
 
-    sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=600)
-    xf = sol.x
-    z_fit = eval_z_in(xf)
-    s11_fit = (z_fit - 50.0) / (z_fit + 50.0)
-    q_fit = np.where(z_fit.imag > 0, z_fit.imag / np.maximum(z_fit.real, 1e-4), 0.0)
+        def eval_z_2sec(x: np.ndarray) -> np.ndarray:
+            la, lb_v, k_ab = x[0] * 1e-9, x[1] * 1e-9, x[2]
+            r_dc, r1, l1 = x[3], x[4], x[5] * 1e-9
+            cp1, cp2, cmid, cin, tan_d = x[6] * 1e-15, x[7] * 1e-15, x[8] * 1e-15, x[9] * 1e-15, x[10]
+            z_sk = (r1 * (1j * omega * l1)) / (r1 + 1j * omega * l1)
+            za = 0.5 * (r_dc + z_sk) + 1j * omega * la
+            zb = 0.5 * (r_dc + z_sk) + 1j * omega * lb_v
+            zm = 1j * omega * k_ab * math.sqrt(la * lb_v)
+            dz = za * zb - zm * zm
+            yaa = zb / dz + omega * cp1 * (tan_d + 1j)
+            ybb = za / dz + omega * cp2 * (tan_d + 1j)
+            yab = -zm / dz
+            y_mid = omega * cmid * (tan_d + 1j)
+            y_in = omega * cin * (tan_d + 1j)
+            ratio = (yaa - yab) / (yaa + ybb - 2.0 * yab + y_mid)
+            return 1.0 / (yaa * (1.0 - ratio) + yab * ratio + y_in)
 
-    # Evaluate relative impedance error in the inductive operating band (f <= 0.75 * f_SRF)
-    z_p_band = z_fit[sub_srf_mask]
-    z_t_band = z_target[sub_srf_mask]
-    z_rel_rmse = float(np.sqrt(np.mean(np.abs(z_p_band - z_t_band) ** 2)) / np.sqrt(np.mean(np.abs(z_t_band) ** 2)) * 100.0)
-    q_em = np.asarray(em.q, dtype=float)
-    q_band = sub_srf_mask & (q_em < 500.0)
-    q_rmse = float(np.sqrt(np.mean((q_fit[q_band] - q_em[q_band]) ** 2))) if np.any(q_band) else 0.0
+        lb2 = np.array([0.05, 0.05, 0.0, 0.5 * r0, 0.0, 1e-4, 0.05, 0.05, 0.05, 0.05, 0.0], dtype=float)
+        ub2 = np.array([250.0, 250.0, 0.9, 50.0, 200.0, 50.0, 50000.0, 50000.0, 50000.0, 50000.0, 0.1], dtype=float)
+        best_sol = None
+        best_cost = 1e18
+        for c_scale in (0.25, 0.55, 1.0):
+            for k_init in (0.05, 0.35):
+                x0_2 = np.array([0.48 * l0, 0.48 * l0, k_init, r0, 0.5, 0.05 * l0, 0.2 * c_tot_ff * c_scale, 0.2 * c_tot_ff * c_scale, 0.8 * c_tot_ff * c_scale, 0.3 * c_tot_ff * c_scale, max(1e-4, td0)], dtype=float)
 
-    c_eff_f = (xf[3] + 0.5 * xf[4]) * 1e-15
-    f_srf_ghz = 1.0 / (2.0 * math.pi * math.sqrt(max(xf[0] * 1e-9 * c_eff_f, 1e-30))) / 1e9
+                def res2(x: np.ndarray) -> np.ndarray:
+                    zp = eval_z_2sec(x)
+                    s11p = (zp - 50.0) / (zp + 50.0)
+                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
 
-    params = PiModelParams(
-        l_s_nh=round(float(xf[0]), 4),
-        r_dc_ohm=round(float(xf[1]), 4),
-        r_skin_ohm_per_sqrt_ghz=round(float(xf[2]), 4),
-        c_p_ff=round(float(xf[3]), 2),
-        c_ox_ff=round(float(xf[4]), 2),
-        r_sub_ohm=round(float(xf[5]), 1),
-        k_coupling=em.k_coupling if em.k_coupling is not None else 0.0,
-        f_srf_ghz=round(float(f_srf_ghz), 2),
-        wire_length_um=init_guess.wire_length_um if init_guess else 0.0,
-        metal_area_um2=init_guess.metal_area_um2 if init_guess else 0.0,
-        tan_delta=round(float(xf[6]), 5),
-    )
+                sol2 = least_squares(res2, np.clip(x0_2, lb2, ub2), bounds=(lb2, ub2), max_nfev=450)
+                if sol2.cost < best_cost:
+                    best_cost = sol2.cost
+                    best_sol = sol2
+        xf = best_sol.x
+        z_fit = eval_z_2sec(xf)
+        s11_fit = (z_fit - 50.0) / (z_fit + 50.0)
+        s11_rmse = float(np.sqrt(np.mean(np.abs(s11_fit - s11_target) ** 2)) * 100.0)
+
+        # 3-section distributed pi-ladder fallback for multi-resonance PCB coils (e.g. 3T FR-4)
+        if s11_rmse > 1.5 and em.f_srf_ghz is not None:
+            def eval_z_3sec(x3: np.ndarray) -> np.ndarray:
+                l1, l2, l3 = x3[0] * 1e-9, x3[1] * 1e-9, x3[2] * 1e-9
+                r_dc, r1, l_sk = x3[3], x3[4], x3[5] * 1e-9
+                cp1, cp2, cp3 = x3[6] * 1e-15, x3[7] * 1e-15, x3[8] * 1e-15
+                cm1, cm2, cin, td = x3[9] * 1e-15, x3[10] * 1e-15, x3[11] * 1e-15, x3[12]
+                z_sk = (r1 * (1j * omega * l_sk)) / (r1 + 1j * omega * l_sk)
+                r_seg = (r_dc + z_sk) / 3.0
+                y1 = 1.0 / (r_seg + 1j * omega * l1) + omega * cp1 * (td + 1j)
+                y2 = 1.0 / (r_seg + 1j * omega * l2) + omega * cp2 * (td + 1j)
+                y3 = 1.0 / (r_seg + 1j * omega * l3) + omega * cp3 * (td + 1j)
+                y_n2 = y3 + omega * cm2 * (td + 1j)
+                y_to_n1 = 1.0 / (1.0 / y2 + 1.0 / y_n2) + omega * cm1 * (td + 1j)
+                return 1.0 / (1.0 / (1.0 / y1 + 1.0 / y_to_n1) + omega * cin * (td + 1j))
+
+            lb3 = np.array([0.05, 0.05, 0.05, 0.5 * r0, 0.0, 1e-4, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.0], dtype=float)
+            ub3 = np.array([200.0, 200.0, 200.0, 50.0, 200.0, 50.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 0.1], dtype=float)
+            best3 = None
+            for cs in (0.3, 0.7, 1.2):
+                x0_3 = np.array([0.33 * l0, 0.33 * l0, 0.33 * l0, r0, 0.5, 0.05 * l0, 0.1 * c_tot_ff * cs, 0.1 * c_tot_ff * cs, 0.1 * c_tot_ff * cs, 0.4 * c_tot_ff * cs, 0.4 * c_tot_ff * cs, 0.2 * c_tot_ff * cs, max(1e-4, td0)], dtype=float)
+                def res3(x3: np.ndarray) -> np.ndarray:
+                    zp = eval_z_3sec(x3)
+                    s11p = (zp - 50.0) / (zp + 50.0)
+                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
+                sol3 = least_squares(res3, np.clip(x0_3, lb3, ub3), bounds=(lb3, ub3), max_nfev=450)
+                if best3 is None or sol3.cost < best3.cost:
+                    best3 = sol3
+            zf3 = eval_z_3sec(best3.x)
+            s11f3 = (zf3 - 50.0) / (zf3 + 50.0)
+            s11_rmse3 = float(np.sqrt(np.mean(np.abs(s11f3 - s11_target) ** 2)) * 100.0)
+            if s11_rmse3 < s11_rmse:
+                x3 = best3.x
+                z_fit, s11_fit, s11_rmse = zf3, s11f3, s11_rmse3
+                xf = np.array([x3[0], x3[1] + x3[2], 0.0, x3[3], x3[4], x3[5], x3[6], x3[7], x3[9] + x3[10], x3[11], x3[12]], dtype=float)
+
+        q_fit = np.where(z_fit.imag > 0, z_fit.imag / np.maximum(z_fit.real, 1e-4), 0.0)
+        z_p_band = z_fit[sub_srf_mask]
+        z_t_band = z_target[sub_srf_mask]
+        z_rel_rmse = float(np.sqrt(np.mean(np.abs(z_p_band - z_t_band) ** 2)) / np.sqrt(np.mean(np.abs(z_t_band) ** 2)) * 100.0)
+        q_em = np.asarray(em.q, dtype=float)
+        q_band = sub_srf_mask & (q_em < 500.0)
+        q_rmse = float(np.sqrt(np.mean((q_fit[q_band] - q_em[q_band]) ** 2))) if np.any(q_band) else 0.0
+        l_tot_nh = float(xf[0] + xf[1] + 2.0 * xf[2] * math.sqrt(xf[0] * xf[1]))
+        c_eff_f = (xf[6] + 0.5 * xf[8] + xf[9]) * 1e-15
+        f_srf_ghz = 1.0 / (2.0 * math.pi * math.sqrt(max(l_tot_nh * 1e-9 * c_eff_f, 1e-30))) / 1e9
+        params = PiModelParams(
+            l_s_nh=round(float(xf[0]), 4),
+            r_dc_ohm=round(float(xf[3]), 4),
+            r_skin_ohm_per_sqrt_ghz=round(float(0.3 * xf[4]), 4),
+            c_p_ff=round(float(xf[6]), 2),
+            c_ox_ff=round(float(xf[9]), 2),
+            r_sub_ohm=0.0,
+            k_coupling=em.k_coupling if em.k_coupling is not None else 0.0,
+            f_srf_ghz=round(float(em.f_srf_ghz or f_srf_ghz), 2),
+            wire_length_um=init_guess.wire_length_um if init_guess else 0.0,
+            metal_area_um2=init_guess.metal_area_um2 if init_guess else 0.0,
+            tan_delta=round(float(xf[10]), 5),
+            r_skin1_ohm=round(float(xf[4]), 4),
+            l_skin1_nh=round(float(xf[5]), 4),
+            l_s2_nh=round(float(xf[1]), 4),
+            k_sec=round(float(xf[2]), 3),
+            c_mid_ff=round(float(xf[8]), 2),
+        )
+    else:
+        cp0 = max(0.5, init_guess.c_p_ff * 0.5) if init_guess is not None else 5.0
+        cox0 = max(0.5, init_guess.c_ox_ff * 0.5) if init_guess is not None else 15.0
+        rsub0 = init_guess.r_sub_ohm if (init_guess is not None and init_guess.r_sub_ohm > 0) else 200.0
+
+        # x = [ls_nh, r_dc, r_sk1, l_sk1_nh, r_sk2, l_sk2_nh, cp_ff, cox_ff, r_sub, tan_delta]
+        x0 = np.array([0.85 * l0, r0, max(0.2, r0), 0.1 * l0, max(1.0, 3.0 * r0), 0.05 * l0, cp0, cox0, rsub0, td0], dtype=float)
+        lb = np.array([0.01, 0.5 * r0, 0.0, 1e-4, 0.0, 1e-4, 0.05, 0.05, 0.0, 0.0], dtype=float)
+        ub = np.array([500.0, 50.0, 500.0, 100.0, 2000.0, 100.0, 50000.0, 50000.0, 20000.0, 0.2], dtype=float)
+
+        def eval_z_in(x: np.ndarray) -> np.ndarray:
+            ls = x[0] * 1e-9
+            r_dc, r1, l1, r2, l2 = x[1], x[2], x[3] * 1e-9, x[4], x[5] * 1e-9
+            c_p, c_ox, r_sub, tan_d = x[6] * 1e-15, x[7] * 1e-15, max(float(x[8]), 1e-3), x[9]
+            z_sk1 = (r1 * (1j * omega * l1)) / (r1 + 1j * omega * l1)
+            z_sk2 = (r2 * (1j * omega * l2)) / (r2 + 1j * omega * l2)
+            z_ser = r_dc + 1j * omega * ls + z_sk1 + z_sk2
+            y_ser = 1.0 / z_ser + omega * c_p * (tan_d + 1j)
+            y_cox = omega * c_ox * (tan_d + 1j)
+            y_sub = 1.0 / (1.0 / y_cox + r_sub)
+            return 1.0 / (y_ser + y_sub)
+
+        def residual(x: np.ndarray) -> np.ndarray:
+            z_pred = eval_z_in(x)
+            s11_pred = (z_pred - 50.0) / (z_pred + 50.0)
+            scale = np.maximum(np.abs(z_target), 1.0)
+            return np.concatenate([
+                (s11_pred.real - s11_target.real) * 2.0,
+                (s11_pred.imag - s11_target.imag) * 2.0,
+                (z_pred.real - z_target.real) / scale,
+                (z_pred.imag - z_target.imag) / scale,
+            ])
+
+        sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=600)
+        xf = sol.x
+        z_fit = eval_z_in(xf)
+        s11_fit = (z_fit - 50.0) / (z_fit + 50.0)
+        q_fit = np.where(z_fit.imag > 0, z_fit.imag / np.maximum(z_fit.real, 1e-4), 0.0)
+
+        z_rel_rmse = float(np.sqrt(np.mean(np.abs(z_fit - z_target) ** 2)) / np.sqrt(np.mean(np.abs(z_target) ** 2)) * 100.0)
+        s11_rmse = float(np.sqrt(np.mean(np.abs(s11_fit - s11_target) ** 2)) * 100.0)
+        q_em = np.asarray(em.q, dtype=float)
+        q_rmse = float(np.sqrt(np.mean((q_fit - q_em) ** 2)))
+
+        c_eff_f = (xf[6] + 0.5 * xf[7]) * 1e-15
+        f_srf_ghz = 1.0 / (2.0 * math.pi * math.sqrt(max((xf[0] + xf[3] + xf[5]) * 1e-9 * c_eff_f, 1e-30))) / 1e9
+        r_skin_equiv = float((xf[2] * (2 * math.pi * 1e9 * xf[3] * 1e-9) ** 2) / (xf[2] ** 2 + (2 * math.pi * 1e9 * xf[3] * 1e-9) ** 2))
+        params = PiModelParams(
+            l_s_nh=round(float(xf[0]), 4),
+            r_dc_ohm=round(float(xf[1]), 4),
+            r_skin_ohm_per_sqrt_ghz=round(r_skin_equiv, 4),
+            c_p_ff=round(float(xf[6]), 2),
+            c_ox_ff=round(float(xf[7]), 2),
+            r_sub_ohm=round(float(xf[8]), 1),
+            k_coupling=em.k_coupling if em.k_coupling is not None else 0.0,
+            f_srf_ghz=round(float(f_srf_ghz), 2),
+            wire_length_um=init_guess.wire_length_um if init_guess else 0.0,
+            metal_area_um2=init_guess.metal_area_um2 if init_guess else 0.0,
+            tan_delta=round(float(xf[9]), 5),
+            r_skin1_ohm=round(float(xf[2]), 4),
+            l_skin1_nh=round(float(xf[3]), 4),
+            r_skin2_ohm=round(float(xf[4]), 4),
+            l_skin2_nh=round(float(xf[5]), 4),
+        )
+
     return FittedPiReport(
         params=params,
         z_rel_rmse_pct=round(z_rel_rmse, 2),
         q_rmse=round(q_rmse, 2),
         fitted_s11_db=[round(float(20.0 * math.log10(max(abs(v), 1e-6))), 3) for v in s11_fit],
+        fitted_q=[round(float(v), 3) for v in q_fit],
+        s11_rmse_pct=round(s11_rmse, 2),
+    )
+
+
+@dataclass
+class FittedTransformerReport:
+    """2-port coupled transformer equivalent circuit fitted to openEMS broadband S/Z data."""
+
+    params: TransformerModelParams
+    z_rel_rmse_pct: float
+    s11_rmse_pct: float
+    s21_rmse_db: float
+    q_rmse: float
+    fitted_s11_db: List[float]
+    fitted_s21_db: List[float]
+    fitted_q: List[float]
+
+
+def fit_transformer_model_to_openems(
+    em: OpenEMSResult,
+    init_guess: Optional[TransformerModelParams] = None,
+) -> FittedTransformerReport:
+    """Fit 2-port coupled transformer model (L1, L2, k, R1, R2, Cp1, Cp2, Cox1, Cox2, Rsub, Ciw) to openEMS."""
+    freqs = np.asarray(em.freqs_ghz, dtype=float)
+    z11_target = np.asarray(em.z11_re, dtype=float) + 1j * np.asarray(em.z11_im, dtype=float)
+    omega = 2.0 * math.pi * freqs * 1e9
+    y0 = 1.0 / 50.0
+
+    has_z21 = em.z21_re is not None and em.z21_im is not None
+    has_z22 = em.z22_re is not None and em.z22_im is not None
+    has_s21_db = em.s21_db is not None
+    z21_target = (
+        np.asarray(em.z21_re, dtype=float) + 1j * np.asarray(em.z21_im, dtype=float)
+        if has_z21
+        else None
+    )
+    z22_target = (
+        np.asarray(em.z22_re, dtype=float) + 1j * np.asarray(em.z22_im, dtype=float)
+        if has_z22
+        else None
+    )
+    s21_db_target = np.asarray(em.s21_db, dtype=float) if has_s21_db else None
+
+    l1_0 = max(0.05, em.l_eff_nh[0] if em.l_eff_nh else em.l_at_1ghz_nh) if init_guess is None else max(0.05, init_guess.l1_nh)
+    l2_0 = l1_0 if init_guess is None else max(0.05, init_guess.l2_nh)
+    k0 = (em.k_coupling if em.k_coupling is not None else 0.7) if init_guess is None else (em.k_coupling if em.k_coupling is not None else init_guess.k_coupling)
+    k0 = min(0.98, max(0.05, k0))
+    r1_0 = max(0.01, em.r_eff_ohm[0]) if init_guess is None else max(0.01, init_guess.r1_dc_ohm)
+    r2_0 = r1_0 if init_guess is None else max(0.01, init_guess.r2_dc_ohm)
+    r1_sk1_0 = 0.5 if init_guess is None else max(0.05, init_guess.r1_skin1_ohm)
+    l1_sk1_0 = 0.1 * l1_0 if init_guess is None else max(1e-3, init_guess.l1_skin1_nh)
+    r1_sk2_0 = 2.0 if init_guess is None else max(0.1, init_guess.r1_skin2_ohm)
+    l1_sk2_0 = 0.05 * l1_0 if init_guess is None else max(1e-3, init_guess.l1_skin2_nh)
+    r2_sk1_0 = 0.5 if init_guess is None else max(0.05, init_guess.r2_skin1_ohm)
+    l2_sk1_0 = 0.1 * l2_0 if init_guess is None else max(1e-3, init_guess.l2_skin1_nh)
+    r2_sk2_0 = 2.0 if init_guess is None else max(0.1, init_guess.r2_skin2_ohm)
+    l2_sk2_0 = 0.05 * l2_0 if init_guess is None else max(1e-3, init_guess.l2_skin2_nh)
+    if em.f_srf_ghz is not None and em.f_srf_ghz > 0:
+        c_tot_ff = 1.0 / ((2.0 * math.pi * em.f_srf_ghz * 1e9) ** 2 * max(l1_0 * 1e-9, 1e-12)) * 1e15
+        cp1_0 = cp2_0 = max(1.0, 0.35 * c_tot_ff)
+        cox1_0 = cox2_0 = max(1.0, 0.9 * c_tot_ff)
+        ciw_0 = max(1.0, 0.15 * c_tot_ff)
+    else:
+        cp1_0 = 5.0 if init_guess is None else max(0.5, init_guess.c_p1_ff)
+        cp2_0 = 5.0 if init_guess is None else max(0.5, init_guess.c_p2_ff)
+        cox1_0 = 15.0 if init_guess is None else max(1.0, init_guess.c_ox1_ff)
+        cox2_0 = 15.0 if init_guess is None else max(1.0, init_guess.c_ox2_ff)
+        ciw_0 = 10.0 if init_guess is None else max(0.5, init_guess.c_iw_ff)
+    rsub_0 = 200.0 if init_guess is None else max(10.0, init_guess.r_sub1_ohm)
+    td0 = 0.0 if init_guess is None else init_guess.tan_delta
+
+    ratio_l = l2_0 / max(l1_0, 1e-4)
+    ratio_r = r2_0 / max(r1_0, 1e-4)
+    s11_target = np.asarray(em.s11_re, dtype=float) + 1j * np.asarray(em.s11_im, dtype=float)
+    sub_srf_mask = np.ones_like(freqs, dtype=bool) if em.f_srf_ghz is None else (freqs <= 0.7 * em.f_srf_ghz)
+    if np.sum(sub_srf_mask) < 4:
+        sub_srf_mask = np.ones_like(freqs, dtype=bool)
+
+    # x = [l1, l2, k, r1_dc, r1_sk1, l1_sk1, r1_sk2, l1_sk2, r2_dc, r2_sk1, l2_sk1, r2_sk2, l2_sk2, cp1, cp2, cox1, cox2, r_sub, c_iw, td]
+    x0 = np.array([
+        0.9 * l1_0, 0.9 * l2_0, k0,
+        r1_0, r1_sk1_0, l1_sk1_0, r1_sk2_0, l1_sk2_0,
+        r2_0, r2_sk1_0, l2_sk1_0, r2_sk2_0, l2_sk2_0,
+        cp1_0, cp2_0, cox1_0, cox2_0, rsub_0, ciw_0, td0,
+    ], dtype=float)
+    lb = np.array([
+        0.01, 0.01, 0.01,
+        0.5 * r1_0, 0.0, 1e-4, 0.0, 1e-4,
+        0.5 * r2_0, 0.0, 1e-4, 0.0, 1e-4,
+        0.05, 0.05, 0.05, 0.05, 0.0, 0.05, 0.0,
+    ], dtype=float)
+    ub = np.array([
+        500.0, 500.0, 0.995,
+        50.0, 500.0, 100.0, 2000.0, 100.0,
+        50.0, 500.0, 100.0, 2000.0, 100.0,
+        50000.0, 50000.0, 50000.0, 50000.0, 20000.0, 50000.0, 0.2,
+    ], dtype=float)
+
+    def eval_2port(x: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        l1_h, l2_h = x[0] * 1e-9, x[1] * 1e-9
+        k_val = x[2]
+        z_sk1 = (x[4] * 1j * omega * x[5] * 1e-9) / (x[4] + 1j * omega * x[5] * 1e-9) + (x[6] * 1j * omega * x[7] * 1e-9) / (x[6] + 1j * omega * x[7] * 1e-9)
+        z_sk2 = (x[9] * 1j * omega * x[10] * 1e-9) / (x[9] + 1j * omega * x[10] * 1e-9) + (x[11] * 1j * omega * x[12] * 1e-9) / (x[11] + 1j * omega * x[12] * 1e-9)
+        z1 = x[3] + z_sk1 + 1j * omega * l1_h
+        z2 = x[8] + z_sk2 + 1j * omega * l2_h
+        zm = 1j * omega * k_val * math.sqrt(l1_h * l2_h)
+        det_z = z1 * z2 - zm * zm
+        yc11 = z2 / det_z
+        yc22 = z1 / det_z
+        yc12 = -zm / det_z
+
+        cp1, cp2 = x[13] * 1e-15, x[14] * 1e-15
+        cox1, cox2 = x[15] * 1e-15, x[16] * 1e-15
+        r_sub = max(float(x[17]), 1e-3)
+        ciw = x[18] * 1e-15
+        td = x[19]
+
+        y_sub1 = 0.5 / (1.0 / (omega * cox1 * (td + 1j)) + r_sub)
+        y_sub2 = 0.5 / (1.0 / (omega * cox2 * (td + 1j)) + r_sub)
+        y_iw = 0.5 * omega * ciw * (td + 1j)
+
+        y11 = yc11 + omega * cp1 * (td + 1j) + y_sub1 + y_iw
+        y22 = yc22 + omega * cp2 * (td + 1j) + y_sub2 + y_iw
+        y12 = yc12 - y_iw
+
+        det_y = y11 * y22 - y12 * y12
+        z11_pred = y22 / det_y
+        z21_pred = -y12 / det_y
+        z22_pred = y11 / det_y
+
+        s_det = (y11 + y0) * (y22 + y0) - y12 * y12
+        s11_pred = ((y0 - y11) * (y0 + y22) + y12 * y12) / s_det
+        s21_pred = (-2.0 * y12 * y0) / s_det
+        return z11_pred, z21_pred, z22_pred, s11_pred, s21_pred
+
+    def residual(x: np.ndarray) -> np.ndarray:
+        z11_p, z21_p, z22_p, s11_p, s21_p = eval_2port(x)
+        parts: List[np.ndarray] = [
+            (s11_p.real - s11_target.real) * 2.0,
+            (s11_p.imag - s11_target.imag) * 2.0,
+        ]
+        if np.any(sub_srf_mask):
+            scale11 = np.maximum(np.abs(z11_target[sub_srf_mask]), 1.0)
+            parts.extend([
+                (z11_p.real[sub_srf_mask] - z11_target.real[sub_srf_mask]) / scale11,
+                (z11_p.imag[sub_srf_mask] - z11_target.imag[sub_srf_mask]) / scale11,
+            ])
+        if z21_target is not None:
+            scale21 = np.maximum(np.abs(z21_target), 1.0)
+            parts.extend([
+                (z21_p.real - z21_target.real) / scale21,
+                (z21_p.imag - z21_target.imag) / scale21,
+            ])
+        elif s21_db_target is not None:
+            s21_db_p = 20.0 * np.log10(np.maximum(np.abs(s21_p), 1e-6))
+            parts.append((s21_db_p - s21_db_target) / 10.0)
+
+        if z22_target is not None:
+            scale22 = np.maximum(np.abs(z22_target), 1.0)
+            parts.extend([
+                (z22_p.real - z22_target.real) / scale22,
+                (z22_p.imag - z22_target.imag) / scale22,
+            ])
+        else:
+            parts.append(np.array([
+                0.8 * ((x[1] / max(x[0], 1e-4)) - ratio_l),
+                0.3 * ((x[8] / max(x[3], 1e-4)) - ratio_r),
+                0.2 * ((x[14] - x[13]) / max(x[13], 1.0)),
+                0.2 * ((x[16] - x[15]) / max(x[15], 1.0)),
+            ]))
+        return np.concatenate(parts)
+
+    if em.f_srf_ghz is not None and em.f_srf_ghz > 0:
+        best_sol = None
+        for c_scale in (0.2, 0.5, 1.0):
+            x_try = x0.copy()
+            x_try[13:17] *= c_scale
+            x_try[18] *= c_scale
+            sol_try = least_squares(residual, np.clip(x_try, lb, ub), bounds=(lb, ub), max_nfev=450)
+            if best_sol is None or sol_try.cost < best_sol.cost:
+                best_sol = sol_try
+        sol = best_sol
+    else:
+        sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=700)
+    xf = sol.x
+    z11_f, _, _, s11_f, s21_f = eval_2port(xf)
+    q_fit = np.where(z11_f.imag > 0, z11_f.imag / np.maximum(z11_f.real, 1e-4), 0.0)
+
+    z11_b_f = z11_f[sub_srf_mask]
+    z11_b_t = z11_target[sub_srf_mask]
+    z_rel_rmse = float(
+        np.sqrt(np.mean(np.abs(z11_b_f - z11_b_t) ** 2))
+        / np.sqrt(np.mean(np.abs(z11_b_t) ** 2))
+        * 100.0
+    )
+    s11_rmse_pct = float(np.sqrt(np.mean(np.abs(s11_f - s11_target) ** 2)) * 100.0)
+    s21_db_fit = 20.0 * np.log10(np.maximum(np.abs(s21_f), 1e-6))
+    s21_rmse = (
+        float(np.sqrt(np.mean((s21_db_fit - s21_db_target) ** 2)))
+        if s21_db_target is not None
+        else 0.0
+    )
+    q_em = np.asarray(em.q, dtype=float)
+    q_band = sub_srf_mask & (q_em < 500.0)
+    q_rmse = float(np.sqrt(np.mean((q_fit[q_band] - q_em[q_band]) ** 2))) if np.any(q_band) else 0.0
+
+    c_eff1 = (xf[13] + 0.5 * xf[15] + 0.5 * xf[18]) * 1e-15
+    c_eff2 = (xf[14] + 0.5 * xf[16] + 0.5 * xf[18]) * 1e-15
+    f_srf1 = 1.0 / (2.0 * math.pi * math.sqrt(max((xf[0] + xf[5] + xf[7]) * 1e-9 * c_eff1, 1e-30))) / 1e9
+    f_srf2 = 1.0 / (2.0 * math.pi * math.sqrt(max((xf[1] + xf[10] + xf[12]) * 1e-9 * c_eff2, 1e-30))) / 1e9
+    m_nh = float(xf[2]) * math.sqrt(float(xf[0]) * float(xf[1]))
+    r1_sk_eq = float((xf[4] * (2 * math.pi * 1e9 * xf[5] * 1e-9) ** 2) / (xf[4] ** 2 + (2 * math.pi * 1e9 * xf[5] * 1e-9) ** 2))
+    r2_sk_eq = float((xf[9] * (2 * math.pi * 1e9 * xf[10] * 1e-9) ** 2) / (xf[9] ** 2 + (2 * math.pi * 1e9 * xf[10] * 1e-9) ** 2))
+
+    params = TransformerModelParams(
+        l1_nh=round(float(xf[0]), 4),
+        l2_nh=round(float(xf[1]), 4),
+        k_coupling=round(float(xf[2]), 3),
+        m_nh=round(m_nh, 4),
+        turns_ratio=round(math.sqrt(float(xf[1]) / max(float(xf[0]), 1e-6)), 3),
+        r1_dc_ohm=round(float(xf[3]), 4),
+        r1_skin_ohm_per_sqrt_ghz=round(r1_sk_eq, 4),
+        r2_dc_ohm=round(float(xf[8]), 4),
+        r2_skin_ohm_per_sqrt_ghz=round(r2_sk_eq, 4),
+        c_p1_ff=round(float(xf[13]), 2),
+        c_p2_ff=round(float(xf[14]), 2),
+        c_ox1_ff=round(float(xf[15]), 2),
+        c_ox2_ff=round(float(xf[16]), 2),
+        r_sub1_ohm=round(float(xf[17]), 1),
+        r_sub2_ohm=round(float(xf[17]), 1),
+        c_iw_ff=round(float(xf[18]), 2),
+        f_srf1_ghz=round(f_srf1, 2),
+        f_srf2_ghz=round(f_srf2, 2),
+        wire_length1_um=init_guess.wire_length1_um if init_guess else 0.0,
+        wire_length2_um=init_guess.wire_length2_um if init_guess else 0.0,
+        tan_delta=round(float(xf[19]), 5),
+        r1_skin1_ohm=round(float(xf[4]), 4),
+        l1_skin1_nh=round(float(xf[5]), 4),
+        r1_skin2_ohm=round(float(xf[6]), 4),
+        l1_skin2_nh=round(float(xf[7]), 4),
+        r2_skin1_ohm=round(float(xf[9]), 4),
+        l2_skin1_nh=round(float(xf[10]), 4),
+        r2_skin2_ohm=round(float(xf[11]), 4),
+        l2_skin2_nh=round(float(xf[12]), 4),
+    )
+    return FittedTransformerReport(
+        params=params,
+        z_rel_rmse_pct=round(z_rel_rmse, 2),
+        s11_rmse_pct=round(s11_rmse_pct, 2),
+        s21_rmse_db=round(s21_rmse, 2),
+        q_rmse=round(q_rmse, 2),
+        fitted_s11_db=[round(float(20.0 * math.log10(max(abs(v), 1e-6))), 3) for v in s11_f],
+        fitted_s21_db=[round(float(v), 3) for v in s21_db_fit],
         fitted_q=[round(float(v), 3) for v in q_fit],
     )

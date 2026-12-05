@@ -1,0 +1,235 @@
+"""Tests for 2-port transformer equivalent circuits, openEMS fitting, SPICE export, and ngspice parity."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+import json
+import math
+from pathlib import Path
+import shutil
+import subprocess
+
+import pytest
+
+from inductor_pcell import (
+    GENERIC_2L_10U_1U,
+    IHP_SG13G2_THICK,
+    PCB_FR4_2L,
+    classify_topology_kind,
+    extract_pi_model,
+    extract_transformer_model,
+    generate_spice_subckt,
+    sweep_sparameters,
+    sweep_transformer_sparameters,
+    write_spice_subckt,
+)
+from inductor_pcell.catalog import (
+    BroadsideStackedTransformer,
+    DifferentialSymmetricInductor,
+    InterleavedTransformer,
+    MultiPortCoupledArray,
+    SingleLayerSpiral,
+)
+from inductor_pcell.em_openems import OpenEMSResult, fit_pi_model_to_openems, fit_transformer_model_to_openems
+
+
+def test_sizing_aware_peec_and_spice_scaling(tmp_path):
+    st_small = GENERIC_2L_10U_1U
+    st_large = replace(GENERIC_2L_10U_1U, default_cell_size_um=(200.0, 200.0))
+    small = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(st_small)
+    large = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(st_large)
+    pi_s = extract_pi_model(small, st_small)
+    pi_l = extract_pi_model(large, st_large)
+    assert pi_l.l_s_nh > 2.0 * pi_s.l_s_nh
+    assert pi_l.r_dc_ohm > 1.5 * pi_s.r_dc_ohm
+    assert pi_l.c_ox_ff > 1.5 * pi_s.c_ox_ff
+
+    # Parametric scale_l=2.0 in SPICE subcircuit
+    ngspice_bin = shutil.which("ngspice")
+    if ngspice_bin:
+        sub = generate_spice_subckt(small, GENERIC_2L_10U_1U, pi_params=pi_s, subckt_name="SZ")
+        tb = tmp_path / "tb_scale.cir"
+        tb.write_text(
+            f"* scale check\n{sub}\n"
+            f"I1 0 a AC 1\nX1 a 0 0 SZ\n"
+            f"I2 0 b AC 1\nX2 b 0 0 SZ params: scale_l=2.0\n"
+            f".control\nac lin 1 1G 1G\nprint vi(a) vi(b)\n.endc\n.end\n",
+            encoding="utf-8",
+        )
+        out = subprocess.check_output([ngspice_bin, "-b", str(tb)], text=True)
+        vals = {
+            k.strip().lower(): float(v)
+            for ln in out.splitlines()
+            if "=" in ln and ln.strip().lower().startswith("vi(")
+            for k, v in [ln.split("=", 1)]
+        }
+        assert vals["vi(b)"] == pytest.approx(2.0 * vals["vi(a)"], rel=0.02)
+
+
+def test_transformer_model_extraction_and_sweep():
+    spec_bs = BroadsideStackedTransformer().build(GENERIC_2L_10U_1U)
+    xf_bs = extract_transformer_model(spec_bs, GENERIC_2L_10U_1U)
+    assert xf_bs.l1_nh > 0 and xf_bs.l2_nh > 0
+    assert 0.5 < xf_bs.k_coupling < 0.99
+    assert xf_bs.c_iw_ff > 0
+    assert xf_bs.m_nh == pytest.approx(xf_bs.k_coupling * math.sqrt(xf_bs.l1_nh * xf_bs.l2_nh), abs=1e-3)
+
+    sw = sweep_transformer_sparameters(xf_bs)
+    assert len(sw["freqs_ghz"]) == len(sw["s11_db"]) == len(sw["s21_db"]) == len(sw["s22_db"]) == len(sw["q"])
+    assert max(sw["q"]) > 1.0
+    assert sw["s21_db"][-1] > sw["s21_db"][0]  # Mutual coupling increases S21 with frequency below SRF
+
+    # PCB FR4 check
+    spec_pcb = InterleavedTransformer().build(PCB_FR4_2L)
+    xf_pcb = extract_transformer_model(spec_pcb, PCB_FR4_2L)
+    assert xf_pcb.l1_nh > xf_bs.l1_nh
+    assert xf_pcb.tan_delta > 0
+
+
+def test_2port_openems_transformer_fitter():
+    cache_path = Path("outputs/openems_cache.json")
+    assert cache_path.exists()
+    data = json.loads(cache_path.read_text(encoding="utf-8"))
+
+    for key, pcell in [
+        ("BroadsideTransformer__GENERIC_2L_10U_1U", BroadsideStackedTransformer()),
+        ("InterleavedTransformer__GENERIC_2L_10U_1U", InterleavedTransformer()),
+        ("BroadsideTransformer__IHP_SG13G2_THICK", BroadsideStackedTransformer()),
+    ]:
+        entry = data[key]
+        em = OpenEMSResult(**entry["openems"])
+        spec = pcell.build(GENERIC_2L_10U_1U if "GENERIC" in key else IHP_SG13G2_THICK)
+        init = extract_transformer_model(spec, GENERIC_2L_10U_1U if "GENERIC" in key else IHP_SG13G2_THICK)
+        fit = fit_transformer_model_to_openems(em, init)
+        assert fit.z_rel_rmse_pct < 1.0
+        assert fit.s11_rmse_pct < 0.5
+        assert fit.s21_rmse_db < 0.1
+        assert 0.3 < fit.params.k_coupling < 0.99
+
+    # Also verify <0.25% 1-port 2-RL pi-model fit across GENERIC and IHP IC runs
+    for key in [
+        "SingleLayerSpiral_1T__GENERIC_2L_10U_1U",
+        "SingleLayerSpiral_2T__GENERIC_2L_10U_1U",
+        "SingleLayerSpiral_3T__GENERIC_2L_10U_1U",
+        "DiffSymInductor__GENERIC_2L_10U_1U",
+        "Abutted_2x2_Spiral__GENERIC_2L_10U_1U",
+        "SingleLayerSpiral_1T__IHP_SG13G2_THICK",
+        "SingleLayerSpiral_2T__IHP_SG13G2_THICK",
+        "SingleLayerSpiral_3T__IHP_SG13G2_THICK",
+        "DiffSymInductor__IHP_SG13G2_THICK",
+        "Abutted_2x1_SymInductor__IHP_SG13G2_THICK",
+        "Abutted_2x2_Spiral__IHP_SG13G2_THICK",
+    ]:
+        entry = data[key]
+        em = OpenEMSResult(**entry["openems"])
+        fit1 = fit_pi_model_to_openems(em)
+        assert fit1.z_rel_rmse_pct < 0.25
+        assert fit1.s11_rmse_pct < 0.25
+
+    # Verify Rogers PCB 1-port 2-section pi-ladder < 1% S11 error
+    for key in [
+        "SingleLayerSpiral_1T__PCB_ROGERS_RO4350B",
+        "SingleLayerSpiral_2T__PCB_ROGERS_RO4350B",
+        "SingleLayerSpiral_3T__PCB_ROGERS_RO4350B",
+        "DiffSymInductor__PCB_ROGERS_RO4350B",
+        "Abutted_2x1_SymInductor__PCB_ROGERS_RO4350B",
+        "Abutted_2x2_Spiral__PCB_ROGERS_RO4350B",
+    ]:
+        em = OpenEMSResult(**data[key]["openems"])
+        fit_r = fit_pi_model_to_openems(em)
+        assert fit_r.s11_rmse_pct < 1.0
+
+
+def test_spice_subckt_generation_all_topology_kinds(tmp_path):
+    # 1-port
+    s_1p = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(GENERIC_2L_10U_1U)
+    assert classify_topology_kind(s_1p) == "1-port"
+    net_1p = generate_spice_subckt(s_1p, GENERIC_2L_10U_1U)
+    assert f".subckt {s_1p.name}_GENERIC_2L_10U_1U P1 P2 GND" in net_1p
+    assert ".ends" in net_1p
+
+    # Center-tapped
+    s_tap = DifferentialSymmetricInductor(center_tap=True).build(GENERIC_2L_10U_1U)
+    assert classify_topology_kind(s_tap) == "tapped"
+    net_tap = generate_spice_subckt(s_tap, GENERIC_2L_10U_1U)
+    assert f".subckt {s_tap.name}_GENERIC_2L_10U_1U P1 P2 CT GND" in net_tap
+    assert "K_sym" in net_tap
+
+    # 2-port transformer
+    s_2p = BroadsideStackedTransformer().build(GENERIC_2L_10U_1U)
+    assert classify_topology_kind(s_2p) == "2-port"
+    p_sp = write_spice_subckt(tmp_path / "bs.sp", s_2p, GENERIC_2L_10U_1U)
+    net_2p = p_sp.read_text(encoding="utf-8")
+    assert f".subckt {s_2p.name}_GENERIC_2L_10U_1U P1_P P1_N P2_P P2_N GND" in net_2p
+    assert "K_pri_sec" in net_2p and "Ciw_p" in net_2p
+
+    # N-port
+    s_np = MultiPortCoupledArray(num_lines=3).build(GENERIC_2L_10U_1U)
+    assert classify_topology_kind(s_np) == "n-port"
+    net_np = generate_spice_subckt(s_np, GENERIC_2L_10U_1U)
+    assert "K_0_1" in net_np and "K_1_2" in net_np
+
+
+def test_ngspice_ac_parity_1port_and_2port(tmp_path):
+    ngspice_bin = shutil.which("ngspice")
+    if not ngspice_bin:
+        pytest.skip("ngspice not available in PATH")
+
+    # 1. Verify 1-port pi-model Q and L_eff at 10 GHz
+    spec1 = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(GENERIC_2L_10U_1U)
+    pi = extract_pi_model(spec1, GENERIC_2L_10U_1U)
+    sub1 = generate_spice_subckt(spec1, GENERIC_2L_10U_1U, pi_params=pi, subckt_name="DUT1")
+    py1 = sweep_sparameters(pi, freqs_ghz=(10.0,))
+
+    tb1 = tmp_path / "tb1.cir"
+    tb1.write_text(
+        f"* 1-port AC parity\n{sub1}\nI1 0 P1 AC 1\nX1 P1 0 0 DUT1\n.control\nac lin 1 10G 10G\nprint vr(P1) vi(P1)\n.endc\n.end\n",
+        encoding="utf-8",
+    )
+    out1 = subprocess.check_output([ngspice_bin, "-b", str(tb1)], text=True)
+    kv1 = {
+        k.strip().lower(): float(v)
+        for ln in out1.splitlines()
+        if "=" in ln and (ln.strip().lower().startswith("vr(") or ln.strip().lower().startswith("vi("))
+        for k, v in [ln.split("=", 1)]
+    }
+    z_re, z_im = kv1["vr(p1)"], kv1["vi(p1)"]
+    q_spice = z_im / z_re
+    l_spice_nh = (z_im / (2.0 * math.pi * 10e9)) * 1e9
+    assert q_spice == pytest.approx(py1["q"][0], rel=0.03)
+    assert l_spice_nh == pytest.approx(py1["l_eff_nh"][0], rel=0.02)
+
+    # 2. Verify 2-port transformer differential S21 at 10 GHz with ideal balun ports
+    spec2 = BroadsideStackedTransformer().build(GENERIC_2L_10U_1U)
+    xf = extract_transformer_model(spec2, GENERIC_2L_10U_1U)
+    sub2 = generate_spice_subckt(spec2, GENERIC_2L_10U_1U, xfmr_params=xf, subckt_name="DUT2")
+    py2 = sweep_transformer_sparameters(xf, freqs_ghz=(10.0,))
+
+    # Balanced 50 Ohm port1 excitation (+0.5V/-0.5V through 25 Ohm each) and 50 Ohm port2 load (25 Ohm each to GND)
+    tb2 = tmp_path / "tb2.cir"
+    tb2.write_text(
+        f"* 2-port differential S21 parity\n{sub2}\n"
+        f"V1p s1p 0 AC 0.5\nV1n s1n 0 AC -0.5\nR1p s1p p1p 25\nR1n s1n p1n 25\n"
+        f"R2p p2p 0 25\nR2n p2n 0 25\n"
+        f"X2 p1p p1n p2p p2n 0 DUT2\n"
+        f".control\nac lin 1 10G 10G\nprint vm(p2p,p2n)\n.endc\n.end\n",
+        encoding="utf-8",
+    )
+    out2 = subprocess.check_output([ngspice_bin, "-b", str(tb2)], text=True)
+    s21_line = [ln for ln in out2.splitlines() if ln.strip().lower().startswith("vm(")][-1]
+    v_load_diff = float(s21_line.split("=", 1)[1].strip())
+    # With differential source Voc = 1.0 V (50 Ohm source) and 50 Ohm load, S21 = 2 * V_load / Voc = 2 * v_load_diff
+    s21_spice_db = 20.0 * math.log10(max(2.0 * v_load_diff, 1e-9))
+    assert s21_spice_db == pytest.approx(py2["s21_db"][0], abs=0.25)
+
+
+def test_website_catalog_includes_schematics_and_spice():
+    catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
+    assert len(catalog["items"]) == 72
+    for it in catalog["items"]:
+        assert it["schematic_kind"] in {"1-port", "tapped", "2-port", "n-port"}
+        assert ".subckt" in it["spice_subckt"]
+        assert Path("websites", it["spice_url"]).exists()
+        if it["schematic_kind"] == "2-port":
+            assert it["transformer_model"] is not None
+            assert it["transformer_model"]["k_coupling"] > 0

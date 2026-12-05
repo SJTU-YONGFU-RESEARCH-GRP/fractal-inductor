@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 import math
 from pathlib import Path
+import tempfile
 from typing import Any, Dict, List, Tuple
+import zipfile
 import gdstk
 
 from .catalog import (
@@ -23,9 +26,18 @@ from .catalog import (
     TapJunctionTile,
 )
 from .compose import AbutmentComposer, TilePlacement
+from .em_openems import OpenEMSResult, fit_pi_model_to_openems, fit_transformer_model_to_openems
+from .gerber import write_spec_gerber
 from .pcell import PCell
-from .physics import extract_pi_model, sweep_sparameters
+from .physics import (
+    PiModelParams,
+    extract_pi_model,
+    extract_transformer_model,
+    sweep_sparameters,
+    sweep_transformer_sparameters,
+)
 from .rules import write_klayout_drc_deck
+from .spice import classify_topology_kind, generate_spice_subckt, write_spice_subckt
 from .stackup import (
     GENERIC_2L_10U_1U,
     IHP_SG13G2_THICK,
@@ -124,12 +136,26 @@ def _serialize_pcell(
     pcell: PCell,
     stackup: Stackup,
     gds_dir: Path,
+    gerber_dir: Path | None = None,
+    spice_dir: Path | None = None,
     openems_cache: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     spec = pcell.build(stackup)
     report = pcell.verify(stackup)
     gds_filename = f"{item_id}_{stackup.name}.gds"
     pcell.write_gds(gds_dir / gds_filename, stackup)
+    spice_filename = f"{item_id}_{stackup.name}.sp"
+
+    gerber_url = None
+    if gerber_dir is not None and stackup.substrate.kind.startswith("pcb"):
+        gerber_zip_name = f"{item_id}_{stackup.name}_gerber.zip"
+        gerber_zip_path = gerber_dir / gerber_zip_name
+        with tempfile.TemporaryDirectory() as tmp_g:
+            bundle = write_spec_gerber(spec, stackup, tmp_g)
+            with zipfile.ZipFile(gerber_zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                for fp in (bundle.top_copper, bundle.bottom_copper, bundle.edge_cuts, bundle.drill):
+                    zf.write(fp, arcname=fp.name)
+        gerber_url = f"assets/gerber/{gerber_zip_name}"
 
     sec_polys: List[List[List[float]]] = []
     pri_polys: List[List[List[float]]] = []
@@ -164,60 +190,115 @@ def _serialize_pcell(
 
     # Compute genuine geometric & electrical scaling metrics from traces and polygons
     pi = extract_pi_model(spec, stackup)
+    topo_kind = classify_topology_kind(spec)
     if stackup.substrate.kind.startswith("pcb"):
         import numpy as np
-        freqs_pcb = tuple(float(f) for f in np.linspace(0.05, 5.0, 16).round(3))
-        sparam = sweep_sparameters(pi, freqs_ghz=freqs_pcb)
+        freqs_sweep = tuple(float(f) for f in np.linspace(0.05, 5.0, 16).round(3))
     else:
-        sparam = sweep_sparameters(pi)
+        freqs_sweep = (0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 14.0, 18.0, 22.0, 26.0, 30.0)
+    sparam = sweep_sparameters(pi, freqs_ghz=freqs_sweep)
     footprint_um2 = spec.cell_size_um[0] * spec.cell_size_um[1]
 
     cache_key = f"{item_id}__{stackup.name}"
     cached = openems_cache.get(cache_key) if openems_cache else None
-    if cached:
+    xf_params = extract_transformer_model(spec, stackup) if topo_kind == "2-port" else None
+    pi_for_spice = pi
+
+    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None:
         em = cached["openems"]
-        fpi = cached["fitted_pi"]
-        em_source = f"openEMS 3D FDTD + Fitted pi-Model (Z_RMSE={cached['z_rel_rmse_pct']}%)"
+        fit_xf = fit_transformer_model_to_openems(OpenEMSResult(**em), xf_params)
+        xf_params = fit_xf.params
+        em_source = (
+            f"openEMS 3D FDTD + 2-Port Transformer "
+            f"(S11_err={fit_xf.s11_rmse_pct}%, S21_RMSE={fit_xf.s21_rmse_db}dB)"
+        )
         pi_dict = {
-            "l_s_nh": fpi["l_s_nh"],
-            "r_dc_ohm": fpi["r_dc_ohm"],
-            "r_skin_ohm_per_sqrt_ghz": fpi["r_skin_ohm_per_sqrt_ghz"],
-            "c_p_ff": fpi["c_p_ff"],
-            "c_ox_ff": fpi["c_ox_ff"],
-            "r_sub_ohm": fpi["r_sub_ohm"],
-            "k_coupling": fpi["k_coupling"],
-            "f_srf_ghz": fpi["f_srf_ghz"],
+            "l_s_nh": xf_params.l1_nh,
+            "r_dc_ohm": xf_params.r1_dc_ohm,
+            "r_skin_ohm_per_sqrt_ghz": xf_params.r1_skin_ohm_per_sqrt_ghz,
+            "c_p_ff": xf_params.c_p1_ff,
+            "c_ox_ff": xf_params.c_ox1_ff,
+            "r_sub_ohm": xf_params.r_sub1_ohm,
+            "k_coupling": xf_params.k_coupling,
+            "f_srf_ghz": xf_params.f_srf1_ghz,
         }
+        sparam_dict = {
+            "freqs_ghz": em["freqs_ghz"],
+            "s11_db": em["s11_db"],
+            "s21_db": em["s21_db"],
+            "s11_fit_db": fit_xf.fitted_s11_db,
+            "s21_fit_db": fit_xf.fitted_s21_db,
+            "q": em["q"],
+            "q_fit": fit_xf.fitted_q,
+            "has_openems_fit": True,
+            "is_2port_em": True,
+        }
+        l_metric = em["l_at_1ghz_nh"]
+        q_peak = em["q_peak"]
+        f_srf = em["f_srf_ghz"] if em.get("f_srf_ghz") is not None else xf_params.f_srf1_ghz
+    elif cached:
+        em = cached["openems"]
+        fit_pi = fit_pi_model_to_openems(OpenEMSResult(**em), pi)
+        pi_for_spice = fit_pi.params
+        em_source = f"openEMS 3D FDTD + 2-RL Model (Z_RMSE={fit_pi.z_rel_rmse_pct}%, S11_err={fit_pi.s11_rmse_pct}%)"
+        pi_dict = asdict(pi_for_spice)
         has_2port_s21 = em.get("s21_db") is not None
         sparam_dict = {
             "freqs_ghz": em["freqs_ghz"],
             "s11_db": em["s11_db"],
-            "s21_db": em["s21_db"] if has_2port_s21 else cached["fitted_s11_db"],
-            "s11_fit_db": cached["fitted_s11_db"],
+            "s21_db": em["s21_db"] if has_2port_s21 else fit_pi.fitted_s11_db,
+            "s11_fit_db": fit_pi.fitted_s11_db,
             "q": em["q"],
-            "q_fit": cached["fitted_q"],
+            "q_fit": fit_pi.fitted_q,
             "has_openems_fit": True,
             "is_2port_em": has_2port_s21,
         }
         l_metric = em["l_at_1ghz_nh"]
         q_peak = em["q_peak"]
-        f_srf = em["f_srf_ghz"] if em.get("f_srf_ghz") is not None else fpi["f_srf_ghz"]
-    else:
-        em_source = "Analytical pi-Model (openEMS pending)"
+        f_srf = em["f_srf_ghz"] if em.get("f_srf_ghz") is not None else pi_for_spice.f_srf_ghz
+    elif topo_kind == "2-port" and xf_params is not None:
+        em_source = "Analytical 3D PEEC 2-Port Transformer (openEMS pending)"
         pi_dict = {
-            "l_s_nh": pi.l_s_nh,
-            "r_dc_ohm": pi.r_dc_ohm,
-            "r_skin_ohm_per_sqrt_ghz": pi.r_skin_ohm_per_sqrt_ghz,
-            "c_p_ff": pi.c_p_ff,
-            "c_ox_ff": pi.c_ox_ff,
-            "r_sub_ohm": pi.r_sub_ohm,
-            "k_coupling": pi.k_coupling,
-            "f_srf_ghz": pi.f_srf_ghz,
+            "l_s_nh": xf_params.l1_nh,
+            "r_dc_ohm": xf_params.r1_dc_ohm,
+            "r_skin_ohm_per_sqrt_ghz": xf_params.r1_skin_ohm_per_sqrt_ghz,
+            "c_p_ff": xf_params.c_p1_ff,
+            "c_ox_ff": xf_params.c_ox1_ff,
+            "r_sub_ohm": xf_params.r_sub1_ohm,
+            "k_coupling": xf_params.k_coupling,
+            "f_srf_ghz": xf_params.f_srf1_ghz,
+            "r_skin1_ohm": xf_params.r1_skin1_ohm,
+            "l_skin1_nh": xf_params.l1_skin1_nh,
+            "r_skin2_ohm": xf_params.r1_skin2_ohm,
+            "l_skin2_nh": xf_params.l1_skin2_nh,
         }
+        sparam_dict = sweep_transformer_sparameters(xf_params, freqs_ghz=freqs_sweep)
+        l_metric = xf_params.l1_nh
+        q_peak = max(sparam_dict["q"]) if sparam_dict["q"] else 0.0
+        f_srf = xf_params.f_srf1_ghz
+    else:
+        em_source = "Analytical 3D PEEC 2-RL Model (openEMS pending)"
+        pi_dict = asdict(pi)
         sparam_dict = sparam
         l_metric = pi.l_s_nh
         q_peak = max(sparam["q"]) if sparam["q"] else 0.0
         f_srf = pi.f_srf_ghz
+
+    subckt_name = f"{item_id}_{stackup.name}"
+    spice_subckt = generate_spice_subckt(
+        spec, stackup, pi_params=pi_for_spice, xfmr_params=xf_params, subckt_name=subckt_name
+    )
+    spice_url = None
+    if spice_dir is not None:
+        write_spice_subckt(
+            spice_dir / spice_filename,
+            spec,
+            stackup,
+            pi_params=pi_for_spice,
+            xfmr_params=xf_params,
+            subckt_name=subckt_name,
+        )
+        spice_url = f"assets/spice/{spice_filename}"
 
     return {
         "id": item_id,
@@ -226,6 +307,7 @@ def _serialize_pcell(
         "category": category,
         "description": description,
         "device_kind": report.device_kind,
+        "schematic_kind": topo_kind,
         "drc_passed": report.drc_passed,
         "lvs_passed": report.lvs_passed,
         "is_complete_device": report.is_complete_device,
@@ -234,8 +316,12 @@ def _serialize_pcell(
         "cell_size_um": list(spec.cell_size_um),
         "grid": list(spec.metadata.get("grid", [1, 1])),
         "gds_url": f"assets/gds/{gds_filename}",
+        "gerber_url": gerber_url,
+        "spice_url": spice_url,
+        "spice_subckt": spice_subckt,
         "em_source": em_source,
         "pi_model": pi_dict,
+        "transformer_model": asdict(xf_params) if xf_params is not None else None,
         "sparameters": sparam_dict,
         "metrics": {
             "wire_length_um": pi.wire_length_um,
@@ -273,9 +359,13 @@ def export_website_data(out_dir: str | Path = "websites") -> Path:
     out = Path(out_dir)
     data_dir = out / "data"
     gds_dir = out / "assets" / "gds"
+    gerber_dir = out / "assets" / "gerber"
+    spice_dir = out / "assets" / "spice"
     rules_dir = out / "assets" / "rules"
     data_dir.mkdir(parents=True, exist_ok=True)
     gds_dir.mkdir(parents=True, exist_ok=True)
+    gerber_dir.mkdir(parents=True, exist_ok=True)
+    spice_dir.mkdir(parents=True, exist_ok=True)
     rules_dir.mkdir(parents=True, exist_ok=True)
 
     write_klayout_drc_deck(rules_dir / "generic_2l_10u_1u.drc", GENERIC_2L_10U_1U)
@@ -290,7 +380,7 @@ def export_website_data(out_dir: str | Path = "websites") -> Path:
     items: List[Dict[str, Any]] = []
     for stackup in all_stackups:
         for item_id, display_name, category, desc, pcell in _catalog_entries():
-            items.append(_serialize_pcell(item_id, display_name, category, desc, pcell, stackup, gds_dir, openems_cache))
+            items.append(_serialize_pcell(item_id, display_name, category, desc, pcell, stackup, gds_dir, gerber_dir, spice_dir, openems_cache))
 
     stackup_info = []
     for st in all_stackups:

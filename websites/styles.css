@@ -403,3 +403,23 @@ th {
   font-size: 0.8rem;
   margin-bottom: 14px;
 }
+.schem-frame {
+  background: #fff;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.spice-box {
+  background: var(--ink);
+  color: var(--cream);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  margin: 0;
+  white-space: pre;
+}

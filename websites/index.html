@@ -48,9 +48,6 @@
     <section id="tab-benchmark" class="tab-panel active">
       <div class="section-card">
         <h2>Inductor &amp; Transformer Benchmark</h2>
-        <p class="section-sub">
-          DRC- and LVS-verified 1–2 layer parametric vector topologies across standalone and abutted cells.
-        </p>
         <div class="toolbar" style="justify-content:space-between;">
           <input id="db-search" class="search-input" type="text"
             placeholder="Search benchmark (e.g., Spiral, Broadside, Abutted, Twisted)...">
@@ -65,6 +62,8 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
           <a class="btn-neo btn-yellow" href="assets/rules/generic_2l_10u_1u.drc" download>Download Generic KLayout .drc</a>
           <a class="btn-neo btn-lime" href="assets/rules/ihp_sg13g2_thick.drc" download>Download IHP SG13G2 KLayout .drc</a>
+          <a class="btn-neo btn-cyan" href="assets/rules/pcb_fr4_2l.drc" download>Download PCB FR-4 KLayout .drc</a>
+          <a class="btn-neo" href="assets/rules/pcb_rogers_ro4350b.drc" download>Download PCB Rogers RO4350B KLayout .drc</a>
         </div>
         <div class="table-wrap">
           <table id="catalog-table">
@@ -80,7 +79,7 @@
                 <th>Ext Ports</th>
                 <th>DRC</th>
                 <th>LVS</th>
-                <th>GDSII</th>
+                <th>GDSII / Gerber</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -93,10 +92,6 @@
     <section id="tab-gallery" class="tab-panel">
       <div class="section-card">
         <h2>Topology Gallery</h2>
-        <p class="section-sub">
-          Explore standalone 1-port, 2-port, and <i>N</i>-port topologies alongside modular 100&micro;m&times;100&micro;m
-          abuttable motifs. Toggle layers below to inspect underpasses, vias, and tile seams.
-        </p>
 
         <div class="toolbar">
           <input id="search-input" class="search-input" type="text"
@@ -116,9 +111,9 @@
             <button class="filter-btn stackup-btn" data-stackup="PCB_ROGERS_RO4350B">PCB Rogers RO4350B</button>
           </div>
           <div class="layer-toggles">
-            <label class="toggle-chip"><input type="checkbox" id="tog-pri" checked><span class="swatch" style="background:#f38469"></span>Primary (M2/TM2)</label>
-            <label class="toggle-chip"><input type="checkbox" id="tog-sec" checked><span class="swatch" style="background:#22bfd7"></span>Secondary (M1/TM1)</label>
-            <label class="toggle-chip"><input type="checkbox" id="tog-via" checked><span class="swatch" style="background:#ffc83e"></span>Vias</label>
+            <label class="toggle-chip"><input type="checkbox" id="tog-pri" checked><span class="swatch" style="background:#f38469"></span>Primary (M2/TM2/F_Cu)</label>
+            <label class="toggle-chip"><input type="checkbox" id="tog-sec" checked><span class="swatch" style="background:#22bfd7"></span>Secondary (M1/TM1/B_Cu)</label>
+            <label class="toggle-chip"><input type="checkbox" id="tog-via" checked><span class="swatch" style="background:#ffc83e"></span>Vias / PTH</label>
             <label class="toggle-chip"><input type="checkbox" id="tog-ports" checked><span class="swatch" style="background:#b7df69"></span>Ports</label>
           </div>
         </div>
@@ -131,10 +126,6 @@
     <section id="tab-pareto" class="tab-panel">
       <div class="section-card">
         <h2>Pareto Frontier &amp; Abutment Scaling</h2>
-        <p class="section-sub">
-          Geometric and first-order electrical scaling across standalone and abutted topologies for the active stackup.
-          Pareto-optimal candidates (higher <i>L</i><sub>est</sub>, lower <i>R</i><sub>DC</sub>) are highlighted in yellow.
-        </p>
 
         <div style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:16px; box-shadow:var(--hard-shadow); margin-bottom:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
@@ -185,6 +176,8 @@
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <a id="modal-gds-btn" class="btn-neo btn-yellow" href="#" download>Download GDSII</a>
+          <a id="modal-spice-btn" class="btn-neo btn-lime" href="#" download style="display:none;">Download SPICE (.sp)</a>
+          <a id="modal-gerber-btn" class="btn-neo btn-cyan" href="#" download style="display:none;">Download Gerber (.zip)</a>
           <button id="modal-close-btn" class="btn-neo">Close &times;</button>
         </div>
       </div>
