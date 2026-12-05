@@ -10,6 +10,8 @@ from typing import Any, Dict, List, Sequence, Tuple
 
 from .catalog import (
     BroadsideStackedTransformer,
+    CoupledSegmentTile,
+    CrossoverBridgeTile,
     DifferentialSymmetricInductor,
     InterleavedTransformer,
     QuarterBroadsideTile,
@@ -62,6 +64,22 @@ def _design_cases() -> List[Tuple[str, int, PCell]]:
         ],
     )
 
+    coupled_3x1 = AbutmentComposer(
+        "Abutted_3x1_CoupledLine",
+        [
+            TilePlacement(CoupledSegmentTile(), row=0, col=0),
+            TilePlacement(CoupledSegmentTile(), row=0, col=1),
+            TilePlacement(CoupledSegmentTile(), row=0, col=2),
+        ],
+    )
+    twisted_2x1 = AbutmentComposer(
+        "Abutted_2x1_TwistedCoupler",
+        [
+            TilePlacement(CrossoverBridgeTile(), row=0, col=0),
+            TilePlacement(CrossoverBridgeTile(), row=0, col=1, mirror_y=True),
+        ],
+    )
+
     return [
         ("SingleLayerSpiral_1T", 1, SingleLayerSpiral(turns=1, exit_via_underpass=True)),
         ("SingleLayerSpiral_2T", 1, SingleLayerSpiral(turns=2, exit_via_underpass=True)),
@@ -72,6 +90,8 @@ def _design_cases() -> List[Tuple[str, int, PCell]]:
         ("InterleavedTransformer", 2, InterleavedTransformer()),
         ("BroadsideTransformer", 2, BroadsideStackedTransformer()),
         ("Abutted_2x2_BroadsideTransformer", 2, xfmr_2x2),
+        ("Abutted_3x1_CoupledLine", 2, coupled_3x1),
+        ("Abutted_2x1_TwistedCoupler", 2, twisted_2x1),
     ]
 
 

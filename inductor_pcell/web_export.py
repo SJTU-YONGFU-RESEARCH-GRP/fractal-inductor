@@ -201,7 +201,7 @@ def _serialize_pcell(
     xf_params = extract_transformer_model(spec, stackup) if topo_kind == "2-port" else None
     pi_for_spice = pi
 
-    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None:
+    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None and cached["openems"].get("abcd_b_re") is None:
         em = cached["openems"]
         fit_xf = fit_transformer_model_to_openems(OpenEMSResult(**em), xf_params)
         xf_params = fit_xf.params
@@ -237,7 +237,11 @@ def _serialize_pcell(
         em = cached["openems"]
         fit_pi = fit_pi_model_to_openems(OpenEMSResult(**em), pi)
         pi_for_spice = fit_pi.params
-        em_source = f"openEMS 3D FDTD + 2-RL Model (Z_RMSE={fit_pi.z_rel_rmse_pct}%, S11_err={fit_pi.s11_rmse_pct}%)"
+        em_source = (
+            f"openEMS 3D FDTD + ABCD Transmission-Line (Z_RMSE={fit_pi.z_rel_rmse_pct}%)"
+            if em.get("abcd_b_re") is not None
+            else f"openEMS 3D FDTD + 2-RL Model (Z_RMSE={fit_pi.z_rel_rmse_pct}%, S11_err={fit_pi.s11_rmse_pct}%)"
+        )
         pi_dict = asdict(pi_for_spice)
         has_2port_s21 = em.get("s21_db") is not None
         sparam_dict = {

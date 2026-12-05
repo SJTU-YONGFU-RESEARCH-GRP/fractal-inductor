@@ -45,6 +45,10 @@ class OpenEMSResult:
     z21_im: Optional[List[float]] = None
     z22_re: Optional[List[float]] = None
     z22_im: Optional[List[float]] = None
+    abcd_b_re: Optional[List[float]] = None
+    abcd_b_im: Optional[List[float]] = None
+    zc_re: Optional[List[float]] = None
+    zc_im: Optional[List[float]] = None
 
 
 def default_freq_sweep(stackup: Stackup) -> Tuple[float, float, Tuple[float, ...]]:
@@ -266,6 +270,29 @@ def _add_differential_port(
     x_lo, x_hi = min(x_outer, x_lap), max(x_outer, x_lap)
     px_lo, px_hi = min(x_outer, x_inner), max(x_outer, x_inner)
 
+    sec_l = stackup.get_layer(stackup.secondary_layer)
+    # Broadside-stacked differential terminals at the same (x, y) -> vertical z-directed lumped port
+    if abs(pa.xy[1] - pb.xy[1]) < 0.5 * (pa.width_um + pb.width_um) and pa.layer != pb.layer:
+        for p in (pa, pb):
+            pl = stackup.get_layer(p.layer)
+            hw = 0.5 * p.width_um
+            port_mat.AddBox([x_lo, p.xy[1] - hw, pl.z_bottom_um], [x_hi, p.xy[1] + hw, pl.z_bottom_um + pl.thickness_um], priority=12)
+        y_mid = 0.5 * (pa.xy[1] + pb.xy[1])
+        hw_min = 0.5 * min(pa.width_um, pb.width_um)
+        z_gap0 = sec_l.z_bottom_um + sec_l.thickness_um
+        z_gap1 = pri_l.z_bottom_um
+        x_key_lines.extend([px_lo, px_hi])
+        y_key_lines.extend([y_mid - hw_min, y_mid + hw_min])
+        return FDTD.AddLumpedPort(
+            port_nr=port_nr,
+            R=50.0,
+            start=[px_lo, y_mid - hw_min, min(z_gap0, z_gap1)],
+            stop=[px_hi, y_mid + hw_min, max(z_gap0, z_gap1)],
+            p_dir="z",
+            excite=excite,
+            priority=15,
+        )
+
     for p in (pa, pb):
         pl = stackup.get_layer(p.layer)
         hw = 0.5 * p.width_um
@@ -457,6 +484,20 @@ def _pair_2port_terminals(ports: Sequence[Port]) -> Tuple[Tuple[Port, Port], Tup
     return (sig[0], sig[1]), (sig[2], sig[3])
 
 
+def extract_abcd_from_sparams(
+    s11: np.ndarray,
+    s21: np.ndarray,
+    z0: float = 50.0,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Convert symmetric 2-port (S11, S21) to (A, B, C, D) transmission parameters."""
+    s21_safe = np.where(np.abs(s21) > 1e-12, s21, 1e-12 + 0j)
+    a_param = ((1.0 - s11 ** 2) + s21 ** 2) / (2.0 * s21_safe)
+    b_param = z0 * ((1.0 + s11) ** 2 - s21 ** 2) / (2.0 * s21_safe)
+    c_param = (1.0 / z0) * ((1.0 - s11) ** 2 - s21 ** 2) / (2.0 * s21_safe)
+    d_param = a_param
+    return a_param, b_param, c_param, d_param
+
+
 def run_openems_2port(
     spec: PCellSpec,
     stackup: Stackup = GENERIC_2L_10U_1U,
@@ -518,23 +559,39 @@ def run_openems_2port(
     s11 = np.asarray(port1.uf_ref) / u1_inc
     s21 = np.asarray(port2.uf_ref) / u1_inc
 
-    # Symmetric 2-port -> Z11, Z21: Z11 = Z0 * (1 - S11^2 + S21^2) / ((1 - S11)^2 - S21^2)
+    is_through_line = {p1a.net_name, p1b.net_name} == {p2a.net_name, p2b.net_name}
+    omega = 2.0 * math.pi * np.asarray(f_list, dtype=float) * 1e9
+    r_dc_floor = max(0.05, 0.5 * extract_pi_model(spec, stackup).r_dc_ohm)
+
+    # Symmetric 2-port -> Z11, Z21, and ABCD (for 2-conductor through-lines, B = Z_series)
     denom = (1.0 - s11) ** 2 - s21 ** 2
     denom = np.where(np.abs(denom) > 1e-12, denom, 1e-12)
     z11 = 50.0 * (1.0 - s11 ** 2 + s21 ** 2) / denom
     z21 = 50.0 * (2.0 * s21) / denom
+    _, abcd_b, abcd_c, _ = extract_abcd_from_sparams(s11, s21, z0=50.0)
+    zc = np.sqrt(abcd_b / np.where(np.abs(abcd_c) > 1e-12, abcd_c, 1e-12 + 0j))
 
-    omega = 2.0 * math.pi * np.asarray(f_list, dtype=float) * 1e9
-    l_eff = (z11.imag / omega) * 1e9
-    r_dc_floor = max(0.05, 0.5 * extract_pi_model(spec, stackup).r_dc_ohm)
-    r_eff = np.maximum(z11.real, r_dc_floor)
-    q_arr = np.where(z11.imag > 0, z11.imag / r_eff, 0.0)
+    if is_through_line:
+        z_series = abcd_b
+        l_eff = (z_series.imag / omega) * 1e9
+        r_eff = np.maximum(z_series.real, r_dc_floor)
+        q_arr = np.where(z_series.imag > 0, z_series.imag / r_eff, 0.0)
+        z11_out = z_series
+    else:
+        l_eff = (z11.imag / omega) * 1e9
+        r_eff = np.maximum(z11.real, r_dc_floor)
+        q_arr = np.where(z11.imag > 0, z11.imag / r_eff, 0.0)
+        z11_out = z11
+
     s11_db = 20.0 * np.log10(np.maximum(np.abs(s11), 1e-6))
     s21_db = 20.0 * np.log10(np.maximum(np.abs(s21), 1e-6))
 
     idx_ref = int(np.argmin(np.abs(np.asarray(f_list) - (1.0 if not stackup.substrate.kind.startswith("pcb") else 0.5))))
-    k_val = float(abs(z21[idx_ref].imag) / max(abs(z11[idx_ref].imag), 1e-9))
-    k_val = min(0.999, max(0.0, k_val))
+    if is_through_line:
+        k_val = None
+    else:
+        k_val = float(abs(z21[idx_ref].imag) / max(abs(z11[idx_ref].imag), 1e-9))
+        k_val = round(min(0.999, max(0.0, k_val)), 3)
 
     peak_idx = int(np.argmax(q_arr))
     f_srf = None
@@ -549,8 +606,8 @@ def run_openems_2port(
         s11_db=[round(float(v), 3) for v in s11_db],
         s11_re=[round(float(v), 5) for v in s11.real],
         s11_im=[round(float(v), 5) for v in s11.imag],
-        z11_re=[round(float(v), 4) for v in z11.real],
-        z11_im=[round(float(v), 4) for v in z11.imag],
+        z11_re=[round(float(v), 4) for v in z11_out.real],
+        z11_im=[round(float(v), 4) for v in z11_out.imag],
         l_eff_nh=[round(float(v), 4) for v in l_eff],
         r_eff_ohm=[round(float(v), 4) for v in r_eff],
         q=[round(float(v), 3) for v in q_arr],
@@ -561,11 +618,15 @@ def run_openems_2port(
         sim_time_s=round(elapsed, 2),
         mesh_cells=mesh_cells,
         s21_db=[round(float(v), 3) for v in s21_db],
-        k_coupling=round(k_val, 3),
+        k_coupling=k_val,
         s21_re=[round(float(v), 5) for v in s21.real],
         s21_im=[round(float(v), 5) for v in s21.imag],
         z21_re=[round(float(v), 4) for v in z21.real],
         z21_im=[round(float(v), 4) for v in z21.imag],
+        abcd_b_re=[round(float(v), 4) for v in abcd_b.real],
+        abcd_b_im=[round(float(v), 4) for v in abcd_b.imag],
+        zc_re=[round(float(v), 3) for v in zc.real],
+        zc_im=[round(float(v), 3) for v in zc.imag],
     )
 
 
