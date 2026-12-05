@@ -4,11 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Dict, List, Set, Tuple
-import math
 import gdstk
 import networkx as nx
 
-from .geometry import PCellSpec, Port, TracePath, ViaArray
+from .geometry import PCellSpec, ViaArray
 from .lvs import LVSReport, verify_lvs
 from .stackup import Stackup
 
@@ -194,7 +193,6 @@ def verify_pcell(
     all_shorts = list(dict.fromkeys(unintended_shorts + lvs_report.shorts))
 
     # Classify device completeness
-    has_unconnected_abut = len(abut_ports) > 0 and not allow_open_abut_ports
     is_complete = (
         len(drc_errors) == 0
         and lvs_report.lvs_passed

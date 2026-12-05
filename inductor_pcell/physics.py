@@ -495,7 +495,6 @@ def sweep_sparameters(
             zb = 0.5 * z_skin + complex(0.0, w * lb_h)
             zm = complex(0.0, w * params.k_sec * math.sqrt(la_h * lb_h))
             dz = za * zb - zm * zm
-            cp2 = (params.r_sub_ohm if params.r_sub_ohm > 0 else params.c_p_ff) * 1e-15
             # Note: for 2-sec PCB model, c_p=Cp1, c_ox=Cin, c_mid=Cmid
             yaa = zb / dz + complex(w * c_p * params.tan_delta, w * c_p)
             ybb = za / dz + complex(w * c_p * params.tan_delta, w * c_p)

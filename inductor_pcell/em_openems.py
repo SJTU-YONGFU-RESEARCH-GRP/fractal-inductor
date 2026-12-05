@@ -952,20 +952,76 @@ def fit_transformer_model_to_openems(
             ]))
         return np.concatenate(parts)
 
-    if em.f_srf_ghz is not None and em.f_srf_ghz > 0:
-        best_sol = None
-        for c_scale in (0.2, 0.5, 1.0):
-            x_try = x0.copy()
-            x_try[13:17] *= c_scale
-            x_try[18] *= c_scale
-            sol_try = least_squares(residual, np.clip(x_try, lb, ub), bounds=(lb, ub), max_nfev=450)
-            if best_sol is None or sol_try.cost < best_sol.cost:
-                best_sol = sol_try
-        sol = best_sol
-    else:
-        sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=700)
+    sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=700)
     xf = sol.x
     z11_f, _, _, s11_f, s21_f = eval_2port(xf)
+    s11_rmse_pct = float(np.sqrt(np.mean(np.abs(s11_f - s11_target) ** 2)) * 100.0)
+    s21_db_fit = 20.0 * np.log10(np.maximum(np.abs(s21_f), 1e-6))
+
+    # Distributed 2-section coupled transformer fallback for in-band SRF PCB transformers
+    if em.f_srf_ghz is not None and s11_rmse_pct > 1.0 and s21_db_target is not None:
+        c_tot_d = 1.0 / ((2.0 * math.pi * em.f_srf_ghz * 1e9) ** 2 * max(l1_0 * 1e-9, 1e-12)) * 1e15
+
+        def eval_dist_2p(xd: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+            l1_d, l2_d, k_d = xd[0] * 1e-9, xd[1] * 1e-9, xd[2]
+            r1_d, r2_d, r_sk_d = xd[3], xd[4], xd[5]
+            cp1_d, cp2_d = xd[6] * 1e-15, xd[7] * 1e-15
+            cm1_d, cm2_d = xd[8] * 1e-15, xd[9] * 1e-15
+            ciwp_d, ciwm_d, td_d = xd[10] * 1e-15, xd[11] * 1e-15, xd[12]
+
+            z1h = 0.5 * (r1_d + r_sk_d * np.sqrt(freqs)) + 1j * omega * (0.5 * l1_d)
+            z2h = 0.5 * (r2_d + r_sk_d * np.sqrt(freqs)) + 1j * omega * (0.5 * l2_d)
+            zmh = 1j * omega * (0.5 * k_d * math.sqrt(l1_d * l2_d))
+            dz = z1h * z2h - zmh * zmh
+            yc11, yc22, yc12 = z2h / dz, z1h / dz, -zmh / dz
+
+            y_m1 = omega * cm1_d * (td_d + 1j)
+            y_m2 = omega * cm2_d * (td_d + 1j)
+            y_ciwm = omega * ciwm_d * (td_d + 1j)
+            y_ciwp = omega * ciwp_d * (td_d + 1j)
+            y00 = yc11 + omega * cp1_d * (td_d + 1j) + y_ciwp
+            y11_d = yc22 + omega * cp2_d * (td_d + 1j) + y_ciwp
+            y01 = yc12 - y_ciwp
+            y22_d = 2.0 * yc11 + y_m1 + y_ciwm
+            y33_d = 2.0 * yc22 + y_m2 + y_ciwm
+            y23 = 2.0 * yc12 - y_ciwm
+            det_m = y22_d * y33_d - y23 * y23
+            inv22, inv33, inv23 = y33_d / det_m, y22_d / det_m, -y23 / det_m
+            yr00 = y00 - (yc11 * yc11 * inv22 + 2.0 * yc11 * yc12 * inv23 + yc12 * yc12 * inv33)
+            yr11 = y11_d - (yc12 * yc12 * inv22 + 2.0 * yc12 * yc22 * inv23 + yc22 * yc22 * inv33)
+            yr01 = y01 - (yc11 * yc12 * inv22 + (yc11 * yc22 + yc12 * yc12) * inv23 + yc12 * yc22 * inv33)
+            det_yr = yr00 * yr11 - yr01 * yr01
+            z11_d = yr11 / det_yr
+            sd = (yr00 + y0) * (yr11 + y0) - yr01 * yr01
+            s11_d = ((y0 - yr00) * (y0 + yr11) + yr01 * yr01) / sd
+            s21_d = (-2.0 * yr01 * y0) / sd
+            return z11_d, s11_d, s21_d
+
+        lb_d = np.array([0.1, 0.1, 0.05, 0.001, 0.001, 0.0, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.0], dtype=float)
+        ub_d = np.array([200.0, 200.0, 0.99, 20.0, 20.0, 50.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 0.1], dtype=float)
+        best_d = None
+        for cs in (0.2, 0.6, 1.2):
+            x0_d = np.array([l1_0, l2_0, k0, r1_0, r2_0, 1.0, 0.2 * c_tot_d * cs, 0.2 * c_tot_d * cs, 0.5 * c_tot_d * cs, 0.5 * c_tot_d * cs, 0.1 * c_tot_d * cs, 0.2 * c_tot_d * cs, max(1e-4, td0)], dtype=float)
+            def res_d(xd: np.ndarray) -> np.ndarray:
+                _, s11p, s21p = eval_dist_2p(xd)
+                s21db = 20.0 * np.log10(np.maximum(np.abs(s21p), 1e-6))
+                return np.concatenate([(s11p.real - s11_target.real) * 2.0, (s11p.imag - s11_target.imag) * 2.0, (s21db - s21_db_target) / 10.0])
+            sol_d = least_squares(res_d, np.clip(x0_d, lb_d, ub_d), bounds=(lb_d, ub_d), max_nfev=500)
+            if best_d is None or sol_d.cost < best_d.cost:
+                best_d = sol_d
+        z11_d, s11_d, s21_d = eval_dist_2p(best_d.x)
+        s11_rmse_d = float(np.sqrt(np.mean(np.abs(s11_d - s11_target) ** 2)) * 100.0)
+        if s11_rmse_d < s11_rmse_pct:
+            xd = best_d.x
+            z11_f, s11_f, s21_f = z11_d, s11_d, s21_d
+            s11_rmse_pct = s11_rmse_d
+            s21_db_fit = 20.0 * np.log10(np.maximum(np.abs(s21_f), 1e-6))
+            xf = np.array([
+                xd[0], xd[1], xd[2], xd[3], 0.3 * xd[5], 0.05 * xd[0], 0.0, 1e-4,
+                xd[4], 0.3 * xd[5], 0.05 * xd[1], 0.0, 1e-4,
+                xd[6], xd[7], xd[8], xd[9], 0.0, xd[10] + xd[11], xd[12],
+            ], dtype=float)
+
     q_fit = np.where(z11_f.imag > 0, z11_f.imag / np.maximum(z11_f.real, 1e-4), 0.0)
 
     z11_b_f = z11_f[sub_srf_mask]
@@ -975,8 +1031,6 @@ def fit_transformer_model_to_openems(
         / np.sqrt(np.mean(np.abs(z11_b_t) ** 2))
         * 100.0
     )
-    s11_rmse_pct = float(np.sqrt(np.mean(np.abs(s11_f - s11_target) ** 2)) * 100.0)
-    s21_db_fit = 20.0 * np.log10(np.maximum(np.abs(s21_f), 1e-6))
     s21_rmse = (
         float(np.sqrt(np.mean((s21_db_fit - s21_db_target) ** 2)))
         if s21_db_target is not None

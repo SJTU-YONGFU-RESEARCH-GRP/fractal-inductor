@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import List, Optional, Tuple
+from typing import List, Optional
 from ..geometry import BendStyle, PCellSpec, Point2D, Port, TracePath, ViaArray, max_via_array
 from ..pcell import PCell
 from ..stackup import GENERIC_2L_10U_1U, Stackup

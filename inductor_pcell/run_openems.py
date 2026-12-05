@@ -10,8 +10,6 @@ from typing import Any, Dict, List, Sequence, Tuple
 
 from .catalog import (
     BroadsideStackedTransformer,
-    CoupledSegmentTile,
-    CrossoverBridgeTile,
     DifferentialSymmetricInductor,
     InterleavedTransformer,
     QuarterBroadsideTile,
@@ -61,21 +59,6 @@ def _design_cases() -> List[Tuple[str, int, PCell]]:
             TilePlacement(qb_closed, row=0, col=1, rot_deg=90),
             TilePlacement(qb_closed, row=1, col=1, rot_deg=180),
             TilePlacement(qb_closed, row=1, col=0, rot_deg=270),
-        ],
-    )
-    coupled_3x1 = AbutmentComposer(
-        "Abutted_3x1_CoupledLine",
-        [
-            TilePlacement(CoupledSegmentTile(), row=0, col=0),
-            TilePlacement(CoupledSegmentTile(), row=0, col=1),
-            TilePlacement(CoupledSegmentTile(), row=0, col=2),
-        ],
-    )
-    twisted_2x1 = AbutmentComposer(
-        "Abutted_2x1_TwistedCoupler",
-        [
-            TilePlacement(CrossoverBridgeTile(), row=0, col=0),
-            TilePlacement(CrossoverBridgeTile(), row=0, col=1, mirror_y=True),
         ],
     )
 

@@ -15,6 +15,7 @@ from inductor_pcell import (
     GENERIC_2L_10U_1U,
     IHP_SG13G2_THICK,
     PCB_FR4_2L,
+    PCB_ROGERS_RO4350B,
     classify_topology_kind,
     extract_pi_model,
     extract_transformer_model,
@@ -138,6 +139,18 @@ def test_2port_openems_transformer_fitter():
         em = OpenEMSResult(**data[key]["openems"])
         fit_r = fit_pi_model_to_openems(em)
         assert fit_r.s11_rmse_pct < 1.0
+
+    # Verify distributed 2-section PCB 2-port transformer fits
+    for key, pcell in [
+        ("InterleavedTransformer__PCB_ROGERS_RO4350B", InterleavedTransformer()),
+        ("BroadsideTransformer__PCB_ROGERS_RO4350B", BroadsideStackedTransformer()),
+        ("InterleavedTransformer__PCB_FR4_2L", InterleavedTransformer()),
+    ]:
+        st = PCB_FR4_2L if "FR4" in key else PCB_ROGERS_RO4350B
+        em = OpenEMSResult(**data[key]["openems"])
+        fit_p2 = fit_transformer_model_to_openems(em, extract_transformer_model(pcell.build(st), st))
+        assert fit_p2.s11_rmse_pct < 0.75
+        assert fit_p2.s21_rmse_db < 0.30
 
 
 def test_spice_subckt_generation_all_topology_kinds(tmp_path):

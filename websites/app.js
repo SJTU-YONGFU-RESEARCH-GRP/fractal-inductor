@@ -551,28 +551,28 @@ function openDetailModal(itemId) {
     hasFit
       ? is2Port
         ? [
-            { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
-            { color: "#22bfd7", values: sp.s21_db, label: "openEMS S21" },
-            { color: "#151b20", values: sp.s11_fit_db, label: "Fit S11", dashed: true },
-            ...(sp.s21_fit_db ? [{ color: "#8275e8", values: sp.s21_fit_db, label: "Fit S21", dashed: true }] : []),
-          ]
+          { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
+          { color: "#22bfd7", values: sp.s21_db, label: "openEMS S21" },
+          { color: "#151b20", values: sp.s11_fit_db, label: "Fit S11", dashed: true },
+          ...(sp.s21_fit_db ? [{ color: "#8275e8", values: sp.s21_fit_db, label: "Fit S21", dashed: true }] : []),
+        ]
         : [
-            { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
-            { color: "#151b20", values: sp.s21_db, label: "Fitted pi-Model", dashed: true },
-          ]
+          { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
+          { color: "#151b20", values: sp.s21_db, label: "Fitted pi-Model", dashed: true },
+        ]
       : [
-          { color: "#f38469", values: sp.s11_db, label: "Model S11" },
-          { color: "#22bfd7", values: sp.s21_db, label: "Model S21" },
-        ],
+        { color: "#f38469", values: sp.s11_db, label: "Model S11" },
+        { color: "#22bfd7", values: sp.s21_db, label: "Model S21" },
+      ],
     "Magnitude (dB)"
   );
   const qCurves = renderCurveSVG(
     sp.freqs_ghz,
     hasFit
       ? [
-          { color: "#0d9488", values: sp.q, label: "openEMS Q(f)" },
-          { color: "#151b20", values: sp.q_fit, label: "Fitted Q(f)", dashed: true },
-        ]
+        { color: "#0d9488", values: sp.q, label: "openEMS Q(f)" },
+        { color: "#151b20", values: sp.q_fit, label: "Fitted Q(f)", dashed: true },
+      ]
       : [{ color: "#0d9488", values: sp.q, label: "Model Q(f)" }],
     "Quality Factor Q"
   );
@@ -638,17 +638,16 @@ function openDetailModal(itemId) {
         ${qCurves}
       </div>
 
-      ${
-        it.spice_subckt
-          ? `<div>
+      ${it.spice_subckt
+      ? `<div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
                 <h3 style="margin:0; font-size:1rem;">SPICE Subcircuit (.subckt)</h3>
                 <button id="copy-spice-btn" class="btn-neo btn-yellow" style="padding:4px 10px; font-size:0.76rem;">Copy Netlist</button>
               </div>
               <pre class="spice-box">${escapeHtml(it.spice_subckt)}</pre>
             </div>`
-          : ""
-      }
+      : ""
+    }
     </div>
   `;
 

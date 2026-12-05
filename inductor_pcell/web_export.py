@@ -5,12 +5,10 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict
 import json
-import math
 from pathlib import Path
 import tempfile
 from typing import Any, Dict, List, Tuple
 import zipfile
-import gdstk
 
 from .catalog import (
     BroadsideStackedTransformer,
@@ -30,7 +28,6 @@ from .em_openems import OpenEMSResult, fit_pi_model_to_openems, fit_transformer_
 from .gerber import write_spec_gerber
 from .pcell import PCell
 from .physics import (
-    PiModelParams,
     extract_pi_model,
     extract_transformer_model,
     sweep_sparameters,

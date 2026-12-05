@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import List, Optional
-from ..geometry import BendStyle, PCellSpec, Port, TracePath, ViaArray, max_via_array
+from ..geometry import BendStyle, PCellSpec, Port, TracePath, max_via_array
 from ..pcell import PCell
 from ..stackup import GENERIC_2L_10U_1U, Stackup
 
@@ -47,17 +47,7 @@ class QuarterSpiralTile(PCell):
         ports: List[Port] = []
 
         for t in range(self.turns):
-            d = 0.5 * w + 2.0 + t * pitch  # distance from outer edge (0) or (ch)
-            # N port at (d, ch), E port at (cw, ch - d) -> wait: under rot=90:
-            # (d, ch) -> (ch - ch, d) = (0, d) on W edge!
-            # And (cw, ch - d) -> (ch - (ch - d), cw) = (d, cw) on N edge? No:
-            # Let's make the port offset symmetric from the inner corner (cw, ch):
-            # Let offset from inner corner be u = cw - (0.5 * w + 2.0 + t * pitch).
-            #Wait: on (row=0,col=0), N edge is y=ch, inner corner is x=cw.
-            # Distance from inner corner (cw, ch):
-            # N port: (cw - r, ch)  ; E port: (cw, ch - r)
-            # Let's check rot=90: (x, y) -> (ch - y, x):
-            # N port (cw - r, ch) -> (0, cw - r) [on W edge at y = cw - r]!
+            # N port at (cw - r, ch), E port at (cw, ch - r) so rot=90 maps N->W cleanly
             # Matches E port of (0,0) which is at (cw, ch - r) = (cw, cw - r) when cw==ch!
             # Let's check E port (cw, ch - r) under rot=90: -> (r, cw) [on N edge at x = r].
             # Wait: on (1,1) rot=180: (x, y) -> (cw - x, ch - y):
@@ -128,7 +118,6 @@ class SymmetricHalfTurnTile(PCell):
         w = self.width_um or stackup.default_width_um
         s = self.space_um or stackup.default_space_um
         cw, ch = stackup.default_cell_size_um
-        pitch = w + s
 
         edge_margin = max(2.0, s)
         x_in = cw - 0.5 * w - edge_margin

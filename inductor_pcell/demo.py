@@ -18,7 +18,6 @@ from .catalog import (
     QuarterSpiralTile,
     SingleLayerSpiral,
     SymmetricHalfTurnTile,
-    TapJunctionTile,
 )
 from .compose import AbutmentComposer, TilePlacement
 from .pcell import PCell
