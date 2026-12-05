@@ -279,3 +279,30 @@ def test_phase3_sizing_regression_holdout_accuracy():
     assert summary["metrics"]["r_dc_ohm"]["test_mape_pct"] < 15.0
     assert summary["metrics"]["f_srf_ghz"]["test_mape_pct"] < 15.0
     assert len(summary["scaling_curves"]) == 3
+
+
+def test_abcd_transmission_line_extraction():
+    import numpy as np
+    from inductor_pcell.em_openems import extract_abcd_from_sparams
+
+    # Analytical check: series impedance Zs = 5 + j*20 Ohm between two 50 Ohm ports
+    z0 = 50.0
+    zs = 5.0 + 20.0j
+    s11 = np.array([zs / (zs + 2.0 * z0)])
+    s21 = np.array([(2.0 * z0) / (zs + 2.0 * z0)])
+    a, b, c, d = extract_abcd_from_sparams(s11, s21, z0=z0)
+    assert a[0] == pytest.approx(1.0 + 0j, abs=1e-6)
+    assert d[0] == pytest.approx(1.0 + 0j, abs=1e-6)
+    assert b[0] == pytest.approx(zs, abs=1e-5)
+    assert abs(c[0]) < 1e-6
+
+    # Cached openEMS ABCD characterization for 2-conductor through-line topologies
+    data = json.loads(Path("outputs/openems_cache.json").read_text(encoding="utf-8"))
+    for topo in ("Abutted_3x1_CoupledLine", "Abutted_2x1_TwistedCoupler"):
+        for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
+            em = OpenEMSResult(**data[f"{topo}__{st_name}"]["openems"])
+            assert em.abcd_b_re is not None and len(em.abcd_b_re) == len(em.freqs_ghz)
+            assert em.zc_re is not None and len(em.zc_re) == len(em.freqs_ghz)
+            if not st_name.startswith("PCB"):
+                fit = fit_pi_model_to_openems(em)
+                assert fit.z_rel_rmse_pct < 3.0

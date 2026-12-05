@@ -649,7 +649,10 @@ def fit_pi_model_to_openems(
     """Fit 2-RL pi-model (or 2-section coupled pi-ladder for in-band SRF) to openEMS data."""
     freqs = np.asarray(em.freqs_ghz, dtype=float)
     z_target = np.asarray(em.z11_re, dtype=float) + 1j * np.asarray(em.z11_im, dtype=float)
-    s11_target = np.asarray(em.s11_re, dtype=float) + 1j * np.asarray(em.s11_im, dtype=float)
+    if em.abcd_b_re is not None:
+        s11_target = (z_target - 50.0) / np.where(np.abs(z_target + 50.0) > 1e-9, z_target + 50.0, 1e-9)
+    else:
+        s11_target = np.asarray(em.s11_re, dtype=float) + 1j * np.asarray(em.s11_im, dtype=float)
     omega = 2.0 * math.pi * freqs * 1e9
 
     l0 = max(0.05, em.l_eff_nh[0] if em.l_eff_nh else em.l_at_1ghz_nh)
@@ -722,16 +725,16 @@ def fit_pi_model_to_openems(
                 y_to_n1 = 1.0 / (1.0 / y2 + 1.0 / y_n2) + omega * cm1 * (td + 1j)
                 return 1.0 / (1.0 / (1.0 / y1 + 1.0 / y_to_n1) + omega * cin * (td + 1j))
 
-            lb3 = np.array([0.05, 0.05, 0.05, 0.5 * r0, 0.0, 1e-4, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.0], dtype=float)
+            lb3 = np.array([0.05, 0.05, 0.05, 0.001, 0.0, 1e-4, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.0], dtype=float)
             ub3 = np.array([200.0, 200.0, 200.0, 50.0, 200.0, 50.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 50000.0, 0.1], dtype=float)
             best3 = None
             for cs in (0.3, 0.7, 1.2):
-                x0_3 = np.array([0.33 * l0, 0.33 * l0, 0.33 * l0, r0, 0.5, 0.05 * l0, 0.1 * c_tot_ff * cs, 0.1 * c_tot_ff * cs, 0.1 * c_tot_ff * cs, 0.4 * c_tot_ff * cs, 0.4 * c_tot_ff * cs, 0.2 * c_tot_ff * cs, max(1e-4, td0)], dtype=float)
+                x0_3 = np.array([0.33 * l0, 0.33 * l0, 0.33 * l0, max(r0, 0.05), 0.5, 0.05 * l0, 0.1 * c_tot_ff * cs, 0.1 * c_tot_ff * cs, 0.1 * c_tot_ff * cs, 0.4 * c_tot_ff * cs, 0.4 * c_tot_ff * cs, 0.2 * c_tot_ff * cs, 0.005], dtype=float)
                 def res3(x3: np.ndarray) -> np.ndarray:
                     zp = eval_z_3sec(x3)
                     s11p = (zp - 50.0) / (zp + 50.0)
                     return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
-                sol3 = least_squares(res3, np.clip(x0_3, lb3, ub3), bounds=(lb3, ub3), max_nfev=450)
+                sol3 = least_squares(res3, np.clip(x0_3, lb3, ub3), bounds=(lb3, ub3), max_nfev=500)
                 if best3 is None or sol3.cost < best3.cost:
                     best3 = sol3
             zf3 = eval_z_3sec(best3.x)

@@ -939,7 +939,25 @@ function renderScalingRegression() {
     .join("");
 }
 
+async function loadGitHubStars() {
+  const el = document.getElementById("gh-star-count");
+  if (!el) return;
+  try {
+    const res = await fetch("https://api.github.com/repos/SJTU-YONGFU-RESEARCH-GRP/fractal-inductor");
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.stargazers_count === "number") {
+      const n = data.stargazers_count;
+      el.textContent = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
+      el.hidden = false;
+    }
+  } catch (_) {
+    // Keep star count hidden if offline or rate-limited
+  }
+}
+
 async function init() {
+  loadGitHubStars();
   try {
     const res = await fetch("data/catalog.json");
     if (!res.ok) {
