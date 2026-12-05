@@ -17,12 +17,13 @@ def discrete_edge_slots(
     cell_span_um: float = 100.0,
     width_um: float = 10.0,
     space_um: float = 1.0,
-    margin_um: float = 2.0,
+    margin_um: Optional[float] = None,
 ) -> List[float]:
     """Return canonical discrete edge-port offsets (um) for plug-and-play tile abutment."""
+    margin = max(2.0, space_um) if margin_um is None else margin_um
     pitch = width_um + space_um
     center = 0.5 * cell_span_um
-    max_offset = 0.5 * cell_span_um - 0.5 * width_um - margin_um
+    max_offset = 0.5 * cell_span_um - 0.5 * width_um - margin
     slots = [center]
     k = 1
     while k * pitch <= max_offset + 1e-6:
@@ -126,10 +127,35 @@ class ViaArray:
     rows: int = 2
     cols: int = 2
     net_name: str = "net0"
+    min_pad_size_um: Optional[Tuple[float, float]] = None
+    edge_aligned: bool = True
+
+    def _effective_pitches(
+        self, via_width: float, via_space: float, enclosure: float
+    ) -> Tuple[float, float]:
+        base_pitch = via_width + via_space
+        if not self.edge_aligned or self.min_pad_size_um is None:
+            return base_pitch, base_pitch
+        pw, ph = self.min_pad_size_um
+        px = (
+            max(base_pitch, (pw - 2.0 * enclosure - via_width) / (self.cols - 1))
+            if self.cols > 1
+            else base_pitch
+        )
+        py = (
+            max(base_pitch, (ph - 2.0 * enclosure - via_width) / (self.rows - 1))
+            if self.rows > 1
+            else base_pitch
+        )
+        return px, py
 
     def pad_size_um(self, via_width: float, via_space: float, enclosure: float) -> Tuple[float, float]:
-        w = self.cols * via_width + max(0, self.cols - 1) * via_space + 2.0 * enclosure
-        h = self.rows * via_width + max(0, self.rows - 1) * via_space + 2.0 * enclosure
+        px, py = self._effective_pitches(via_width, via_space, enclosure)
+        w = self.cols * via_width + max(0, self.cols - 1) * (px - via_width) + 2.0 * enclosure
+        h = self.rows * via_width + max(0, self.rows - 1) * (py - via_width) + 2.0 * enclosure
+        if self.min_pad_size_um is not None:
+            w = max(w, self.min_pad_size_um[0])
+            h = max(h, self.min_pad_size_um[1])
         return (w, h)
 
     def to_polygons(
@@ -142,15 +168,15 @@ class ViaArray:
         enclosure: float,
     ) -> Tuple[List[gdstk.Polygon], List[gdstk.Polygon], List[gdstk.Polygon]]:
         cx, cy = self.center
-        pitch = via_width + via_space
-        x0 = cx - 0.5 * (self.cols - 1) * pitch
-        y0 = cy - 0.5 * (self.rows - 1) * pitch
+        px, py = self._effective_pitches(via_width, via_space, enclosure)
+        x0 = cx - 0.5 * (self.cols - 1) * px
+        y0 = cy - 0.5 * (self.rows - 1) * py
 
         via_polys: List[gdstk.Polygon] = []
         for r in range(self.rows):
             for c in range(self.cols):
-                vx = x0 + c * pitch
-                vy = y0 + r * pitch
+                vx = x0 + c * px
+                vy = y0 + r * py
                 via_polys.append(
                     gdstk.rectangle(
                         (vx - 0.5 * via_width, vy - 0.5 * via_width),
@@ -187,13 +213,22 @@ def max_via_array(
     net_name: str = "net0",
     length_um: Optional[float] = None,
 ) -> ViaArray:
-    """Return the densest ViaArray that fits within trace_width_um (and optional length_um) to minimize via ESR."""
+    """Return the densest edge-aligned ViaArray filling the trace width (minimizing skin-effect & via ESR)."""
+    target_len = length_um if length_um is not None else trace_width_um
     avail_y = trace_width_um - 2.0 * via_spec.enclosure_um
-    avail_x = (length_um if length_um is not None else trace_width_um) - 2.0 * via_spec.enclosure_um
+    avail_x = target_len - 2.0 * via_spec.enclosure_um
     pitch = via_spec.width_um + via_spec.space_um
     rows = max(1, int((avail_y + via_spec.space_um + 1e-6) // pitch))
     cols = max(1, int((avail_x + via_spec.space_um + 1e-6) // pitch))
-    return ViaArray(center=center, via_name=via_spec.name, rows=rows, cols=cols, net_name=net_name)
+    return ViaArray(
+        center=center,
+        via_name=via_spec.name,
+        rows=rows,
+        cols=cols,
+        net_name=net_name,
+        min_pad_size_um=(target_len, trace_width_um),
+        edge_aligned=True,
+    )
 
 
 @dataclass(frozen=True)

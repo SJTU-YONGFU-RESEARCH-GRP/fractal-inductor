@@ -111,8 +111,8 @@ def verify_pcell(
         shrink = min_sp - 2e-3
         if shrink <= 0:
             continue
-        expanded = [gdstk.offset(poly, shrink, join="miter", precision=1e-4) for _, _, poly in items]
-        touch_tol = [gdstk.offset(poly, 5e-3, join="miter", precision=1e-4) for _, _, poly in items]
+        expanded = [gdstk.offset(poly, shrink, join="round", precision=1e-4) for _, _, poly in items]
+        touch_tol = [gdstk.offset(poly, 5e-3, join="round", precision=1e-4) for _, _, poly in items]
         for i in range(len(items)):
             idx_i, net_i, poly_i = items[i]
             for j in range(i + 1, len(items)):

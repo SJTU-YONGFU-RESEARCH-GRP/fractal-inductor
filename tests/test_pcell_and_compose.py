@@ -216,6 +216,8 @@ def test_max_via_array_esr_optimization_and_new_abutted_types():
     v_ihp = max_via_array((50.0, 50.0), 10.0, IHP_SG13G2_THICK.get_via())
     assert v_gen.rows * v_gen.cols == 4  # 2x2
     assert v_ihp.rows * v_ihp.cols == 25  # 5x5 cuts for lower ESR on 10um trace
+    assert v_gen.pad_size_um(2.0, 2.0, 1.0) == (10.0, 10.0)
+    assert SingleLayerSpiral(turns=3, exit_via_underpass=True).verify(GENERIC_2L_10U_1U).passed
 
     # 2x2 Broadside Transformer from QuarterBroadsideTile
     qb_closed = QuarterBroadsideTile(open_end=False)
