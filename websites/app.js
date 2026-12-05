@@ -189,18 +189,29 @@ function openDetailModal(itemId) {
 
   const pi = it.pi_model;
   const sp = it.sparameters;
+  const hasFit = Boolean(sp.has_openems_fit);
   const sCurves = renderCurveSVG(
     sp.freqs_ghz,
-    [
-      { color: "#f38469", values: sp.s11_db },
-      { color: "#22bfd7", values: sp.s21_db },
-    ],
-    "S11 (coral) / S21 (cyan) [dB]"
+    hasFit
+      ? [
+          { color: "#f38469", values: sp.s11_db },
+          { color: "#151b20", values: sp.s21_db },
+        ]
+      : [
+          { color: "#f38469", values: sp.s11_db },
+          { color: "#22bfd7", values: sp.s21_db },
+        ],
+    hasFit ? "openEMS S11 (coral) vs Fit (ink) [dB]" : "S11 (coral) / S21 (cyan) [dB]"
   );
   const qCurves = renderCurveSVG(
     sp.freqs_ghz,
-    [{ color: "#0d9488", values: sp.q }],
-    "Quality Factor Q(f)"
+    hasFit
+      ? [
+          { color: "#0d9488", values: sp.q },
+          { color: "#151b20", values: sp.q_fit },
+        ]
+      : [{ color: "#0d9488", values: sp.q }],
+    hasFit ? "Q(f): openEMS (teal) vs Fit (ink)" : "Quality Factor Q(f)"
   );
 
   document.getElementById("modal-body").innerHTML = `

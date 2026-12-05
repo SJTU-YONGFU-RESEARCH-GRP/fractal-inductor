@@ -260,3 +260,18 @@ def test_pi_model_and_sparameter_sweep():
     sp = sweep_sparameters(pi)
     assert len(sp["freqs_ghz"]) == len(sp["s11_db"]) == len(sp["s21_db"]) == len(sp["q"])
     assert max(sp["q"]) > 0
+
+
+def test_openems_cache_and_pi_fitter():
+    import json
+    from pathlib import Path
+    from inductor_pcell.em_openems import OpenEMSResult, fit_pi_model_to_openems
+
+    cache_path = Path("outputs/openems_cache.json")
+    assert cache_path.exists()
+    data = json.loads(cache_path.read_text(encoding="utf-8"))
+    entry = data["SingleLayerSpiral_2T__GENERIC_2L_10U_1U"]
+    em = OpenEMSResult(**entry["openems"])
+    fit = fit_pi_model_to_openems(em)
+    assert fit.z_rel_rmse_pct < 5.0
+    assert 0.2 < fit.params.l_s_nh < 1.0
