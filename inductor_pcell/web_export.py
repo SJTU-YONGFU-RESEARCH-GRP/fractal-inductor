@@ -28,7 +28,7 @@ from .rules import write_klayout_drc_deck
 from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK, Stackup
 
 
-def _catalog_entries() -> List[Tuple[str, str, str, PCell]]:
+def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
     half_tile = SymmetricHalfTurnTile()
     sym_2x1 = AbutmentComposer(
         "Abutted_2x1_SymInductor",
@@ -88,27 +88,28 @@ def _catalog_entries() -> List[Tuple[str, str, str, PCell]]:
     )
 
     return [
-        ("SingleLayerSpiral_2T", "standalone", "2-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=2, exit_via_underpass=True)),
-        ("DiffSymInductor", "standalone", "Symmetric differential 2-layer inductor with crossover and center tap", DifferentialSymmetricInductor(center_tap=True)),
-        ("InterleavedTransformer", "standalone", "Planar interleaved 2-port transformer with M1 exit bridges", InterleavedTransformer()),
-        ("BroadsideTransformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
-        ("MultiPortCoupled_3L", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
-        ("Abutted_2x1_SymInductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
-        ("Abutted_2x2_Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um 1-port spiral", spiral_2x2),
-        ("Abutted_2x2_BroadsideTransformer", "abutted", "2x2 rotated QuarterBroadsideTile array forming a 200x200um 2-port transformer", xfmr_2x2),
-        ("Abutted_3x1_CoupledLine", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
-        ("Abutted_2x1_TwistedCoupler", "abutted", "2x1 chained CrossoverBridgeTile twisted differential coupler", twisted_2x1),
-        ("Abutted_2x1_TappedLine", "abutted", "2x1 chained TapJunctionTile multi-tap line", tapped_2x1),
-        ("QuarterSpiralTile", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
-        ("QuarterBroadsideTile", "motif", "Incomplete 2-layer broadside quarter-turn motif (valid upon 2x2 abutment)", qb_closed),
-        ("SymmetricHalfTurnTile", "motif", "Left-half differential loop motif (valid upon 2x1 mirror)", half_tile),
-        ("CrossoverBridgeTile", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
-        ("TapJunctionTile", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),
+        ("SingleLayerSpiral_2T", "2-Turn Planar Spiral", "standalone", "2-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=2, exit_via_underpass=True)),
+        ("DiffSymInductor", "Differential Symmetric Inductor", "standalone", "Continuous M2 symmetric differential inductor with M1 crossover and center tap", DifferentialSymmetricInductor(center_tap=True)),
+        ("InterleavedTransformer", "Interleaved 2-Port Transformer", "standalone", "Planar interleaved 2-port transformer with M1 exit bridges", InterleavedTransformer()),
+        ("BroadsideTransformer", "Broadside Stacked Transformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
+        ("MultiPortCoupled_3L", "3-Line Coupled Array", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
+        ("Abutted_2x1_SymInductor", "2×1 Abutted Symmetric Inductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
+        ("Abutted_2x2_Spiral", "2×2 Abutted Quarter Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um 1-port spiral", spiral_2x2),
+        ("Abutted_2x2_BroadsideTransformer", "2×2 Abutted Broadside Transformer", "abutted", "2x2 rotated QuarterBroadsideTile array forming a 200x200um 2-port transformer", xfmr_2x2),
+        ("Abutted_3x1_CoupledLine", "3×1 Abutted Coupled Line", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
+        ("Abutted_2x1_TwistedCoupler", "2×1 Abutted Twisted Coupler", "abutted", "2x1 chained CrossoverBridgeTile twisted differential coupler", twisted_2x1),
+        ("Abutted_2x1_TappedLine", "2×1 Abutted Tapped Line", "abutted", "2x1 chained TapJunctionTile multi-tap line", tapped_2x1),
+        ("QuarterSpiralTile", "Quarter Spiral Motif", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
+        ("QuarterBroadsideTile", "Quarter Broadside Motif", "motif", "Incomplete 2-layer broadside quarter-turn motif (valid upon 2x2 abutment)", qb_closed),
+        ("SymmetricHalfTurnTile", "Symmetric Half-Turn Motif", "motif", "Left-half differential loop motif (valid upon 2x1 mirror)", half_tile),
+        ("CrossoverBridgeTile", "M2/M1 Crossover Bridge Motif", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
+        ("TapJunctionTile", "Center-Tap Junction Motif", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),
     ]
 
 
 def _serialize_pcell(
     item_id: str,
+    display_name: str,
     category: str,
     description: str,
     pcell: PCell,
@@ -175,6 +176,7 @@ def _serialize_pcell(
 
     return {
         "id": item_id,
+        "display_name": display_name,
         "stackup": stackup.name,
         "category": category,
         "description": description,
@@ -231,8 +233,8 @@ def export_website_data(out_dir: str | Path = "websites") -> Path:
 
     items: List[Dict[str, Any]] = []
     for stackup in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK):
-        for item_id, category, desc, pcell in _catalog_entries():
-            items.append(_serialize_pcell(item_id, category, desc, pcell, stackup, gds_dir))
+        for item_id, display_name, category, desc, pcell in _catalog_entries():
+            items.append(_serialize_pcell(item_id, display_name, category, desc, pcell, stackup, gds_dir))
 
     stackup_info = []
     for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK):

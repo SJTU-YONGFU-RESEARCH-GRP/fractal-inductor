@@ -135,15 +135,30 @@ class DifferentialSymmetricInductor(PCell):
         y_top = ch - 0.5 * w - 2.0
         y_cross = y_top - pitch
 
-        # Left half outer -> top crossover entry
-        left_outer = TracePath(
-            points=((x_p1, 0.0), (x_p1, y_bot), (x_left, y_bot), (x_left, y_top), (cx - 0.8 * pitch, y_top)),
+        # Continuous M2 path: P1 -> left outer -> top -> M2 crossover -> inner right -> inner bottom -> inner left
+        x_in_l = x_left + pitch
+        x_in_r = x_right - pitch
+        y_in_b = y_bot + pitch
+
+        m2_continuous = TracePath(
+            points=(
+                (x_p1, 0.0),
+                (x_p1, y_bot),
+                (x_left, y_bot),
+                (x_left, y_top),
+                (cx - 0.8 * pitch, y_top),
+                (cx + 0.8 * pitch, y_cross),
+                (x_in_r, y_cross),
+                (x_in_r, y_in_b),
+                (x_in_l, y_in_b),
+                (x_in_l, y_cross),
+            ),
             width_um=w,
             layer=stackup.primary_layer,
             net_name="coil",
             bend_style=self.bend_style,
         )
-        # Right half outer -> top crossover entry
+        # Right half outer -> top crossover entry (continuous M2 up to via drop)
         right_outer = TracePath(
             points=((x_p2, 0.0), (x_p2, y_bot), (x_right, y_bot), (x_right, y_top), (cx + 0.8 * pitch, y_top)),
             width_um=w,
@@ -151,32 +166,11 @@ class DifferentialSymmetricInductor(PCell):
             net_name="coil",
             bend_style=self.bend_style,
         )
-
-        # Crossover: left_top -> right_inner (on M2), right_top -> left_inner (on M1 underpass)
-        x_in_l = x_left + pitch
-        x_in_r = x_right - pitch
-        y_in_b = y_bot + pitch
-
-        cross_m2 = TracePath(
-            points=((cx - 0.8 * pitch, y_top), (cx + 0.8 * pitch, y_cross), (x_in_r, y_cross)),
-            width_um=w,
-            layer=stackup.primary_layer,
-            net_name="coil",
-            bend_style=self.bend_style,
-        )
+        # M1 underpass bridge connecting right_outer to inner left
         cross_m1 = TracePath(
             points=((cx + 0.8 * pitch, y_top), (cx - 0.8 * pitch, y_cross), (x_in_l, y_cross)),
             width_um=w,
             layer=stackup.secondary_layer,
-            net_name="coil",
-            bend_style=self.bend_style,
-        )
-
-        # Inner loop on M2 connecting x_in_l and x_in_r along bottom
-        inner_loop = TracePath(
-            points=((x_in_l, y_cross), (x_in_l, y_in_b), (x_in_r, y_in_b), (x_in_r, y_cross)),
-            width_um=w,
-            layer=stackup.primary_layer,
             net_name="coil",
             bend_style=self.bend_style,
         )
@@ -186,7 +180,7 @@ class DifferentialSymmetricInductor(PCell):
             max_via_array((cx + 0.8 * pitch, y_top), w, vspec, net_name="coil"),
             max_via_array((x_in_l, y_cross), w, vspec, net_name="coil"),
         ]
-        traces = [left_outer, right_outer, cross_m2, cross_m1, inner_loop]
+        traces = [m2_continuous, right_outer, cross_m1]
         ports = [
             Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
             Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),

@@ -70,14 +70,43 @@ function renderSVG(item) {
   return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 }
 
+function renderCard(it) {
+  const kindPill =
+    it.category === "motif"
+      ? `<span class="pill pill-purple">motif</span>`
+      : `<span class="pill pill-cyan">${it.device_kind}</span>`;
+  const drcPill = it.drc_passed
+    ? `<span class="pill pill-lime">DRC OK</span>`
+    : `<span class="pill pill-coral">DRC FAIL</span>`;
+  const lvsPill = it.lvs_passed
+    ? `<span class="pill pill-lime">LVS OK</span>`
+    : `<span class="pill pill-coral">LVS FAIL</span>`;
+
+  return `
+    <article class="topo-card">
+      <div class="topo-card-head">
+        <h3 class="topo-title">${it.display_name || it.id}</h3>
+        ${kindPill}
+      </div>
+      <div class="svg-frame">${renderSVG(it)}</div>
+      <p class="topo-desc">${it.description}</p>
+      <div class="topo-footer">
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">${drcPill}${lvsPill}</div>
+        <a class="btn-neo btn-yellow" style="padding:4px 10px; font-size:0.76rem;" href="${it.gds_url}" download>GDS</a>
+      </div>
+    </article>
+  `;
+}
+
 function renderGallery() {
-  const grid = document.getElementById("gallery-grid");
+  const container = document.getElementById("gallery-sections");
   const filtered = catalogData.items.filter((it) => {
     if (it.stackup !== activeStackup) return false;
     if (activeCategory !== "all" && it.category !== activeCategory) return false;
     if (searchQuery) {
       const q = searchQuery.toLowerCase();
       return (
+        (it.display_name || it.id).toLowerCase().includes(q) ||
         it.id.toLowerCase().includes(q) ||
         it.description.toLowerCase().includes(q) ||
         it.device_kind.toLowerCase().includes(q)
@@ -86,35 +115,27 @@ function renderGallery() {
     return true;
   });
 
-  grid.innerHTML = filtered
-    .map((it) => {
-      const kindPill =
-        it.category === "motif"
-          ? `<span class="pill pill-purple">motif</span>`
-          : `<span class="pill pill-cyan">${it.device_kind}</span>`;
-      const drcPill = it.drc_passed
-        ? `<span class="pill pill-lime">DRC OK</span>`
-        : `<span class="pill pill-coral">DRC FAIL</span>`;
-      const lvsPill = it.lvs_passed
-        ? `<span class="pill pill-lime">LVS OK</span>`
-        : `<span class="pill pill-coral">LVS FAIL</span>`;
+  const sections = [
+    { key: "standalone", title: "Non-Grid (Standalone) Topologies", badge: "pill-cyan" },
+    { key: "abutted", title: "Grid-Abutted Composite Devices", badge: "pill-yellow" },
+    { key: "motif", title: "Abuttable Unit-Cell Motifs (Incomplete Alone)", badge: "pill-purple" },
+  ];
 
-      return `
-        <article class="topo-card">
-          <div class="topo-card-head">
-            <h3 class="topo-title">${it.id}</h3>
-            ${kindPill}
-          </div>
-          <div class="svg-frame">${renderSVG(it)}</div>
-          <p class="topo-desc">${it.description}</p>
-          <div class="topo-footer">
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">${drcPill}${lvsPill}</div>
-            <a class="btn-neo btn-yellow" style="padding:4px 10px; font-size:0.76rem;" href="${it.gds_url}" download>GDS</a>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
+  let html = "";
+  for (const sec of sections) {
+    const group = filtered.filter((it) => it.category === sec.key);
+    if (group.length === 0) continue;
+    html += `
+      <div style="margin-bottom:26px;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; padding-bottom:6px; border-bottom:2px solid var(--paper-deep);">
+          <h3 style="margin:0; font-size:1.08rem; font-weight:900;">${sec.title}</h3>
+          <span class="pill ${sec.badge}">${group.length}</span>
+        </div>
+        <div class="gallery-grid">${group.map(renderCard).join("")}</div>
+      </div>
+    `;
+  }
+  container.innerHTML = html || `<p class="section-sub">No matching topologies found.</p>`;
 }
 
 let dbSearchQuery = "";
@@ -137,8 +158,8 @@ function renderTable() {
     .map(
       (it) => `
       <tr>
-        <td class="mono" style="font-weight:700;">${it.id}</td>
-        <td><span class="pill">${it.category}</span></td>
+        <td style="font-weight:800;">${it.display_name || it.id}</td>
+        <td><span class="pill">${it.category === "standalone" ? "Non-Grid" : it.category === "abutted" ? "Grid-Abutted" : "Motif"}</span></td>
         <td>${it.device_kind}</td>
         <td class="mono">${it.cell_size_um[0]}&times;${it.cell_size_um[1]}</td>
         <td class="mono">${it.metrics.wire_length_um}</td>
@@ -175,57 +196,80 @@ function computeParetoIds(items) {
   return paretoIds;
 }
 
+let paretoZoom = 1.0;
+
 function renderParetoAndScaling() {
   const items = catalogData.items.filter((it) => it.stackup === activeStackup && it.is_complete_device);
   const paretoIds = computeParetoIds(items);
 
-  // 1. Pareto Scatter SVG
-  const w = 440, h = 280, ml = 48, mr = 20, mt = 20, mb = 38;
+  // 1. Pareto Scatter SVG (Top-Down wide format with axis ticks, gridlines, and zoom)
+  const w = 880, h = 340, ml = 68, mr = 32, mt = 24, mb = 46;
   const pw = w - ml - mr, ph = h - mt - mb;
-  const maxR = Math.max(0.2, ...items.map((it) => it.metrics.r_dc_ohm)) * 1.15;
-  const maxL = Math.max(0.2, ...items.map((it) => it.metrics.est_l_nh)) * 1.15;
+  const baseMaxR = Math.max(0.2, ...items.map((it) => it.metrics.r_dc_ohm)) * 1.15;
+  const baseMaxL = Math.max(0.2, ...items.map((it) => it.metrics.est_l_nh)) * 1.15;
+  const maxR = baseMaxR / paretoZoom;
+  const maxL = baseMaxL / paretoZoom;
   const sx = (r) => ml + (r / maxR) * pw;
   const sy = (l) => mt + ph - (l / maxL) * ph;
 
   let svgPareto = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">`;
-  svgPareto += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.5"/>`;
+  svgPareto += `<defs><clipPath id="plot-clip"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+  svgPareto += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.8"/>`;
 
-  // Pareto frontier polyline sorted by R_dc
+  // Gridlines & ticks (5 steps)
+  for (let i = 0; i <= 5; i++) {
+    const frac = i / 5;
+    const xVal = frac * maxR;
+    const yVal = frac * maxL;
+    const gx = ml + frac * pw;
+    const gy = mt + ph - frac * ph;
+    svgPareto += `<line x1="${gx}" y1="${mt}" x2="${gx}" y2="${mt + ph}" stroke="#eee4c8" stroke-width="1"/>`;
+    svgPareto += `<line x1="${ml}" y1="${gy}" x2="${ml + pw}" y2="${gy}" stroke="#eee4c8" stroke-width="1"/>`;
+    svgPareto += `<text x="${gx}" y="${mt + ph + 16}" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${xVal.toFixed(2)}</text>`;
+    svgPareto += `<text x="${ml - 8}" y="${gy + 3.5}" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${yVal.toFixed(2)}</text>`;
+  }
+
+  svgPareto += `<g clip-path="url(#plot-clip)">`;
   const frontPts = items
     .filter((it) => paretoIds.has(it.id))
     .sort((a, b) => a.metrics.r_dc_ohm - b.metrics.r_dc_ohm)
     .map((it) => `${sx(it.metrics.r_dc_ohm).toFixed(1)},${sy(it.metrics.est_l_nh).toFixed(1)}`);
   if (frontPts.length >= 2) {
-    svgPareto += `<polyline points="${frontPts.join(" ")}" fill="none" stroke="#151b20" stroke-width="2" stroke-dasharray="5,3"/>`;
+    svgPareto += `<polyline points="${frontPts.join(" ")}" fill="none" stroke="#151b20" stroke-width="2.2" stroke-dasharray="6,4"/>`;
   }
 
-  for (const it of items) {
+  items.forEach((it, idx) => {
     const cx = sx(it.metrics.r_dc_ohm);
     const cy = sy(it.metrics.est_l_nh);
     const isP = paretoIds.has(it.id);
     const fill = isP ? "#ffc83e" : "#22bfd7";
-    const r = isP ? 6.5 : 5;
-    svgPareto += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.5"><title>${it.id}: L_est=${it.metrics.est_l_nh} nH, R_dc=${it.metrics.r_dc_ohm} Ohm</title></circle>`;
-    svgPareto += `<text x="${cx + 7}" y="${cy + 3}" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#151b20">${it.id.replace("Abutted_", "")}</text>`;
-  }
+    const r = isP ? 7.5 : 5.5;
+    const dyLabel = idx % 2 === 0 ? -9 : 13;
+    const name = it.display_name || it.id;
+    svgPareto += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6"><title>${name}: L_est=${it.metrics.est_l_nh} nH, R_dc=${it.metrics.r_dc_ohm} Ohm</title></circle>`;
+    svgPareto += `<text x="${cx + 9}" y="${cy + dyLabel * 0.4}" font-size="10" font-weight="${isP ? "800" : "600"}" font-family="Inter, sans-serif" fill="#151b20">${name}</text>`;
+  });
+  svgPareto += `</g>`;
 
-  svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#151b20">R_DC (Ohm) &rarr;</text>`;
-  svgPareto += `<text x="14" y="${mt + ph / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#151b20" transform="rotate(-90, 14, ${mt + ph / 2})">L_est (nH) &rarr;</text>`;
+  svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20">Estimated DC Resistance R_DC (&Omega;) &rarr;</text>`;
+  svgPareto += `<text x="18" y="${mt + ph / 2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20" transform="rotate(-90, 18, ${mt + ph / 2})">Estimated Inductance L_est (nH) &rarr;</text>`;
   svgPareto += `</svg>`;
   document.getElementById("pareto-chart-wrap").innerHTML = svgPareto;
 
-  // 2. Scaling Horizontal Bar SVG
+  // 2. Scaling Horizontal Bar SVG (wide format with clean axis)
   const sorted = [...items].sort((a, b) => b.metrics.wire_length_um - a.metrics.wire_length_um);
-  const bh = Math.max(240, sorted.length * 30 + 30);
-  const maxW = Math.max(100, ...sorted.map((it) => it.metrics.wire_length_um));
+  const bh = Math.max(260, sorted.length * 32 + 40);
+  const maxW = Math.max(100, ...sorted.map((it) => it.metrics.wire_length_um)) * 1.1;
+  const labelW = 240, barMax = w - labelW - 90;
   let svgBar = `<svg viewBox="0 0 ${w} ${bh}" style="width:100%; height:auto;">`;
   sorted.forEach((it, idx) => {
-    const y = 14 + idx * 30;
-    const barW = (it.metrics.wire_length_um / maxW) * 230;
+    const y = 16 + idx * 32;
+    const barW = (it.metrics.wire_length_um / maxW) * barMax;
     const fill = it.category === "abutted" ? "#8275e8" : "#f38469";
-    svgBar += `<text x="6" y="${y + 14}" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${it.id.slice(0, 20)}</text>`;
-    svgBar += `<rect x="145" y="${y + 2}" width="${barW}" height="16" rx="3" fill="${fill}" stroke="#151b20" stroke-width="1.3"/>`;
-    svgBar += `<text x="${150 + barW}" y="${y + 14}" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#151b20">${it.metrics.wire_length_um} &mu;m</text>`;
+    const name = it.display_name || it.id;
+    svgBar += `<text x="8" y="${y + 15}" font-size="10.5" font-weight="700" fill="#151b20">${name}</text>`;
+    svgBar += `<rect x="${labelW}" y="${y + 2}" width="${barW}" height="18" rx="4" fill="${fill}" stroke="#151b20" stroke-width="1.4"/>`;
+    svgBar += `<text x="${labelW + barW + 8}" y="${y + 15}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${it.metrics.wire_length_um} &mu;m</text>`;
   });
   svgBar += `</svg>`;
   document.getElementById("scaling-chart-wrap").innerHTML = svgBar;
@@ -236,8 +280,8 @@ function renderParetoAndScaling() {
     .map(
       (it) => `
       <tr>
-        <td class="mono" style="font-weight:700;">${it.id}</td>
-        <td><span class="pill">${it.category}</span></td>
+        <td style="font-weight:800;">${it.display_name || it.id}</td>
+        <td><span class="pill">${it.category === "standalone" ? "Non-Grid" : "Grid-Abutted"}</span></td>
         <td class="mono">${it.grid[0]}&times;${it.grid[1]}</td>
         <td class="mono">${it.metrics.wire_length_um}</td>
         <td class="mono">${it.metrics.fill_pct}%</td>
@@ -309,6 +353,19 @@ document.getElementById("search-input").addEventListener("input", (e) => {
     layerVis[key] = e.target.checked;
     renderGallery();
   });
+});
+
+document.getElementById("pareto-zoom-in").addEventListener("click", () => {
+  paretoZoom = Math.min(4.0, paretoZoom * 1.35);
+  renderParetoAndScaling();
+});
+document.getElementById("pareto-zoom-out").addEventListener("click", () => {
+  paretoZoom = Math.max(0.5, paretoZoom / 1.35);
+  renderParetoAndScaling();
+});
+document.getElementById("pareto-zoom-reset").addEventListener("click", () => {
+  paretoZoom = 1.0;
+  renderParetoAndScaling();
 });
 
 init();
