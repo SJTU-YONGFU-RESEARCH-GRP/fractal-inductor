@@ -454,7 +454,67 @@ function renderEquivalentSchematicSVG(it) {
   return `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 }
 
+function showHoverPreview(itemId, ev) {
+  const box = document.getElementById("hover-preview");
+  if (!box) return;
+  const it = catalogData.items.find((x) => x.id === itemId && x.stackup === activeStackup);
+  if (!it) {
+    box.style.display = "none";
+    return;
+  }
+  const name = it.display_name || it.id;
+  const gridStr = it.grid ? `${it.grid[0]}&times;${it.grid[1]}` : "1&times;1";
+  const drc = it.drc_passed ? "DRC OK" : "DRC FAIL";
+  const lvs = it.lvs_passed ? "LVS OK" : "LVS FAIL";
+  box.innerHTML = `
+    <div class="hover-preview-svg">${renderSVG(it)}</div>
+    <div class="hover-preview-meta">
+      <div class="hover-preview-title">${name}</div>
+      <div class="hover-preview-specs">
+        <span>Size: ${it.cell_size_um[0]}&times;${it.cell_size_um[1]} &micro;m</span>
+        <span>Grid: ${gridStr}</span>
+        <span>L<sub>est</sub>: ${it.metrics.est_l_nh} nH</span>
+        <span>R<sub>DC</sub>: ${it.metrics.r_dc_ohm} &Omega;</span>
+        <span>Len: ${it.metrics.wire_length_um} &micro;m</span>
+        <span>Fill: ${it.metrics.fill_pct}%</span>
+        <span>${drc} / ${lvs}</span>
+        <span>Vias: ${it.metrics.via_count}</span>
+      </div>
+    </div>
+  `;
+  box.style.display = "block";
+  moveHoverPreview(ev);
+}
+
+function moveHoverPreview(ev) {
+  const box = document.getElementById("hover-preview");
+  if (!box || box.style.display === "none") return;
+  const pad = 16;
+  const w = box.offsetWidth || 270;
+  const h = box.offsetHeight || 340;
+  let x = ev.clientX + pad;
+  let y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 8) y = window.innerHeight - h - 8;
+  if (x < 8) x = 8;
+  if (y < 8) y = 8;
+  box.style.left = `${x}px`;
+  box.style.top = `${y}px`;
+}
+
+function hideHoverPreview() {
+  const box = document.getElementById("hover-preview");
+  if (box) box.style.display = "none";
+}
+
+function bindHoverPreview(el, itemId) {
+  el.addEventListener("mouseenter", (ev) => showHoverPreview(itemId, ev));
+  el.addEventListener("mousemove", moveHoverPreview);
+  el.addEventListener("mouseleave", hideHoverPreview);
+}
+
 function openDetailModal(itemId) {
+  hideHoverPreview();
   const it = catalogData.items.find((x) => x.id === itemId && x.stackup === activeStackup);
   if (!it) return;
 
@@ -653,6 +713,7 @@ function renderTable() {
     )
     .join("");
   tbody.querySelectorAll("tr").forEach((tr) => {
+    bindHoverPreview(tr, tr.dataset.itemId);
     tr.addEventListener("click", () => openDetailModal(tr.dataset.itemId));
   });
 }
@@ -720,23 +781,25 @@ function renderParetoAndScaling() {
     svgPareto += `<polyline points="${frontPts.join(" ")}" fill="none" stroke="#151b20" stroke-width="2.2" stroke-dasharray="6,4"/>`;
   }
 
-  items.forEach((it, idx) => {
+  items.forEach((it) => {
     const cx = sx(it.metrics.r_dc_ohm);
     const cy = sy(it.metrics.est_l_nh);
     const isP = paretoIds.has(it.id);
     const fill = isP ? "#ffc83e" : "#22bfd7";
     const r = isP ? 7.5 : 5.5;
-    const dyLabel = idx % 2 === 0 ? -9 : 13;
-    const name = it.display_name || it.id;
-    svgPareto += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6"><title>${name}: L_est=${it.metrics.est_l_nh} nH, R_dc=${it.metrics.r_dc_ohm} Ohm</title></circle>`;
-    svgPareto += `<text x="${cx + 9}" y="${cy + dyLabel * 0.4}" font-size="10" font-weight="${isP ? "800" : "600"}" font-family="Inter, sans-serif" fill="#151b20">${name}</text>`;
+    svgPareto += `<circle class="pareto-pt" data-item-id="${it.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6"/>`;
   });
   svgPareto += `</g>`;
 
   svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20">Estimated DC Resistance R_DC (&Omega;) &rarr;</text>`;
   svgPareto += `<text x="18" y="${mt + ph / 2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20" transform="rotate(-90, 18, ${mt + ph / 2})">Estimated Inductance L_est (nH) &rarr;</text>`;
   svgPareto += `</svg>`;
-  document.getElementById("pareto-chart-wrap").innerHTML = svgPareto;
+  const paretoWrap = document.getElementById("pareto-chart-wrap");
+  paretoWrap.innerHTML = svgPareto;
+  paretoWrap.querySelectorAll(".pareto-pt").forEach((pt) => {
+    bindHoverPreview(pt, pt.dataset.itemId);
+    pt.addEventListener("click", () => openDetailModal(pt.dataset.itemId));
+  });
 
   // 2. Scaling Horizontal Bar SVG (wide format with clean axis)
   const sorted = [...items].sort((a, b) => b.metrics.wire_length_um - a.metrics.wire_length_um);
@@ -761,7 +824,7 @@ function renderParetoAndScaling() {
   tbody.innerHTML = sorted
     .map(
       (it) => `
-      <tr>
+      <tr data-item-id="${it.id}" style="cursor:pointer;">
         <td style="font-weight:800;">${it.display_name || it.id}</td>
         <td><span class="pill">${it.category === "standalone" ? "Non-Grid" : "Grid-Abutted"}</span></td>
         <td class="mono">${it.grid[0]}&times;${it.grid[1]}</td>
@@ -775,6 +838,10 @@ function renderParetoAndScaling() {
     `
     )
     .join("");
+  tbody.querySelectorAll("tr").forEach((tr) => {
+    bindHoverPreview(tr, tr.dataset.itemId);
+    tr.addEventListener("click", () => openDetailModal(tr.dataset.itemId));
+  });
 }
 
 async function init() {
@@ -791,6 +858,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
     document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    hideHoverPreview();
   });
 });
 
