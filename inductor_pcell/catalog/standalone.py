@@ -32,9 +32,10 @@ class SingleLayerSpiral(PCell):
         pitch = w + s
 
         pts: List[Point2D] = []
-        # Start at bottom edge, slightly left of center
-        x_start = 0.5 * cw - 0.5 * pitch
-        pts.append((x_start, 0.0))
+        # Symmetric South port pair: P1 enters at x_p1, P2 exits straight South at x_p2
+        x_p1 = 0.5 * cw - 0.5 * pitch
+        x_p2 = 0.5 * cw + 0.5 * pitch
+        pts.append((x_p1, 0.0))
 
         left = 0.5 * w + 1.0
         right = cw - 0.5 * w - 1.0
@@ -49,15 +50,13 @@ class SingleLayerSpiral(PCell):
             if l_t + 0.5 * w >= r_t - 0.5 * w or b_t + 0.5 * w >= t_t - 0.5 * w:
                 break
             if t == 0:
-                pts.append((x_start, b_t))
-                pts.append((l_t, b_t))
-            else:
-                pts.append((l_t, b_t))
+                pts.append((x_p1, b_t))
+            pts.append((l_t, b_t))
             pts.append((l_t, t_t))
             pts.append((r_t, t_t))
             pts.append((r_t, b_t + pitch))
-            if t < self.turns - 1:
-                pts.append((l_t + pitch, b_t + pitch))
+            if t == self.turns - 1:
+                pts.append((x_p2, b_t + pitch))
 
         inner_pt = pts[-1]
         traces = [
@@ -71,24 +70,23 @@ class SingleLayerSpiral(PCell):
         ]
         vias: List[ViaArray] = []
         ports: List[Port] = [
-            Port(name="P1", side="S", xy=(x_start, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil")
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil")
         ]
 
         if self.exit_via_underpass:
-            exit_x = 0.5 * cw + 0.5 * pitch
             vspec = stackup.get_via(stackup.default_via)
             vias.append(max_via_array(inner_pt, w, vspec, net_name="coil"))
             traces.append(
                 TracePath(
-                    points=(inner_pt, (exit_x, inner_pt[1]), (exit_x, 0.0)),
+                    points=(inner_pt, (x_p2, 0.0)),
                     width_um=w,
                     layer=stackup.secondary_layer,
                     net_name="coil",
-                    bend_style=self.bend_style,
+                    bend_style="manhattan",
                 )
             )
             ports.append(
-                Port(name="P2", side="S", xy=(exit_x, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil")
+                Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil")
             )
         else:
             ports.append(

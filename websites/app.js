@@ -205,17 +205,18 @@ function openDetailModal(itemId) {
 
   document.getElementById("modal-body").innerHTML = `
     <div class="modal-grid">
-      <div>
+      <div class="modal-preview-wrap">
         <div class="svg-frame">${renderSVG(it)}</div>
-        <p style="font-size:0.84rem; color:var(--ink-light); margin:8px 0;">${it.description}</p>
-        <div style="font-size:0.78rem; font-family:var(--font-mono); background:#fff; border:var(--border-ink); border-radius:8px; padding:8px;">
+        <p style="font-size:0.86rem; color:var(--ink-light); margin:10px 0 8px; text-align:center;">${it.description}</p>
+        <div style="font-size:0.78rem; font-family:var(--font-mono); background:#fff; border:var(--border-ink); border-radius:8px; padding:10px;">
           <div><strong>Class:</strong> ${it.id}</div>
           <div><strong>Footprint:</strong> ${it.cell_size_um[0]} &times; ${it.cell_size_um[1]} &micro;m (${it.grid[0]}&times;${it.grid[1]})</div>
           <div><strong>Ports:</strong> ${it.ports.map((p) => p.name).join(", ")}</div>
         </div>
       </div>
+
       <div>
-        <h3 style="margin:0 0 6px; font-size:0.98rem;">Equivalent Mathematical &pi;-Model (${it.em_source})</h3>
+        <h3 style="margin:0 0 8px; font-size:1rem;">Equivalent Mathematical &pi;-Model (${it.em_source})</h3>
         <div class="eq-box">
           Z<sub>series</sub>(f) = [R<sub>DC</sub> + R<sub>skin</sub>&radic;f<sub>GHz</sub>] + j&omega;L<sub>s</sub> &nbsp;|&nbsp;
           Y<sub>series</sub>(f) = Z<sub>series</sub><sup>&minus;1</sup> + j&omega;C<sub>p</sub> &nbsp;|&nbsp;
@@ -229,10 +230,16 @@ function openDetailModal(itemId) {
           <div class="kv-box"><div class="kv-label">Q<sub>peak</sub></div><div class="kv-val">${it.metrics.q_peak}</div></div>
           <div class="kv-box"><div class="kv-label">f<sub>SRF</sub></div><div class="kv-val">${pi.f_srf_ghz} GHz</div></div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr; gap:12px;">
-          <div>${sCurves}</div>
-          <div>${qCurves}</div>
-        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 8px; font-size:1rem;">S-Parameters (S11 / S21) vs. Frequency</h3>
+        ${sCurves}
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 8px; font-size:1rem;">Quality Factor Q(f) vs. Frequency</h3>
+        ${qCurves}
       </div>
     </div>
   `;

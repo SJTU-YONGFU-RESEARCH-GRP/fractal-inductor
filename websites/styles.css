@@ -371,12 +371,14 @@ th {
   margin-bottom: 16px;
 }
 .modal-grid {
-  display: grid;
-  grid-template-columns: 280px 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 18px;
 }
-@media (max-width: 760px) {
-  .modal-grid { grid-template-columns: 1fr; }
+.modal-preview-wrap {
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
 }
 .kv-grid {
   display: grid;
