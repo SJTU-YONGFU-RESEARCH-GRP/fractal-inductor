@@ -33,7 +33,7 @@
     <div class="tabs-inner">
       <button class="tab-btn active" data-tab="gallery">Topology Gallery</button>
       <button class="tab-btn" data-tab="catalog">Catalog &amp; DRC/LVS</button>
-      <button class="tab-btn" data-tab="stackups">Stackups &amp; Rules</button>
+      <button class="tab-btn" data-tab="pareto">Pareto &amp; Scaling</button>
     </div>
   </nav>
 
@@ -81,6 +81,10 @@
         <p class="section-sub">
           Every PCell is verified with polygon-level <code>gdstk</code> DRC and polygon-extracted LVS.
         </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <a class="btn-neo btn-yellow" href="assets/rules/generic_2l_10u_1u.drc" download>Download Generic KLayout .drc</a>
+          <a class="btn-neo btn-lime" href="assets/rules/ihp_sg13g2_thick.drc" download>Download IHP SG13G2 KLayout .drc</a>
+        </div>
         <div class="table-wrap">
           <table id="catalog-table">
             <thead>
@@ -102,18 +106,42 @@
       </div>
     </section>
 
-    <!-- TAB 3: STACKUPS & RULES -->
-    <section id="tab-stackups" class="tab-panel">
+    <!-- TAB 3: PARETO & SCALING -->
+    <section id="tab-pareto" class="tab-panel">
       <div class="section-card">
-        <h2>Process Stackups &amp; KLayout DRC Decks</h2>
+        <h2>Pareto Frontier &amp; Abutment Scaling</h2>
         <p class="section-sub">
-          Parameterized stackup definitions for rapid exploration and thick-metal PDK targeting.
+          Geometric and first-order electrical scaling across standalone and abutted topologies for the active stackup.
+          Pareto-optimal candidates (higher <i>L</i><sub>est</sub>, lower <i>R</i><sub>DC</sub>) are highlighted in yellow.
         </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
-          <a class="btn-neo btn-yellow" href="assets/rules/generic_2l_10u_1u.drc" download>Download Generic KLayout .drc</a>
-          <a class="btn-neo btn-lime" href="assets/rules/ihp_sg13g2_thick.drc" download>Download IHP SG13G2 KLayout .drc</a>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 22px;">
+          <div style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:14px; box-shadow:var(--hard-shadow);">
+            <h3 style="margin:0 0 8px; font-size:1rem;">Pareto: <i>L</i><sub>est</sub> (nH) vs. <i>R</i><sub>DC</sub> (&Omega;)</h3>
+            <div id="pareto-chart-wrap"></div>
+          </div>
+          <div style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:14px; box-shadow:var(--hard-shadow);">
+            <h3 style="margin:0 0 8px; font-size:1rem;">Abutment Scaling: Wire Length (&micro;m) by Topology</h3>
+            <div id="scaling-chart-wrap"></div>
+          </div>
         </div>
-        <div id="stackups-container"></div>
+        <div class="table-wrap">
+          <table id="pareto-table">
+            <thead>
+              <tr>
+                <th>Topology</th>
+                <th>Category</th>
+                <th>Grid</th>
+                <th>Wire Length (&micro;m)</th>
+                <th>Metal Fill (%)</th>
+                <th><i>R</i><sub>DC</sub> (&Omega;)</th>
+                <th><i>L</i><sub>est</sub> (nH)</th>
+                <th>Vias</th>
+                <th>Pareto</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>

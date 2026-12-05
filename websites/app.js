@@ -139,28 +139,98 @@ function renderTable() {
     .join("");
 }
 
-function renderStackups() {
-  const wrap = document.getElementById("stackups-container");
-  wrap.innerHTML = catalogData.stackups
+function computeParetoIds(items) {
+  // Maximize est_l_nh, minimize r_dc_ohm among complete devices
+  const complete = items.filter((it) => it.is_complete_device);
+  const paretoIds = new Set();
+  for (const a of complete) {
+    let dominated = false;
+    for (const b of complete) {
+      if (b.id === a.id) continue;
+      const betterOrEqualR = b.metrics.r_dc_ohm <= a.metrics.r_dc_ohm;
+      const betterOrEqualL = b.metrics.est_l_nh >= a.metrics.est_l_nh;
+      const strictlyBetter = b.metrics.r_dc_ohm < a.metrics.r_dc_ohm || b.metrics.est_l_nh > a.metrics.est_l_nh;
+      if (betterOrEqualR && betterOrEqualL && strictlyBetter) {
+        dominated = true;
+        break;
+      }
+    }
+    if (!dominated) paretoIds.add(a.id);
+  }
+  return paretoIds;
+}
+
+function renderParetoAndScaling() {
+  const items = catalogData.items.filter((it) => it.stackup === activeStackup && it.is_complete_device);
+  const paretoIds = computeParetoIds(items);
+
+  // 1. Pareto Scatter SVG
+  const w = 440, h = 280, ml = 48, mr = 20, mt = 20, mb = 38;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const maxR = Math.max(0.2, ...items.map((it) => it.metrics.r_dc_ohm)) * 1.15;
+  const maxL = Math.max(0.2, ...items.map((it) => it.metrics.est_l_nh)) * 1.15;
+  const sx = (r) => ml + (r / maxR) * pw;
+  const sy = (l) => mt + ph - (l / maxL) * ph;
+
+  let svgPareto = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">`;
+  svgPareto += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.5"/>`;
+
+  // Pareto frontier polyline sorted by R_dc
+  const frontPts = items
+    .filter((it) => paretoIds.has(it.id))
+    .sort((a, b) => a.metrics.r_dc_ohm - b.metrics.r_dc_ohm)
+    .map((it) => `${sx(it.metrics.r_dc_ohm).toFixed(1)},${sy(it.metrics.est_l_nh).toFixed(1)}`);
+  if (frontPts.length >= 2) {
+    svgPareto += `<polyline points="${frontPts.join(" ")}" fill="none" stroke="#151b20" stroke-width="2" stroke-dasharray="5,3"/>`;
+  }
+
+  for (const it of items) {
+    const cx = sx(it.metrics.r_dc_ohm);
+    const cy = sy(it.metrics.est_l_nh);
+    const isP = paretoIds.has(it.id);
+    const fill = isP ? "#ffc83e" : "#22bfd7";
+    const r = isP ? 6.5 : 5;
+    svgPareto += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.5"><title>${it.id}: L_est=${it.metrics.est_l_nh} nH, R_dc=${it.metrics.r_dc_ohm} Ohm</title></circle>`;
+    svgPareto += `<text x="${cx + 7}" y="${cy + 3}" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#151b20">${it.id.replace("Abutted_", "")}</text>`;
+  }
+
+  svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#151b20">R_DC (Ohm) &rarr;</text>`;
+  svgPareto += `<text x="14" y="${mt + ph / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#151b20" transform="rotate(-90, 14, ${mt + ph / 2})">L_est (nH) &rarr;</text>`;
+  svgPareto += `</svg>`;
+  document.getElementById("pareto-chart-wrap").innerHTML = svgPareto;
+
+  // 2. Scaling Horizontal Bar SVG
+  const sorted = [...items].sort((a, b) => b.metrics.wire_length_um - a.metrics.wire_length_um);
+  const bh = Math.max(240, sorted.length * 30 + 30);
+  const maxW = Math.max(100, ...sorted.map((it) => it.metrics.wire_length_um));
+  let svgBar = `<svg viewBox="0 0 ${w} ${bh}" style="width:100%; height:auto;">`;
+  sorted.forEach((it, idx) => {
+    const y = 14 + idx * 30;
+    const barW = (it.metrics.wire_length_um / maxW) * 230;
+    const fill = it.category === "abutted" ? "#8275e8" : "#f38469";
+    svgBar += `<text x="6" y="${y + 14}" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${it.id.slice(0, 20)}</text>`;
+    svgBar += `<rect x="145" y="${y + 2}" width="${barW}" height="16" rx="3" fill="${fill}" stroke="#151b20" stroke-width="1.3"/>`;
+    svgBar += `<text x="${150 + barW}" y="${y + 14}" font-size="8.5" font-family="JetBrains Mono, monospace" fill="#151b20">${it.metrics.wire_length_um} &mu;m</text>`;
+  });
+  svgBar += `</svg>`;
+  document.getElementById("scaling-chart-wrap").innerHTML = svgBar;
+
+  // 3. Scaling Table
+  const tbody = document.querySelector("#pareto-table tbody");
+  tbody.innerHTML = sorted
     .map(
-      (st) => `
-      <div style="margin-bottom:22px;">
-        <h3 class="mono" style="margin:0 0 8px;">${st.name} (default w=${st.default_width_um}&micro;m, s=${st.default_space_um}&micro;m, cell=${st.cell_size_um[0]}&times;${st.cell_size_um[1]}&micro;m)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Layer</th><th>GDS</th><th>Thickness (&micro;m)</th><th>z_bottom (&micro;m)</th><th>Min W (&micro;m)</th><th>Min S (&micro;m)</th><th>R_sheet (&Omega;/sq)</th></tr>
-            </thead>
-            <tbody>
-              ${st.layers
-                .map(
-                  (l) => `<tr><td class="mono">${l.name}</td><td class="mono">${l.gds}</td><td>${l.thickness_um}</td><td>${l.z_bottom_um}</td><td>${l.min_width_um}</td><td>${l.min_space_um}</td><td>${l.sheet_ohm_per_sq}</td></tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      (it) => `
+      <tr>
+        <td class="mono" style="font-weight:700;">${it.id}</td>
+        <td><span class="pill">${it.category}</span></td>
+        <td class="mono">${it.grid[0]}&times;${it.grid[1]}</td>
+        <td class="mono">${it.metrics.wire_length_um}</td>
+        <td class="mono">${it.metrics.fill_pct}%</td>
+        <td class="mono">${it.metrics.r_dc_ohm}</td>
+        <td class="mono">${it.metrics.est_l_nh}</td>
+        <td class="mono">${it.metrics.via_count}</td>
+        <td>${paretoIds.has(it.id) ? '<span class="pill pill-yellow">Frontier</span>' : '<span class="pill">Dominated</span>'}</td>
+      </tr>
     `
     )
     .join("");
@@ -171,7 +241,7 @@ async function init() {
   catalogData = await res.json();
   renderGallery();
   renderTable();
-  renderStackups();
+  renderParetoAndScaling();
 }
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -199,6 +269,7 @@ document.querySelectorAll(".stackup-btn").forEach((btn) => {
     activeStackup = btn.dataset.stackup;
     renderGallery();
     renderTable();
+    renderParetoAndScaling();
   });
 });
 
