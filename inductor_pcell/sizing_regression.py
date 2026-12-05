@@ -46,12 +46,12 @@ def default_sweep_plan() -> List[SweepPoint]:
         # New sizing sweep points (Generic)
         SweepPoint("Spiral_2T_w10_s1_c140_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 2, 10.0, 1.0, 140.0, "train"),
         SweepPoint("Spiral_2T_w10_s1_c180_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 2, 10.0, 1.0, 180.0, "train"),
-        SweepPoint("Spiral_2T_w15_s2_c160_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 2, 15.0, 2.0, 160.0, "train"),
+        SweepPoint("Spiral_2T_w14_s3_c180_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 2, 14.0, 3.0, 180.0, "train"),
         SweepPoint("Spiral_2T_w12_s4_c140_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 2, 12.0, 4.0, 140.0, "train"),
         SweepPoint("Abut2x2_1T_w10_s2_c140_GEN", "Abutted_2x2_Spiral", "GENERIC_2L_10U_1U", 1, 10.0, 2.0, 140.0, "train"),
         # New sizing sweep points (IHP SG13G2)
         SweepPoint("Spiral_2T_w6_s2_c100_IHP", "SingleLayerSpiral", "IHP_SG13G2_THICK", 2, 6.0, 2.0, 100.0, "train"),
-        SweepPoint("Spiral_2T_w15_s2_c160_IHP", "SingleLayerSpiral", "IHP_SG13G2_THICK", 2, 15.0, 2.0, 160.0, "train"),
+        SweepPoint("Spiral_2T_w12_s3_c140_IHP", "SingleLayerSpiral", "IHP_SG13G2_THICK", 2, 12.0, 3.0, 140.0, "train"),
         # Unseen holdout test sizes
         SweepPoint("Spiral_3T_w10_s2_c160_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 3, 10.0, 2.0, 160.0, "test"),
         SweepPoint("Spiral_2T_w14_s3_c160_GEN", "SingleLayerSpiral", "GENERIC_2L_10U_1U", 2, 14.0, 3.0, 160.0, "test"),
