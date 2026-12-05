@@ -171,6 +171,23 @@
     </section>
   </main>
 
+  <!-- DESIGN DETAIL MODAL -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" style="margin:0 0 4px; font-size:1.3rem; font-weight:900;">Design Details</h2>
+          <div id="modal-badges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <a id="modal-gds-btn" class="btn-neo btn-yellow" href="#" download>Download GDSII</a>
+          <button id="modal-close-btn" class="btn-neo">Close &times;</button>
+        </div>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

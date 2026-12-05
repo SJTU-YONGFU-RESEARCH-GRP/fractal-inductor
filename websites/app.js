@@ -83,7 +83,7 @@ function renderCard(it) {
     : `<span class="pill pill-coral">LVS FAIL</span>`;
 
   return `
-    <article class="topo-card">
+    <article class="topo-card" data-item-id="${it.id}">
       <div class="topo-card-head">
         <h3 class="topo-title">${it.display_name || it.id}</h3>
         ${kindPill}
@@ -92,7 +92,7 @@ function renderCard(it) {
       <p class="topo-desc">${it.description}</p>
       <div class="topo-footer">
         <div style="display:flex; gap:5px; flex-wrap:wrap;">${drcPill}${lvsPill}</div>
-        <a class="btn-neo btn-yellow" style="padding:4px 10px; font-size:0.76rem;" href="${it.gds_url}" download>GDS</a>
+        <a class="btn-neo btn-yellow" style="padding:4px 10px; font-size:0.76rem;" href="${it.gds_url}" download onclick="event.stopPropagation()">GDS</a>
       </div>
     </article>
   `;
@@ -136,7 +136,118 @@ function renderGallery() {
     `;
   }
   container.innerHTML = html || `<p class="section-sub">No matching topologies found.</p>`;
+  container.querySelectorAll(".topo-card").forEach((card) => {
+    card.addEventListener("click", () => openDetailModal(card.dataset.itemId));
+  });
 }
+
+function renderCurveSVG(freqs, seriesList, yLabel) {
+  const w = 520, h = 210, ml = 54, mr = 18, mt = 16, mb = 34;
+  const pw = w - ml - mr, ph = h - mt - mb;
+  const allY = seriesList.flatMap((s) => s.values);
+  let minY = Math.min(...allY), maxY = Math.max(...allY);
+  if (Math.abs(maxY - minY) < 1e-6) { minY -= 1; maxY += 1; }
+  const padY = 0.1 * (maxY - minY);
+  minY -= padY; maxY += padY;
+  const minX = freqs[0], maxX = freqs[freqs.length - 1];
+  const sx = (f) => ml + ((f - minX) / (maxX - minX)) * pw;
+  const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; background:#fff; border:2px solid #151b20; border-radius:8px;">`;
+  svg += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>`;
+  for (let i = 0; i <= 4; i++) {
+    const frac = i / 4;
+    const gx = ml + frac * pw;
+    const gy = mt + ph - frac * ph;
+    svg += `<line x1="${gx}" y1="${mt}" x2="${gx}" y2="${mt + ph}" stroke="#eee4c8" stroke-width="1"/>`;
+    svg += `<line x1="${ml}" y1="${gy}" x2="${ml + pw}" y2="${gy}" stroke="#eee4c8" stroke-width="1"/>`;
+    svg += `<text x="${gx}" y="${mt + ph + 13}" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" fill="#151b20">${(minX + frac * (maxX - minX)).toFixed(0)}</text>`;
+    svg += `<text x="${ml - 6}" y="${gy + 3}" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" fill="#151b20">${(minY + frac * (maxY - minY)).toFixed(1)}</text>`;
+  }
+  for (const s of seriesList) {
+    const pts = freqs.map((f, i) => `${sx(f).toFixed(1)},${sy(s.values[i]).toFixed(1)}`).join(" ");
+    svg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.4"/>`;
+  }
+  svg += `<text x="${ml + pw / 2}" y="${h - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#151b20">Frequency (GHz)</text>`;
+  svg += `<text x="14" y="${mt + ph / 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#151b20" transform="rotate(-90, 14, ${mt + ph / 2})">${yLabel}</text>`;
+  svg += `</svg>`;
+  return svg;
+}
+
+function openDetailModal(itemId) {
+  const it = catalogData.items.find((x) => x.id === itemId && x.stackup === activeStackup);
+  if (!it) return;
+
+  document.getElementById("modal-title").textContent = it.display_name || it.id;
+  document.getElementById("modal-gds-btn").href = it.gds_url;
+  document.getElementById("modal-badges").innerHTML = `
+    <span class="pill pill-cyan">${it.device_kind}</span>
+    <span class="pill ${it.drc_passed ? "pill-lime" : "pill-coral"}">${it.drc_passed ? "DRC PASS" : "DRC FAIL"}</span>
+    <span class="pill ${it.lvs_passed ? "pill-lime" : "pill-coral"}">${it.lvs_passed ? "LVS PASS" : "LVS FAIL"}</span>
+    <span class="pill pill-yellow">${it.em_source}</span>
+  `;
+
+  const pi = it.pi_model;
+  const sp = it.sparameters;
+  const sCurves = renderCurveSVG(
+    sp.freqs_ghz,
+    [
+      { color: "#f38469", values: sp.s11_db },
+      { color: "#22bfd7", values: sp.s21_db },
+    ],
+    "S11 (coral) / S21 (cyan) [dB]"
+  );
+  const qCurves = renderCurveSVG(
+    sp.freqs_ghz,
+    [{ color: "#0d9488", values: sp.q }],
+    "Quality Factor Q(f)"
+  );
+
+  document.getElementById("modal-body").innerHTML = `
+    <div class="modal-grid">
+      <div>
+        <div class="svg-frame">${renderSVG(it)}</div>
+        <p style="font-size:0.84rem; color:var(--ink-light); margin:8px 0;">${it.description}</p>
+        <div style="font-size:0.78rem; font-family:var(--font-mono); background:#fff; border:var(--border-ink); border-radius:8px; padding:8px;">
+          <div><strong>Class:</strong> ${it.id}</div>
+          <div><strong>Footprint:</strong> ${it.cell_size_um[0]} &times; ${it.cell_size_um[1]} &micro;m (${it.grid[0]}&times;${it.grid[1]})</div>
+          <div><strong>Ports:</strong> ${it.ports.map((p) => p.name).join(", ")}</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 6px; font-size:0.98rem;">Equivalent Mathematical &pi;-Model (${it.em_source})</h3>
+        <div class="eq-box">
+          Z<sub>series</sub>(f) = [R<sub>DC</sub> + R<sub>skin</sub>&radic;f<sub>GHz</sub>] + j&omega;L<sub>s</sub> &nbsp;|&nbsp;
+          Y<sub>series</sub>(f) = Z<sub>series</sub><sup>&minus;1</sup> + j&omega;C<sub>p</sub> &nbsp;|&nbsp;
+          f<sub>SRF</sub> &approx; 1 / (2&pi;&radic;(L<sub>s</sub>(C<sub>p</sub> + 0.5C<sub>ox</sub>)))
+        </div>
+        <div class="kv-grid">
+          <div class="kv-box"><div class="kv-label">L<sub>s</sub></div><div class="kv-val">${pi.l_s_nh} nH</div></div>
+          <div class="kv-box"><div class="kv-label">R<sub>DC</sub></div><div class="kv-val">${pi.r_dc_ohm} &Omega;</div></div>
+          <div class="kv-box"><div class="kv-label">R<sub>skin</sub></div><div class="kv-val">${pi.r_skin_ohm_per_sqrt_ghz} &Omega;/&radic;GHz</div></div>
+          <div class="kv-box"><div class="kv-label">C<sub>p</sub> / C<sub>ox</sub></div><div class="kv-val">${pi.c_p_ff} / ${pi.c_ox_ff} fF</div></div>
+          <div class="kv-box"><div class="kv-label">Q<sub>peak</sub></div><div class="kv-val">${it.metrics.q_peak}</div></div>
+          <div class="kv-box"><div class="kv-label">f<sub>SRF</sub></div><div class="kv-val">${pi.f_srf_ghz} GHz</div></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr; gap:12px;">
+          <div>${sCurves}</div>
+          <div>${qCurves}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("detail-modal").classList.add("open");
+}
+
+document.getElementById("modal-close-btn").addEventListener("click", () => {
+  document.getElementById("detail-modal").classList.remove("open");
+});
+document.getElementById("detail-modal").addEventListener("click", (e) => {
+  if (e.target.id === "detail-modal") {
+    document.getElementById("detail-modal").classList.remove("open");
+  }
+});
 
 let dbSearchQuery = "";
 

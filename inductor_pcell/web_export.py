@@ -24,6 +24,7 @@ from .catalog import (
 )
 from .compose import AbutmentComposer, TilePlacement
 from .pcell import PCell
+from .physics import extract_pi_model, sweep_sparameters
 from .rules import write_klayout_drc_deck
 from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK, Stackup
 
@@ -153,26 +154,9 @@ def _serialize_pcell(
         via_polys.extend([[[round(float(x), 3), round(float(y), 3)] for x, y in p.points] for p in vp])
 
     # Compute genuine geometric & electrical scaling metrics from traces and polygons
-    wire_length_um = 0.0
-    r_dc_ohm = 0.0
-    for trace in spec.traces:
-        lspec = stackup.get_layer(trace.layer)
-        pts = trace.resolved_points()
-        seg_len = sum(
-            math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1])
-            for i in range(len(pts) - 1)
-        )
-        wire_length_um += seg_len
-        r_dc_ohm += lspec.sheet_ohm_per_sq * (seg_len / max(trace.width_um, 1e-6))
-
-    all_metal_gdstk = []
-    for trace in spec.traces:
-        lspec = stackup.get_layer(trace.layer)
-        all_metal_gdstk.extend(trace.to_polygons(lspec.gds_layer, lspec.gds_datatype))
-    metal_area_um2 = sum(p.area() for p in all_metal_gdstk)
+    pi = extract_pi_model(spec, stackup)
+    sparam = sweep_sparameters(pi)
     footprint_um2 = spec.cell_size_um[0] * spec.cell_size_um[1]
-    # First-order analytical inductance proxy (~1 nH/mm for planar thick-metal traces)
-    est_l_nh = 0.001 * wire_length_um
 
     return {
         "id": item_id,
@@ -189,13 +173,27 @@ def _serialize_pcell(
         "cell_size_um": list(spec.cell_size_um),
         "grid": list(spec.metadata.get("grid", [1, 1])),
         "gds_url": f"assets/gds/{gds_filename}",
+        "em_source": "Analytical pi-Model (openEMS pending)",
+        "pi_model": {
+            "l_s_nh": pi.l_s_nh,
+            "r_dc_ohm": pi.r_dc_ohm,
+            "r_skin_ohm_per_sqrt_ghz": pi.r_skin_ohm_per_sqrt_ghz,
+            "c_p_ff": pi.c_p_ff,
+            "c_ox_ff": pi.c_ox_ff,
+            "r_sub_ohm": pi.r_sub_ohm,
+            "k_coupling": pi.k_coupling,
+            "f_srf_ghz": pi.f_srf_ghz,
+        },
+        "sparameters": sparam,
         "metrics": {
-            "wire_length_um": round(wire_length_um, 2),
-            "metal_area_um2": round(metal_area_um2, 2),
+            "wire_length_um": pi.wire_length_um,
+            "metal_area_um2": pi.metal_area_um2,
             "footprint_um2": round(footprint_um2, 2),
-            "fill_pct": round(100.0 * metal_area_um2 / max(footprint_um2, 1.0), 1),
-            "r_dc_ohm": round(r_dc_ohm, 3),
-            "est_l_nh": round(est_l_nh, 3),
+            "fill_pct": round(100.0 * pi.metal_area_um2 / max(footprint_um2, 1.0), 1),
+            "r_dc_ohm": pi.r_dc_ohm,
+            "est_l_nh": pi.l_s_nh,
+            "q_peak": max(sparam["q"]) if sparam["q"] else 0.0,
+            "f_srf_ghz": pi.f_srf_ghz,
             "via_count": len(spec.vias),
         },
         "layers": {

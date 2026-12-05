@@ -246,3 +246,17 @@ def test_max_via_array_esr_optimization_and_new_abutted_types():
     r_tw = twisted.verify(GENERIC_2L_10U_1U)
     assert r_tw.passed and r_tw.lvs_passed and r_tw.is_complete_device
     assert r_tw.device_kind == "2-port"
+
+
+def test_pi_model_and_sparameter_sweep():
+    from inductor_pcell.physics import extract_pi_model, sweep_sparameters
+
+    spec = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(GENERIC_2L_10U_1U)
+    pi = extract_pi_model(spec, GENERIC_2L_10U_1U)
+    assert pi.l_s_nh > 0
+    assert pi.r_dc_ohm > 0
+    assert pi.f_srf_ghz > 1.0
+
+    sp = sweep_sparameters(pi)
+    assert len(sp["freqs_ghz"]) == len(sp["s11_db"]) == len(sp["s21_db"]) == len(sp["q"])
+    assert max(sp["q"]) > 0
