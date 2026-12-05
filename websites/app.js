@@ -117,9 +117,22 @@ function renderGallery() {
     .join("");
 }
 
+let dbSearchQuery = "";
+
 function renderTable() {
   const tbody = document.querySelector("#catalog-table tbody");
-  const items = catalogData.items.filter((it) => it.stackup === activeStackup);
+  const items = catalogData.items.filter((it) => {
+    if (it.stackup !== activeStackup) return false;
+    if (dbSearchQuery) {
+      const q = dbSearchQuery.toLowerCase();
+      return (
+        it.id.toLowerCase().includes(q) ||
+        it.category.toLowerCase().includes(q) ||
+        it.device_kind.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
   tbody.innerHTML = items
     .map(
       (it) => `
@@ -128,8 +141,10 @@ function renderTable() {
         <td><span class="pill">${it.category}</span></td>
         <td>${it.device_kind}</td>
         <td class="mono">${it.cell_size_um[0]}&times;${it.cell_size_um[1]}</td>
+        <td class="mono">${it.metrics.wire_length_um}</td>
+        <td class="mono">${it.metrics.r_dc_ohm}</td>
+        <td class="mono">${it.metrics.est_l_nh}</td>
         <td class="mono">${it.num_external_ports}</td>
-        <td class="mono">${it.num_abut_ports}</td>
         <td>${it.drc_passed ? '<span class="pill pill-lime">PASS</span>' : '<span class="pill pill-coral">FAIL</span>'}</td>
         <td>${it.lvs_passed ? '<span class="pill pill-lime">PASS</span>' : '<span class="pill pill-coral">FAIL</span>'}</td>
         <td><a class="btn-neo btn-cyan" style="padding:3px 9px; font-size:0.75rem;" href="${it.gds_url}" download>Download</a></td>
@@ -264,13 +279,19 @@ document.querySelectorAll(".cat-btn").forEach((btn) => {
 
 document.querySelectorAll(".stackup-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".stackup-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
     activeStackup = btn.dataset.stackup;
+    document.querySelectorAll(".stackup-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.stackup === activeStackup);
+    });
     renderGallery();
     renderTable();
     renderParetoAndScaling();
   });
+});
+
+document.getElementById("db-search").addEventListener("input", (e) => {
+  dbSearchQuery = e.target.value;
+  renderTable();
 });
 
 document.getElementById("search-input").addEventListener("input", (e) => {
