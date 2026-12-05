@@ -940,11 +940,25 @@ function renderScalingRegression() {
 }
 
 async function init() {
-  const res = await fetch("data/catalog.json");
-  catalogData = await res.json();
-  renderGallery();
-  renderTable();
-  renderParetoAndScaling();
+  try {
+    const res = await fetch("data/catalog.json");
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} ${res.statusText}`);
+    }
+    catalogData = await res.json();
+    renderGallery();
+    renderTable();
+    renderParetoAndScaling();
+  } catch (err) {
+    console.error("Failed to load catalog.json:", err);
+    const root = document.getElementById("gallery-root");
+    if (root) {
+      root.innerHTML = `<div class="panel" style="border-color:var(--coral);padding:18px;">
+        <strong>Failed to load catalog data</strong> (${escapeHtml(String(err))}).<br/>
+        If you opened <code>index.html</code> via <code>file://</code>, serve the <code>websites/</code> directory over HTTP (e.g. <code>python3 -m http.server</code>).
+      </div>`;
+    }
+  }
 }
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {

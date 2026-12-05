@@ -61,15 +61,26 @@ def verify_pcell(
     eps = 1e-3
 
     # 1. Check trace widths and collect per-layer segment polygons
-    layer_segments: Dict[str, List[Tuple[int, str, gdstk.Polygon]]] = {}
+    # Tuple: (owner_id, net_name, polygon, seg_idx, unit_dir_or_none)
+    layer_segments: Dict[
+        str, List[Tuple[int, str, gdstk.Polygon, int, Optional[Tuple[float, float]]]]
+    ] = {}
     for t_idx, trace in enumerate(spec.traces):
         lspec = stackup.get_layer(trace.layer)
         if trace.width_um + eps < lspec.min_width_um:
             drc_errors.append(
                 f"Trace {t_idx} ({trace.net_name}) on {lspec.name} width {trace.width_um:.2f} < min {lspec.min_width_um:.2f}"
             )
+        pts = trace.resolved_points()
+        dirs: List[Tuple[float, float]] = []
+        for k in range(len(pts) - 1):
+            dx = pts[k + 1][0] - pts[k][0]
+            dy = pts[k + 1][1] - pts[k][1]
+            length = (dx * dx + dy * dy) ** 0.5
+            if length >= 1e-6:
+                dirs.append((dx / length, dy / length))
         segs = trace.segment_polygons(lspec.gds_layer, lspec.gds_datatype)
-        for s in segs:
+        for s_idx, s in enumerate(segs):
             bb = s.bounding_box()
             if bb is not None:
                 if (
@@ -81,7 +92,10 @@ def verify_pcell(
                     drc_errors.append(
                         f"Trace {t_idx} ({trace.net_name}) on {lspec.name} exceeds cell bounds {spec.cell_size_um}"
                     )
-            layer_segments.setdefault(lspec.name, []).append((t_idx, trace.net_name, s))
+            dvec = dirs[s_idx] if s_idx < len(dirs) else None
+            layer_segments.setdefault(lspec.name, []).append(
+                (t_idx, trace.net_name, s, s_idx, dvec)
+            )
 
     # 2. Check via bounding boxes and add via landing pads to layer polygons
     via_nodes: List[Tuple[int, ViaArray, str, str]] = []
@@ -98,9 +112,9 @@ def verify_pcell(
             vspec.enclosure_um,
         )
         for p in bot_pads:
-            layer_segments.setdefault(bot_l.name, []).append((100000 + v_idx, via.net_name, p))
+            layer_segments.setdefault(bot_l.name, []).append((100000 + v_idx, via.net_name, p, -1, None))
         for p in top_pads:
-            layer_segments.setdefault(top_l.name, []).append((100000 + v_idx, via.net_name, p))
+            layer_segments.setdefault(top_l.name, []).append((100000 + v_idx, via.net_name, p, -1, None))
         via_nodes.append((v_idx, via, bot_l.name, top_l.name))
 
     # 3. Minimum spacing check per layer (between non-touching segments)
@@ -110,14 +124,24 @@ def verify_pcell(
         shrink = min_sp - 2e-3
         if shrink <= 0:
             continue
-        expanded = [gdstk.offset(poly, shrink, join="round", precision=1e-4) for _, _, poly in items]
-        touch_tol = [gdstk.offset(poly, 5e-3, join="round", precision=1e-4) for _, _, poly in items]
+        expanded = [gdstk.offset(item[2], shrink, join="round", precision=1e-4) for item in items]
+        touch_tol = [gdstk.offset(item[2], 5e-3, join="round", precision=1e-4) for item in items]
         for i in range(len(items)):
-            idx_i, net_i, poly_i = items[i]
+            idx_i, net_i, poly_i, s_i, dir_i = items[i]
             for j in range(i + 1, len(items)):
-                idx_j, net_j, poly_j = items[j]
+                idx_j, net_j, poly_j, s_j, dir_j = items[j]
                 # Same-net touching/abutting segments (zero-distance or overlapping) are valid connections
                 if net_i == net_j and any(_polys_overlap(tp, poly_j) for tp in touch_tol[i]):
+                    continue
+                # Same-trace segments separated by a single bevel/bridge segment in a monotone/90-deg bend
+                if (
+                    idx_i == idx_j
+                    and idx_i < 100000
+                    and abs(s_j - s_i) == 2
+                    and dir_i is not None
+                    and dir_j is not None
+                    and (dir_i[0] * dir_j[0] + dir_i[1] * dir_j[1]) >= -0.5
+                ):
                     continue
                 # Otherwise check clearance
                 for ep in expanded[i]:
@@ -142,10 +166,10 @@ def verify_pcell(
     # Connect overlapping traces/pads on same layer
     for lname, items in layer_segments.items():
         for i in range(len(items)):
-            idx_i, _, poly_i = items[i]
+            idx_i, _, poly_i, _, _ = items[i]
             node_i = ("via" if idx_i >= 100000 else "trace", idx_i - 100000 if idx_i >= 100000 else idx_i)
             for j in range(i + 1, len(items)):
-                idx_j, _, poly_j = items[j]
+                idx_j, _, poly_j, _, _ = items[j]
                 if idx_i == idx_j:
                     continue
                 node_j = ("via" if idx_j >= 100000 else "trace", idx_j - 100000 if idx_j >= 100000 else idx_j)
