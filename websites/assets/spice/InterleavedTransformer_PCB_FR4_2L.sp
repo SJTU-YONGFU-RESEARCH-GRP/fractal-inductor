@@ -2,21 +2,21 @@
 * Topology kind: 2-port | Cell: 6000.0x6000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt InterleavedTransformer_PCB_FR4_2L P1_P P1_N P2_P P2_N GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_pri_dc P1_P _pri_dc {0.001*scale_r}
-R_pri_sk1 _pri_dc _pri_sk1 {0.1108*scale_r}
-L_pri_sk1 _pri_dc _pri_sk1 {0.5612n*scale_l}
-L_pri _pri_sk1 P1_N {11.2233n*scale_l}
-R_sec_dc P2_P _sec_dc {1.4545*scale_r}
-R_sec_sk1 _sec_dc _sec_sk1 {0.1108*scale_r}
-L_sec_sk1 _sec_dc _sec_sk1 {0.3084n*scale_l}
-L_sec _sec_sk1 P2_N {6.1674n*scale_l}
-K_pri_sec L_pri L_sec 0.526
-Cp1 P1_P P1_N {97.6f*scale_c}
-Cp2 P2_P P2_N {0.05f*scale_c}
-Ciw_p P1_P P2_P {0.1f*scale_c}
-Ciw_n P1_N P2_N {0.1f*scale_c}
-C_p1a_ox P1_P GND {105.45f*scale_c}
-C_p1b_ox P1_N GND {105.45f*scale_c}
-C_p2a_ox P2_P GND {372.25f*scale_c}
-C_p2b_ox P2_N GND {372.25f*scale_c}
+R_pri_dc P1_P _pri_dc {0.0032*scale_r}
+R_pri_sk1 _pri_dc _pri_sk1 {0.0523*scale_r}
+L_pri_sk1 _pri_dc _pri_sk1 {0.5065n*scale_l}
+L_pri _pri_sk1 P1_N {11.3224n*scale_l}
+R_sec_dc P2_P _sec_dc {3.4074*scale_r}
+R_sec_sk1 _sec_dc _sec_sk1 {0.0523*scale_r}
+L_sec_sk1 _sec_dc _sec_sk1 {0.3329n*scale_l}
+L_sec _sec_sk1 P2_N {7.849n*scale_l}
+K_pri_sec L_pri L_sec 0.567
+Cp1 P1_P P1_N {151.62f*scale_c}
+Cp2 P2_P P2_N {342.27f*scale_c}
+Ciw_p P1_P P2_P {1f*scale_c}
+Ciw_n P1_N P2_N {1f*scale_c}
+C_p1a_ox P1_P GND {1f*scale_c}
+C_p1b_ox P1_N GND {1f*scale_c}
+C_p2a_ox P2_P GND {17.96f*scale_c}
+C_p2b_ox P2_N GND {17.96f*scale_c}
 .ends InterleavedTransformer_PCB_FR4_2L

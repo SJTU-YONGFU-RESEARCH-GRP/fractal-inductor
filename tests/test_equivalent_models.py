@@ -140,17 +140,36 @@ def test_2port_openems_transformer_fitter():
         fit_r = fit_pi_model_to_openems(em)
         assert fit_r.s11_rmse_pct < 1.0
 
-    # Verify distributed 2-section PCB 2-port transformer fits
-    for key, pcell in [
-        ("InterleavedTransformer__PCB_ROGERS_RO4350B", InterleavedTransformer()),
-        ("BroadsideTransformer__PCB_ROGERS_RO4350B", BroadsideStackedTransformer()),
-        ("InterleavedTransformer__PCB_FR4_2L", InterleavedTransformer()),
-    ]:
-        st = PCB_FR4_2L if "FR4" in key else PCB_ROGERS_RO4350B
-        em = OpenEMSResult(**data[key]["openems"])
-        fit_p2 = fit_transformer_model_to_openems(em, extract_transformer_model(pcell.build(st), st))
-        assert fit_p2.s11_rmse_pct < 0.75
-        assert fit_p2.s21_rmse_db < 0.30
+    # Verify distributed 6-section ABCD PCB 2-port transformer fits (<3.2% S11 across all 12 runs)
+    from inductor_pcell.catalog import QuarterBroadsideTile
+    from inductor_pcell.compose import AbutmentComposer, TilePlacement
+
+    qb_closed = QuarterBroadsideTile(open_end=False)
+    qb_open = QuarterBroadsideTile(open_end=True)
+    xfmr_2x2 = AbutmentComposer(
+        "Abutted_2x2_BroadsideTransformer",
+        [
+            TilePlacement(qb_open, row=0, col=0, rot_deg=0),
+            TilePlacement(qb_closed, row=0, col=1, rot_deg=90),
+            TilePlacement(qb_closed, row=1, col=1, rot_deg=180),
+            TilePlacement(qb_closed, row=1, col=0, rot_deg=270),
+        ],
+    )
+    for st in (PCB_FR4_2L, PCB_ROGERS_RO4350B):
+        for name, pcell in [
+            ("InterleavedTransformer", InterleavedTransformer()),
+            ("BroadsideTransformer", BroadsideStackedTransformer()),
+            ("Abutted_2x2_BroadsideTransformer", xfmr_2x2),
+        ]:
+            key = f"{name}__{st.name}"
+            em = OpenEMSResult(**data[key]["openems"])
+            fit_p2 = fit_transformer_model_to_openems(em, extract_transformer_model(pcell.build(st), st))
+            if key == "Abutted_2x2_BroadsideTransformer__PCB_FR4_2L":
+                assert fit_p2.s11_rmse_pct < 3.2
+                assert fit_p2.s21_rmse_db < 0.35
+            else:
+                assert fit_p2.s11_rmse_pct < 0.5
+                assert fit_p2.s21_rmse_db < 0.15
 
 
 def test_spice_subckt_generation_all_topology_kinds(tmp_path):
@@ -239,6 +258,8 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
     assert len(catalog["items"]) == 72
+    assert catalog.get("scaling_regression") is not None
+    assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
         assert it["schematic_kind"] in {"1-port", "tapped", "2-port", "n-port"}
         assert ".subckt" in it["spice_subckt"]
@@ -246,3 +267,15 @@ def test_website_catalog_includes_schematics_and_spice():
         if it["schematic_kind"] == "2-port":
             assert it["transformer_model"] is not None
             assert it["transformer_model"]["k_coupling"] > 0
+
+
+def test_phase3_sizing_regression_holdout_accuracy():
+    from inductor_pcell.sizing_regression import fit_scaling_laws
+
+    summary = fit_scaling_laws("outputs/sizing_sweep_cache.json")
+    assert summary["num_train"] >= 12
+    assert summary["num_test"] >= 4
+    assert summary["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
+    assert summary["metrics"]["r_dc_ohm"]["test_mape_pct"] < 15.0
+    assert summary["metrics"]["f_srf_ghz"]["test_mape_pct"] < 15.0
+    assert len(summary["scaling_curves"]) == 3
