@@ -109,18 +109,14 @@ code, pre, .mono { font-family: var(--font-mono); }
 .btn-cyan { background: var(--cyan); }
 .btn-lime { background: var(--lime); }
 
-.gh-star-count {
-  display: inline-block;
-  padding: 1px 6px;
-  background: var(--cream);
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  line-height: 1.25;
+.badge-count {
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  border-radius: 999px;
 }
-.gh-star-count[hidden] { display: none; }
 
 .tabs-bar {
   background: var(--paper-deep);

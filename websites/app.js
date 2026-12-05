@@ -940,7 +940,7 @@ function renderScalingRegression() {
 }
 
 async function loadGitHubStars() {
-  const el = document.getElementById("gh-star-count");
+  const el = document.getElementById("github-star-count");
   if (!el) return;
   try {
     const res = await fetch("https://api.github.com/repos/SJTU-YONGFU-RESEARCH-GRP/fractal-inductor");
@@ -949,10 +949,9 @@ async function loadGitHubStars() {
     if (typeof data.stargazers_count === "number") {
       const n = data.stargazers_count;
       el.textContent = n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n);
-      el.hidden = false;
     }
   } catch (_) {
-    // Keep star count hidden if offline or rate-limited
+    // Keep default "0" if offline or rate-limited
   }
 }
 
