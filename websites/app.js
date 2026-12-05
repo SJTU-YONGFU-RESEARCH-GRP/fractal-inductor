@@ -9,7 +9,7 @@ function polyPointsAttr(pts) {
   return pts.map(([x, y]) => `${x},${y}`).join(" ");
 }
 
-function renderSVG(item, { showPortLabels = true } = {}) {
+function renderSVG(item) {
   const [w, h] = item.cell_size_um;
   const [rows, cols] = item.grid || [1, 1];
   const scale = Math.max(w, h) / 100;
@@ -63,15 +63,6 @@ function renderSVG(item, { showPortLabels = true } = {}) {
   }
   inner += `</g>`;
 
-  // Port labels upright outside flipped group
-  if (layerVis.ports && showPortLabels) {
-    for (const p of item.ports) {
-      const lx = p.xy[0] + 3.5 * scale;
-      const ly = h - p.xy[1] - 2.5 * scale;
-      inner += `<text x="${lx}" y="${ly}" font-size="${(6.5 * scale).toFixed(1)}" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${p.name}</text>`;
-    }
-  }
-
   return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 }
 
@@ -93,7 +84,7 @@ function renderCard(it) {
         <h3 class="topo-title">${it.display_name || it.id}</h3>
         ${kindPill}
       </div>
-      <div class="svg-frame">${renderSVG(it, { showPortLabels: false })}</div>
+      <div class="svg-frame">${renderSVG(it)}</div>
       <p class="topo-desc">${it.description}</p>
       <div class="topo-footer">
         <div style="display:flex; gap:5px; flex-wrap:wrap;">${drcPill}${lvsPill}</div>
@@ -562,8 +553,7 @@ function openDetailModal(itemId) {
   document.getElementById("modal-body").innerHTML = `
     <div class="modal-grid">
       <div class="modal-preview-wrap">
-        <div class="svg-frame">${renderSVG(it, { showPortLabels: true })}</div>
-        <p style="font-size:0.86rem; color:var(--ink-light); margin:10px 0 8px; text-align:center;">${it.description}</p>
+        <p style="font-size:0.86rem; color:var(--ink-light); margin:0 0 8px; text-align:center;">${it.description}</p>
         <div style="font-size:0.78rem; font-family:var(--font-mono); background:#fff; border:var(--border-ink); border-radius:8px; padding:10px;">
           <div><strong>Class:</strong> ${it.id}</div>
           <div><strong>Footprint:</strong> ${it.cell_size_um[0]} &times; ${it.cell_size_um[1]} &micro;m (${it.grid[0]}&times;${it.grid[1]})</div>
