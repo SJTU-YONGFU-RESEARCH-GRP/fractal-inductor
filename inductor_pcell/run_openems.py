@@ -7,7 +7,13 @@ import json
 from pathlib import Path
 from typing import Any, Dict
 
-from .catalog import SingleLayerSpiral
+from .catalog import (
+    DifferentialSymmetricInductor,
+    QuarterSpiralTile,
+    SingleLayerSpiral,
+    SymmetricHalfTurnTile,
+)
+from .compose import AbutmentComposer, TilePlacement
 from .em_openems import fit_pi_model_to_openems, run_openems_1port
 from .physics import extract_pi_model
 from .stackup import GENERIC_2L_10U_1U, IHP_SG13G2_THICK
@@ -17,11 +23,35 @@ def run_spiral_sweep(out_path: str | Path = "outputs/openems_cache.json") -> Pat
     out = Path(out_path).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    half_tile = SymmetricHalfTurnTile()
+    sym_2x1 = AbutmentComposer(
+        "Abutted_2x1_SymInductor",
+        [
+            TilePlacement(half_tile, row=0, col=0, rot_deg=0),
+            TilePlacement(half_tile, row=0, col=1, mirror_x=True),
+        ],
+    )
+    q_closed = QuarterSpiralTile(turns=1, open_end=False)
+    q_open = QuarterSpiralTile(turns=1, open_end=True)
+    spiral_2x2 = AbutmentComposer(
+        "Abutted_2x2_Spiral",
+        [
+            TilePlacement(q_open, row=0, col=0, rot_deg=0),
+            TilePlacement(q_closed, row=0, col=1, rot_deg=90),
+            TilePlacement(q_closed, row=1, col=1, rot_deg=180),
+            TilePlacement(q_closed, row=1, col=0, rot_deg=270),
+        ],
+    )
+
     cases = [
         ("SingleLayerSpiral_1T", GENERIC_2L_10U_1U, SingleLayerSpiral(turns=1, exit_via_underpass=True)),
         ("SingleLayerSpiral_2T", GENERIC_2L_10U_1U, SingleLayerSpiral(turns=2, exit_via_underpass=True)),
         ("SingleLayerSpiral_3T", GENERIC_2L_10U_1U, SingleLayerSpiral(turns=3, exit_via_underpass=True)),
+        ("DiffSymInductor", GENERIC_2L_10U_1U, DifferentialSymmetricInductor(center_tap=True)),
+        ("Abutted_2x1_SymInductor", GENERIC_2L_10U_1U, sym_2x1),
+        ("Abutted_2x2_Spiral", GENERIC_2L_10U_1U, spiral_2x2),
         ("SingleLayerSpiral_2T", IHP_SG13G2_THICK, SingleLayerSpiral(turns=2, exit_via_underpass=True)),
+        ("DiffSymInductor", IHP_SG13G2_THICK, DifferentialSymmetricInductor(center_tap=True)),
     ]
 
     results: Dict[str, Any] = {}

@@ -50,10 +50,11 @@ function renderSVG(item) {
     }
   }
 
+  const scale = Math.max(w, h) / 100;
   if (layerVis.ports) {
     for (const p of item.ports) {
       const color = p.role === "abut" ? "#8275e8" : "#b7df69";
-      inner += `<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="2.8" fill="${color}" stroke="#151b20" stroke-width="0.7"/>`;
+      inner += `<circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="${(2.8 * scale).toFixed(2)}" fill="${color}" stroke="#151b20" stroke-width="${(0.7 * scale).toFixed(2)}"/>`;
     }
   }
   inner += `</g>`;
@@ -61,9 +62,9 @@ function renderSVG(item) {
   // Port labels upright outside flipped group
   if (layerVis.ports) {
     for (const p of item.ports) {
-      const lx = p.xy[0] + 3.5;
-      const ly = h - p.xy[1] - 2.5;
-      inner += `<text x="${lx}" y="${ly}" font-size="6.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${p.name}</text>`;
+      const lx = p.xy[0] + 3.5 * scale;
+      const ly = h - p.xy[1] - 2.5 * scale;
+      inner += `<text x="${lx}" y="${ly}" font-size="${(6.5 * scale).toFixed(1)}" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${p.name}</text>`;
     }
   }
 
@@ -142,7 +143,7 @@ function renderGallery() {
 }
 
 function renderCurveSVG(freqs, seriesList, yLabel) {
-  const w = 520, h = 210, ml = 54, mr = 18, mt = 16, mb = 34;
+  const w = 520, h = 225, ml = 54, mr = 18, mt = 28, mb = 34;
   const pw = w - ml - mr, ph = h - mt - mb;
   const allY = seriesList.flatMap((s) => s.values);
   let minY = Math.min(...allY), maxY = Math.max(...allY);
@@ -154,6 +155,14 @@ function renderCurveSVG(freqs, seriesList, yLabel) {
   const sy = (v) => mt + ph - ((v - minY) / (maxY - minY)) * ph;
 
   let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; background:#fff; border:2px solid #151b20; border-radius:8px;">`;
+  // Top legend bar
+  let lx = ml;
+  for (const s of seriesList) {
+    const dash = s.dashed ? 'stroke-dasharray="4,2"' : "";
+    svg += `<line x1="${lx}" y1="14" x2="${lx + 16}" y2="14" stroke="${s.color}" stroke-width="2.6" ${dash}/>`;
+    svg += `<text x="${lx + 20}" y="17.5" font-size="9.5" font-family="Inter, sans-serif" font-weight="700" fill="#151b20">${s.label || ""}</text>`;
+    lx += 28 + (s.label ? s.label.length * 6.0 : 40);
+  }
   svg += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.2"/>`;
   for (let i = 0; i <= 4; i++) {
     const frac = i / 4;
@@ -166,7 +175,8 @@ function renderCurveSVG(freqs, seriesList, yLabel) {
   }
   for (const s of seriesList) {
     const pts = freqs.map((f, i) => `${sx(f).toFixed(1)},${sy(s.values[i]).toFixed(1)}`).join(" ");
-    svg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.4"/>`;
+    const dash = s.dashed ? 'stroke-dasharray="5,3"' : "";
+    svg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.4" ${dash}/>`;
   }
   svg += `<text x="${ml + pw / 2}" y="${h - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#151b20">Frequency (GHz)</text>`;
   svg += `<text x="14" y="${mt + ph / 2}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#151b20" transform="rotate(-90, 14, ${mt + ph / 2})">${yLabel}</text>`;
@@ -194,24 +204,24 @@ function openDetailModal(itemId) {
     sp.freqs_ghz,
     hasFit
       ? [
-          { color: "#f38469", values: sp.s11_db },
-          { color: "#151b20", values: sp.s21_db },
+          { color: "#f38469", values: sp.s11_db, label: "openEMS S11" },
+          { color: "#151b20", values: sp.s21_db, label: "Fitted pi-Model", dashed: true },
         ]
       : [
-          { color: "#f38469", values: sp.s11_db },
-          { color: "#22bfd7", values: sp.s21_db },
+          { color: "#f38469", values: sp.s11_db, label: "Model S11" },
+          { color: "#22bfd7", values: sp.s21_db, label: "Model S21" },
         ],
-    hasFit ? "openEMS S11 (coral) vs Fit (ink) [dB]" : "S11 (coral) / S21 (cyan) [dB]"
+    "Magnitude (dB)"
   );
   const qCurves = renderCurveSVG(
     sp.freqs_ghz,
     hasFit
       ? [
-          { color: "#0d9488", values: sp.q },
-          { color: "#151b20", values: sp.q_fit },
+          { color: "#0d9488", values: sp.q, label: "openEMS Q(f)" },
+          { color: "#151b20", values: sp.q_fit, label: "Fitted Q(f)", dashed: true },
         ]
-      : [{ color: "#0d9488", values: sp.q }],
-    hasFit ? "Q(f): openEMS (teal) vs Fit (ink)" : "Quality Factor Q(f)"
+      : [{ color: "#0d9488", values: sp.q, label: "Model Q(f)" }],
+    "Quality Factor Q"
   );
 
   document.getElementById("modal-body").innerHTML = `
@@ -286,7 +296,7 @@ function renderTable() {
   tbody.innerHTML = items
     .map(
       (it) => `
-      <tr>
+      <tr data-item-id="${it.id}" style="cursor:pointer;" title="Click to inspect layout, pi-model & S-parameters">
         <td style="font-weight:800;">${it.display_name || it.id}</td>
         <td><span class="pill">${it.category === "standalone" ? "Non-Grid" : it.category === "abutted" ? "Grid-Abutted" : "Motif"}</span></td>
         <td>${it.device_kind}</td>
@@ -297,11 +307,14 @@ function renderTable() {
         <td class="mono">${it.num_external_ports}</td>
         <td>${it.drc_passed ? '<span class="pill pill-lime">PASS</span>' : '<span class="pill pill-coral">FAIL</span>'}</td>
         <td>${it.lvs_passed ? '<span class="pill pill-lime">PASS</span>' : '<span class="pill pill-coral">FAIL</span>'}</td>
-        <td><a class="btn-neo btn-cyan" style="padding:3px 9px; font-size:0.75rem;" href="${it.gds_url}" download>Download</a></td>
+        <td><a class="btn-neo btn-cyan" style="padding:3px 9px; font-size:0.75rem;" href="${it.gds_url}" download onclick="event.stopPropagation()">Download</a></td>
       </tr>
     `
     )
     .join("");
+  tbody.querySelectorAll("tr").forEach((tr) => {
+    tr.addEventListener("click", () => openDetailModal(tr.dataset.itemId));
+  });
 }
 
 function computeParetoIds(items) {
