@@ -69,6 +69,11 @@ Use the `openems` Python environment (`/home/yongfu/micromamba/envs/openems/bin/
 3. **Sizing Regression (`sizing_regression.py`):**
    - When adding new Pareto-frontier families, run `run_sizing_sweep` and `fit_scaling_laws` to update closed-form geometric surrogates and quantify unseen holdout MAPE.
 
-### 5. Catalog, Website Export & Regression Tests
-- Register new devices/motifs in `inductor_pcell/web_export.py` and run `python3 -m inductor_pcell.web_export` to regenerate `websites/data/catalog.json`, `.gds`, Gerber `.zip`, and `.sp` assets for GitHub Pages.
-- Add focused regression tests in `tests/` (DRC/LVS, EM fit accuracy, `ngspice` parity, website catalog checks) and run `pytest -q` to ensure everything passes.
+### 5. Catalog, Website Update, Tests & Git Commit
+- **Website Data & UI (`websites/`):**
+  - Register new devices/motifs in `inductor_pcell/web_export.py` and run `python3 -m inductor_pcell.web_export` to regenerate `websites/data/catalog.json`, `.gds`, Gerber `.zip`, and `.sp` assets.
+  - Update `websites/index.html`, `websites/app.js`, or `websites/styles.css` whenever new metrics, chart types, or tabs are introduced.
+- **Regression Tests:**
+  - Add focused regression tests in `tests/` (DRC/LVS, EM fit accuracy, `ngspice` parity, website catalog checks) and run `pytest -q` to ensure everything passes.
+- **Git Commit & Deployment:**
+  - Review `git status` and `git diff`, stage updated source, `outputs/` caches, `websites/` assets, and tests, and create a descriptive `git commit` (and `git push` to `main` when ready to deploy to GitHub Pages).

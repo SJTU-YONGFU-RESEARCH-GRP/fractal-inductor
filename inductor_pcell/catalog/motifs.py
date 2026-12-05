@@ -109,10 +109,12 @@ class SymmetricHalfTurnTile(PCell):
         width_um: Optional[float] = None,
         space_um: Optional[float] = None,
         bend_style: BendStyle = "octagonal",
+        port_w: bool = False,
     ) -> None:
         self.width_um = width_um
         self.space_um = space_um
         self.bend_style = bend_style
+        self.port_w = port_w
 
     def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
         w = self.width_um or stackup.default_width_um
@@ -331,4 +333,123 @@ class QuarterBroadsideTile(PCell):
             ports=ports,
             cell_size_um=(cw, ch),
             metadata={"motif": "quarter_broadside", "open_end": self.open_end},
+        )
+
+
+class FractalMeanderTile(PCell):
+    """Self-similar Hilbert/Peano U-meander motif with W/E abutment ports."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+        port_w: bool = False,
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+        self.port_w = port_w
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        margin = max(2.0, s)
+        x_l = 0.5 * w + margin + 0.5 * cw * 0.12
+        x_r = cw - (0.5 * w + margin + 0.5 * cw * 0.12)
+        y_top = ch - (0.5 * w + margin)
+        y_mid = 0.5 * ch
+        x_m1 = 0.5 * cw - 0.7 * (w + s)
+        x_m2 = 0.5 * cw + 0.7 * (w + s)
+        y_bot = 0.5 * w + margin
+
+        pts = (
+            (0.0, y_mid),
+            (x_l, y_mid),
+            (x_l, y_top),
+            (x_m1, y_top),
+            (x_m1, y_bot),
+            (x_m2, y_bot),
+            (x_m2, y_top),
+            (x_r, y_top),
+            (x_r, y_mid),
+            (cw, y_mid),
+        )
+        trace = TracePath(
+            points=pts,
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        ports = [
+            Port(name="W", side="W", xy=(0.0, y_mid), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal" if self.port_w else "abut", net_name="coil"),
+            Port(name="E", side="E", xy=(cw, y_mid), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"FractalMeanderTile_{self.bend_style}",
+            traces=[trace],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "fractal_meander"},
+        )
+
+
+class FractalTurnTile(PCell):
+    """Self-similar 90-degree corner meander motif (W -> S) for NxN fractal coil tilings."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+        port_w: bool = False,
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+        self.port_w = port_w
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        margin = max(2.0, s)
+        x_l = 0.5 * w + margin + 0.5 * cw * 0.1
+        x_r = cw - (0.5 * w + margin)
+        y_top = ch - (0.5 * w + margin)
+        y_mid = 0.5 * ch
+        x_mid = 0.5 * cw
+
+        pts = (
+            (0.0, y_mid),
+            (x_l, y_mid),
+            (x_l, y_top),
+            (x_r, y_top),
+            (x_r, y_mid),
+            (x_mid, y_mid),
+            (x_mid, 0.0),
+        )
+        trace = TracePath(
+            points=pts,
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        ports = [
+            Port(name="W", side="W", xy=(0.0, y_mid), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="coil"),
+            Port(name="S", side="S", xy=(x_mid, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="abut", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"FractalTurnTile_{self.bend_style}",
+            traces=[trace],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "fractal_turn"},
         )

@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 72
+    assert len(catalog["items"]) == 96
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -306,3 +306,36 @@ def test_abcd_transmission_line_extraction():
             if not st_name.startswith("PCB"):
                 fit = fit_pi_model_to_openems(em)
                 assert fit.z_rel_rmse_pct < 3.0
+
+
+def test_phase5_new_topologies_all_stackups():
+    from inductor_pcell.catalog import (
+        AsymmetricTransformer,
+        Figure8DifferentialInductor,
+        FractalMeanderTile,
+        FractalTurnTile,
+        PlanarMarchandBalun,
+    )
+    from inductor_pcell.compose import AbutmentComposer, TilePlacement
+
+    fm = FractalMeanderTile()
+    fm_port = FractalMeanderTile(port_w=True)
+    ft = FractalTurnTile()
+    fractal_4x4 = AbutmentComposer(
+        "Abutted_4x4_FractalCoil",
+        [
+            TilePlacement(fm_port, 3, 0), TilePlacement(fm, 3, 1), TilePlacement(fm, 3, 2), TilePlacement(ft, 3, 3, rot_deg=0),
+            TilePlacement(ft, 2, 0, mirror_x=True), TilePlacement(fm, 2, 1), TilePlacement(fm, 2, 2), TilePlacement(ft, 2, 3, rot_deg=270),
+            TilePlacement(ft, 1, 0, rot_deg=180), TilePlacement(fm, 1, 1), TilePlacement(fm, 1, 2), TilePlacement(ft, 1, 3, rot_deg=0),
+            TilePlacement(fm_port, 0, 0), TilePlacement(fm, 0, 1), TilePlacement(fm, 0, 2), TilePlacement(ft, 0, 3, rot_deg=270),
+        ],
+    )
+    for pc in (
+        Figure8DifferentialInductor(center_tap=True),
+        AsymmetricTransformer(sec_turns=2),
+        PlanarMarchandBalun(),
+        fractal_4x4,
+    ):
+        for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):
+            rep = pc.verify(st)
+            assert rep.drc_passed and rep.lvs_passed and rep.is_complete_device

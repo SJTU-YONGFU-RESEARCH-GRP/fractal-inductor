@@ -406,3 +406,265 @@ class MultiPortCoupledArray(PCell):
             cell_size_um=(cw, ch),
             metadata={"topology": f"{2 * self.num_lines}-terminal_coupled_array", "num_lines": self.num_lines},
         )
+
+
+class Figure8DifferentialInductor(PCell):
+    """Counter-wound Figure-8 differential inductor for far-field magnetic EMI cancellation."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+        center_tap: bool = True,
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+        self.center_tap = center_tap
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
+        cx = 0.5 * cw
+        cy = 0.5 * ch
+        x_l_in = cx - 0.5 * pitch
+        x_r_in = cx + 0.5 * pitch
+
+        # Counter-wound Figure-8: Left lobe CW -> M2 central crossover -> Right lobe CCW -> M1 exit to P2
+        # Keep bridge span wide enough to clear M1/M2 via spacing
+        dy_bridge = 0.8 * pitch
+        p_bridge_l = (x_l_in, cy + dy_bridge)
+        p_bridge_r = (x_r_in, cy - dy_bridge)
+        p_via_exit = (x_r_in, top)
+
+        coil_m2 = TracePath(
+            points=(
+                (x_l_in, 0.0),
+                (x_l_in, bottom),
+                (left, bottom),
+                (left, top),
+                (x_l_in, top),
+                p_bridge_l,
+                p_bridge_r,
+                (x_r_in, bottom),
+                (right, bottom),
+                (right, top),
+                p_via_exit,
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        # M1 underpass exits straight down from p_via_exit to P2(x_r_in, 0)
+        exit_m1 = TracePath(
+            points=(p_via_exit, (x_r_in, 0.0)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [max_via_array(p_via_exit, w, vspec, net_name="coil")]
+        traces = [coil_m2, exit_m1]
+
+        ports: List[Port] = [
+            Port(name="P1", side="S", xy=(x_l_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_r_in, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        if self.center_tap:
+            # Tap at (cx, cy) on M2 bridge -> M1 straight North to CT(cx, ch)
+            ct_pt = (cx, cy)
+            vias.append(max_via_array(ct_pt, w, vspec, net_name="coil"))
+            traces.append(
+                TracePath(
+                    points=(ct_pt, (cx, ch)),
+                    width_um=w,
+                    layer=stackup.secondary_layer,
+                    net_name="coil",
+                    bend_style="manhattan",
+                )
+            )
+            ports.append(
+                Port(name="CT", side="N", xy=(cx, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil")
+            )
+
+        return PCellSpec(
+            name=f"Figure8DiffInductor_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "figure8_differential_inductor", "emi_cancellation": "anti-phase_2lobe"},
+        )
+
+
+class AsymmetricTransformer(PCell):
+    """2-port asymmetric 1:N turns-ratio planar transformer for impedance matching."""
+
+    def __init__(
+        self,
+        sec_turns: int = 2,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.sec_turns = sec_turns
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(1.0, 0.5 * s)
+        p_l = 0.5 * w + margin
+        p_r = cw - 0.5 * w - margin
+        p_b = 0.5 * w + margin
+        p_t = ch - 0.5 * w - margin
+        px1 = 0.5 * cw - 0.6 * pitch
+        px2 = 0.5 * cw + 0.6 * pitch
+
+        pri_trace = TracePath(
+            points=((px1, 0.0), (px1, p_b), (p_l, p_b), (p_l, p_t), (p_r, p_t), (p_r, p_b), (px2, p_b), (px2, 0.0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="pri",
+            bend_style=self.bend_style,
+        )
+
+        # Multi-turn inner secondary winding (clockwise from top-right s_start to inner s_end)
+        sec_bend: BendStyle = "manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style
+        sx1 = 0.5 * cw - 0.6 * pitch
+        sx2 = 0.5 * cw + 0.6 * pitch
+        sec_pts: List[Point2D] = []
+        s_start = (sx2, p_t - pitch)
+        sec_pts.append(s_start)
+        for t in range(self.sec_turns):
+            off = (t + 1) * pitch
+            l_t = p_l + off
+            r_t = p_r - off
+            b_t = p_b + off
+            t_t = p_t - off
+            if l_t + 0.5 * w >= r_t - 0.5 * w or b_t + 0.5 * w >= t_t - 0.5 * w:
+                break
+            sec_pts.extend([(r_t, t_t), (r_t, b_t), (l_t, b_t)])
+            if t < self.sec_turns - 1:
+                sec_pts.append((l_t, t_t - pitch))
+        s_end = sec_pts[-1]
+
+        sec_coil = TracePath(
+            points=tuple(sec_pts),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="sec",
+            bend_style=sec_bend,
+        )
+        sec_exit_1 = TracePath(points=(s_start, (sx2, ch)), width_um=w, layer=stackup.secondary_layer, net_name="sec")
+        sec_exit_2 = TracePath(points=(s_end, (sx1, s_end[1]), (sx1, ch)), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style="manhattan")
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array(s_start, w, vspec, net_name="sec"),
+            max_via_array(s_end, w, vspec, net_name="sec"),
+        ]
+        ports = [
+            Port(name="P1_P", side="S", xy=(px1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="S", xy=(px2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="N", xy=(sx1, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="N", xy=(sx2, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="signal", net_name="sec"),
+        ]
+
+        return PCellSpec(
+            name=f"AsymmetricTransformer_1to{self.sec_turns}_{self.bend_style}",
+            traces=[pri_trace, sec_coil, sec_exit_1, sec_exit_2],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": f"2-port_asymmetric_1:{self.sec_turns}_transformer", "turns_ratio": float(self.sec_turns)},
+        )
+
+
+class PlanarMarchandBalun(PCell):
+    """2-layer broadside-coupled planar Marchand/Guanella balun (unbalanced-to-balanced + center tap)."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
+        cx = 0.5 * cw
+
+        px1 = cx - 0.6 * pitch
+        px2 = cx + 0.6 * pitch
+        # Unbalanced primary on M2 (South P_UNBAL, GND)
+        pri_pts = ((px1, 0.0), (px1, bottom), (left, bottom), (left, top), (right, top), (right, bottom), (px2, bottom), (px2, 0.0))
+        pri_trace = TracePath(
+            points=pri_pts,
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="unbal",
+            bend_style=self.bend_style,
+        )
+
+        # Balanced secondary directly below on M1 (North P_BAL_P, P_BAL_N + South CT_GND tap)
+        sec_pts = ((px1, ch), (px1, top), (left, top), (left, bottom), (right, bottom), (right, top), (px2, top), (px2, ch))
+        sec_trace = TracePath(
+            points=sec_pts,
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="bal",
+            bend_style=self.bend_style,
+        )
+        ct_trace = TracePath(
+            points=((cx, bottom), (cx, 0.0)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="bal",
+            bend_style="manhattan",
+        )
+
+        ports = [
+            Port(name="P_UNBAL", side="S", xy=(px1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="unbal"),
+            Port(name="GND", side="S", xy=(px2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="unbal"),
+            Port(name="P_BAL_P", side="N", xy=(px1, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="signal", net_name="bal"),
+            Port(name="P_BAL_N", side="N", xy=(px2, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="signal", net_name="bal"),
+            Port(name="CT_GND", side="S", xy=(cx, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="bal"),
+        ]
+
+        return PCellSpec(
+            name=f"PlanarMarchandBalun_{self.bend_style}",
+            traces=[pri_trace, sec_trace, ct_trace],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "planar_marchand_balun", "coupling": "broadside"},
+        )
