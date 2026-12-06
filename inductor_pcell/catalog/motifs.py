@@ -663,3 +663,207 @@ class SlowWaveStubTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "slow_wave_stub"},
         )
+
+
+class MeanderedDiffTile(PCell):
+    """Differential meander half-cell motif (S <-> E); mirroring 2x1 forms a diff meander choke."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        edge_margin = max(2.0, s)
+        x_in = cw - 0.5 * w - edge_margin
+        x_out = 0.5 * w + edge_margin
+        y_b = 0.5 * w + edge_margin
+        y_t = ch - 0.5 * w - edge_margin
+        y_m1 = 0.38 * ch
+        y_m2 = 0.68 * ch
+
+        trace = TracePath(
+            points=(
+                (x_in, 0.0), (x_in, y_b), (x_out, y_b), (x_out, y_m1),
+                (0.55 * cw, y_m1), (0.55 * cw, y_m2), (x_out, y_m2),
+                (x_out, y_t), (cw, y_t),
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="half",
+            bend_style=self.bend_style,
+        )
+        ports = [
+            Port(name="P", side="S", xy=(x_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="half"),
+            Port(name="ABUT_E", side="E", xy=(cw, y_t), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="half"),
+        ]
+        return PCellSpec(
+            name=f"MeanderedDiffTile_{self.bend_style}",
+            traces=[trace],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "meandered_diff"},
+        )
+
+
+class InterleavedQuarterTile(PCell):
+    """Planar edge-coupled interleaved 90-degree quarter-turn motif; 2x2 abutment forms a 2-port interleaved transformer."""
+
+    def __init__(
+        self,
+        open_end: bool = False,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.open_end = open_end
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        edge_margin = max(2.0, s)
+        r_out = cw - (0.5 * w + edge_margin)
+        px_out = cw - r_out
+        py_out = ch - r_out
+        px_in = px_out + pitch
+        py_in = py_out + pitch
+
+        traces: List[TracePath] = []
+        vias = []
+        ports: List[Port] = []
+
+        if not self.open_end:
+            traces.extend([
+                TracePath(points=((px_out, ch), (px_out, py_out), (cw, py_out)), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
+                TracePath(points=((px_in, ch), (px_in, py_in), (cw, py_in)), width_um=w, layer=stackup.primary_layer, net_name="sec", bend_style=self.bend_style),
+            ])
+            ports.extend([
+                Port(name="PRI_N", side="N", xy=(px_out, ch), layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="pri"),
+                Port(name="PRI_E", side="E", xy=(cw, py_out), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri"),
+                Port(name="SEC_N", side="N", xy=(px_in, ch), layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="sec"),
+                Port(name="SEC_E", side="E", xy=(cw, py_in), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec"),
+            ])
+        else:
+            # Primary breaks out to South on M2; Secondary breaks out to West via M1 underpasses
+            y_sec_a = py_in + pitch
+            x_sec_b_drop = px_in + pitch
+            traces.extend([
+                TracePath(points=((px_out, ch), (px_out, 0.0)), width_um=w, layer=stackup.primary_layer, net_name="pri_a", bend_style=self.bend_style),
+                TracePath(points=((cw, py_out), (px_in, py_out), (px_in, 0.0)), width_um=w, layer=stackup.primary_layer, net_name="pri_b", bend_style=self.bend_style),
+                TracePath(points=((px_in, ch), (px_in, y_sec_a)), width_um=w, layer=stackup.primary_layer, net_name="sec_a", bend_style=self.bend_style),
+                TracePath(points=((px_in, y_sec_a), (0.0, y_sec_a)), width_um=w, layer=stackup.secondary_layer, net_name="sec_a", bend_style="manhattan"),
+                TracePath(points=((cw, py_in), (x_sec_b_drop, py_in)), width_um=w, layer=stackup.primary_layer, net_name="sec_b", bend_style=self.bend_style),
+                TracePath(points=((x_sec_b_drop, py_in), (0.0, py_in)), width_um=w, layer=stackup.secondary_layer, net_name="sec_b", bend_style="manhattan"),
+            ])
+            vspec = stackup.get_via(stackup.default_via)
+            vias.extend([
+                max_via_array(center=(px_in, y_sec_a), trace_width_um=w, via_spec=vspec, net_name="sec_a"),
+                max_via_array(center=(x_sec_b_drop, py_in), trace_width_um=w, via_spec=vspec, net_name="sec_b"),
+            ])
+            ports.extend([
+                Port(name="PRI_N", side="N", xy=(px_out, ch), layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="pri_a"),
+                Port(name="PRI_E", side="E", xy=(cw, py_out), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri_b"),
+                Port(name="P1_P", side="S", xy=(px_out, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="pri_a"),
+                Port(name="P1_N", side="S", xy=(px_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="pri_b"),
+                Port(name="SEC_N", side="N", xy=(px_in, ch), layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="sec_a"),
+                Port(name="SEC_E", side="E", xy=(cw, py_in), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec_b"),
+                Port(name="P2_P", side="W", xy=(0.0, y_sec_a), layer=stackup.secondary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="sec_a"),
+                Port(name="P2_N", side="W", xy=(0.0, py_in), layer=stackup.secondary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="sec_b"),
+            ])
+
+        return PCellSpec(
+            name=f"InterleavedQuarterTile_{'open' if self.open_end else 'closed'}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "quarter_interleaved", "open_end": self.open_end},
+        )
+
+
+class StackedQuarterTile(PCell):
+    """2-layer series-aiding stacked 90-degree quarter-turn motif; 2x2 abutment forms a 2-layer stacked spiral."""
+
+    def __init__(
+        self,
+        open_end: bool = False,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.open_end = open_end
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        edge_margin = max(2.0, s)
+        r = cw - (0.5 * w + edge_margin)
+        px = cw - r
+        py = ch - r
+
+        p_n = (px, ch)
+        p_e = (cw, py)
+        traces: List[TracePath] = []
+        vias = []
+        ports: List[Port] = []
+
+        if not self.open_end:
+            traces.extend([
+                TracePath(points=(p_n, (px, py), p_e), width_um=w, layer=stackup.primary_layer, net_name="coil_top", bend_style=self.bend_style),
+                TracePath(points=(p_n, (px, py), p_e), width_um=w, layer=stackup.secondary_layer, net_name="coil_bot", bend_style=self.bend_style),
+            ])
+            ports.extend([
+                Port(name="TOP_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil_top"),
+                Port(name="TOP_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil_top"),
+                Port(name="BOT_N", side="N", xy=p_n, layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil_bot"),
+                Port(name="BOT_E", side="E", xy=p_e, layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil_bot"),
+            ])
+        else:
+            x_via = px + pitch
+            y_via = py + pitch
+            traces.extend([
+                TracePath(points=(p_n, (px, 0.0)), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
+                TracePath(points=(p_e, (x_via, py), (x_via, y_via)), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
+                TracePath(points=((x_via, y_via), (px, y_via), p_n), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style=self.bend_style),
+                TracePath(points=(p_e, (x_via, py), (x_via, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="coil_exit", bend_style=self.bend_style),
+            ])
+            vspec = stackup.get_via(stackup.default_via)
+            vias.append(max_via_array(center=(x_via, y_via), trace_width_um=w, via_spec=vspec, net_name="coil"))
+            ports.extend([
+                Port(name="TOP_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
+                Port(name="TOP_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil"),
+                Port(name="BOT_N", side="N", xy=p_n, layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
+                Port(name="BOT_E", side="E", xy=p_e, layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil_exit"),
+                Port(name="P1", side="S", xy=(px, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+                Port(name="P2", side="S", xy=(x_via, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil_exit"),
+            ])
+
+        return PCellSpec(
+            name=f"StackedQuarterTile_{'open' if self.open_end else 'closed'}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "quarter_stacked", "open_end": self.open_end},
+        )
