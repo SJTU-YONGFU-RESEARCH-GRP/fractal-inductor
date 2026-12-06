@@ -250,6 +250,25 @@ def _add_differential_port(
         y_lo, y_hi = min(y_outer, y_lap), max(y_outer, y_lap)
         py_lo, py_hi = min(y_outer, y_inner), max(y_outer, y_inner)
 
+        if abs(pa.xy[0] - pb.xy[0]) > 0.25 * cw and abs(pa.xy[1] - pb.xy[1]) < 1.0:
+            w = max(pa.width_um, pb.width_um)
+            hw = 0.5 * w
+            xm = 0.5 * (pa.xy[0] + pb.xy[0])
+            gap = 2.0 * w
+            p_hi, p_lo = (pa, pb) if pa.xy[0] >= pb.xy[0] else (pb, pa)
+            for p, x_gap_edge, is_right in [(p_hi, xm + 0.5 * gap, True), (p_lo, xm - 0.5 * gap, False)]:
+                pl = stackup.get_layer(p.layer)
+                port_mat.AddBox([p.xy[0] - hw, y_lo, pl.z_bottom_um], [p.xy[0] + hw, y_hi, pl.z_bottom_um + pl.thickness_um], priority=12)
+                x_b0 = x_gap_edge if is_right else p.xy[0] - hw
+                x_b1 = p.xy[0] + hw if is_right else x_gap_edge
+                port_mat.AddBox([x_b0, py_lo, z_p0], [x_b1, py_hi, z_p1], priority=12)
+                if pl.name != pri_l.name:
+                    port_mat.AddBox([p.xy[0] - hw, py_lo, min(pl.z_bottom_um, z_p0)], [p.xy[0] + hw, py_hi, max(pl.z_bottom_um + pl.thickness_um, z_p1)], priority=12)
+            x_left, x_right = xm - 0.5 * gap, xm + 0.5 * gap
+            x_key_lines.extend([x_left, x_right])
+            y_key_lines.extend([py_lo, py_hi])
+            return FDTD.AddLumpedPort(port_nr=port_nr, R=50.0, start=[x_left, py_lo, z_p0], stop=[x_right, py_hi, z_p1], p_dir="x", excite=excite, priority=15)
+
         for p in (pa, pb):
             pl = stackup.get_layer(p.layer)
             hw = 0.5 * p.width_um
