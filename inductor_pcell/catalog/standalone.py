@@ -409,7 +409,12 @@ class MultiPortCoupledArray(PCell):
 
 
 class Figure8DifferentialInductor(PCell):
-    """Counter-wound Figure-8 differential inductor for far-field magnetic EMI cancellation."""
+    """Counter-wound Figure-8 differential inductor for far-field magnetic EMI cancellation.
+
+    Both differential ports (P1, P2) terminate on ``primary_layer`` with a
+    maximized via-array return transition so external routing stays on the
+    thick top metal.
+    """
 
     def __init__(
         self,
@@ -432,19 +437,21 @@ class Figure8DifferentialInductor(PCell):
         margin = max(1.0, 0.5 * s)
         left = 0.5 * w + margin
         right = cw - 0.5 * w - margin
-        bottom = 0.5 * w + margin
+        y_pad = 0.5 * w + margin
+        # Raise bottom by one pitch so P2 can return to primary_layer at (x_r_in, y_pad)
+        bottom = y_pad + pitch
         top = ch - 0.5 * w - margin
         cx = 0.5 * cw
         cy = 0.5 * ch
         x_l_in = cx - 0.5 * pitch
         x_r_in = cx + 0.5 * pitch
 
-        # Counter-wound Figure-8: Left lobe CW -> M2 central crossover -> Right lobe CCW -> M1 exit to P2
-        # Keep bridge span wide enough to clear M1/M2 via spacing
+        # Counter-wound Figure-8: Left lobe CW -> M2 central crossover -> Right lobe CCW -> M1 underpass -> M2 exit to P2
         dy_bridge = 0.8 * pitch
         p_bridge_l = (x_l_in, cy + dy_bridge)
         p_bridge_r = (x_r_in, cy - dy_bridge)
         p_via_exit = (x_r_in, top)
+        p_via_p2 = (x_r_in, y_pad)
 
         coil_m2 = TracePath(
             points=(
@@ -465,21 +472,31 @@ class Figure8DifferentialInductor(PCell):
             net_name="coil",
             bend_style=self.bend_style,
         )
-        # M1 underpass exits straight down from p_via_exit to P2(x_r_in, 0)
+        # M1 underpass exits straight down from p_via_exit to (x_r_in, y_pad), then vias back to M2 for P2
         exit_m1 = TracePath(
-            points=(p_via_exit, (x_r_in, 0.0)),
+            points=(p_via_exit, p_via_p2),
             width_um=w,
             layer=stackup.secondary_layer,
             net_name="coil",
             bend_style="manhattan",
         )
+        p2_m2 = TracePath(
+            points=(p_via_p2, (x_r_in, 0.0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
         vspec = stackup.get_via(stackup.default_via)
-        vias = [max_via_array(p_via_exit, w, vspec, net_name="coil")]
-        traces = [coil_m2, exit_m1]
+        vias = [
+            max_via_array(p_via_exit, w, vspec, net_name="coil"),
+            max_via_array(p_via_p2, w, vspec, net_name="coil"),
+        ]
+        traces = [coil_m2, exit_m1, p2_m2]
 
         ports: List[Port] = [
             Port(name="P1", side="S", xy=(x_l_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
-            Port(name="P2", side="S", xy=(x_r_in, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_r_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
         ]
         if self.center_tap:
             # Tap at (cx, cy) on M2 bridge -> M1 straight North to CT(cx, ch)

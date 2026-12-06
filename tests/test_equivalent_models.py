@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 108
+    assert len(catalog["items"]) == 124
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -334,8 +334,11 @@ def test_3line_pairing_and_through_line_catalog_fits():
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_ROGERS_RO4350B"]["openems"])).z_rel_rmse_pct < 0.5
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
     assert by_key[("Abutted_4x4_FractalCoil", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
-    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator"):
+    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
+            assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
+    for topo in ("DualLayerSolenoid", "Abutted_2x2_SerpentineChoke"):
+        for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
 
 
@@ -370,3 +373,8 @@ def test_phase5_new_topologies_all_stackups():
         for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):
             rep = pc.verify(st)
             assert rep.drc_passed and rep.lvs_passed and rep.is_complete_device
+    for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):
+        fig8_spec = Figure8DifferentialInductor(center_tap=True).build(st)
+        sig_ports = {p.name: p for p in fig8_spec.ports if p.role == "signal"}
+        assert sig_ports["P1"].layer == st.primary_layer
+        assert sig_ports["P2"].layer == st.primary_layer

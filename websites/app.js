@@ -968,7 +968,7 @@ async function init() {
     renderParetoAndScaling();
   } catch (err) {
     console.error("Failed to load catalog.json:", err);
-    const root = document.getElementById("gallery-root");
+    const root = document.getElementById("gallery-sections");
     if (root) {
       root.innerHTML = `<div class="panel" style="border-color:var(--coral);padding:18px;">
         <strong>Failed to load catalog data</strong> (${escapeHtml(String(err))}).<br/>

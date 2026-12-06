@@ -30,16 +30,19 @@ Follow this closed-loop workflow whenever asked to explore, invent, or character
 
 ### 1. First-Principles Topology Ideation (Divergent Thinking)
 Before writing code, reason explicitly about electromagnetic and geometric mechanisms to propose **distinct topological concepts** (not minor parameter tweaks):
-- **Flux & EMI shaping:** Figure-8 / twisted-loop differential inductors (far-field magnetic cancellation), octagonal vs. chamfered loops, flux-concentrating multi-turn returns.
+- **Flux & EMI shaping:** Counter-wound Figure-8 / quadrupole differential inductors (far-field magnetic dipole cancellation), octagonal vs. chamfered loops, flux-concentrating multi-turn returns, and 2-layer series-aiding stacked coils.
 - **Coupling architectures (2-port / $N$-port):**
   - *Planar interleaved / edge-coupled* vs. *2-layer broadside-stacked* vs. *hybrid series-parallel* windings.
   - *Asymmetric turns-ratio* ($1:2$, $1:3$, $2:3$) transformers, planar center-tapped baluns (Marchand / Guanella), multi-tap autotransformers, and $N$-port coupled-line networks.
 - **Compositional / Abuttable Motifs:**
   - Design unit cells that are *incomplete alone* (corners, crossover swaps, coupled-line couplers, center-tap junctions, quarter-windings) and become valid 1/2/$N$-port devices when tiled ($2\times 1$, $2\times 2$, $3\times 1$, $4\times 4$ fractal) with rotations and mirrors.
   - Check **flux-sign consistency** across tiles so adjacent windings add constructively (or intentionally cancel for figure-8 EMI rejection).
+- **Target Metrics & Novelty Gate:** Before coding, state the target trade-off (inductance density $L/\text{Area}$, peak $Q$, $f_{\text{SRF}}$, coupling $k$, or common-mode/EMI rejection) and verify the concept is not already covered by `inductor_pcell/catalog/`.
 
 ### 2. Parametric Python PCell Formulation
 Translate each new topology into a clean, reusable `PCell` subclass (or `AbutmentComposer` recipe) rather than hardcoded polygons:
+- **Differential & Port Symmetry Contract:** Terminate differential ports (`P1`/`P2`, `P1_P`/`P1_N`) on the **same metal layer** (`primary_layer`) using localized `max_via_array` transitions rather than asymmetric full-cell-height lower-metal return traces. Balance half-winding layer usage and path lengths to `CT`.
+- **Self-Intersection & Multi-Turn Bounds:** When exposing `turns`, validate `(cell_size_um, width_um, space_um)` against inner-turn and crossover-bridge clearances (raising `ValueError` if a bridge would cross an inner turn on the same layer).
 - Expose meaningful geometric parameters (`turns`, `width_um`, `space_um`, `bend_style`, `tap_offset`, `ratio`, etc.) with stackup-aware defaults (`stackup.default_width_um`, `stackup.default_space_um`, `stackup.default_cell_size_um`).
 - Use `max_via_array(...)` for inter-layer transitions so via current density matches trace width.
 - Keep standalone devices in `inductor_pcell/catalog/standalone.py` and modular tiles in `inductor_pcell/catalog/motifs.py`.
@@ -66,7 +69,9 @@ Use the `openems` Python environment (`/home/yongfu/micromamba/envs/openems/bin/
    - **2-conductor Through-Lines:** `run_openems_2port` automatically detects shared-net through-lines and extracts ABCD parameters (`extract_abcd_from_sparams`, $B = Z_{\text{series}}$, $Z_c = \sqrt{B/C}$, vertical `p_dir="z"` broadside ports).
 2. **Analytical PEEC & `ngspice` Cross-Verification (`physics.py`, `spice.py`):**
    - Extract analytical initial guesses (`extract_pi_model`, `extract_transformer_model`), emit parametric `.subckt` netlists (`generate_spice_subckt`, `write_spice_subckt`) for `1-port`, `tapped`, `2-port`, and `n-port`, and verify AC parity against `ngspice` (`~/.local/bin/ngspice`).
-3. **Sizing Regression (`sizing_regression.py`):**
+3. **Physical Sanity Gate (Reject Unphysical Fits):**
+   - Before caching or exporting, check `fit_pi_model_to_openems` / `fit_transformer_model_to_openems` for: `z_rel_rmse_pct < 5%` (`s11_rmse_pct < 3%`), `Q_max < 1000` (flag FDTD zero-crossing noise), and physically plausible `c_ox_ff` / `f_srf_ghz` (e.g., reject IC fits where `c_ox_ff > 1000 fF` or `f_srf_ghz < 5 GHz`).
+4. **Sizing Regression (`sizing_regression.py`):**
    - When adding new Pareto-frontier families, run `run_sizing_sweep` and `fit_scaling_laws` to update closed-form geometric surrogates and quantify unseen holdout MAPE.
 
 ### 5. Catalog, Website Update, Tests & Git Commit
