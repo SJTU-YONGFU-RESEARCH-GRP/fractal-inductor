@@ -15,6 +15,7 @@ Use this skill to **invent, formalize, compose, simulate, and verify 1–2 layer
 
 ## Core Design Constraints
 - **Zero Pixelation:** Represent all conductors as continuous vector centerlines (`TracePath` with `manhattan` or `octagonal` $45^\circ$ bends) and full-width edge-aligned `max_via_array`s (for skin-effect current distribution)—never bitmaps, pixel grids, or undersized single-via bottlenecks.
+- **No Patterned Ground Shields (PGS) on `secondary_layer` (`M1` / `TopMetal1` / `B_Cu`):** Do NOT place patterned ground shields on `secondary_layer` in this 2-layer stackup; `secondary_layer` is reserved for underpasses, crossovers, and broadside/stacked windings, and placing a ground shield directly underneath `primary_layer` adds excessive $C_{\text{ox}}$ (degrading $f_{\text{SRF}}$) instead of sitting on a deep Poly/M1 layer.
 - **Multi-Stackup Presets (`inductor_pcell/stackup.py`):**
   - IC Generic: `GENERIC_2L_10U_1U` ($w = 10\,\mu\text{m}$, $s = 1\,\mu\text{m}$, $100\,\mu\text{m} \times 100\,\mu\text{m}$ cell).
   - IC Thick-Metal PDK: `IHP_SG13G2_THICK` (`TopMetal1`, `TopMetal2`, `TopVia2`, $w = 10\,\mu\text{m}$, $s = 2\,\mu\text{m}$).

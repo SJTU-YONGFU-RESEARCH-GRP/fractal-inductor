@@ -28,6 +28,7 @@ from .catalog import (
     InterdigitalCoupler,
     InterleavedTransformer,
     MultiPortCoupledArray,
+    ParallelStackedInductor,
     PatternedGroundShieldSpiral,
     PlanarMarchandBalun,
     QuadrupoleFigure8Inductor,
@@ -35,10 +36,12 @@ from .catalog import (
     QuarterSpiralTile,
     SerpentineMeanderTile,
     SingleLayerSpiral,
+    SlowWaveStubTile,
     StackedAutotransformer,
     StackedDiffSymInductor,
     StackedSpiralInductor,
     StackedStepUpTransformer,
+    StepDownTransformer_2to1,
     SymmetricHalfTurnTile,
     TapJunctionTile,
     TwinLoopTile,
@@ -155,6 +158,17 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ],
     )
 
+    slow_tile = SlowWaveStubTile()
+    slowwave_2x2 = AbutmentComposer(
+        "Abutted_2x2_SlowWaveCoil",
+        [
+            TilePlacement(q_open, row=0, col=0, rot_deg=0),
+            TilePlacement(slow_tile, row=0, col=1, rot_deg=90),
+            TilePlacement(slow_tile, row=1, col=1, rot_deg=180),
+            TilePlacement(slow_tile, row=1, col=0, rot_deg=270),
+        ],
+    )
+
     fm = FractalMeanderTile()
     fm_port = FractalMeanderTile(port_w=True)
     ft = FractalTurnTile()
@@ -190,12 +204,15 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("InterdigitalCoupler", "Interdigital Finger Coupler", "standalone", "2-port interleaved 4-finger M2/M1 edge-and-broadside coupler", InterdigitalCoupler()),
         ("PGS_Spiral_2T", "Patterned-Ground-Shield Spiral", "standalone", "1-port spiral over an orthogonal slotted M1 patterned ground shield", PatternedGroundShieldSpiral()),
         ("GuanellaBalun_1to1", "Guanella 1:1 Broadside Balun", "standalone", "2-port twisted broadside Guanella 1:1 transmission-line transformer", BroadsideGuanellaBalun()),
+        ("ParallelStackedInductor", "Parallel-Stacked Ultra-Q Spiral", "standalone", "2-layer parallel-shunted spiral (M2 || M1 via max_via_arrays for low ESR)", ParallelStackedInductor()),
+        ("StepDownTransformer_2to1", "2:1 Step-Down Transformer", "standalone", "2-port 2:1 step-down transformer (2-loop M2 primary over 1-loop M1 secondary)", StepDownTransformer_2to1()),
         ("MultiPortCoupled_3L", "3-Line Coupled Array", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
         ("Abutted_2x1_SymInductor", "2×1 Abutted Symmetric Inductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
         ("Abutted_2x1_Figure8Choke", "2×1 Abutted Figure-8 Choke", "abutted", "2x1 mirrored TwinLoopTile forming an EMI-cancelling figure-8 choke", figure8_2x1),
         ("Abutted_2x2_Spiral", "2×2 Abutted Quarter Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um 1-port spiral", spiral_2x2),
         ("Abutted_2x2_SerpentineChoke", "2×2 Abutted Serpentine Choke", "abutted", "2x2 rotated SerpentineMeanderTile array forming a compact meander RF choke", serpentine_2x2),
         ("Abutted_2x2_QuadChoke", "2×2 Abutted Quad-Layer Choke", "abutted", "2x2 rotated CrossCoupledQuadTile array alternating M2/M1 per quadrant", quad_2x2),
+        ("Abutted_2x2_SlowWaveCoil", "2×2 Abutted Slow-Wave Coil", "abutted", "2x2 rotated SlowWaveStubTile array with M1 capacitive loading stubs", slowwave_2x2),
         ("Abutted_4x4_FractalCoil", "4×4 Abutted Fractal Coil", "abutted", "4x4 self-similar Peano/Hilbert meander tiling forming a high-density 1-port coil", fractal_4x4),
         ("Abutted_2x2_BroadsideTransformer", "2×2 Abutted Broadside Transformer", "abutted", "2x2 rotated QuarterBroadsideTile array forming a 200x200um 2-port transformer", xfmr_2x2),
         ("Abutted_3x1_CoupledLine", "3×1 Abutted Coupled Line", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
@@ -204,6 +221,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("QuarterSpiralTile", "Quarter Spiral Motif", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
         ("SerpentineMeanderTile", "Serpentine Meander Motif", "motif", "Incomplete 90-degree serpentine meander motif (valid upon 2x2 abutment)", serp),
         ("CrossCoupledQuadTile", "Cross-Coupled Quad Motif", "motif", "90-degree M2->M1->M2 layer-alternating corner motif (valid upon 2x2 abutment)", quad_tile),
+        ("SlowWaveStubTile", "Slow-Wave Stub Motif", "motif", "90-degree corner motif with M1 capacitive loading stub (valid upon 2x2 abutment)", slow_tile),
         ("FractalMeanderTile", "Fractal Meander Motif", "motif", "Incomplete Peano/Hilbert U-meander motif for NxN fractal coils", fm),
         ("FractalTurnTile", "Fractal Turn Motif", "motif", "Incomplete 90-degree corner meander motif for NxN fractal coils", ft),
         ("QuarterBroadsideTile", "Quarter Broadside Motif", "motif", "Incomplete 2-layer broadside quarter-turn motif (valid upon 2x2 abutment)", qb_closed),

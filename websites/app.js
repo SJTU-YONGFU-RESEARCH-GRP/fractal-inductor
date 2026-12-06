@@ -739,36 +739,75 @@ function computeParetoIds(items) {
 }
 
 let paretoZoom = 1.0;
+let paretoMode = "focus"; // "focus" | "log" | "full"
+
+function formatAxisNum(v) {
+  if (v === 0) return "0";
+  if (v < 0.01) return v.toFixed(4);
+  if (v < 0.1) return v.toFixed(3);
+  if (v < 10) return v.toFixed(2);
+  return v.toFixed(1);
+}
 
 function renderParetoAndScaling() {
   const items = catalogData.items.filter((it) => it.stackup === activeStackup && it.is_complete_device);
   const paretoIds = computeParetoIds(items);
 
-  // 1. Pareto Scatter SVG (Top-Down wide format with axis ticks, gridlines, and zoom)
-  const w = 880, h = 340, ml = 68, mr = 32, mt = 24, mb = 46;
+  // 1. Pareto Scatter SVG (Top-Down wide format with Focus Core / Log R_DC / Full Range & zoom)
+  const w = 880, h = 354, ml = 68, mr = 32, mt = 34, mb = 46;
   const pw = w - ml - mr, ph = h - mt - mb;
-  const baseMaxR = Math.max(0.2, ...items.map((it) => it.metrics.r_dc_ohm)) * 1.15;
+  const rawMaxR = Math.max(0.2, ...items.map((it) => it.metrics.r_dc_ohm)) * 1.15;
   const baseMaxL = Math.max(0.2, ...items.map((it) => it.metrics.est_l_nh)) * 1.15;
-  const maxR = baseMaxR / paretoZoom;
+
+  // Compute robust core R_DC bound (includes all Pareto frontier points + Tukey fence)
+  const sortedR = items.map((it) => it.metrics.r_dc_ohm).sort((a, b) => a - b);
+  const q1 = sortedR[Math.floor(sortedR.length * 0.25)] || 0;
+  const q3 = sortedR[Math.floor(sortedR.length * 0.75)] || rawMaxR;
+  const tukeyMaxR = q3 + 3 * Math.max(0, q3 - q1);
+  const frontierMaxR = Math.max(
+    0.05,
+    ...items.filter((it) => paretoIds.has(it.id)).map((it) => it.metrics.r_dc_ohm)
+  );
+  const coreMaxR = Math.min(rawMaxR, Math.max(frontierMaxR, tukeyMaxR) * 1.15);
+
+  const isLog = paretoMode === "log";
+  const baseMaxR = paretoMode === "focus" ? coreMaxR : rawMaxR;
   const maxL = baseMaxL / paretoZoom;
-  const sx = (r) => ml + (r / maxR) * pw;
+  const minRLog = Math.max(1e-4, (sortedR[0] || 1e-3) * 0.65);
+  const logMin = Math.log10(minRLog);
+  const logMaxFull = Math.log10(Math.max(minRLog * 10, rawMaxR * 1.15));
+  const logMax = logMin + Math.max(0.5, (logMaxFull - logMin) / paretoZoom);
+  const maxR = isLog ? Math.pow(10, logMax) : baseMaxR / paretoZoom;
+
+  const sx = isLog
+    ? (r) => ml + ((Math.log10(Math.max(minRLog, r)) - logMin) / (logMax - logMin)) * pw
+    : (r) => ml + (r / maxR) * pw;
   const sy = (l) => mt + ph - (l / maxL) * ph;
 
   let svgPareto = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">`;
   svgPareto += `<defs><clipPath id="plot-clip"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+
+  // Top legend bar in header margin (zero overlap with data)
+  svgPareto += `<circle cx="${ml + 6}" cy="15" r="5.5" fill="#ffc83e" stroke="#151b20" stroke-width="1.5"/>`;
+  svgPareto += `<text x="${ml + 17}" y="19" font-size="11" font-weight="700" fill="#151b20">Pareto Frontier</text>`;
+  svgPareto += `<circle cx="${ml + 126}" cy="15" r="5" fill="#22bfd7" stroke="#151b20" stroke-width="1.5"/>`;
+  svgPareto += `<text x="${ml + 137}" y="19" font-size="11" font-weight="700" fill="#151b20">Dominated</text>`;
+  svgPareto += `<line x1="${ml + 216}" y1="15" x2="${ml + 242}" y2="15" stroke="#151b20" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+  svgPareto += `<text x="${ml + 248}" y="19" font-size="11" font-weight="700" fill="#151b20">Frontier Envelope</text>`;
+
   svgPareto += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.8"/>`;
 
   // Gridlines & ticks (5 steps)
   for (let i = 0; i <= 5; i++) {
     const frac = i / 5;
-    const xVal = frac * maxR;
+    const xVal = isLog ? Math.pow(10, logMin + frac * (logMax - logMin)) : frac * maxR;
     const yVal = frac * maxL;
     const gx = ml + frac * pw;
     const gy = mt + ph - frac * ph;
     svgPareto += `<line x1="${gx}" y1="${mt}" x2="${gx}" y2="${mt + ph}" stroke="#eee4c8" stroke-width="1"/>`;
     svgPareto += `<line x1="${ml}" y1="${gy}" x2="${ml + pw}" y2="${gy}" stroke="#eee4c8" stroke-width="1"/>`;
-    svgPareto += `<text x="${gx}" y="${mt + ph + 16}" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${xVal.toFixed(2)}</text>`;
-    svgPareto += `<text x="${ml - 8}" y="${gy + 3.5}" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${yVal.toFixed(2)}</text>`;
+    svgPareto += `<text x="${gx}" y="${mt + ph + 16}" text-anchor="middle" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${formatAxisNum(xVal)}</text>`;
+    svgPareto += `<text x="${ml - 8}" y="${gy + 3.5}" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="#151b20">${formatAxisNum(yVal)}</text>`;
   }
 
   svgPareto += `<g clip-path="url(#plot-clip)">`;
@@ -786,11 +825,25 @@ function renderParetoAndScaling() {
     const isP = paretoIds.has(it.id);
     const fill = isP ? "#ffc83e" : "#22bfd7";
     const r = isP ? 7.5 : 5.5;
-    svgPareto += `<circle class="pareto-pt" data-item-id="${it.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6"/>`;
+    const label = it.display_name || it.id;
+    svgPareto += `<circle class="pareto-pt" data-item-id="${it.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6"><title>${label}: R_DC = ${it.metrics.r_dc_ohm} Ω, L_est = ${it.metrics.est_l_nh} nH</title></circle>`;
   });
   svgPareto += `</g>`;
 
-  svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20">Estimated DC Resistance R_DC (&Omega;) &rarr;</text>`;
+  const offScale = items.filter((it) => it.metrics.r_dc_ohm > maxR || it.metrics.est_l_nh > maxL);
+  const offScaleR = items.filter((it) => it.metrics.r_dc_ohm > maxR);
+  if (offScaleR.length > 0) {
+    const badgeText = `${offScaleR.length} outlier${offScaleR.length > 1 ? "s" : ""} > ${formatAxisNum(maxR)} Ω →`;
+    svgPareto += `<rect x="${ml + pw - 172}" y="${mt + 8}" width="164" height="22" rx="11" fill="#fff3c4" stroke="#151b20" stroke-width="1.4"/>`;
+    svgPareto += `<text x="${ml + pw - 90}" y="${mt + 23}" text-anchor="middle" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace" fill="#151b20">${badgeText}</text>`;
+  }
+
+  const xAxisLabel = isLog
+    ? "Estimated DC Resistance R_DC (&Omega;, log scale) &rarr;"
+    : paretoMode === "focus"
+      ? "Estimated DC Resistance R_DC (&Omega;, core focus) &rarr;"
+      : "Estimated DC Resistance R_DC (&Omega;) &rarr;";
+  svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20">${xAxisLabel}</text>`;
   svgPareto += `<text x="18" y="${mt + ph / 2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20" transform="rotate(-90, 18, ${mt + ph / 2})">Estimated Inductance L_est (nH) &rarr;</text>`;
   svgPareto += `</svg>`;
   const paretoWrap = document.getElementById("pareto-chart-wrap");
@@ -799,6 +852,37 @@ function renderParetoAndScaling() {
     bindHoverPreview(pt, pt.dataset.itemId);
     pt.addEventListener("click", () => openDetailModal(pt.dataset.itemId));
   });
+
+  // Render interactive off-scale outlier bar when points are outside current view
+  const outlierBar = document.getElementById("pareto-outlier-bar");
+  if (outlierBar) {
+    if (offScale.length > 0) {
+      outlierBar.style.display = "flex";
+      const chipsHtml = offScale
+        .map(
+          (it) =>
+            `<button type="button" class="outlier-chip" data-item-id="${it.id}">` +
+            `<span>${it.display_name || it.id}</span>` +
+            `<span class="mono" style="color:var(--ink-light);">(${it.metrics.r_dc_ohm} &Omega;, ${it.metrics.est_l_nh} nH)</span>` +
+            `</button>`
+        )
+        .join("");
+      outlierBar.innerHTML =
+        `<span style="font-weight:800;">Off-scale outlier${offScale.length > 1 ? "s" : ""}:</span>` +
+        chipsHtml +
+        `<button type="button" class="filter-btn" id="pareto-show-log" style="margin-left:auto; padding:3px 9px; font-size:0.76rem;">View in Log <i>R</i><sub>DC</sub></button>` +
+        `<button type="button" class="filter-btn" id="pareto-show-full" style="padding:3px 9px; font-size:0.76rem;">Full Range</button>`;
+      outlierBar.querySelectorAll(".outlier-chip").forEach((chip) => {
+        bindHoverPreview(chip, chip.dataset.itemId);
+        chip.addEventListener("click", () => openDetailModal(chip.dataset.itemId));
+      });
+      document.getElementById("pareto-show-log")?.addEventListener("click", () => setParetoMode("log"));
+      document.getElementById("pareto-show-full")?.addEventListener("click", () => setParetoMode("full"));
+    } else {
+      outlierBar.style.display = "none";
+      outlierBar.innerHTML = "";
+    }
+  }
 
   // 2. Scaling Horizontal Bar SVG (wide format with clean axis)
   const sorted = [...items].sort((a, b) => b.metrics.wire_length_um - a.metrics.wire_length_um);
@@ -1029,6 +1113,19 @@ document.getElementById("search-input").addEventListener("input", (e) => {
     layerVis[key] = e.target.checked;
     renderGallery();
   });
+});
+
+function setParetoMode(mode) {
+  paretoMode = mode;
+  paretoZoom = 1.0;
+  document.querySelectorAll("[data-pareto-mode]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.paretoMode === mode);
+  });
+  renderParetoAndScaling();
+}
+
+document.querySelectorAll("[data-pareto-mode]").forEach((btn) => {
+  btn.addEventListener("click", () => setParetoMode(btn.dataset.paretoMode));
 });
 
 document.getElementById("pareto-zoom-in").addEventListener("click", () => {

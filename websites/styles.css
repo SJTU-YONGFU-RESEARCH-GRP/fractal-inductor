@@ -496,3 +496,34 @@ th {
   font-size: 0.72rem;
   color: var(--ink-light);
 }
+
+.pareto-outlier-bar {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--cream);
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.outlier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+.outlier-chip:hover {
+  background: var(--yellow-soft);
+  transform: translateY(-1px);
+}

@@ -1133,70 +1133,6 @@ class InterdigitalCoupler(PCell):
         )
 
 
-class PatternedGroundShieldSpiral(PCell):
-    """1-port spiral over an orthogonal slotted M1 Patterned Ground Shield (PGS)."""
-
-    def __init__(
-        self,
-        width_um: Optional[float] = None,
-        space_um: Optional[float] = None,
-        bend_style: BendStyle = "octagonal",
-    ) -> None:
-        self.width_um = width_um
-        self.space_um = space_um
-        self.bend_style = bend_style
-
-    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
-        w = self.width_um or stackup.default_width_um
-        s = self.space_um or stackup.default_space_um
-        cw, ch = stackup.default_cell_size_um
-        pitch = w + s
-
-        x_p1 = 0.5 * cw - 0.5 * pitch
-        x_p2 = 0.5 * cw + 0.5 * pitch
-        margin = max(1.0, 0.5 * s)
-        left = 0.5 * w + margin
-        right = cw - 0.5 * w - margin
-        bottom = 0.5 * w + margin
-        top = ch - 0.5 * w - margin
-
-        coil_pts: List[Point2D] = [
-            (x_p1, 0.0), (x_p1, bottom), (left, bottom), (left, top),
-            (right, top), (right, bottom), (x_p2, bottom), (x_p2, 0.0),
-        ]
-        traces = [
-            TracePath(points=tuple(coil_pts), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
-        ]
-        # Slotted M1 PGS: spine near N edge + 3 orthogonal fingers (breaks eddy currents)
-        y_spine = ch - 0.5 * w - margin
-        y_fing_bot = 0.22 * ch
-        x_fings = [0.25 * cw, 0.50 * cw, 0.75 * cw]
-        traces.append(
-            TracePath(points=((0.25 * cw, y_spine), (0.75 * cw, y_spine)), width_um=w, layer=stackup.secondary_layer, net_name="pgs", bend_style="manhattan")
-        )
-        traces.append(
-            TracePath(points=((0.50 * cw, y_spine), (0.50 * cw, ch)), width_um=w, layer=stackup.secondary_layer, net_name="pgs", bend_style="manhattan")
-        )
-        for xf in x_fings:
-            traces.append(
-                TracePath(points=((xf, y_spine), (xf, y_fing_bot)), width_um=w, layer=stackup.secondary_layer, net_name="pgs", bend_style="manhattan")
-            )
-
-        ports = [
-            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
-            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
-            Port(name="SHIELD", side="N", xy=(0.50 * cw, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="pgs"),
-        ]
-        return PCellSpec(
-            name=f"PGS_Spiral_{self.bend_style}",
-            traces=traces,
-            vias=[],
-            ports=ports,
-            cell_size_um=(cw, ch),
-            metadata={"topology": "pgs_spiral", "shield": "orthogonal_slotted_m1"},
-        )
-
-
 class BroadsideGuanellaBalun(PCell):
     """2-port twisted broadside Guanella 1:1 transmission-line transformer."""
 
@@ -1381,52 +1317,77 @@ class QuadrupoleFigure8Inductor(PCell):
         left = 0.5 * w + margin
         right = cw - 0.5 * w - margin
         y_pad = 0.5 * w + margin
-        bottom = y_pad + 1.2 * pitch
+        bottom = y_pad + 1.1 * pitch
         top = ch - 0.5 * w - margin
         cx = 0.5 * cw
         cy = 0.5 * ch
         x_l_in = cx - 0.7 * pitch
         x_r_in = cx + 0.7 * pitch
-        y_b_in = cy - 0.7 * pitch
-        y_t_in = cy + 0.7 * pitch
+        y_b_in = cy - 0.68 * pitch
+        y_t_in = cy + 0.68 * pitch
 
-        # M2: P1 -> BL (CW) -> central bridge -> TR (CW) -> BR (CCW) -> via to M1
-        p_br_via = (x_r_in, bottom)
-        p_via_p2 = (x_r_in, y_pad)
-
-        coil_m2 = TracePath(
+        # True 4-lobe checkerboard on M2:
+        # Left column Figure-8: BL (CW +) -> M2 X-bridge -> TL (CCW -)
+        p_tl_via = (left, y_t_in)
+        left_m2 = TracePath(
             points=(
                 (x_l_in, 0.0),
                 (x_l_in, bottom),
                 (left, bottom),
                 (left, y_b_in),
-                (x_l_in, y_b_in),
-                (x_r_in, y_t_in),
-                (x_r_in, top),
-                (right, top),
-                (right, y_t_in),
-                (right, bottom),
-                p_br_via,
+                (x_l_in, y_t_in),
+                (x_l_in, top),
+                (left, top),
+                p_tl_via,
             ),
             width_um=w,
             layer=stackup.primary_layer,
             net_name="coil",
             bend_style=self.bend_style,
         )
-        # M1: cross under bridge to TL (CCW) -> return down to P2 via pad
-        coil_m1 = TracePath(
+        # M1 underpass: TL exit -> cross under Left X-bridge -> hop across center -> BR entry
+        p_br_via = (x_r_in, y_b_in)
+        mid_m1 = TracePath(
             points=(
+                p_tl_via,
+                (x_l_in, y_b_in),
                 p_br_via,
-                (x_l_in, top),
-                (left, top),
-                (left, y_t_in),
-                (x_l_in, y_t_in),
-                p_via_p2,
             ),
             width_um=w,
             layer=stackup.secondary_layer,
             net_name="coil",
             bend_style=self.bend_style,
+        )
+        # Right column Figure-8: BR (CCW -) -> M2 X-bridge -> TR (CW +)
+        p_tr_via = (right, y_t_in)
+        right_m2 = TracePath(
+            points=(
+                p_br_via,
+                (x_r_in, bottom),
+                (right, bottom),
+                (right, y_b_in),
+                (x_r_in, y_t_in),
+                (x_r_in, top),
+                (right, top),
+                p_tr_via,
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        # M1 return: TR exit -> down right edge -> via pad -> P2 on M2
+        p_via_p2 = (x_r_in, y_pad)
+        exit_m1 = TracePath(
+            points=(
+                p_tr_via,
+                (right, y_pad),
+                p_via_p2,
+            ),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
         )
         p2_m2 = TracePath(
             points=(p_via_p2, (x_r_in, 0.0)),
@@ -1438,7 +1399,9 @@ class QuadrupoleFigure8Inductor(PCell):
 
         vspec = stackup.get_via(stackup.default_via)
         vias = [
+            max_via_array(p_tl_via, w, vspec, net_name="coil"),
             max_via_array(p_br_via, w, vspec, net_name="coil"),
+            max_via_array(p_tr_via, w, vspec, net_name="coil"),
             max_via_array(p_via_p2, w, vspec, net_name="coil"),
         ]
         ports = [
@@ -1447,7 +1410,7 @@ class QuadrupoleFigure8Inductor(PCell):
         ]
         return PCellSpec(
             name=f"QuadrupoleDiffInductor_{self.bend_style}",
-            traces=[coil_m2, coil_m1, p2_m2],
+            traces=[left_m2, mid_m1, right_m2, exit_m1, p2_m2],
             vias=vias,
             ports=ports,
             cell_size_um=(cw, ch),
