@@ -192,9 +192,10 @@ class DifferentialSymmetricInductor(PCell):
         ]
 
         if self.center_tap:
+            # Route CT South on M1 so it never crosses the top M1 underpass bridge (cross_m1)
             traces.append(
                 TracePath(
-                    points=((cx, y_in_b), (cx, ch)),
+                    points=((cx, y_in_b), (cx, 0.0)),
                     width_um=w,
                     layer=stackup.secondary_layer,
                     net_name="coil",
@@ -203,7 +204,7 @@ class DifferentialSymmetricInductor(PCell):
             )
             vias.append(max_via_array((cx, y_in_b), w, vspec, net_name="coil"))
             ports.append(
-                Port(name="CT", side="N", xy=(cx, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil")
+                Port(name="CT", side="S", xy=(cx, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="coil")
             )
 
         return PCellSpec(
