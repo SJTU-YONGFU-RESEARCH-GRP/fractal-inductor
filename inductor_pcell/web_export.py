@@ -27,9 +27,12 @@ from .catalog import (
     FractalMeanderTile,
     FractalTurnTile,
     Hybrid90BranchCoupler,
+    HybridSeriesParallelInductor,
     InterdigitalCoupler,
+    InterleavedDiffTransformer_CT,
     InterleavedQuarterTile,
     InterleavedTransformer,
+    MeanderBroadsideTile,
     MeanderedDiffTile,
     MultiPortCoupledArray,
     ParallelFigure8Inductor,
@@ -101,6 +104,14 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
             TilePlacement(CoupledSegmentTile(), row=0, col=0),
             TilePlacement(CoupledSegmentTile(), row=0, col=1),
             TilePlacement(CoupledSegmentTile(), row=0, col=2),
+        ],
+    )
+
+    meander_coupler_2x1 = AbutmentComposer(
+        "Abutted_2x1_MeanderCoupler",
+        [
+            TilePlacement(MeanderBroadsideTile(), row=0, col=0),
+            TilePlacement(MeanderBroadsideTile(), row=0, col=1),
         ],
     )
 
@@ -247,6 +258,8 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("BranchLine90Coupler", "90° Branch-Line Coupler", "standalone", "2-port folded branch-line / quadrature bridge coupler on M2 and M1", Hybrid90BranchCoupler()),
         ("GuanellaBalun_1to1", "Guanella 1:1 Broadside Balun", "standalone", "2-port twisted broadside Guanella 1:1 transmission-line transformer", BroadsideGuanellaBalun()),
         ("ParallelStackedInductor", "Parallel-Stacked Ultra-Q Spiral", "standalone", "2-layer parallel-shunted spiral (M2 || M1 via max_via_arrays for low ESR)", ParallelStackedInductor()),
+        ("HybridSeriesParallel_2L", "Hybrid Series-Parallel 2-Layer Spiral", "standalone", "2-layer spiral shunting M2||M1 on outer turn for low ESR and stacking M2+M1 in series on inner turn", HybridSeriesParallelInductor()),
+        ("InterleavedDiffTransformer_CT", "Center-Tapped Interleaved Transformer", "standalone", "2-port coplanar interleaved differential transformer on M2 with symmetric South M1 center tap", InterleavedDiffTransformer_CT()),
         ("StepDownTransformer_2to1", "2:1 Step-Down Transformer", "standalone", "2-port 2:1 step-down transformer (2-loop M2 primary over 1-loop M1 secondary)", StepDownTransformer_2to1()),
         ("MultiPortCoupled_3L", "3-Line Coupled Array", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
         ("Abutted_2x1_SymInductor", "2×1 Abutted Symmetric Inductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
@@ -261,6 +274,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("Abutted_2x2_InterleavedTransformer", "2×2 Abutted Interleaved Transformer", "abutted", "2x2 rotated InterleavedQuarterTile array forming a planar edge-coupled 2-port transformer", interleaved_2x2),
         ("Abutted_2x2_StackedSpiral", "2×2 Abutted Stacked Spiral", "abutted", "2x2 rotated StackedQuarterTile array forming a 2-layer series-aiding stacked spiral", stacked_2x2),
         ("Abutted_3x1_CoupledLine", "3×1 Abutted Coupled Line", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
+        ("Abutted_2x1_MeanderCoupler", "2×1 Abutted Meander Coupler", "abutted", "2x1 chained MeanderBroadsideTile high-density broadside meander coupler", meander_coupler_2x1),
         ("Abutted_2x1_TwistedCoupler", "2×1 Abutted Twisted Coupler", "abutted", "2x1 chained CrossoverBridgeTile twisted differential coupler", twisted_2x1),
         ("Abutted_2x1_TappedLine", "2×1 Abutted Tapped Line", "abutted", "2x1 chained TapJunctionTile multi-tap line", tapped_2x1),
         ("QuarterSpiralTile", "Quarter Spiral Motif", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
@@ -275,6 +289,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("SymmetricHalfTurnTile", "Symmetric Half-Turn Motif", "motif", "Left-half differential loop motif (valid upon 2x1 mirror)", half_tile),
         ("TwinLoopTile", "Twin-Loop Figure-8 Motif", "motif", "Twisted half-figure-8 motif with M2/M1 crossover (valid upon 2x1 abutment)", twin_fwd),
         ("MeanderedDiffTile", "Differential Meander Motif", "motif", "Left-half differential meander motif (valid upon 2x1 mirror)", meander_diff),
+        ("MeanderBroadsideTile", "Broadside Meander Coupler Motif", "motif", "2-layer broadside-coupled serpentine meander motif with W/E abutment", MeanderBroadsideTile()),
         ("CrossoverBridgeTile", "M2/M1 Crossover Bridge Motif", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
         ("TapJunctionTile", "Center-Tap Junction Motif", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),
     ]

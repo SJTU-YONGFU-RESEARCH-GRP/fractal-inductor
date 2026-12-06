@@ -2,15 +2,15 @@
 * Topology kind: 1-port | Cell: 100.0x100.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt ParallelFigure8_GENERIC_2L_10U_1U P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_s_dc P1 _s_dc {0.2558*scale_r}
-R_s_sk1 _s_dc _s_sk1 {0.2709*scale_r}
-L_s_sk1 _s_dc _s_sk1 {0.009n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {16.2387*scale_r}
-L_s_sk2 _s_sk1 _s_sk2 {0.0062n*scale_l}
-L_s _s_sk2 P2 {0.0521n*scale_l}
-Cp P1 P2 {5.88f*scale_c}
-C_p1_ox P1 _p1_sub {0.05f*scale_c}
-R_p1_sub _p1_sub GND {334.8*scale_r}
-C_p2_ox P2 _p2_sub {0.05f*scale_c}
-R_p2_sub _p2_sub GND {334.8*scale_r}
+R_s_dc P1 _s_dc {0.5116*scale_r}
+R_s_sk1 _s_dc _s_sk1 {0.05*scale_r}
+L_s_sk1 _s_dc _s_sk1 {0.002n*scale_l}
+R_s_sk2 _s_sk1 _s_sk2 {0.1698*scale_r}
+L_s_sk2 _s_sk1 _s_sk2 {0.0017n*scale_l}
+L_s _s_sk2 P2 {0.1197n*scale_l}
+Cp P1 P2 {3.37f*scale_c}
+C_p1_ox P1 _p1_sub {13.48f*scale_c}
+R_p1_sub _p1_sub GND {250*scale_r}
+C_p2_ox P2 _p2_sub {13.48f*scale_c}
+R_p2_sub _p2_sub GND {250*scale_r}
 .ends ParallelFigure8_GENERIC_2L_10U_1U

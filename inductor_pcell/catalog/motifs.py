@@ -867,3 +867,55 @@ class StackedQuarterTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "quarter_stacked", "open_end": self.open_end},
         )
+
+
+class MeanderBroadsideTile(PCell):
+    """2-layer broadside-coupled serpentine meander unit cell with W/E abutment ports."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        margin = max(2.0, s)
+        y_mid = 0.5 * ch
+        y_hi = ch - margin - 0.5 * w
+        y_lo = margin + 0.5 * w
+        pts: Tuple[Point2D, ...] = (
+            (0.0, y_mid),
+            (0.25 * cw, y_mid),
+            (0.25 * cw, y_hi),
+            (0.50 * cw, y_hi),
+            (0.50 * cw, y_lo),
+            (0.75 * cw, y_lo),
+            (0.75 * cw, y_mid),
+            (cw, y_mid),
+        )
+        traces = [
+            TracePath(points=pts, width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
+            TracePath(points=pts, width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style),
+        ]
+        ports = [
+            Port(name="PRI_W", side="W", xy=(0.0, y_mid), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="pri"),
+            Port(name="PRI_E", side="E", xy=(cw, y_mid), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri"),
+            Port(name="SEC_W", side="W", xy=(0.0, y_mid), layer=stackup.secondary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="sec"),
+            Port(name="SEC_E", side="E", xy=(cw, y_mid), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"MeanderBroadsideTile_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "meander_broadside_coupler"},
+        )
