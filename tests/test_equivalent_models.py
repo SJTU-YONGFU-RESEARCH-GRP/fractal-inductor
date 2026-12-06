@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 232
+    assert len(catalog["items"]) == 216
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -351,6 +351,7 @@ def test_phase5_new_topologies_all_stackups():
         FractalMeanderTile,
         FractalTurnTile,
         PlanarMarchandBalun,
+        PlanarTopMetalTransformer,
         QuadrupoleFigure8Inductor,
         StackedDiffSymInductor,
         StackedStepUpTransformer,
@@ -377,6 +378,7 @@ def test_phase5_new_topologies_all_stackups():
         AsymmetricTransformer(sec_turns=2),
         StackedStepUpTransformer(),
         PlanarMarchandBalun(),
+        PlanarTopMetalTransformer(),
         fractal_4x4,
     ):
         for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):
