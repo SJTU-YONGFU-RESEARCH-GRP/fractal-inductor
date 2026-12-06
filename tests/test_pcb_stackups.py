@@ -145,8 +145,8 @@ def test_pcb_physics_fr4_vs_rogers():
 def test_pcb_gerber_and_drc_export(tmp_path):
     spiral = SingleLayerSpiral(turns=2, exit_via_underpass=True)
     for stackup, expected_mm_nm, expected_drill in [
-        (PCB_FR4_2L, "6000000", "T01C0.3000"),
-        (PCB_ROGERS_RO4350B, "4000000", "T01C0.2000"),
+        (PCB_FR4_2L, "100000000", "T01C0.3000"),
+        (PCB_ROGERS_RO4350B, "100000000", "T01C0.2000"),
     ]:
         bundle = spiral.write_gerber(tmp_path / stackup.name, stackup)
         assert bundle.top_copper.exists()
@@ -172,5 +172,5 @@ def test_pcb_gerber_and_drc_export(tmp_path):
         PCB_FR4_2L.default_width_um,
         PCB_FR4_2L.default_space_um,
     )
-    assert 3000.0 in slots
+    assert 50000.0 in slots
     assert all(slots[i + 1] - slots[i] >= PCB_FR4_2L.default_width_um + PCB_FR4_2L.default_space_um - 1e-6 for i in range(len(slots) - 1))

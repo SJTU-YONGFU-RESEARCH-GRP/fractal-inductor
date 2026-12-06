@@ -54,10 +54,10 @@ class OpenEMSResult:
 def default_freq_sweep(stackup: Stackup) -> Tuple[float, float, Tuple[float, ...]]:
     """Return (f_start_hz, f_stop_hz, freqs_ghz) tailored to IC vs PCB stackup scale."""
     if stackup.substrate.kind.startswith("pcb"):
-        freqs = tuple(np.linspace(0.05, 5.0, 60).round(3))
-        return 0.05e9, 5.0e9, freqs
-    freqs = tuple(np.linspace(0.5, 30.0, 60).round(3))
-    return 0.5e9, 30.0e9, freqs
+        freqs = tuple(np.linspace(0.005, 0.5, 60).round(4))
+        return 0.005e9, 0.5e9, freqs
+    freqs = tuple(np.linspace(0.1, 20.0, 60).round(3))
+    return 0.1e9, 20.0e9, freqs
 
 
 def _polygon_bbox_points(poly_pts: np.ndarray) -> Tuple[List[float], List[float]]:
@@ -367,7 +367,7 @@ def _finalize_mesh(
 
     core_res = max(3.5, 0.03 * max(cw, ch))
     outer_res = max(10.0, 4.0 * core_res)
-    min_step = max(0.5, 0.005 * max(cw, ch))
+    min_step = min(max(0.5, 0.002 * max(cw, ch)), 0.4 * stackup.default_space_um)
 
     def _dedup(vals: Sequence[float]) -> np.ndarray:
         s = sorted(set(round(float(v), 2) for v in vals))
