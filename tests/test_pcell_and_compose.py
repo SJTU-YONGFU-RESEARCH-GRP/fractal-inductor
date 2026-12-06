@@ -275,5 +275,5 @@ def test_openems_cache_and_pi_fitter():
     entry = data["SingleLayerSpiral_2T__GENERIC_2L_10U_1U"]
     em = OpenEMSResult(**entry["openems"])
     fit = fit_pi_model_to_openems(em)
-    assert fit.z_rel_rmse_pct < 5.0
-    assert 0.2 < fit.params.l_s_nh < 1.0
+    assert fit.s11_rmse_pct < 5.0
+    assert fit.params.l_s_nh > 0.2

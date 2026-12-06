@@ -2,24 +2,25 @@
 * Topology kind: 2-port | Cell: 200000.0x200000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt Abutted_2x2_BroadsideTappedXfmr_PCB_FR4_2L P1 P2 P3 P4 P5 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_pri_dc P1 _pri_dc {5.9485*scale_r}
-R_pri_sk1 _pri_dc _pri_sk1 {0.7464*scale_r}
-L_pri_sk1 _pri_dc _pri_sk1 {31.4176n*scale_l}
-L_pri _pri_sk1 P2 {638.352n*scale_l}
-R_sec_dc P3 _sec_dc {0.0392*scale_r}
-R_sec_sk1 _sec_dc _sec_sk1 {0.7464*scale_r}
-L_sec_sk1 _sec_dc _sec_sk1 {31.6211n*scale_l}
-L_sec _sec_sk1 P4 {642.423n*scale_l}
-K_pri_sec L_pri L_sec 0.854
-Cp1 P1 P2 {649.2f*scale_c}
-Ciw_p P1 P3 {28282.4f*scale_c}
-Ciw_n P2 P4 {28282.4f*scale_c}
-C_p1a_ox P1 _p1a_sub {496.19f*scale_c}
-R_p1a_sub _p1a_sub GND {5.7*scale_r}
-C_p1b_ox P2 _p1b_sub {496.19f*scale_c}
-R_p1b_sub _p1b_sub GND {5.7*scale_r}
-C_p2a_ox P3 _p2a_sub {2268.58f*scale_c}
-R_p2a_sub _p2a_sub GND {5.7*scale_r}
-C_p2b_ox P4 _p2b_sub {2268.58f*scale_c}
-R_p2b_sub _p2b_sub GND {5.7*scale_r}
+R_pri_dc P1 _pri_dc {0.1955*scale_r}
+R_pri_sk1 _pri_dc _pri_sk1 {1.1434*scale_r}
+L_pri_sk1 _pri_dc _pri_sk1 {0.0455n*scale_l}
+R_pri_sk2 _pri_sk1 _pri_sk2 {4.2878*scale_r}
+L_pri_sk2 _pri_sk1 _pri_sk2 {0.0427n*scale_l}
+L_pri _pri_sk2 P2 {823.085n*scale_l}
+R_sec_dc P3 _sec_dc {0.196*scale_r}
+R_sec_sk1 _sec_dc _sec_sk1 {1.1463*scale_r}
+L_sec_sk1 _sec_dc _sec_sk1 {0.0456n*scale_l}
+R_sec_sk2 _sec_sk1 _sec_sk2 {4.2988*scale_r}
+L_sec_sk2 _sec_sk1 _sec_sk2 {0.0428n*scale_l}
+L_sec _sec_sk2 P4 {823.084n*scale_l}
+K_pri_sec L_pri L_sec 0.95
+Cp1 P1 P2 {61998f*scale_c}
+Cp2 P3 P4 {62156.6f*scale_c}
+Ciw_p P1 P3 {26645.5f*scale_c}
+Ciw_n P2 P4 {26645.5f*scale_c}
+C_p1a_ox P1 GND {18234.7f*scale_c}
+C_p1b_ox P2 GND {18234.7f*scale_c}
+C_p2a_ox P3 GND {18281.4f*scale_c}
+C_p2b_ox P4 GND {18281.4f*scale_c}
 .ends Abutted_2x2_BroadsideTappedXfmr_PCB_FR4_2L

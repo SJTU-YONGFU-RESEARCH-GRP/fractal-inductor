@@ -2,24 +2,17 @@
 * Topology kind: tapped | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt DiffSymInductor_IHP_SG13G2_THICK P1 P2 CT GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_h1_dc P1 _h1_dc {0.86325*scale_r}
-R_h1_sk1 _h1_dc _h1_sk1 {0.33965*scale_r}
-L_h1_sk1 _h1_dc _h1_sk1 {0.0039n*scale_l}
-R_h1_sk2 _h1_sk1 _h1_sk2 {915.552*scale_r}
-L_h1_sk2 _h1_sk1 _h1_sk2 {5e-05n*scale_l}
-L_h1 _h1_sk2 CT {0.140852n*scale_l}
-R_h2_dc CT _h2_dc {0.86325*scale_r}
-R_h2_sk1 _h2_dc _h2_sk1 {0.33965*scale_r}
-L_h2_sk1 _h2_dc _h2_sk1 {0.0039n*scale_l}
-R_h2_sk2 _h2_sk1 _h2_sk2 {915.552*scale_r}
-L_h2_sk2 _h2_sk1 _h2_sk2 {5e-05n*scale_l}
-L_h2 _h2_sk2 P2 {0.140852n*scale_l}
+R_h1_dc P1 _h1_dc {2.0127*scale_r}
+R_h1_sk1 _h1_dc _h1_sk1 {1.2947*scale_r}
+L_h1_sk1 _h1_dc _h1_sk1 {0.2454n*scale_l}
+L_h1 _h1_sk1 CT {6.37204n*scale_l}
+R_h2_dc CT _h2_dc {2.0127*scale_r}
+R_h2_sk1 _h2_dc _h2_sk1 {1.2947*scale_r}
+L_h2_sk1 _h2_dc _h2_sk1 {0.2454n*scale_l}
+L_h2 _h2_sk1 P2 {6.37204n*scale_l}
 K_sym L_h1 L_h2 0.35
-Cp P1 P2 {11.87f*scale_c}
-C_p1_ox P1 _p1_sub {50000f*scale_c}
-R_p1_sub _p1_sub GND {15505.7*scale_r}
-C_p2_ox P2 _p2_sub {50000f*scale_c}
-R_p2_sub _p2_sub GND {15505.7*scale_r}
-C_ct_ox CT _ct_sub {25000f*scale_c}
-R_ct_sub _ct_sub GND {15505.7*scale_r}
+Cp P1 P2 {0.05f*scale_c}
+C_p1_ox P1 GND {33.26f*scale_c}
+C_p2_ox P2 GND {33.26f*scale_c}
+C_ct_ox CT GND {16.63f*scale_c}
 .ends DiffSymInductor_IHP_SG13G2_THICK

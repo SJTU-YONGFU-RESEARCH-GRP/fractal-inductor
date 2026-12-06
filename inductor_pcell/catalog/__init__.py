@@ -2,6 +2,7 @@
 
 from .motifs import (
     BroadsideTapQuarterTile,
+    CoupledMeanderQuarterTile,
     CoupledSegmentTile,
     CrossCoupledQuadTile,
     CrossoverBridgeTile,
@@ -24,6 +25,8 @@ from .motifs import (
 )
 from .standalone import (
     AsymmetricTransformer,
+    AsymmetricTransformer_2to3,
+    BalancedTwinSpiral,
     Broadside2TurnTransformer,
     Broadside2to1CenterTapped,
     BroadsideCenterTappedTransformer,
@@ -51,12 +54,14 @@ from .standalone import (
     InterleavedDiffTransformer_CT,
     InterleavedMarchandBalun,
     InterleavedTransformer,
+    InterleavedTransformer_2T,
     LangeCoupler,
     LangeInterleavedCoupler,
     MeanderedSerpentineInductor,
     MultiPortCoupledArray,
     MultiTurnStackedSolenoid,
     OctagonalTaperedSpiral,
+    ParallelDoubleLoopInductor,
     ParallelFigure8Inductor,
     ParallelStackedInductor,
     PatternedGroundShieldSpiral,
@@ -75,15 +80,19 @@ from .standalone import (
     StackedSpiral_1Lx2,
     StackedSpiralInductor,
     StackedStepUpTransformer,
+    StackedTaperedSpiral,
     StepDownTransformer_2to1,
     StepUpTransformer_1to3,
     Symmetric3PortSplitter,
+    TaperedBroadsideTransformer,
     Trifilar3WindingTransformer,
     WilkinsonMeanderDivider,
 )
 
 __all__ = [
     "AsymmetricTransformer",
+    "AsymmetricTransformer_2to3",
+    "BalancedTwinSpiral",
     "Broadside2TurnTransformer",
     "Broadside2to1CenterTapped",
     "BroadsideDualSpiralTransformer",
@@ -94,6 +103,7 @@ __all__ = [
     "CenterTapped3TurnSpiral",
     "CommonModeChoke_2L",
     "CoupledHairpinResonator",
+    "CoupledMeanderQuarterTile",
     "CoupledSegmentTile",
     "CoupledSplitRingResonator",
     "CrossCoupledQuadTile",
@@ -152,6 +162,7 @@ __all__ = [
     "StackedSpiral_1Lx2",
     "StackedSpiralInductor",
     "StackedStepUpTransformer",
+    "StackedTaperedSpiral",
     "StepDownTransformer_2to1",
     "StepUpTransformer_1to3",
     "Symmetric3PortSplitter",

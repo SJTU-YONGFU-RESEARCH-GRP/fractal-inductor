@@ -126,34 +126,66 @@
     <!-- TAB 3: PARETO & SCALING -->
     <section id="tab-pareto" class="tab-panel">
       <div class="section-card">
-        <h2>Pareto Frontier &amp; Abutment Scaling</h2>
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Agentic Design-Space Exploration: Pareto &amp; Scaling</h2>
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-light);">Multi-objective Pareto frontiers, abutment scaling, and closed-form EM surrogates with 1-click SVG / CSV / LaTeX export for publication.</p>
+          </div>
+          <div id="pareto-kpi-strip" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+        </div>
 
         <div style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:16px; box-shadow:var(--hard-shadow); margin-bottom:20px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <h3 style="margin:0; font-size:1.05rem;">Pareto Frontier: <i>L</i><sub>est</sub> (nH) vs. <i>R</i><sub>DC</sub> (&Omega;)</h3>
+            <h3 id="pareto-chart-title" style="margin:0; font-size:1.05rem;">Pareto Frontier: <i>L</i><sub>est</sub> (nH) vs. <i>R</i><sub>DC</sub> (&Omega;)</h3>
             <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button class="filter-btn active" data-pareto-metric="l_vs_r"><i>L</i><sub>est</sub> vs <i>R</i><sub>DC</sub></button>
+              <button class="filter-btn" data-pareto-metric="q_vs_l"><i>Q</i><sub>peak</sub> vs <i>L</i><sub>est</sub></button>
+              <button class="filter-btn" data-pareto-metric="fsrf_vs_l"><i>f</i><sub>SRF</sub> vs <i>L</i><sub>est</sub></button>
+              <button class="filter-btn" data-pareto-metric="q_vs_dens"><i>Q</i><sub>peak</sub> vs Density</button>
+              <span style="width:1px; height:20px; background:#d5c9a8; margin:0 2px;"></span>
               <button class="filter-btn active" data-pareto-mode="focus">Focus Core</button>
-              <button class="filter-btn" data-pareto-mode="log">Log <i>R</i><sub>DC</sub></button>
+              <button class="filter-btn" data-pareto-mode="log">Log X</button>
               <button class="filter-btn" data-pareto-mode="full">Full Range</button>
               <span style="width:1px; height:20px; background:#d5c9a8; margin:0 2px;"></span>
-              <button class="filter-btn" id="pareto-zoom-in">+ Zoom In</button>
-              <button class="filter-btn" id="pareto-zoom-out">&minus; Zoom Out</button>
+              <button class="filter-btn" id="pareto-zoom-in">+ Zoom</button>
+              <button class="filter-btn" id="pareto-zoom-out">&minus; Zoom</button>
               <button class="filter-btn" id="pareto-zoom-reset">Reset</button>
+              <button class="filter-btn" id="pareto-export-svg" title="Download publication-ready vector SVG">&#8681; SVG</button>
             </div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--ink-light); margin-right:4px;">Scope:</span>
+            <button class="filter-btn active" data-pareto-scope="all">All Complete</button>
+            <button class="filter-btn" data-pareto-scope="abutted">Grid-Abutted</button>
+            <button class="filter-btn" data-pareto-scope="standalone">Non-Grid</button>
+            <button class="filter-btn" data-pareto-scope="1-port">1-Port</button>
+            <button class="filter-btn" data-pareto-scope="multi-port">2-Port / Multi</button>
+            <button class="filter-btn" data-pareto-scope="openems"><i>openEMS</i> Verified</button>
+            <label style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; font-size:0.78rem; font-weight:700; cursor:pointer;">
+              <input type="checkbox" id="pareto-label-frontier" checked />
+              Label Frontier Points
+            </label>
           </div>
           <div id="pareto-chart-wrap"></div>
           <div id="pareto-outlier-bar" class="pareto-outlier-bar" style="display:none;"></div>
         </div>
 
         <div style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:16px; box-shadow:var(--hard-shadow); margin-bottom:20px;">
-          <h3 style="margin:0 0 10px; font-size:1.05rem;">Abutment &amp; Size Scaling: Wire Length (&micro;m) by Topology</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:1.05rem;">Abutment &amp; Size Scaling: Wire Length (&micro;m) by Topology</h3>
+            <button class="filter-btn" id="scaling-export-svg" title="Download publication-ready vector SVG">&#8681; SVG</button>
+          </div>
           <div id="scaling-chart-wrap"></div>
         </div>
 
         <div id="scaling-regression-card" style="background:#fff; border:var(--border-ink); border-radius:var(--radius-md); padding:16px; box-shadow:var(--hard-shadow); margin-bottom:20px; display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
             <h3 style="margin:0; font-size:1.05rem;">Closed-Form Scaling Laws vs. <i>openEMS</i> 3D FDTD (Train &amp; Unseen Holdout)</h3>
-            <div id="scaling-mape-badges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <div id="scaling-mape-badges" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+              <button class="filter-btn" id="scaling-laws-export-svg" title="Download SVG">&#8681; SVG</button>
+              <button class="filter-btn" id="scaling-copy-latex" title="Copy LaTeX table to clipboard">LaTeX</button>
+            </div>
           </div>
           <div id="scaling-laws-chart-wrap" style="margin-bottom:14px;"></div>
           <div class="table-wrap">
@@ -175,6 +207,13 @@
           </div>
         </div>
 
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0; font-size:1.05rem;">Design-Space Comparison Table</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="filter-btn" id="pareto-export-csv">&#8681; Export CSV</button>
+            <button class="filter-btn" id="pareto-copy-latex">Copy LaTeX Table</button>
+          </div>
+        </div>
         <div class="table-wrap">
           <table id="pareto-table">
             <thead>
@@ -182,11 +221,13 @@
                 <th>Topology</th>
                 <th>Category</th>
                 <th>Grid</th>
-                <th>Wire Length (&micro;m)</th>
-                <th>Metal Fill (%)</th>
+                <th>Area (mm&sup2;)</th>
+                <th>Density (nH/mm&sup2;)</th>
                 <th><i>R</i><sub>DC</sub> (&Omega;)</th>
                 <th><i>L</i><sub>est</sub> (nH)</th>
-                <th>Vias</th>
+                <th><i>Q</i><sub>peak</sub></th>
+                <th><i>f</i><sub>SRF</sub> (GHz)</th>
+                <th>EM</th>
                 <th>Pareto</th>
               </tr>
             </thead>

@@ -52,6 +52,27 @@ Build an automated synthesis pipeline that generates verified inductors/transfor
   3. **Surrogate-Assisted Sizing & Coupled-$2\pi$/ABCD Extraction:** Physics-informed scaling regression (`sizing_regression.py` with `<10%` holdout MAPE), 6-section coupled ABCD & $2\pi$ fitting (`fit_transformer_model_to_openems`), `ngspice` `.subckt` parity, and closed-loop spec-driven synthesis (`agent_synth.py`).
   4. **Experimental Fabrication & Cross-Solver Validation (Mandatory for T-MTT):** VNA $S$-parameter measurements on fabricated PCB coupons co-plotted against `openEMS` 3D FDTD, an independent commercial EM solver (e.g., HFSS/ADS), and `ngspice` equivalent circuits.
 
+### Manuscript Outline (IEEE T-MTT Two-Column Format, ~10–12 Pages)
+- **Working Title:** *Agentic Structure Discovery and Design-Space Exploration of Modular Planar Inductors, Transformers, and Baluns*
+- **Section I — Introduction:**
+  - Motivation: Limitations of rigid monolithic spiral PCells vs. pixelated inverse-design layouts (DRC/via-density failures) and manual full-wave EM tuning.
+  - Contrast with `icas2026-fractal-capacitor` (`momcap`): Extending from electrostatic MOM capacitance to 3D magnetic coupling, multi-port ABCD/coupled-$2\pi$ extraction, and experimental RF validation.
+  - Summary of contributions: Agentic abutment grammar, 72+ topology design-space exploration, closed-form scaling + coupled-$2\pi$/ABCD modeling, and fabricated Rogers RO4350B VNA validation.
+- **Section II — Agentic Structure Discovery & Composable Abutment Architecture:**
+  - Non-pixelated vector PCell engine (`TracePath` Manhattan/$45^\circ$ octagonal routing, full-width `max_via_array`, `AbutmentComposer` discrete boundary slots & `stub` ports).
+  - Agentic ideation-formulation-verification loop (`.agents/skills/inductor/SKILL.md`, `agent_synth.py`) gated by polygon-level `gdstk` DRC and `networkx` LVS across IC & PCB stackups.
+- **Section III — Discovered Topological Library & Design-Space Taxonomy:**
+  - Structural taxonomy across 1-port, 2-port, and $N$-port passives: `SingleLayerSpiral`, `Abutted_4x4_FractalCoil` (Peano/Hilbert self-similar tiling), `Figure8DifferentialInductor` (EMI cancellation), `AsymmetricTransformer` ($1:N$), `PlanarMarchandBalun`, and `Abutted_3x1_CoupledLine`.
+- **Section IV — Design-Space Exploration, Closed-Form Scaling & Equivalent-Circuit Modeling:**
+  - **Multi-Objective Pareto Analysis** (exported directly from `websites/` Pareto & Scaling tab via `⇩ SVG` and `Copy LaTeX Table`): $L_{\text{est}}$ vs. $R_{\text{DC}}$, $Q_{\text{peak}}$ vs. $L_{\text{est}}$, $f_{\text{SRF}}$ vs. $L_{\text{est}}$, and $Q_{\text{peak}}$ vs. Inductance Density ($\text{nH/mm}^2$), comparing Grid-Abutted vs. Non-Grid discovery modes.
+  - **Physics-Informed Scaling Surrogates:** Regressed $L_s, R_{\text{DC}}, R_{\text{skin}}, C_{\text{eff}}, f_{\text{SRF}}$ models vs. `openEMS` 3D FDTD train/unseen holdout (`5.74%`/`9.07%`/`9.95%` MAPE).
+  - **Coupled-$2\pi$ / 6-Section ABCD Extraction & `ngspice` Parity:** `fit_transformer_model_to_openems` (`0.02%–0.22%` $S_{11}$ RMSE) and `extract_abcd_from_sparams` with automated `.subckt` netlist verification.
+- **Section V — Fabrication, De-Embedding & Experimental Validation:**
+  - `PCB_ROGERS_RO4350B` test coupon photographs, VNA measurement setup, and TRL / 2x-Thru de-embedding procedure.
+  - Co-plotted **Measured vs. `openEMS` 3D FDTD vs. HFSS/ADS vs. `ngspice`** ($S_{11}$, $S_{21}$, $L_{\text{eff}}(f)$, $Q(f)$, coupling $k(f)$, balun amplitude/phase imbalance).
+  - State-of-the-Art (SOTA) comparison table (topology flexibility, DRC/LVS automation, modeling error, synthesis runtime, measured $Q$/$f_{\text{SRF}}$, open-source artifact).
+- **Section VI — Conclusion.**
+
 ### Phase 6: PCB Fabrication, VNA Measurement & T-MTT Readiness
 - **Fabrication Vehicle:** `PCB_ROGERS_RO4350B` (primary low-loss RF substrate up to 20–40 GHz) and optionally `PCB_FR4_2L` via `inductor_pcell` Gerber export; optionally pair with `IHP_SG13G2_THICK` if an IC MPW shuttle is available.
 - **Representative DUT Selection (5–6 Prototypes + De-Embedding):**

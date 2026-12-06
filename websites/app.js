@@ -717,18 +717,87 @@ function renderTable() {
   });
 }
 
-function computeParetoIds(items) {
-  // Maximize est_l_nh, minimize r_dc_ohm among complete devices
+const PARETO_SPECS = {
+  l_vs_r: {
+    title: "Pareto Frontier: <i>L</i><sub>est</sub> (nH) vs. <i>R</i><sub>DC</sub> (&Omega;)",
+    xLabel: "Estimated DC Resistance R_DC (Ω)",
+    yLabel: "Estimated Inductance L_est (nH)",
+    xUnit: "Ω",
+    yUnit: "nH",
+    xDir: "min",
+    yDir: "max",
+    getX: (it) => Number(it.metrics?.r_dc_ohm || 0),
+    getY: (it) => Number(it.metrics?.est_l_nh || 0),
+  },
+  q_vs_l: {
+    title: "Pareto Frontier: <i>Q</i><sub>peak</sub> vs. <i>L</i><sub>est</sub> (nH)",
+    xLabel: "Estimated Inductance L_est (nH)",
+    yLabel: "Peak Quality Factor Q_peak",
+    xUnit: "nH",
+    yUnit: "",
+    xDir: "max",
+    yDir: "max",
+    getX: (it) => Number(it.metrics?.est_l_nh || 0),
+    getY: (it) => Number(it.metrics?.q_peak || 0),
+  },
+  fsrf_vs_l: {
+    title: "Pareto Frontier: <i>f</i><sub>SRF</sub> (GHz) vs. <i>L</i><sub>est</sub> (nH)",
+    xLabel: "Estimated Inductance L_est (nH)",
+    yLabel: "Self-Resonant Frequency f_SRF (GHz)",
+    xUnit: "nH",
+    yUnit: "GHz",
+    xDir: "max",
+    yDir: "max",
+    getX: (it) => Number(it.metrics?.est_l_nh || 0),
+    getY: (it) => Number(it.metrics?.f_srf_ghz || 0),
+  },
+  q_vs_dens: {
+    title: "Pareto Frontier: <i>Q</i><sub>peak</sub> vs. Inductance Density (nH/mm&sup2;)",
+    xLabel: "Inductance Density L_est / Area (nH/mm²)",
+    yLabel: "Peak Quality Factor Q_peak",
+    xUnit: "nH/mm²",
+    yUnit: "",
+    xDir: "max",
+    yDir: "max",
+    getX: (it) => getInductanceDensity(it),
+    getY: (it) => Number(it.metrics?.q_peak || 0),
+  },
+};
+
+function getAreaMm2(it) {
+  const fp = Number(it.metrics?.footprint_um2 || 0);
+  return fp > 0 ? fp / 1e6 : 0;
+}
+
+function getInductanceDensity(it) {
+  const areaMm2 = getAreaMm2(it);
+  const lNh = Number(it.metrics?.est_l_nh || 0);
+  return areaMm2 > 0 ? lNh / areaMm2 : 0;
+}
+
+function isOpenEmsVerified(it) {
+  return String(it.em_source || "").toLowerCase().startsWith("openems");
+}
+
+function computeParetoIds(items, spec = PARETO_SPECS.l_vs_r) {
   const complete = items.filter((it) => it.is_complete_device);
   const paretoIds = new Set();
   for (const a of complete) {
+    const ax = spec.getX(a);
+    const ay = spec.getY(a);
+    if (!(ax > 0 && ay > 0)) continue;
     let dominated = false;
     for (const b of complete) {
       if (b.id === a.id) continue;
-      const betterOrEqualR = b.metrics.r_dc_ohm <= a.metrics.r_dc_ohm;
-      const betterOrEqualL = b.metrics.est_l_nh >= a.metrics.est_l_nh;
-      const strictlyBetter = b.metrics.r_dc_ohm < a.metrics.r_dc_ohm || b.metrics.est_l_nh > a.metrics.est_l_nh;
-      if (betterOrEqualR && betterOrEqualL && strictlyBetter) {
+      const bx = spec.getX(b);
+      const by = spec.getY(b);
+      if (!(bx > 0 && by > 0)) continue;
+      const bxBetterEq = spec.xDir === "min" ? bx <= ax : bx >= ax;
+      const byBetterEq = spec.yDir === "min" ? by <= ay : by >= ay;
+      const bStrictly =
+        (spec.xDir === "min" ? bx < ax : bx > ax) ||
+        (spec.yDir === "min" ? by < ay : by > ay);
+      if (bxBetterEq && byBetterEq && bStrictly) {
         dominated = true;
         break;
       }
@@ -740,68 +809,113 @@ function computeParetoIds(items) {
 
 let paretoZoom = 1.0;
 let paretoMode = "focus"; // "focus" | "log" | "full"
+let paretoMetric = "l_vs_r"; // "l_vs_r" | "q_vs_l" | "fsrf_vs_l" | "q_vs_dens"
+let paretoScope = "all"; // "all" | "abutted" | "standalone" | "1-port" | "multi-port" | "openems"
+let paretoLabelFrontier = true;
+
+function filterParetoScope(items) {
+  return items.filter((it) => {
+    if (paretoScope === "abutted") return it.category === "abutted";
+    if (paretoScope === "standalone") return it.category === "standalone";
+    if (paretoScope === "1-port") return it.device_kind === "1-port";
+    if (paretoScope === "multi-port") return it.device_kind !== "1-port";
+    if (paretoScope === "openems") return isOpenEmsVerified(it);
+    return true;
+  });
+}
 
 function formatAxisNum(v) {
   if (v === 0) return "0";
   if (v < 0.01) return v.toFixed(4);
   if (v < 0.1) return v.toFixed(3);
   if (v < 10) return v.toFixed(2);
-  return v.toFixed(1);
+  if (v < 100) return v.toFixed(1);
+  return v.toFixed(0);
+}
+
+function renderParetoKpiStrip(items, paretoIds) {
+  const strip = document.getElementById("pareto-kpi-strip");
+  if (!strip) return;
+  const abuttedCount = items.filter((it) => it.category === "abutted").length;
+  const emCount = items.filter((it) => isOpenEmsVerified(it)).length;
+  const maxQ = items.length ? Math.max(...items.map((it) => Number(it.metrics?.q_peak || 0))) : 0;
+  const maxDens = items.length ? Math.max(...items.map((it) => getInductanceDensity(it))) : 0;
+  const pills = [
+    ["Discovered", `${items.length} (${abuttedCount} abutted)`, ""],
+    ["openEMS", `${emCount}/${items.length}`, "pill-cyan"],
+    ["Frontier", `${paretoIds.size}`, "pill-yellow"],
+    ["Peak Q", `${maxQ.toFixed(1)}`, "pill-lime"],
+    ["Max Density", `${formatAxisNum(maxDens)} nH/mm²`, ""],
+  ];
+  strip.innerHTML = pills
+    .map(([k, v, cls]) => `<span class="pill ${cls}">${k}: <b>${v}</b></span>`)
+    .join("");
 }
 
 function renderParetoAndScaling() {
-  const items = catalogData.items.filter((it) => it.stackup === activeStackup && it.is_complete_device);
-  const paretoIds = computeParetoIds(items);
+  const stackItems = catalogData.items.filter((it) => it.stackup === activeStackup && it.is_complete_device);
+  const items = filterParetoScope(stackItems);
+  const spec = PARETO_SPECS[paretoMetric] || PARETO_SPECS.l_vs_r;
+  const paretoIds = computeParetoIds(items, spec);
 
-  // 1. Pareto Scatter SVG (Top-Down wide format with Focus Core / Log R_DC / Full Range & zoom)
-  const w = 880, h = 354, ml = 68, mr = 32, mt = 34, mb = 46;
+  const titleEl = document.getElementById("pareto-chart-title");
+  if (titleEl) titleEl.innerHTML = spec.title;
+  renderParetoKpiStrip(items, paretoIds);
+
+  // 1. Multi-Objective Pareto Scatter SVG
+  const w = 880, h = 368, ml = 68, mr = 32, mt = 36, mb = 46;
   const pw = w - ml - mr, ph = h - mt - mb;
-  const rawMaxR = Math.max(0.2, ...items.map((it) => it.metrics.r_dc_ohm)) * 1.15;
-  const baseMaxL = Math.max(0.2, ...items.map((it) => it.metrics.est_l_nh)) * 1.15;
+  const validItems = items.filter((it) => spec.getX(it) > 0 && spec.getY(it) > 0);
+  const xVals = validItems.map((it) => spec.getX(it));
+  const yVals = validItems.map((it) => spec.getY(it));
+  const rawMaxX = Math.max(0.2, ...xVals) * 1.15;
+  const baseMaxY = Math.max(0.2, ...yVals) * 1.15;
 
-  // Compute robust core R_DC bound (includes all Pareto frontier points + Tukey fence)
-  const sortedR = items.map((it) => it.metrics.r_dc_ohm).sort((a, b) => a - b);
-  const q1 = sortedR[Math.floor(sortedR.length * 0.25)] || 0;
-  const q3 = sortedR[Math.floor(sortedR.length * 0.75)] || rawMaxR;
-  const tukeyMaxR = q3 + 3 * Math.max(0, q3 - q1);
-  const frontierMaxR = Math.max(
+  // Compute robust core X bound (includes all Pareto frontier points + Tukey fence)
+  const sortedX = [...xVals].sort((a, b) => a - b);
+  const q1 = sortedX[Math.floor(sortedX.length * 0.25)] || 0;
+  const q3 = sortedX[Math.floor(sortedX.length * 0.75)] || rawMaxX;
+  const tukeyMaxX = q3 + 3 * Math.max(0, q3 - q1);
+  const frontierMaxX = Math.max(
     0.05,
-    ...items.filter((it) => paretoIds.has(it.id)).map((it) => it.metrics.r_dc_ohm)
+    ...validItems.filter((it) => paretoIds.has(it.id)).map((it) => spec.getX(it))
   );
-  const coreMaxR = Math.min(rawMaxR, Math.max(frontierMaxR, tukeyMaxR) * 1.15);
+  const coreMaxX = Math.min(rawMaxX, Math.max(frontierMaxX, tukeyMaxX) * 1.15);
 
   const isLog = paretoMode === "log";
-  const baseMaxR = paretoMode === "focus" ? coreMaxR : rawMaxR;
-  const maxL = baseMaxL / paretoZoom;
-  const minRLog = Math.max(1e-4, (sortedR[0] || 1e-3) * 0.65);
-  const logMin = Math.log10(minRLog);
-  const logMaxFull = Math.log10(Math.max(minRLog * 10, rawMaxR * 1.15));
+  const baseMaxX = paretoMode === "focus" ? coreMaxX : rawMaxX;
+  const maxY = baseMaxY / paretoZoom;
+  const minXLog = Math.max(1e-4, (sortedX[0] || 1e-3) * 0.65);
+  const logMin = Math.log10(minXLog);
+  const logMaxFull = Math.log10(Math.max(minXLog * 10, rawMaxX * 1.15));
   const logMax = logMin + Math.max(0.5, (logMaxFull - logMin) / paretoZoom);
-  const maxR = isLog ? Math.pow(10, logMax) : baseMaxR / paretoZoom;
+  const maxX = isLog ? Math.pow(10, logMax) : baseMaxX / paretoZoom;
 
   const sx = isLog
-    ? (r) => ml + ((Math.log10(Math.max(minRLog, r)) - logMin) / (logMax - logMin)) * pw
-    : (r) => ml + (r / maxR) * pw;
-  const sy = (l) => mt + ph - (l / maxL) * ph;
+    ? (x) => ml + ((Math.log10(Math.max(minXLog, x)) - logMin) / (logMax - logMin)) * pw
+    : (x) => ml + (x / maxX) * pw;
+  const sy = (y) => mt + ph - (y / maxY) * ph;
 
   let svgPareto = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto;">`;
   svgPareto += `<defs><clipPath id="plot-clip"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>`;
 
-  // Top legend bar in header margin (zero overlap with data)
-  svgPareto += `<circle cx="${ml + 6}" cy="15" r="5.5" fill="#ffc83e" stroke="#151b20" stroke-width="1.5"/>`;
-  svgPareto += `<text x="${ml + 17}" y="19" font-size="11" font-weight="700" fill="#151b20">Pareto Frontier</text>`;
-  svgPareto += `<circle cx="${ml + 126}" cy="15" r="5" fill="#22bfd7" stroke="#151b20" stroke-width="1.5"/>`;
-  svgPareto += `<text x="${ml + 137}" y="19" font-size="11" font-weight="700" fill="#151b20">Dominated</text>`;
-  svgPareto += `<line x1="${ml + 216}" y1="15" x2="${ml + 242}" y2="15" stroke="#151b20" stroke-width="2.2" stroke-dasharray="5,3"/>`;
-  svgPareto += `<text x="${ml + 248}" y="19" font-size="11" font-weight="700" fill="#151b20">Frontier Envelope</text>`;
+  // Top legend bar: Frontier, Non-Grid (circle), Grid-Abutted (diamond), Envelope
+  svgPareto += `<circle cx="${ml + 6}" cy="16" r="5.5" fill="#ffc83e" stroke="#151b20" stroke-width="1.6"/>`;
+  svgPareto += `<text x="${ml + 17}" y="20" font-size="11" font-weight="700" fill="#151b20">Pareto Frontier</text>`;
+  svgPareto += `<circle cx="${ml + 122}" cy="16" r="5" fill="#22bfd7" stroke="#151b20" stroke-width="1.5"/>`;
+  svgPareto += `<text x="${ml + 133}" y="20" font-size="11" font-weight="700" fill="#151b20">Non-Grid</text>`;
+  svgPareto += `<polygon points="${ml + 204},10 ${ml + 210},16 ${ml + 204},22 ${ml + 198},16" fill="#8275e8" stroke="#151b20" stroke-width="1.5"/>`;
+  svgPareto += `<text x="${ml + 216}" y="20" font-size="11" font-weight="700" fill="#151b20">Grid-Abutted</text>`;
+  svgPareto += `<line x1="${ml + 306}" y1="16" x2="${ml + 332}" y2="16" stroke="#151b20" stroke-width="2.2" stroke-dasharray="5,3"/>`;
+  svgPareto += `<text x="${ml + 338}" y="20" font-size="11" font-weight="700" fill="#151b20">Frontier Envelope</text>`;
 
   svgPareto += `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#fffaf0" stroke="#151b20" stroke-width="1.8"/>`;
 
   // Gridlines & ticks (5 steps)
   for (let i = 0; i <= 5; i++) {
     const frac = i / 5;
-    const xVal = isLog ? Math.pow(10, logMin + frac * (logMax - logMin)) : frac * maxR;
-    const yVal = frac * maxL;
+    const xVal = isLog ? Math.pow(10, logMin + frac * (logMax - logMin)) : frac * maxX;
+    const yVal = frac * maxY;
     const gx = ml + frac * pw;
     const gy = mt + ph - frac * ph;
     svgPareto += `<line x1="${gx}" y1="${mt}" x2="${gx}" y2="${mt + ph}" stroke="#eee4c8" stroke-width="1"/>`;
@@ -811,40 +925,61 @@ function renderParetoAndScaling() {
   }
 
   svgPareto += `<g clip-path="url(#plot-clip)">`;
-  const frontPts = items
+  const frontierItems = validItems
     .filter((it) => paretoIds.has(it.id))
-    .sort((a, b) => a.metrics.r_dc_ohm - b.metrics.r_dc_ohm)
-    .map((it) => `${sx(it.metrics.r_dc_ohm).toFixed(1)},${sy(it.metrics.est_l_nh).toFixed(1)}`);
+    .sort((a, b) => spec.getX(a) - spec.getX(b));
+  const frontPts = frontierItems.map((it) => `${sx(spec.getX(it)).toFixed(1)},${sy(spec.getY(it)).toFixed(1)}`);
   if (frontPts.length >= 2) {
     svgPareto += `<polyline points="${frontPts.join(" ")}" fill="none" stroke="#151b20" stroke-width="2.2" stroke-dasharray="6,4"/>`;
   }
 
-  items.forEach((it) => {
-    const cx = sx(it.metrics.r_dc_ohm);
-    const cy = sy(it.metrics.est_l_nh);
+  // Draw dominated points first, then frontier points on top
+  const orderedItems = [
+    ...validItems.filter((it) => !paretoIds.has(it.id)),
+    ...frontierItems,
+  ];
+  orderedItems.forEach((it) => {
+    const vx = spec.getX(it);
+    const vy = spec.getY(it);
+    const cx = sx(vx);
+    const cy = sy(vy);
     const isP = paretoIds.has(it.id);
-    const fill = isP ? "#ffc83e" : "#22bfd7";
-    const r = isP ? 7.5 : 5.5;
+    const isAbut = it.category === "abutted";
+    const fill = isP ? "#ffc83e" : isAbut ? "#8275e8" : "#22bfd7";
+    const r = isP ? 7.5 : 5.2;
     const label = it.display_name || it.id;
-    svgPareto += `<circle class="pareto-pt" data-item-id="${it.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="1.6"><title>${label}: R_DC = ${it.metrics.r_dc_ohm} Ω, L_est = ${it.metrics.est_l_nh} nH</title></circle>`;
+    const emTag = isOpenEmsVerified(it) ? "openEMS" : "PEEC";
+    const tip = `${label} [${isAbut ? "Grid-Abutted" : "Non-Grid"}, ${emTag}]: X = ${formatAxisNum(vx)} ${spec.xUnit}, Y = ${formatAxisNum(vy)} ${spec.yUnit}`.trim();
+    if (isAbut) {
+      svgPareto += `<polygon class="pareto-pt" data-item-id="${it.id}" points="${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}" fill="${fill}" stroke="#151b20" stroke-width="${isP ? 2 : 1.5}"><title>${tip}</title></polygon>`;
+    } else {
+      svgPareto += `<circle class="pareto-pt" data-item-id="${it.id}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="#151b20" stroke-width="${isP ? 2 : 1.5}"><title>${tip}</title></circle>`;
+    }
+    if (isP && paretoLabelFrontier && vx <= maxX && vy <= maxY) {
+      const anchor = cx > ml + pw - 110 ? "end" : "start";
+      const dx = anchor === "end" ? -10 : 10;
+      const dy = cy < mt + 24 ? 14 : -8;
+      const shortName = label.replace(/^Abutted_/, "").slice(0, 24);
+      svgPareto += `<text x="${(cx + dx).toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-weight="800" font-family="JetBrains Mono, monospace" fill="#151b20" paint-order="stroke" stroke="#fffaf0" stroke-width="3">${shortName}</text>`;
+    }
   });
   svgPareto += `</g>`;
 
-  const offScale = items.filter((it) => it.metrics.r_dc_ohm > maxR || it.metrics.est_l_nh > maxL);
-  const offScaleR = items.filter((it) => it.metrics.r_dc_ohm > maxR);
-  if (offScaleR.length > 0) {
-    const badgeText = `${offScaleR.length} outlier${offScaleR.length > 1 ? "s" : ""} > ${formatAxisNum(maxR)} Ω →`;
-    svgPareto += `<rect x="${ml + pw - 172}" y="${mt + 8}" width="164" height="22" rx="11" fill="#fff3c4" stroke="#151b20" stroke-width="1.4"/>`;
-    svgPareto += `<text x="${ml + pw - 90}" y="${mt + 23}" text-anchor="middle" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace" fill="#151b20">${badgeText}</text>`;
+  const offScale = validItems.filter((it) => spec.getX(it) > maxX || spec.getY(it) > maxY);
+  const offScaleX = validItems.filter((it) => spec.getX(it) > maxX);
+  if (offScaleX.length > 0) {
+    const badgeText = `${offScaleX.length} outlier${offScaleX.length > 1 ? "s" : ""} > ${formatAxisNum(maxX)} ${spec.xUnit} →`;
+    svgPareto += `<rect x="${ml + pw - 188}" y="${mt + 8}" width="180" height="22" rx="11" fill="#fff3c4" stroke="#151b20" stroke-width="1.4"/>`;
+    svgPareto += `<text x="${ml + pw - 98}" y="${mt + 23}" text-anchor="middle" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace" fill="#151b20">${badgeText}</text>`;
   }
 
   const xAxisLabel = isLog
-    ? "Estimated DC Resistance R_DC (&Omega;, log scale) &rarr;"
+    ? `${spec.xLabel} (log scale) →`
     : paretoMode === "focus"
-      ? "Estimated DC Resistance R_DC (&Omega;, core focus) &rarr;"
-      : "Estimated DC Resistance R_DC (&Omega;) &rarr;";
+      ? `${spec.xLabel} (core focus) →`
+      : `${spec.xLabel} →`;
   svgPareto += `<text x="${ml + pw / 2}" y="${h - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20">${xAxisLabel}</text>`;
-  svgPareto += `<text x="18" y="${mt + ph / 2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20" transform="rotate(-90, 18, ${mt + ph / 2})">Estimated Inductance L_est (nH) &rarr;</text>`;
+  svgPareto += `<text x="18" y="${mt + ph / 2}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#151b20" transform="rotate(-90, 18, ${mt + ph / 2})">${spec.yLabel} →</text>`;
   svgPareto += `</svg>`;
   const paretoWrap = document.getElementById("pareto-chart-wrap");
   paretoWrap.innerHTML = svgPareto;
@@ -863,14 +998,14 @@ function renderParetoAndScaling() {
           (it) =>
             `<button type="button" class="outlier-chip" data-item-id="${it.id}">` +
             `<span>${it.display_name || it.id}</span>` +
-            `<span class="mono" style="color:var(--ink-light);">(${it.metrics.r_dc_ohm} &Omega;, ${it.metrics.est_l_nh} nH)</span>` +
+            `<span class="mono" style="color:var(--ink-light);">(${formatAxisNum(spec.getX(it))} ${spec.xUnit}, ${formatAxisNum(spec.getY(it))} ${spec.yUnit})</span>` +
             `</button>`
         )
         .join("");
       outlierBar.innerHTML =
         `<span style="font-weight:800;">Off-scale outlier${offScale.length > 1 ? "s" : ""}:</span>` +
         chipsHtml +
-        `<button type="button" class="filter-btn" id="pareto-show-log" style="margin-left:auto; padding:3px 9px; font-size:0.76rem;">View in Log <i>R</i><sub>DC</sub></button>` +
+        `<button type="button" class="filter-btn" id="pareto-show-log" style="margin-left:auto; padding:3px 9px; font-size:0.76rem;">View in Log X</button>` +
         `<button type="button" class="filter-btn" id="pareto-show-full" style="padding:3px 9px; font-size:0.76rem;">Full Range</button>`;
       outlierBar.querySelectorAll(".outlier-chip").forEach((chip) => {
         bindHoverPreview(chip, chip.dataset.itemId);
@@ -902,24 +1037,31 @@ function renderParetoAndScaling() {
   svgBar += `</svg>`;
   document.getElementById("scaling-chart-wrap").innerHTML = svgBar;
 
-  // 3. Scaling Table
+  // 3. Enriched Design-Space & Pareto Table
   const tbody = document.querySelector("#pareto-table tbody");
   tbody.innerHTML = sorted
-    .map(
-      (it) => `
+    .map((it) => {
+      const areaMm2 = getAreaMm2(it);
+      const density = getInductanceDensity(it);
+      const emBadge = isOpenEmsVerified(it)
+        ? '<span class="pill pill-cyan">openEMS</span>'
+        : '<span class="pill">PEEC</span>';
+      return `
       <tr data-item-id="${it.id}" style="cursor:pointer;">
         <td style="font-weight:800;">${it.display_name || it.id}</td>
         <td><span class="pill">${it.category === "standalone" ? "Non-Grid" : "Grid-Abutted"}</span></td>
         <td class="mono">${it.grid[0]}&times;${it.grid[1]}</td>
-        <td class="mono">${it.metrics.wire_length_um}</td>
-        <td class="mono">${it.metrics.fill_pct}%</td>
+        <td class="mono">${areaMm2.toFixed(3)}</td>
+        <td class="mono">${density.toFixed(2)}</td>
         <td class="mono">${it.metrics.r_dc_ohm}</td>
         <td class="mono">${it.metrics.est_l_nh}</td>
-        <td class="mono">${it.metrics.via_count}</td>
+        <td class="mono">${it.metrics.q_peak ?? "—"}</td>
+        <td class="mono">${it.metrics.f_srf_ghz ?? "—"}</td>
+        <td>${emBadge}</td>
         <td>${paretoIds.has(it.id) ? '<span class="pill pill-yellow">Frontier</span>' : '<span class="pill">Dominated</span>'}</td>
       </tr>
-    `
-    )
+    `;
+    })
     .join("");
   tbody.querySelectorAll("tr").forEach((tr) => {
     bindHoverPreview(tr, tr.dataset.itemId);
@@ -1115,6 +1257,138 @@ document.getElementById("search-input").addEventListener("input", (e) => {
   });
 });
 
+function downloadSvgFromContainer(containerId, filename) {
+  const wrap = document.getElementById(containerId);
+  const svg = wrap && wrap.querySelector("svg");
+  if (!svg) return;
+  const clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const blob = new Blob([clone.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function flashButtonLabel(btn, text) {
+  if (!btn) return;
+  const orig = btn.innerHTML;
+  btn.textContent = text;
+  setTimeout(() => {
+    btn.innerHTML = orig;
+  }, 1500);
+}
+
+function getActiveParetoItems() {
+  const stackItems = catalogData.items.filter((it) => it.stackup === activeStackup && it.is_complete_device);
+  const items = filterParetoScope(stackItems);
+  const spec = PARETO_SPECS[paretoMetric] || PARETO_SPECS.l_vs_r;
+  const paretoIds = computeParetoIds(items, spec);
+  const sorted = [...items].sort((a, b) => b.metrics.wire_length_um - a.metrics.wire_length_um);
+  return { sorted, paretoIds };
+}
+
+function exportParetoCsv() {
+  const { sorted, paretoIds } = getActiveParetoItems();
+  const header = [
+    "id",
+    "display_name",
+    "stackup",
+    "category",
+    "device_kind",
+    "grid",
+    "area_mm2",
+    "density_nh_mm2",
+    "r_dc_ohm",
+    "est_l_nh",
+    "q_peak",
+    "f_srf_ghz",
+    "em_verified",
+    "pareto_frontier",
+  ];
+  const rows = sorted.map((it) => [
+    it.id,
+    `"${(it.display_name || it.id).replace(/"/g, '""')}"`,
+    it.stackup,
+    it.category,
+    it.device_kind,
+    `${it.grid[0]}x${it.grid[1]}`,
+    getAreaMm2(it).toFixed(4),
+    getInductanceDensity(it).toFixed(3),
+    it.metrics.r_dc_ohm,
+    it.metrics.est_l_nh,
+    it.metrics.q_peak ?? "",
+    it.metrics.f_srf_ghz ?? "",
+    isOpenEmsVerified(it) ? "openEMS" : "PEEC",
+    paretoIds.has(it.id) ? "Frontier" : "Dominated",
+  ]);
+  const csv = [header.join(","), ...rows.map((r) => r.join(","))].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `design_space_${activeStackup}_${paretoMetric}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function copyParetoLatex(btn) {
+  const { sorted, paretoIds } = getActiveParetoItems();
+  const escapeTex = (s) => String(s).replace(/[_&%#]/g, (m) => `\\${m}`);
+  const lines = [
+    "\\begin{table}[t]",
+    "\\centering",
+    `\\caption{Design-Space Exploration Summary (${escapeTex(activeStackup)}, ${paretoMetric.replace(/_/g, "\\_")})}`,
+    "\\begin{tabular}{llrrrrrc}",
+    "\\toprule",
+    "Topology & Class & Area (mm$^2$) & $R_{\\text{DC}}$ ($\\Omega$) & $L_{\\text{est}}$ (nH) & $Q_{\\text{peak}}$ & $f_{\\text{SRF}}$ (GHz) & Pareto \\\\",
+    "\\midrule",
+    ...sorted.map((it) => {
+      const cls = it.category === "abutted" ? "Abutted" : "Non-Grid";
+      const area = getAreaMm2(it).toFixed(3);
+      const q = it.metrics.q_peak ?? "--";
+      const fsrf = it.metrics.f_srf_ghz ?? "--";
+      const p = paretoIds.has(it.id) ? "\\textbf{Yes}" : "No";
+      return `${escapeTex(it.display_name || it.id)} & ${cls} & ${area} & ${it.metrics.r_dc_ohm} & ${it.metrics.est_l_nh} & ${q} & ${fsrf} & ${p} \\\\`;
+    }),
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}",
+  ];
+  navigator.clipboard?.writeText(lines.join("\n"));
+  flashButtonLabel(btn, "Copied!");
+}
+
+function copyScalingLatex(btn) {
+  const reg = catalogData && catalogData.scaling_regression;
+  if (!reg || !reg.points) return;
+  const escapeTex = (s) => String(s).replace(/[_&%#]/g, (m) => `\\${m}`);
+  const lines = [
+    "\\begin{table}[t]",
+    "\\centering",
+    "\\caption{Closed-Form Scaling Surrogate vs. openEMS 3D FDTD (Train \\& Unseen Holdout)}",
+    "\\begin{tabular}{llcccrrr}",
+    "\\toprule",
+    "Sweep Point & Split & $N$ & $w/s$ ($\\mu$m) & $D_{\\text{out}}$ ($\\mu$m) & $L_s$ EM/Pred (nH) & $R_{\\text{DC}}$ EM/Pred ($\\Omega$) & $f_{\\text{SRF}}$ EM/Pred (GHz) \\\\",
+    "\\midrule",
+    ...reg.points.map((p) => {
+      const sp = p.split === "test" ? "Unseen" : "Train";
+      return `${escapeTex(p.key)} & ${sp} & ${p.turns} & ${p.width_um}/${p.space_um} & ${p.d_out_um} & ${p.ls_em_nh}/${p.ls_pred_nh} & ${p.rdc_em_ohm}/${p.rdc_pred_ohm} & ${p.fsrf_em_ghz}/${p.fsrf_pred_ghz} \\\\`;
+    }),
+    "\\bottomrule",
+    "\\end{tabular}",
+    "\\end{table}",
+  ];
+  navigator.clipboard?.writeText(lines.join("\n"));
+  flashButtonLabel(btn, "Copied!");
+}
+
 function setParetoMode(mode) {
   paretoMode = mode;
   paretoZoom = 1.0;
@@ -1126,6 +1400,33 @@ function setParetoMode(mode) {
 
 document.querySelectorAll("[data-pareto-mode]").forEach((btn) => {
   btn.addEventListener("click", () => setParetoMode(btn.dataset.paretoMode));
+});
+
+document.querySelectorAll("[data-pareto-metric]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    paretoMetric = btn.dataset.paretoMetric;
+    paretoZoom = 1.0;
+    document.querySelectorAll("[data-pareto-metric]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.paretoMetric === paretoMetric);
+    });
+    renderParetoAndScaling();
+  });
+});
+
+document.querySelectorAll("[data-pareto-scope]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    paretoScope = btn.dataset.paretoScope;
+    paretoZoom = 1.0;
+    document.querySelectorAll("[data-pareto-scope]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.paretoScope === paretoScope);
+    });
+    renderParetoAndScaling();
+  });
+});
+
+document.getElementById("pareto-label-frontier")?.addEventListener("change", (e) => {
+  paretoLabelFrontier = e.target.checked;
+  renderParetoAndScaling();
 });
 
 document.getElementById("pareto-zoom-in").addEventListener("click", () => {
@@ -1140,5 +1441,18 @@ document.getElementById("pareto-zoom-reset").addEventListener("click", () => {
   paretoZoom = 1.0;
   renderParetoAndScaling();
 });
+
+document.getElementById("pareto-export-svg")?.addEventListener("click", () => {
+  downloadSvgFromContainer("pareto-chart-wrap", `pareto_${activeStackup}_${paretoMetric}.svg`);
+});
+document.getElementById("scaling-export-svg")?.addEventListener("click", () => {
+  downloadSvgFromContainer("scaling-chart-wrap", `abutment_scaling_${activeStackup}.svg`);
+});
+document.getElementById("scaling-laws-export-svg")?.addEventListener("click", () => {
+  downloadSvgFromContainer("scaling-laws-chart-wrap", "scaling_laws_openems.svg");
+});
+document.getElementById("pareto-export-csv")?.addEventListener("click", exportParetoCsv);
+document.getElementById("pareto-copy-latex")?.addEventListener("click", (e) => copyParetoLatex(e.currentTarget));
+document.getElementById("scaling-copy-latex")?.addEventListener("click", (e) => copyScalingLatex(e.currentTarget));
 
 init();

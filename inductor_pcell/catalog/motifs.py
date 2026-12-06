@@ -1145,3 +1145,53 @@ class BroadsideTapQuarterTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "quarter_broadside_tapped"},
         )
+
+
+class CoupledMeanderQuarterTile(PCell):
+    """2-layer broadside-coupled meandered 90-degree quarter-turn motif for 2x2 high-L transformers."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        edge_margin = max(2.0, s)
+        r = cw - (0.5 * w + edge_margin)
+        px = cw - r
+        py = ch - r
+
+        p_n = (px, ch)
+        p_e = (cw, py)
+        pts = (
+            p_n,
+            (px, 0.55 * ch),
+            (0.55 * cw, 0.55 * ch),
+            (0.55 * cw, py),
+            p_e,
+        )
+        pri = TracePath(points=pts, width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style)
+        sec = TracePath(points=pts, width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style)
+        ports = [
+            Port(name="PRI_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="pri"),
+            Port(name="PRI_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri"),
+            Port(name="SEC_N", side="N", xy=p_n, layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="sec"),
+            Port(name="SEC_E", side="E", xy=p_e, layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"CoupledMeanderQuarterTile_{self.bend_style}",
+            traces=[pri, sec],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "quarter_broadside_meander"},
+        )

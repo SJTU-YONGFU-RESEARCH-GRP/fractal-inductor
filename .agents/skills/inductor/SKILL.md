@@ -44,6 +44,10 @@ Before writing code, reason explicitly about electromagnetic and geometric mecha
 Translate each new topology into a clean, reusable `PCell` subclass (or `AbutmentComposer` recipe) rather than hardcoded polygons:
 - **Differential & Port Symmetry Contract:** Terminate differential ports (`P1`/`P2`, `P1_P`/`P1_N`) on the **same metal layer** (`primary_layer`) using localized `max_via_array` transitions rather than asymmetric full-cell-height lower-metal return traces. Balance half-winding layer usage and path lengths to `CT`.
 - **Self-Intersection & Multi-Turn Bounds:** When exposing `turns`, validate `(cell_size_um, width_um, space_um)` against inner-turn and crossover-bridge clearances (raising `ValueError` if a bridge would cross an inner turn on the same layer).
+- **Clean Via, Taper & Bend Transitions (No Protruding Rectangular Blocks):**
+  - Never place `max_via_array` landing pads on 45° chamfered (`octagonal`) corner vertices; place vias on straight segments (typically $\ge 1.5\,w$ from any chamfered corner) so rectangular pads stay inside the trace width and do not trigger PCB spacing violations.
+  - Never route a `TracePath` in a 180° fold-back over itself, and avoid overhanging wide return traces (`2*w`) into narrow bends/ports.
+  - When tapering trace widths (`w_out` $\to$ `w_in`), turn the corner at `w_out` first and perform the width transition on a straight segment rather than ending `w_out` flush at a corner vertex.
 - Expose meaningful geometric parameters (`turns`, `width_um`, `space_um`, `bend_style`, `tap_offset`, `ratio`, etc.) with stackup-aware defaults (`stackup.default_width_um`, `stackup.default_space_um`, `stackup.default_cell_size_um`).
 - Use `max_via_array(...)` for inter-layer transitions so via current density matches trace width.
 - Keep standalone devices in `inductor_pcell/catalog/standalone.py` and modular tiles in `inductor_pcell/catalog/motifs.py`.
@@ -60,7 +64,7 @@ For every generated PCell and abutted composite:
    - **LVS Rules (Polygon-Extracted):** Physical connected components extracted from `gdstk` polygons + via cuts must match the declared port schematic with zero opens, zero physical shorts, zero floating islands, and valid port-to-metal contact.
 2. **Cross-Stackup & Export Check (`gerber.py`, `rules.py`):**
    - Verify across all 4 stackups (`GENERIC_2L_10U_1U`, `IHP_SG13G2_THICK`, `PCB_FR4_2L`, `PCB_ROGERS_RO4350B`).
-   - Export `.gds` (`write_gds`), PCB Gerber `.zip` (`write_gerber`), and KLayout `.drc` rule decks (`rules.py`), and visually inspect `pcell.plot(stackup)` if needed.
+   - Export `.gds` (`write_gds`), PCB Gerber `.zip` (`write_gerber`), and KLayout `.drc` rule decks (`rules.py`), and visually inspect `pcell.plot(stackup)` (on both IC and PCB stackups) to confirm zero protruding rectangular via pads, corner notches, or self-overlapping trace segments.
 
 ### 4. 3D Full-Wave EM (`openEMS`), Equivalent-Circuit Fitting & `ngspice` Parity
 Use the `openems` Python environment (`/home/yongfu/micromamba/envs/openems/bin/python`) when running 3D FDTD simulations:
