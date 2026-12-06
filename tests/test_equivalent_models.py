@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 296
+    assert len(catalog["items"]) == 308
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -335,9 +335,10 @@ def test_3line_pairing_and_through_line_catalog_fits():
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
         assert by_key[("Abutted_4x4_FractalCoil", st_name)]["sparameters"]["has_openems_fit"] is True
-    for topo in ("Figure8DiffInductor", "Figure8_2L_Stacked", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "BranchLine90Coupler", "PlanarEdgeCoupler_90", "Abutted_2x2_InterleavedTransformer", "Abutted_2x2_StackedSpiral", "Abutted_2x2_TappedSpiral", "HybridSeriesParallel_2L", "InterleavedDiffTransformer_CT", "Abutted_2x1_MeanderCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1", "DiffSym2T_CT", "LangeCoupler"):
+    for topo in ("Figure8DiffInductor", "Figure8_2L_Stacked", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "BranchLine90Coupler", "PlanarEdgeCoupler_90", "Solenoid_3Turn_2L", "EdgeBroadsideHybrid_Xfmr", "Abutted_2x2_ParallelSpiral", "Abutted_2x2_InterleavedTransformer", "Abutted_2x2_StackedSpiral", "Abutted_2x2_TappedSpiral", "HybridSeriesParallel_2L", "InterleavedDiffTransformer_CT", "Abutted_2x1_MeanderCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1", "DiffSym2T_CT", "MeanderedSerpentineInductor", "Figure8BroadsideTransformer"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
+    assert by_key[("LangeCoupler", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
         assert by_key[("Abutted_2x2_SlowWaveCoil", st_name)]["sparameters"]["has_openems_fit"] is True
         assert by_key[("Abutted_2x1_DiffMeander", st_name)]["sparameters"]["has_openems_fit"] is True
@@ -350,10 +351,12 @@ def test_phase5_new_topologies_all_stackups():
         BroadsideMeanderTransformer,
         DiffSym2T_CT,
         DualBandNestedInductor,
+        Figure8BroadsideTransformer,
         Figure8DifferentialInductor,
         FractalMeanderTile,
         FractalTurnTile,
         LangeCoupler,
+        MeanderedSerpentineInductor,
         OctagonalTaperedSpiral,
         ParallelFigure8Inductor,
         PlanarMarchandBalun,
@@ -362,6 +365,7 @@ def test_phase5_new_topologies_all_stackups():
         RatRace180Hybrid,
         StackedDiffSymInductor,
         StackedStepUpTransformer,
+        Symmetric3PortSplitter,
         Trifilar3WindingTransformer,
     )
     from inductor_pcell.compose import AbutmentComposer, TilePlacement
@@ -395,6 +399,9 @@ def test_phase5_new_topologies_all_stackups():
         DiffSym2T_CT(),
         LangeCoupler(),
         Trifilar3WindingTransformer(),
+        MeanderedSerpentineInductor(),
+        Figure8BroadsideTransformer(),
+        Symmetric3PortSplitter(),
         fractal_4x4,
     ):
         for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):

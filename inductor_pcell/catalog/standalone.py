@@ -2802,7 +2802,6 @@ class Trifilar3WindingTransformer(PCell):
         b_0 = 0.5 * w + margin
         t_0 = ch - 0.5 * w - margin
 
-        l_1 = l_0 + pitch
         r_1 = r_0 - pitch
         b_1 = b_0 + pitch
         t_1 = t_0 - pitch
@@ -2939,50 +2938,7 @@ class EdgeBroadsideHybridTransformer(PCell):
             net_name="pri",
             bend_style=self.bend_style,
         )
-        pri_m1_shunt = TracePath(
-            points=((x_l0, y_t0), (x_l1, y_t0), (x_l1, y_t1), (x_r1, y_t1), (x_r1, y_b1), (x_l1, y_b1)),
-            width_um=w,
-            layer=stackup.secondary_layer,
-            net_name="pri",
-            bend_style=self.bend_style,
-        )
-
-        # Secondary: outer M1 ring (East ports) + inner M2 ring (joined at bottom-right)
-        sec_m1 = TracePath(
-            points=((cw, y_p1), (x_r0, y_p1), (x_r0, y_t0), (x_l0, y_t0)),
-            width_um=w,
-            layer=stackup.secondary_layer,
-            net_name="sec",
-            bend_style=self.bend_style,
-        )
-        sec_m1_bot = TracePath(
-            points=((cw, y_p2), (x_r0, y_p2), (x_r0, y_b0), (x_l0, y_b0)),
-            width_um=w,
-            layer=stackup.secondary_layer,
-            net_name="sec",
-            bend_style=self.bend_style,
-        )
-        sec_m2_in = TracePath(
-            points=((x_r1, y_p1), (x_r1, y_t1), (x_l1, y_t1), (x_l1, y_b1), (x_r1, y_b1), (x_r1, y_p2)),
-            width_um=w,
-            layer=stackup.primary_layer,
-            net_name="sec",
-            bend_style=self.bend_style,
-        )
-        # Wait: keep pri_m1_shunt strictly away from sec_m1 on M1! Let pri_m1_shunt stay inside [x_l1, x_r1] and join pri_m2 at (x_l1, y_t0) -> no, pri_m2 is at y_t0!
-        # Even cleaner: pri is M2 outer (P1_P/P1_N on West) + M1 inner? Look: sec_m1 uses (x_r0, y_t0) -> (x_l0, y_t0) which collides with pri_m1_shunt at (x_l0, y_t0)!
-        # Fix: sec_m1 only goes (cw, y_p1) -> (x_r0, y_p1) -> (x_r0, y_t0) -> (x_r1, y_t0) -> wait: drop sec_m1 to sec_m2_in via (x_r1, y_p1) on M1!
-        # Better yet: pri = M2 outer + M1 inner (connected at (x_l0, y_t0)... wait if sec_m1 doesn't go to x_l0, sec_m1 goes (cw, y_p1) -> (x_r1, y_p1) and (cw, y_p2) -> (x_r1, y_p2) on M1, and sec_m2_in is on M2!). That's just InterleavedTransformer!
-        # True Edge+Broadside Hybrid:
-        # pri = M2 outer (top half) + M1 inner (bottom half) + M1 outer (bottom)? No:
-        # pri = M2 outer loop (all around) AND sec = M1 outer loop (all around, broadside!) + M2 inner? No, pri_m2 is M2 outer.
-        # Put pri on M2 (outer) + M1 (inner), and sec on M1 (outer) + M2 (inner) — only they need to cross at West/East without colliding on M1/M2!
-        # On West: pri enters M2 at (0, y_p1) & (0, y_p2). sec_m1 (outer M1) stops at x_l0 + pitch (doesn't touch x_l0)! Wait: if sec_m1 stops at x_l1, it hits pri_m1_shunt!
-        # Instead: pri is M2 outer loop + M1 inner? No, put pri on M2 outer + M1 inner on the LEFT half, and sec on M1 outer + M2 inner on the RIGHT half? Even simpler:
-        # pri = M2 outer (0, y_p1 -> x_l0, y_t0 -> x_r0, y_t0 -> x_r0, y_b0 -> x_l0, y_b0 -> 0, y_p2),
-        # sec = M1 outer (cw, y_p1 -> x_r0, y_t0 -> x_l0, y_t0 -> x_l0, y_b0 -> x_r0, y_b0 -> cw, y_p2) PLUS sec_m2_in (inner M2 loop connected to sec_m1 via (x_r1, y_p1) & (x_r1, y_p2))!
-        # Look! sec now has BOTH an outer M1 loop (broadside to pri M2!) AND an inner M2 loop (edge-coupled to pri M2!) — 100% edge + broadside hybrid!
-        _ = (pri_m1_shunt, sec_m1, sec_m1_bot)
+        # sec combines outer M1 loop (broadside to pri M2) and inner M2 loop (edge-coupled to pri M2)
 
         sec_m1_outer = TracePath(
             points=((cw, y_p1), (x_r0, y_p1), (x_r0, y_t0), (x_l0, y_t0), (x_l0, y_b0), (x_r0, y_b0), (x_r0, y_p2), (cw, y_p2)),
@@ -3019,4 +2975,221 @@ class EdgeBroadsideHybridTransformer(PCell):
             ports=ports,
             cell_size_um=(cw, ch),
             metadata={"topology": "edge_broadside_hybrid_transformer", "coupling": "broadside_plus_planar_edge"},
+        )
+
+
+class MeanderedSerpentineInductor(PCell):
+    """1-port high-SRF boustrophedon serpentine meander inductor on primary_layer."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "manhattan",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + max(s, 0.25 * w)
+
+        margin = max(2.0, s)
+        b_0 = 0.5 * w + margin
+        t_0 = ch - 0.5 * w - margin
+        cx = 0.5 * cw
+
+        x0 = cx - 1.5 * pitch
+        x1 = cx - 0.5 * pitch
+        x2 = cx + 0.5 * pitch
+        x3 = cx + 1.5 * pitch
+
+        coil = TracePath(
+            points=(
+                (x0, 0.0), (x0, t_0), (x1, t_0), (x1, b_0),
+                (x2, b_0), (x2, t_0), (x3, t_0), (x3, 0.0),
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="serpentine",
+            bend_style="manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style,
+        )
+        ports = [
+            Port(name="P1", side="S", xy=(x0, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="serpentine"),
+            Port(name="P2", side="S", xy=(x3, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="serpentine"),
+        ]
+        return PCellSpec(
+            name=f"MeanderedSerpentineInductor_{self.bend_style}",
+            traces=[coil],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "meandered_serpentine_inductor", "flux_mode": "alternating_low_parasitic_c"},
+        )
+
+
+class Figure8BroadsideTransformer(PCell):
+    """2-port counter-wound Figure-8 broadside transformer for far-field EMI rejection."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "manhattan",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + max(s, 0.3 * w)
+
+        margin = max(2.0, s)
+        l_0 = 0.5 * w + margin
+        r_0 = cw - 0.5 * w - margin
+        b_0 = 0.5 * w + margin
+        t_0 = ch - 0.5 * w - margin
+
+        cx = 0.5 * cw
+        x_cl = cx - 2.0 * pitch
+        x_cr = cx + 2.0 * pitch
+        x_s_cl = cx - 0.8 * pitch
+        x_s_cr = cx + 0.8 * pitch
+
+        y_hi_t = t_0
+        y_hi_b = t_0 - 1.8 * pitch
+        y_sec_t = y_hi_b - 1.2 * pitch
+        y_sec_lo = b_0
+        y_sec_mid = b_0 + 1.8 * pitch
+
+        pri_1 = TracePath(
+            points=((0.0, y_hi_t), (x_cl, y_hi_t), (x_cr, y_hi_b), (x_cr, b_0), (r_0, b_0), (r_0, y_hi_t), (x_cr, y_hi_t)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="pri",
+            bend_style="manhattan",
+        )
+        pri_bridge_m1 = TracePath(
+            points=((x_cr, y_hi_t), (x_cl, y_hi_b)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="pri",
+            bend_style="manhattan",
+        )
+        pri_2 = TracePath(
+            points=((x_cl, y_hi_b), (l_0, y_hi_b), (l_0, b_0), (0.0, b_0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="pri",
+            bend_style="manhattan",
+        )
+
+        sec_1 = TracePath(
+            points=((cw, y_sec_lo), (x_s_cr, y_sec_lo), (x_s_cl, y_sec_mid), (x_s_cl, y_sec_t), (l_0, y_sec_t), (l_0, y_sec_lo), (x_s_cl, y_sec_lo)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="sec",
+            bend_style="manhattan",
+        )
+        sec_bridge_m2 = TracePath(
+            points=((x_s_cl, y_sec_lo), (x_s_cr, y_sec_mid)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="sec",
+            bend_style="manhattan",
+        )
+        sec_2 = TracePath(
+            points=((x_s_cr, y_sec_mid), (r_0, y_sec_mid), (r_0, y_sec_t), (cw, y_sec_t)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="sec",
+            bend_style="manhattan",
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array((x_cr, y_hi_t), w, vspec, net_name="pri"),
+            max_via_array((x_cl, y_hi_b), w, vspec, net_name="pri"),
+            max_via_array((x_s_cl, y_sec_lo), w, vspec, net_name="sec"),
+            max_via_array((x_s_cr, y_sec_mid), w, vspec, net_name="sec"),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, y_hi_t), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="W", xy=(0.0, b_0), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="E", xy=(cw, y_sec_t), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, y_sec_lo), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"Figure8BroadsideTransformer_{self.bend_style}",
+            traces=[pri_1, pri_bridge_m1, pri_2, sec_1, sec_bridge_m2, sec_2],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "figure8_broadside_transformer", "coupling_mode": "broadside_counter_wound_emi_reject"},
+        )
+
+
+class Symmetric3PortSplitter(PCell):
+    """3-port planar Y-junction meandered power splitter on primary_layer."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + max(s, 0.25 * w)
+
+        margin = max(2.0, s)
+        cy = 0.5 * ch
+        x_split = 0.28 * cw
+        x_m1 = 0.52 * cw
+        x_m2 = 0.72 * cw
+        y_top = ch - 0.5 * w - margin
+        y_bot = 0.5 * w + margin
+        y_mid_t = cy + 0.8 * pitch
+        y_mid_b = cy - 0.8 * pitch
+        bs: BendStyle = "manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style
+
+        in_stem = TracePath(points=((0.0, cy), (x_split, cy)), width_um=w, layer=stackup.primary_layer, net_name="splitter", bend_style="manhattan")
+        arm_top = TracePath(
+            points=((x_split, cy), (x_split, y_top), (x_m1, y_top), (x_m1, y_mid_t), (x_m2, y_mid_t), (x_m2, y_top), (cw, y_top)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="splitter",
+            bend_style=bs,
+        )
+        arm_bot = TracePath(
+            points=((x_split, cy), (x_split, y_bot), (x_m1, y_bot), (x_m1, y_mid_b), (x_m2, y_mid_b), (x_m2, y_bot), (cw, y_bot)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="splitter",
+            bend_style=bs,
+        )
+        ports = [
+            Port(name="P_IN", side="W", xy=(0.0, cy), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="splitter"),
+            Port(name="P_OUT1", side="E", xy=(cw, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="splitter"),
+            Port(name="P_OUT2", side="E", xy=(cw, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="splitter"),
+        ]
+        return PCellSpec(
+            name=f"Symmetric3PortSplitter_{self.bend_style}",
+            traces=[in_stem, arm_top, arm_bot],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "symmetric_3port_splitter", "symmetry": "even_y_junction"},
         )
