@@ -1324,3 +1324,137 @@ class StackedStepUpTransformer(PCell):
             cell_size_um=(cw, ch),
             metadata={"topology": "2-port_stacked_1to2_transformer", "turns_ratio": "1:2"},
         )
+
+
+class StackedDiffSymInductor(PCell):
+    """2-layer series-aiding symmetric differential inductor with center tap.
+
+    Left and right halves are exact mirror images across x = cx: P1 and P2
+    enter on ``primary_layer`` (M2), cross at the top X-bridge onto
+    ``secondary_layer`` (M1) stacked directly underneath in the same magnetic
+    flux sense (series-aiding, ~3x inductance density), and meet at a
+    symmetric South ``M1`` center tap ``CT``.
+    """
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+        center_tap: bool = True,
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+        self.center_tap = center_tap
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        x_left = 0.5 * w + margin
+        x_right = cw - 0.5 * w - margin
+        y_bot = 0.5 * w + margin
+        y_top = ch - 0.5 * w - margin
+        cx = 0.5 * cw
+
+        x_p1 = cx - 1.4 * pitch
+        x_p2 = cx + 1.4 * pitch
+        dx_cross = 1.1 * pitch
+        y_cross = y_top - 1.5 * pitch
+        y_in_b = y_bot + 1.5 * pitch
+
+        # M2: P1 -> left outer -> top -> M2 diagonal bridge -> via to M1 on right
+        p_via_r = (cx + dx_cross, y_cross)
+        m2_left = TracePath(
+            points=(
+                (x_p1, 0.0),
+                (x_p1, y_bot),
+                (x_left, y_bot),
+                (x_left, y_top),
+                (cx - dx_cross, y_top),
+                p_via_r,
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        # M2: P2 -> right outer -> top -> via to M1 at (cx + dx_cross, y_top)
+        p_via_l = (cx + dx_cross, y_top)
+        m2_right = TracePath(
+            points=(
+                (x_p2, 0.0),
+                (x_p2, y_bot),
+                (x_right, y_bot),
+                (x_right, y_top),
+                p_via_l,
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+
+        # M1: Right stacked loop (CW) -> (cx, y_in_b)
+        m1_right = TracePath(
+            points=(
+                p_via_r,
+                (x_right - 1.4 * pitch, y_cross),
+                (x_right - 1.4 * pitch, y_in_b),
+                (cx, y_in_b),
+            ),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        # M1: Left stacked loop (CCW from top -> CW when traversed CT -> P2) -> (cx, y_in_b)
+        m1_left = TracePath(
+            points=(
+                p_via_l,
+                (x_left + 1.4 * pitch, y_top),
+                (x_left + 1.4 * pitch, y_in_b),
+                (cx, y_in_b),
+            ),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array(p_via_r, w, vspec, net_name="coil"),
+            max_via_array(p_via_l, w, vspec, net_name="coil"),
+        ]
+        traces = [m2_left, m2_right, m1_right, m1_left]
+        ports: List[Port] = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        if self.center_tap:
+            traces.append(
+                TracePath(
+                    points=((cx, y_in_b), (cx, 0.0)),
+                    width_um=w,
+                    layer=stackup.secondary_layer,
+                    net_name="coil",
+                    bend_style="manhattan",
+                )
+            )
+            ports.append(
+                Port(name="CT", side="S", xy=(cx, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="coil")
+            )
+
+        return PCellSpec(
+            name=f"StackedDiffSymInductor_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "stacked_differential_symmetric", "coupling": "series_aiding_2layer"},
+        )

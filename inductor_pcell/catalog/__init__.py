@@ -28,6 +28,7 @@ from .standalone import (
     QuadrupoleFigure8Inductor,
     SingleLayerSpiral,
     StackedAutotransformer,
+    StackedDiffSymInductor,
     StackedSpiralInductor,
     StackedStepUpTransformer,
 )
@@ -55,6 +56,7 @@ __all__ = [
     "SerpentineMeanderTile",
     "SingleLayerSpiral",
     "StackedAutotransformer",
+    "StackedDiffSymInductor",
     "StackedSpiralInductor",
     "StackedStepUpTransformer",
     "SymmetricHalfTurnTile",

@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 148
+    assert len(catalog["items"]) == 152
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -338,8 +338,9 @@ def test_3line_pairing_and_through_line_catalog_fits():
     for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
-    for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
-        assert by_key[("DualLayerSolenoid", st_name)]["sparameters"]["has_openems_fit"] is True
+    for topo in ("DualLayerSolenoid", "DiffStackedInductor"):
+        for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
+            assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
 
 
 def test_phase5_new_topologies_all_stackups():
@@ -349,6 +350,9 @@ def test_phase5_new_topologies_all_stackups():
         FractalMeanderTile,
         FractalTurnTile,
         PlanarMarchandBalun,
+        QuadrupoleFigure8Inductor,
+        StackedDiffSymInductor,
+        StackedStepUpTransformer,
     )
     from inductor_pcell.compose import AbutmentComposer, TilePlacement
 
@@ -366,7 +370,10 @@ def test_phase5_new_topologies_all_stackups():
     )
     for pc in (
         Figure8DifferentialInductor(center_tap=True),
+        QuadrupoleFigure8Inductor(),
+        StackedDiffSymInductor(center_tap=True),
         AsymmetricTransformer(sec_turns=2),
+        StackedStepUpTransformer(),
         PlanarMarchandBalun(),
         fractal_4x4,
     ):

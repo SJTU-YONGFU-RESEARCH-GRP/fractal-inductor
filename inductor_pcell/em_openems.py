@@ -1206,15 +1206,15 @@ def fit_transformer_model_to_openems(
                 (z11_p.real[sub_srf_mask] - z11_target.real[sub_srf_mask]) / scale11,
                 (z11_p.imag[sub_srf_mask] - z11_target.imag[sub_srf_mask]) / scale11,
             ])
-        if z21_target is not None:
+        if z21_target is not None and (z22_target is not None or abs(ratio_l - 1.0) <= 0.15):
             scale21 = np.maximum(np.abs(z21_target), 1.0)
             parts.extend([
                 (z21_p.real - z21_target.real) / scale21,
                 (z21_p.imag - z21_target.imag) / scale21,
             ])
-        elif s21_db_target is not None:
+        if s21_db_target is not None:
             s21_db_p = 20.0 * np.log10(np.maximum(np.abs(s21_p), 1e-6))
-            parts.append((s21_db_p - s21_db_target) / 10.0)
+            parts.append((s21_db_p - s21_db_target) / 5.0)
 
         if z22_target is not None:
             scale22 = np.maximum(np.abs(z22_target), 1.0)
