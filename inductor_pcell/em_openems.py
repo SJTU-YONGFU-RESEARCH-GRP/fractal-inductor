@@ -464,10 +464,17 @@ def run_openems_1port(
 
 
 def _pair_2port_terminals(ports: Sequence[Port]) -> Tuple[Tuple[Port, Port], Tuple[Port, Port]]:
-    """Pair 4 signal ports into (port1_a, port1_b) and (port2_a, port2_b)."""
+    """Pair 4 (or 6 for 3-line coupled) signal ports into (port1_a, port1_b) and (port2_a, port2_b)."""
     sig = [p for p in ports if p.role == "signal"]
+    if len(sig) == 6:
+        by_side: Dict[str, List[Port]] = {}
+        for p in sig:
+            by_side.setdefault(p.side, []).append(p)
+        groups = [v for v in by_side.values() if len(v) == 3]
+        if len(groups) == 2:
+            return (groups[0][0], groups[0][1]), (groups[1][0], groups[1][1])
     if len(sig) != 4:
-        raise ValueError(f"Expected 4 signal ports for 2-port simulation, got {len(sig)}")
+        raise ValueError(f"Expected 4 or 6 signal ports for 2-port simulation, got {len(sig)}")
     by_name = {p.name: p for p in sig}
     if {"P1_P", "P1_N", "P2_P", "P2_N"}.issubset(by_name):
         return (by_name["P1_P"], by_name["P1_N"]), (by_name["P2_P"], by_name["P2_N"])
@@ -475,13 +482,27 @@ def _pair_2port_terminals(ports: Sequence[Port]) -> Tuple[Tuple[Port, Port], Tup
         p1, p2, p3, p4 = by_name["P1"], by_name["P2"], by_name["P3"], by_name["P4"]
         if p1.side == p2.side and p3.side == p4.side:
             return (p1, p2), (p3, p4)
-    by_side: Dict[str, List[Port]] = {}
+    by_side = {}
     for p in sig:
         by_side.setdefault(p.side, []).append(p)
     groups = [v for v in by_side.values() if len(v) == 2]
     if len(groups) == 2:
         return (groups[0][0], groups[0][1]), (groups[1][0], groups[1][1])
     return (sig[0], sig[1]), (sig[2], sig[3])
+
+
+def _extra_termination_pairs(ports: Sequence[Port]) -> List[Tuple[Port, Port]]:
+    """Return passive 50-ohm termination pairs for unused coupled lines (e.g. line 3 of 3-line array)."""
+    sig = [p for p in ports if p.role == "signal"]
+    if len(sig) != 6:
+        return []
+    by_side: Dict[str, List[Port]] = {}
+    for p in sig:
+        by_side.setdefault(p.side, []).append(p)
+    groups = [v for v in by_side.values() if len(v) == 3]
+    if len(groups) == 2:
+        return [(groups[0][2], groups[0][1]), (groups[1][2], groups[1][1])]
+    return []
 
 
 def extract_abcd_from_sparams(
@@ -538,6 +559,8 @@ def run_openems_2port(
     port_mat = CSX.AddMetal("PortLeads")
     port1 = _add_differential_port(FDTD, CSX, port_mat, stackup, cw, ch, 1, p1a, p1b, 1.0, x_kl, y_kl)
     port2 = _add_differential_port(FDTD, CSX, port_mat, stackup, cw, ch, 2, p2a, p2b, 0.0, x_kl, y_kl)
+    for idx, (ta, tb) in enumerate(_extra_termination_pairs(spec.ports), start=3):
+        _add_differential_port(FDTD, CSX, port_mat, stackup, cw, ch, idx, ta, tb, 0.0, x_kl, y_kl)
     mesh_cells = _finalize_mesh(mesh, stackup, cw, ch, x_kl, y_kl, z_cm, z_bot, z_top)
 
     tmp = tempfile.TemporaryDirectory() if work_dir is None else None
@@ -560,6 +583,22 @@ def run_openems_2port(
     s21 = np.asarray(port2.uf_ref) / u1_inc
 
     is_through_line = {p1a.net_name, p1b.net_name} == {p2a.net_name, p2b.net_name}
+    return _build_2port_openems_result(
+        spec, stackup, f_list, s11, s21, is_through_line, elapsed, mesh_cells
+    )
+
+
+def _build_2port_openems_result(
+    spec: PCellSpec,
+    stackup: Stackup,
+    f_list: Sequence[float],
+    s11: np.ndarray,
+    s21: np.ndarray,
+    is_through_line: bool,
+    elapsed: float,
+    mesh_cells: Tuple[int, int, int],
+) -> OpenEMSResult:
+    """Convert raw 2-port S-parameters (S11, S21) into OpenEMSResult with ABCD/Z metrics."""
     omega = 2.0 * math.pi * np.asarray(f_list, dtype=float) * 1e9
     r_dc_floor = max(0.05, 0.5 * extract_pi_model(spec, stackup).r_dc_ohm)
 
@@ -627,6 +666,123 @@ def run_openems_2port(
         abcd_b_im=[round(float(v), 4) for v in abcd_b.imag],
         zc_re=[round(float(v), 3) for v in zc.real],
         zc_im=[round(float(v), 3) for v in zc.imag],
+    )
+
+
+def run_openems_through_line(
+    spec: PCellSpec,
+    stackup: Stackup = GENERIC_2L_10U_1U,
+    freqs_ghz: Optional[Sequence[float]] = None,
+    f_start_hz: Optional[float] = None,
+    f_stop_hz: Optional[float] = None,
+    substrate_sigma: Optional[float] = None,
+    substrate_eps_r: Optional[float] = None,
+    oxide_eps_r: Optional[float] = None,
+    end_criteria: float = 1e-5,
+    max_timesteps: int = 500000,
+    work_dir: Optional[str | Path] = None,
+) -> OpenEMSResult:
+    """Run a 3D openEMS FDTD simulation for a single-conductor 2-port through-line (e.g. tapped line)."""
+    import openEMS
+
+    sig = [p for p in spec.ports if p.role == "signal"]
+    if len(sig) != 2:
+        raise ValueError(f"Expected 2 signal ports for through-line simulation, got {len(sig)}")
+    p1, p2 = sig[0], sig[1]
+
+    t0 = time.perf_counter()
+    cw, ch = spec.cell_size_um
+    def_f0, def_f1, def_freqs = default_freq_sweep(stackup)
+    f_lo = def_f0 if f_start_hz is None else f_start_hz
+    f_hi = def_f1 if f_stop_hz is None else f_stop_hz
+    f_list = tuple(def_freqs if freqs_ghz is None else freqs_ghz)
+    f0 = 0.5 * (f_lo + f_hi)
+    fc = 0.5 * (f_hi - f_lo)
+    eff_end = min(end_criteria, 3e-6) if stackup.substrate.kind.startswith("pcb") else end_criteria
+
+    FDTD = openEMS.openEMS(NrTS=max_timesteps, EndCriteria=eff_end)
+    FDTD.SetGaussExcite(f0, fc)
+    FDTD.SetBoundaryCond(["MUR", "MUR", "MUR", "MUR", "MUR", "MUR"])
+
+    CSX, mesh, x_kl, y_kl, z_cm, z_bot, z_top = _build_csxcad_base(
+        spec, stackup, f0, substrate_sigma, substrate_eps_r, oxide_eps_r
+    )
+    FDTD.SetCSX(CSX)
+    pri_l = stackup.get_layer(stackup.primary_layer)
+    sec_l = stackup.get_layer(stackup.secondary_layer)
+    if stackup.substrate.kind.startswith("pcb"):
+        z_gnd = -stackup.substrate.substrate_thickness_um
+        z_cm.extend([
+            z_gnd,
+            pri_l.z_bottom_um + 0.5 * pri_l.thickness_um,
+            sec_l.z_bottom_um + 0.5 * sec_l.thickness_um,
+        ])
+        gnd = CSX.AddMetal("SubGnd")
+        gnd.AddBox(
+            [-0.4 * max(cw, ch), -0.4 * max(cw, ch), z_gnd],
+            [cw + 0.4 * max(cw, ch), ch + 0.4 * max(cw, ch), z_gnd],
+            priority=5,
+        )
+        hw1 = 0.5 * p1.width_um
+        hw2 = 0.5 * p2.width_um
+        dx = max(2.0, 0.02 * cw)
+        x1_lo = 0.0 if p1.xy[0] <= 0.5 * cw else cw - dx
+        x1_hi = x1_lo + dx
+        x2_lo = 0.0 if p2.xy[0] <= 0.5 * cw else cw - dx
+        x2_hi = x2_lo + dx
+        x_kl.extend([x1_lo, x1_hi, x2_lo, x2_hi])
+        p1_l = stackup.get_layer(p1.layer)
+        p2_l = stackup.get_layer(p2.layer)
+        port1 = FDTD.AddLumpedPort(
+            port_nr=1, R=50.0,
+            start=[x1_lo, p1.xy[1] - hw1, z_gnd],
+            stop=[x1_hi, p1.xy[1] + hw1, p1_l.z_bottom_um],
+            p_dir="z", excite=1.0, priority=15,
+        )
+        port2 = FDTD.AddLumpedPort(
+            port_nr=2, R=50.0,
+            start=[x2_lo, p2.xy[1] - hw2, z_gnd],
+            stop=[x2_hi, p2.xy[1] + hw2, p2_l.z_bottom_um],
+            p_dir="z", excite=0.0, priority=15,
+        )
+    else:
+        w_g = p1.width_um
+        y_g = ch - 0.5 * w_g
+        gnd_mat = CSX.AddMetal("CoplanarReturn")
+        gnd_mat.AddBox(
+            [0.0, y_g - 0.5 * w_g, pri_l.z_bottom_um],
+            [cw, y_g + 0.5 * w_g, pri_l.z_bottom_um + pri_l.thickness_um],
+            priority=10,
+        )
+        y_kl.extend([y_g - 0.5 * w_g, y_g + 0.5 * w_g])
+        PortCls = type(p1)
+        g1 = PortCls("G1", p1.side, (p1.xy[0], y_g), pri_l.name, w_g, p1.angle_deg, "signal", "gnd_ret")
+        g2 = PortCls("G2", p2.side, (p2.xy[0], y_g), pri_l.name, w_g, p2.angle_deg, "signal", "gnd_ret")
+        port_mat = CSX.AddMetal("PortLeads")
+        port1 = _add_differential_port(FDTD, CSX, port_mat, stackup, cw, ch, 1, p1, g1, 1.0, x_kl, y_kl)
+        port2 = _add_differential_port(FDTD, CSX, port_mat, stackup, cw, ch, 2, p2, g2, 0.0, x_kl, y_kl)
+    mesh_cells = _finalize_mesh(mesh, stackup, cw, ch, x_kl, y_kl, z_cm, z_bot, z_top)
+
+    tmp = tempfile.TemporaryDirectory() if work_dir is None else None
+    sim_path = tmp.name if tmp is not None else str(work_dir)
+    Path(sim_path).mkdir(parents=True, exist_ok=True)
+    orig_cwd = os.getcwd()
+    try:
+        FDTD.Run(sim_path, verbose=0)
+        freqs_hz = np.asarray(f_list, dtype=float) * 1e9
+        port1.CalcPort(sim_path, freqs_hz)
+        port2.CalcPort(sim_path, freqs_hz)
+    finally:
+        os.chdir(orig_cwd)
+        if tmp is not None:
+            tmp.cleanup()
+
+    elapsed = time.perf_counter() - t0
+    u1_inc = np.asarray(port1.uf_inc)
+    s11 = np.asarray(port1.uf_ref) / u1_inc
+    s21 = np.asarray(port2.uf_ref) / u1_inc
+    return _build_2port_openems_result(
+        spec, stackup, f_list, s11, s21, True, elapsed, mesh_cells
     )
 
 
@@ -708,6 +864,39 @@ def fit_pi_model_to_openems(
         z_fit = eval_z_2sec(xf)
         s11_fit = (z_fit - 50.0) / (z_fit + 50.0)
         s11_rmse = float(np.sqrt(np.mean(np.abs(s11_fit - s11_target) ** 2)) * 100.0)
+
+        if em.abcd_b_re is not None and len(em.l_eff_nh) >= 2 and em.l_eff_nh[-1] < 0.92 * em.l_eff_nh[0]:
+            def eval_tline_b(xt: np.ndarray) -> np.ndarray:
+                la_t, lb_t = xt[0] * 1e-9, xt[1] * 1e-9
+                r_dc_t, r1_t, l1_t = xt[2], xt[3], xt[4] * 1e-9
+                cmid_t, tan_dt = xt[5] * 1e-15, xt[6]
+                z_sk_t = (r1_t * (1j * omega * l1_t)) / (r1_t + 1j * omega * l1_t)
+                za_t = 0.5 * (r_dc_t + z_sk_t) + 1j * omega * la_t
+                zb_t = 0.5 * (r_dc_t + z_sk_t) + 1j * omega * lb_t
+                y_midt = omega * cmid_t * (tan_dt + 1j)
+                return za_t + zb_t + za_t * zb_t * y_midt
+
+            lb_t = np.array([0.05, 0.05, 0.2 * r0, 0.0, 1e-4, 0.05, 0.0], dtype=float)
+            ub_t = np.array([250.0, 250.0, 50.0, 200.0, 50.0, 50000.0, 0.1], dtype=float)
+            best_t = None
+            for c_init in (200.0, 1000.0, 3000.0):
+                x0_t = np.array([0.5 * l0, 0.5 * l0, r0, 0.5, 0.05 * l0, c_init, max(1e-4, td0)], dtype=float)
+
+                def res_t(xt: np.ndarray) -> np.ndarray:
+                    zp = eval_tline_b(xt)
+                    s11p = (zp - 50.0) / (zp + 50.0)
+                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
+
+                sol_t = least_squares(res_t, np.clip(x0_t, lb_t, ub_t), bounds=(lb_t, ub_t), max_nfev=450)
+                if best_t is None or sol_t.cost < best_t.cost:
+                    best_t = sol_t
+            zf_t = eval_tline_b(best_t.x)
+            s11f_t = (zf_t - 50.0) / (zf_t + 50.0)
+            s11_rmse_t = float(np.sqrt(np.mean(np.abs(s11f_t - s11_target) ** 2)) * 100.0)
+            if s11_rmse_t < s11_rmse:
+                xt = best_t.x
+                z_fit, s11_fit, s11_rmse = zf_t, s11f_t, s11_rmse_t
+                xf = np.array([xt[0], xt[1], 0.0, xt[2], xt[3], xt[4], 0.0, 0.0, xt[5], 0.0, xt[6]], dtype=float)
 
         # 3-section distributed pi-ladder fallback for multi-resonance PCB coils (e.g. 3T FR-4)
         if s11_rmse > 1.5 and em.f_srf_ghz is not None:

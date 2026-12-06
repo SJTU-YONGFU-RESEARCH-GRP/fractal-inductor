@@ -298,7 +298,7 @@ def test_abcd_transmission_line_extraction():
 
     # Cached openEMS ABCD characterization for 2-conductor through-line topologies
     data = json.loads(Path("outputs/openems_cache.json").read_text(encoding="utf-8"))
-    for topo in ("Abutted_3x1_CoupledLine", "Abutted_2x1_TwistedCoupler"):
+    for topo in ("Abutted_3x1_CoupledLine", "Abutted_2x1_TwistedCoupler", "Abutted_2x1_TappedLine", "MultiPortCoupled_3L"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             em = OpenEMSResult(**data[f"{topo}__{st_name}"]["openems"])
             assert em.abcd_b_re is not None and len(em.abcd_b_re) == len(em.freqs_ghz)
@@ -306,6 +306,36 @@ def test_abcd_transmission_line_extraction():
             if not st_name.startswith("PCB"):
                 fit = fit_pi_model_to_openems(em)
                 assert fit.z_rel_rmse_pct < 3.0
+
+
+def test_3line_pairing_and_through_line_catalog_fits():
+    from inductor_pcell.em_openems import _extra_termination_pairs, _pair_2port_terminals
+
+    spec_3l = MultiPortCoupledArray(num_lines=3).build(GENERIC_2L_10U_1U)
+    (p1a, p1b), (p2a, p2b) = _pair_2port_terminals(spec_3l.ports)
+    assert {p1a.name, p1b.name} == {"W1", "W2"}
+    assert {p2a.name, p2b.name} == {"E1", "E2"}
+    terms = _extra_termination_pairs(spec_3l.ports)
+    assert len(terms) == 2
+    assert {terms[0][0].name, terms[0][1].name} == {"W3", "W2"}
+    assert {terms[1][0].name, terms[1][1].name} == {"E3", "E2"}
+
+    catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
+    by_key = {(it["id"], it["stackup"]): it for it in catalog["items"]}
+    for topo in ("Abutted_2x1_TappedLine", "MultiPortCoupled_3L"):
+        for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
+            it = by_key[(topo, st_name)]
+            assert it["sparameters"]["has_openems_fit"] is True
+            assert max(it["sparameters"]["s21_db"]) <= 0.05
+
+    data = json.loads(Path("outputs/openems_cache.json").read_text(encoding="utf-8"))
+    assert fit_pi_model_to_openems(OpenEMSResult(**data["Abutted_2x1_TappedLine__PCB_ROGERS_RO4350B"]["openems"])).z_rel_rmse_pct < 1.0
+    assert fit_pi_model_to_openems(OpenEMSResult(**data["Abutted_2x1_TappedLine__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 3.5
+    assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_ROGERS_RO4350B"]["openems"])).z_rel_rmse_pct < 0.5
+    assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
+    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun"):
+        for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
+            assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
 
 
 def test_phase5_new_topologies_all_stackups():
