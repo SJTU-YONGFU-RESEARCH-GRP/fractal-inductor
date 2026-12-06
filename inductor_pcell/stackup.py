@@ -66,7 +66,7 @@ class Stackup:
     vias: Dict[str, ViaSpec]
     default_width_um: float
     default_space_um: float
-    default_cell_size_um: Tuple[float, float] = (100.0, 100.0)
+    default_cell_size_um: Tuple[float, float] = (1000.0, 1000.0)
     primary_layer: str = "M2"
     secondary_layer: str = "M1"
     default_via: str = "VIA12"

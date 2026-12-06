@@ -130,8 +130,8 @@ def _emit_shunt_sub(
 
 def _band_for_stackup(stackup: Stackup) -> Tuple[float, float]:
     if stackup.substrate.kind.startswith("pcb"):
-        return 0.05, 5.0
-    return 0.5, 30.0
+        return 0.005, 0.5
+    return 0.1, 20.0
 
 
 def classify_topology_kind(spec: PCellSpec) -> str:

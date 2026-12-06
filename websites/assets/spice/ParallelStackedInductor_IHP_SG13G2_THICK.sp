@@ -1,16 +1,16 @@
 * Sizing-aware lumped SPICE subcircuit for ParallelStackedInductor_octagonal (IHP_SG13G2_THICK)
-* Topology kind: 1-port | Cell: 100.0x100.0 um
+* Topology kind: 1-port | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt ParallelStackedInductor_IHP_SG13G2_THICK P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_s_dc P1 _s_dc {0.4668*scale_r}
-R_s_sk1 _s_dc _s_sk1 {0.4828*scale_r}
-L_s_sk1 _s_dc _s_sk1 {0.0057n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {892.808*scale_r}
-L_s_sk2 _s_sk1 _s_sk2 {0.0001n*scale_l}
-L_s _s_sk2 P2 {0.1497n*scale_l}
-Cp P1 P2 {5.1f*scale_c}
-C_p1_ox P1 _p1_sub {23096.6f*scale_c}
-R_p1_sub _p1_sub GND {6311.2*scale_r}
-C_p2_ox P2 _p2_sub {23096.6f*scale_c}
-R_p2_sub _p2_sub GND {6311.2*scale_r}
+R_s_dc P1 _s_dc {2.2045*scale_r}
+R_s_sk1 _s_dc _s_sk1 {430.113*scale_r}
+L_s_sk1 _s_dc _s_sk1 {0.0008n*scale_l}
+R_s_sk2 _s_sk1 _s_sk2 {1669.9*scale_r}
+L_s_sk2 _s_sk1 _s_sk2 {0.001n*scale_l}
+L_s _s_sk2 P2 {0.1511n*scale_l}
+Cp P1 P2 {2.98f*scale_c}
+C_p1_ox P1 _p1_sub {30360.9f*scale_c}
+R_p1_sub _p1_sub GND {16292.8*scale_r}
+C_p2_ox P2 _p2_sub {30360.9f*scale_c}
+R_p2_sub _p2_sub GND {16292.8*scale_r}
 .ends ParallelStackedInductor_IHP_SG13G2_THICK

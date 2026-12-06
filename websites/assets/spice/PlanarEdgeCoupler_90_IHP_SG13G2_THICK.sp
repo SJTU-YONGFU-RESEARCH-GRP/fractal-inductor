@@ -1,30 +1,28 @@
 * Sizing-aware lumped SPICE subcircuit for PlanarEdgeCoupler_90_octagonal (IHP_SG13G2_THICK)
-* Topology kind: 2-port | Cell: 100.0x100.0 um
+* Topology kind: 2-port | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt PlanarEdgeCoupler_90_IHP_SG13G2_THICK P1_P P1_N P2_P P2_N GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_pri_dc P1_P _pri_dc {0.1455*scale_r}
-R_pri_sk1 _pri_dc _pri_sk1 {0.2676*scale_r}
-L_pri_sk1 _pri_dc _pri_sk1 {0.0095n*scale_l}
-R_pri_sk2 _pri_sk1 _pri_sk2 {0.0713*scale_r}
-L_pri_sk2 _pri_sk1 _pri_sk2 {0.5462n*scale_l}
-L_pri _pri_sk2 P1_N {0.0881n*scale_l}
-R_sec_dc P2_P _sec_dc {0.1455*scale_r}
-R_sec_sk1 _sec_dc _sec_sk1 {4.1245*scale_r}
-L_sec_sk1 _sec_dc _sec_sk1 {0.1797n*scale_l}
-R_sec_sk2 _sec_sk1 _sec_sk2 {636.557*scale_r}
-L_sec_sk2 _sec_sk1 _sec_sk2 {0.0001n*scale_l}
-L_sec _sec_sk2 P2_N {0.0844n*scale_l}
-K_pri_sec L_pri L_sec 0.042
-Cp1 P1_P P1_N {0.05f*scale_c}
-Cp2 P2_P P2_N {0.05f*scale_c}
-Ciw_p P1_P P2_P {0.96f*scale_c}
-Ciw_n P1_N P2_N {0.96f*scale_c}
-C_p1a_ox P1_P _p1a_sub {628.13f*scale_c}
-R_p1a_sub _p1a_sub GND {626.1*scale_r}
-C_p1b_ox P1_N _p1b_sub {628.13f*scale_c}
-R_p1b_sub _p1b_sub GND {626.1*scale_r}
-C_p2a_ox P2_P _p2a_sub {627.43f*scale_c}
-R_p2a_sub _p2a_sub GND {626.1*scale_r}
-C_p2b_ox P2_N _p2b_sub {627.43f*scale_c}
-R_p2b_sub _p2b_sub GND {626.1*scale_r}
+R_pri_dc P1_P _pri_dc {0.7741*scale_r}
+R_pri_sk1 _pri_dc _pri_sk1 {34.034*scale_r}
+L_pri_sk1 _pri_dc _pri_sk1 {0.0001n*scale_l}
+L_pri _pri_sk1 P1_N {0.0892n*scale_l}
+R_sec_dc P2_P _sec_dc {0.7741*scale_r}
+R_sec_sk1 _sec_dc _sec_sk1 {0.0012*scale_r}
+L_sec_sk1 _sec_dc _sec_sk1 {8.5108n*scale_l}
+R_sec_sk2 _sec_sk1 _sec_sk2 {0.0049*scale_r}
+L_sec_sk2 _sec_sk1 _sec_sk2 {6.4569n*scale_l}
+L_sec _sec_sk2 P2_N {0.0901n*scale_l}
+K_pri_sec L_pri L_sec 0.039
+Cp1 P1_P P1_N {0.33f*scale_c}
+Cp2 P2_P P2_N {0.34f*scale_c}
+Ciw_p P1_P P2_P {1.54f*scale_c}
+Ciw_n P1_N P2_N {1.54f*scale_c}
+C_p1a_ox P1_P _p1a_sub {833.26f*scale_c}
+R_p1a_sub _p1a_sub GND {1801.8*scale_r}
+C_p1b_ox P1_N _p1b_sub {833.26f*scale_c}
+R_p1b_sub _p1b_sub GND {1801.8*scale_r}
+C_p2a_ox P2_P _p2a_sub {831.53f*scale_c}
+R_p2a_sub _p2a_sub GND {1801.8*scale_r}
+C_p2b_ox P2_N _p2b_sub {831.53f*scale_c}
+R_p2b_sub _p2b_sub GND {1801.8*scale_r}
 .ends PlanarEdgeCoupler_90_IHP_SG13G2_THICK

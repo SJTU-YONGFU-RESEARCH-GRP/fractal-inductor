@@ -1097,3 +1097,51 @@ class DifferentialTapTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "differential_tap_half"},
         )
+
+
+class BroadsideTapQuarterTile(PCell):
+    """2-layer broadside quarter-turn motif with an M1 South center tap for 2x2 tapped transformers."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        edge_margin = max(2.0, s)
+        r = cw - (0.5 * w + edge_margin)
+        px = cw - r
+        py = ch - r
+
+        p_n = (px, ch)
+        p_e = (cw, py)
+        corner = (px, py)
+
+        pri_arc = TracePath(points=(p_n, corner, p_e), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style)
+        sec_arc = TracePath(points=(p_n, corner, p_e), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style)
+        sec_ct = TracePath(points=(corner, (px, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style="manhattan")
+
+        ports = [
+            Port(name="PRI_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="pri"),
+            Port(name="PRI_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri"),
+            Port(name="SEC_N", side="N", xy=p_n, layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="sec"),
+            Port(name="SEC_E", side="E", xy=p_e, layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec"),
+            Port(name="CT", side="S", xy=(px, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"BroadsideTapQuarterTile_{self.bend_style}",
+            traces=[pri_arc, sec_arc, sec_ct],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "quarter_broadside_tapped"},
+        )

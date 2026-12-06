@@ -1,14 +1,14 @@
 * Sizing-aware lumped SPICE subcircuit for RatRace180Hybrid_octagonal (PCB_FR4_2L)
-* Topology kind: 1-port | Cell: 6000.0x6000.0 um
+* Topology kind: 1-port | Cell: 100000.0x100000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt RatRace180Hybrid_PCB_FR4_2L P_SUM P_OUT1 P_DIFF P_OUT2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_s_dc P_SUM _s_dc {0.0199*scale_r}
-R_s_sk1 _s_dc _s_sk1 {0.1166*scale_r}
-L_s_sk1 _s_dc _s_sk1 {0.0046n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {0.4372*scale_r}
-L_s_sk2 _s_sk1 _s_sk2 {0.0043n*scale_l}
-L_s _s_sk2 P_OUT1 {11.797n*scale_l}
-Cp P_SUM P_OUT1 {569.18f*scale_c}
-C_p1_ox P_SUM GND {167.4f*scale_c}
-C_p2_ox P_OUT1 GND {167.4f*scale_c}
+R_s_dc P_SUM _s_dc {0.0999*scale_r}
+R_s_sk1 _s_dc _s_sk1 {0.5844*scale_r}
+L_s_sk1 _s_dc _s_sk1 {0.0233n*scale_l}
+R_s_sk2 _s_sk1 _s_sk2 {2.1914*scale_r}
+L_s_sk2 _s_sk1 _s_sk2 {0.0218n*scale_l}
+L_s _s_sk2 P_OUT1 {352.387n*scale_l}
+Cp P_SUM P_OUT1 {31694.9f*scale_c}
+C_p1_ox P_SUM GND {9322.03f*scale_c}
+C_p2_ox P_OUT1 GND {9322.03f*scale_c}
 .ends RatRace180Hybrid_PCB_FR4_2L

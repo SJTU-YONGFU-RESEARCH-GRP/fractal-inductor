@@ -14,7 +14,7 @@ PortRole = Literal["signal", "tap", "abut", "stub"]
 
 
 def discrete_edge_slots(
-    cell_span_um: float = 100.0,
+    cell_span_um: float = 1000.0,
     width_um: float = 10.0,
     space_um: float = 1.0,
     margin_um: Optional[float] = None,
@@ -253,5 +253,5 @@ class PCellSpec:
     traces: List[TracePath] = field(default_factory=list)
     vias: List[ViaArray] = field(default_factory=list)
     ports: List[Port] = field(default_factory=list)
-    cell_size_um: Tuple[float, float] = (100.0, 100.0)
+    cell_size_um: Tuple[float, float] = (1000.0, 1000.0)
     metadata: Dict[str, Any] = field(default_factory=dict)

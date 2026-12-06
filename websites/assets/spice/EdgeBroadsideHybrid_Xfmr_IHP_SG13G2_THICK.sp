@@ -1,30 +1,30 @@
 * Sizing-aware lumped SPICE subcircuit for EdgeBroadsideHybrid_Xfmr_octagonal (IHP_SG13G2_THICK)
-* Topology kind: 2-port | Cell: 100.0x100.0 um
+* Topology kind: 2-port | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt EdgeBroadsideHybrid_Xfmr_IHP_SG13G2_THICK P1_P P1_N P2_P P2_N GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_pri_dc P1_P _pri_dc {0.1744*scale_r}
-R_pri_sk1 _pri_dc _pri_sk1 {0.4527*scale_r}
-L_pri_sk1 _pri_dc _pri_sk1 {0.0491n*scale_l}
-R_pri_sk2 _pri_sk1 _pri_sk2 {112.582*scale_r}
-L_pri_sk2 _pri_sk1 _pri_sk2 {0.0917n*scale_l}
-L_pri _pri_sk2 P1_N {0.032n*scale_l}
-R_sec_dc P2_P _sec_dc {0.4222*scale_r}
-R_sec_sk1 _sec_dc _sec_sk1 {274.155*scale_r}
-L_sec_sk1 _sec_dc _sec_sk1 {0.0001n*scale_l}
-R_sec_sk2 _sec_sk1 _sec_sk2 {557.438*scale_r}
-L_sec_sk2 _sec_sk1 _sec_sk2 {0.0001n*scale_l}
-L_sec _sec_sk2 P2_N {0.0269n*scale_l}
+R_pri_dc P1_P _pri_dc {0.8309*scale_r}
+R_pri_sk1 _pri_dc _pri_sk1 {0.5448*scale_r}
+L_pri_sk1 _pri_dc _pri_sk1 {0.1407n*scale_l}
+R_pri_sk2 _pri_sk1 _pri_sk2 {2.0485*scale_r}
+L_pri_sk2 _pri_sk1 _pri_sk2 {0.0335n*scale_l}
+L_pri _pri_sk2 P1_N {0.0468n*scale_l}
+R_sec_dc P2_P _sec_dc {2.1666*scale_r}
+R_sec_sk1 _sec_dc _sec_sk1 {499.642*scale_r}
+L_sec_sk1 _sec_dc _sec_sk1 {100n*scale_l}
+R_sec_sk2 _sec_sk1 _sec_sk2 {1520.84*scale_r}
+L_sec_sk2 _sec_sk1 _sec_sk2 {100n*scale_l}
+L_sec _sec_sk2 P2_N {0.0563n*scale_l}
 K_pri_sec L_pri L_sec 0.995
-Cp1 P1_P P1_N {0.05f*scale_c}
-Cp2 P2_P P2_N {0.05f*scale_c}
-Ciw_p P1_P P2_P {0.05f*scale_c}
-Ciw_n P1_N P2_N {0.05f*scale_c}
-C_p1a_ox P1_P _p1a_sub {18.02f*scale_c}
-R_p1a_sub _p1a_sub GND {19912.2*scale_r}
-C_p1b_ox P1_N _p1b_sub {18.02f*scale_c}
-R_p1b_sub _p1b_sub GND {19912.2*scale_r}
-C_p2a_ox P2_P _p2a_sub {18.02f*scale_c}
-R_p2a_sub _p2a_sub GND {19912.2*scale_r}
-C_p2b_ox P2_N _p2b_sub {18.02f*scale_c}
-R_p2b_sub _p2b_sub GND {19912.2*scale_r}
+Cp1 P1_P P1_N {91.28f*scale_c}
+Cp2 P2_P P2_N {784.16f*scale_c}
+Ciw_p P1_P P2_P {827.13f*scale_c}
+Ciw_n P1_N P2_N {827.13f*scale_c}
+C_p1a_ox P1_P _p1a_sub {49791.6f*scale_c}
+R_p1a_sub _p1a_sub GND {10594.6*scale_r}
+C_p1b_ox P1_N _p1b_sub {49791.6f*scale_c}
+R_p1b_sub _p1b_sub GND {10594.6*scale_r}
+C_p2a_ox P2_P _p2a_sub {0.07f*scale_c}
+R_p2a_sub _p2a_sub GND {10594.6*scale_r}
+C_p2b_ox P2_N _p2b_sub {0.07f*scale_c}
+R_p2b_sub _p2b_sub GND {10594.6*scale_r}
 .ends EdgeBroadsideHybrid_Xfmr_IHP_SG13G2_THICK

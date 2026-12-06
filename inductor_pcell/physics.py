@@ -469,7 +469,7 @@ def _series_impedance(
 
 def sweep_sparameters(
     params: PiModelParams,
-    freqs_ghz: Tuple[float, ...] = (0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 14.0, 18.0, 22.0, 26.0, 30.0),
+    freqs_ghz: Tuple[float, ...] = (0.1, 0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 20.0),
     z0: float = 50.0,
 ) -> Dict[str, List[float]]:
     """Compute broadband S11/S21 (dB), L_eff (nH), and Q(f) from the 1- or 2-section pi-model."""
@@ -540,7 +540,7 @@ def sweep_sparameters(
 
 def sweep_transformer_sparameters(
     params: TransformerModelParams,
-    freqs_ghz: Tuple[float, ...] = (0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 14.0, 18.0, 22.0, 26.0, 30.0),
+    freqs_ghz: Tuple[float, ...] = (0.1, 0.5, 1.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 20.0),
     z0: float = 50.0,
 ) -> Dict[str, List[float]]:
     """Compute broadband differential 2-port S11/S21/S22 (dB), L_eff (nH), and Q(f) for a coupled transformer."""

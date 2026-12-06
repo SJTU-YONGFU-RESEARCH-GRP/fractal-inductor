@@ -1,5 +1,5 @@
 * Sizing-aware lumped SPICE subcircuit for MultiPortCoupledArray_3L (GENERIC_2L_10U_1U)
-* Topology kind: n-port | Cell: 100.0x100.0 um
+* Topology kind: n-port | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt MultiPortCoupled_3L_GENERIC_2L_10U_1U W1 E1 W2 E2 W3 E3 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
 R_l0_dc W1 _l0_dc {0.0833667*scale_r}

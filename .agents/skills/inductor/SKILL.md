@@ -17,10 +17,10 @@ Use this skill to **invent, formalize, compose, simulate, and verify 1–2 layer
 - **Zero Pixelation:** Represent all conductors as continuous vector centerlines (`TracePath` with `manhattan` or `octagonal` $45^\circ$ bends) and full-width edge-aligned `max_via_array`s (for skin-effect current distribution)—never bitmaps, pixel grids, or undersized single-via bottlenecks.
 - **No Patterned Ground Shields (PGS) on `secondary_layer` (`M1` / `TopMetal1` / `B_Cu`):** Do NOT place patterned ground shields on `secondary_layer` in this 2-layer stackup; `secondary_layer` is reserved for underpasses, crossovers, and broadside/stacked windings, and placing a ground shield directly underneath `primary_layer` adds excessive $C_{\text{ox}}$ (degrading $f_{\text{SRF}}$) instead of sitting on a deep Poly/M1 layer.
 - **Multi-Stackup Presets (`inductor_pcell/stackup.py`):**
-  - IC Generic: `GENERIC_2L_10U_1U` ($w = 10\,\mu\text{m}$, $s = 1\,\mu\text{m}$, $100\,\mu\text{m} \times 100\,\mu\text{m}$ cell).
-  - IC Thick-Metal PDK: `IHP_SG13G2_THICK` (`TopMetal1`, `TopMetal2`, `TopVia2`, $w = 10\,\mu\text{m}$, $s = 2\,\mu\text{m}$).
-  - PCB Standard: `PCB_FR4_2L` ($w = 600\,\mu\text{m}$, $s = 200\,\mu\text{m}$, $6\,\text{mm} \times 6\,\text{mm}$ cell, `F_Cu`/`B_Cu`/`PTH`).
-  - PCB RF: `PCB_ROGERS_RO4350B` ($w = 400\,\mu\text{m}$, $s = 150\,\mu\text{m}$, $4\,\text{mm} \times 4\,\text{mm}$ cell).
+  - IC Generic: `GENERIC_2L_10U_1U` ($w = 25\,\mu\text{m}$, $s = 5\,\mu\text{m}$, $1\,\text{mm} \times 1\,\text{mm}$ / $1000\,\mu\text{m} \times 1000\,\mu\text{m}$ cell, default sweep $0.1\text{--}20\,\text{GHz}$).
+  - IC Thick-Metal PDK: `IHP_SG13G2_THICK` (`TopMetal1`, `TopMetal2`, `TopVia2`, $w = 25\,\mu\text{m}$, $s = 5\,\mu\text{m}$, $1\,\text{mm} \times 1\,\text{mm}$ cell, default sweep $0.1\text{--}20\,\text{GHz}$).
+  - PCB Standard: `PCB_FR4_2L` ($w = 2000\,\mu\text{m}$, $s = 1000\,\mu\text{m}$, $10\,\text{cm} \times 10\,\text{cm}$ / $100\,\text{mm} \times 100\,\text{mm}$ cell, `F_Cu`/`B_Cu`/`PTH`, default sweep $0.005\text{--}0.5\,\text{GHz}$).
+  - PCB RF: `PCB_ROGERS_RO4350B` ($w = 2000\,\mu\text{m}$, $s = 1000\,\mu\text{m}$, $10\,\text{cm} \times 10\,\text{cm}$ cell, default sweep $0.005\text{--}0.5\,\text{GHz}$).
 - **Abutment Contract:** Place `role="abut"` boundary pins on canonical `discrete_edge_slots(cell_span_um, width_um, space_um)` offsets so independent motif cells can be rotated, mirrored, and stitched via `AbutmentComposer` into larger valid devices. Tag intentional open terminations as `role="stub"`.
 
 ---
@@ -71,7 +71,7 @@ Use the `openems` Python environment (`/home/yongfu/micromamba/envs/openems/bin/
 2. **Analytical PEEC & `ngspice` Cross-Verification (`physics.py`, `spice.py`):**
    - Extract analytical initial guesses (`extract_pi_model`, `extract_transformer_model`), emit parametric `.subckt` netlists (`generate_spice_subckt`, `write_spice_subckt`) for `1-port`, `tapped`, `2-port`, and `n-port`, and verify AC parity against `ngspice` (`~/.local/bin/ngspice`).
 3. **Physical Sanity Gate (Reject Unphysical Fits):**
-   - Before caching or exporting, check `fit_pi_model_to_openems` / `fit_transformer_model_to_openems` for: `z_rel_rmse_pct < 5%` (`s11_rmse_pct < 3%`), `Q_max < 1000` (flag FDTD zero-crossing noise), and physically plausible `c_ox_ff` / `f_srf_ghz` (e.g., reject IC fits where `c_ox_ff > 1000 fF` or `f_srf_ghz < 5 GHz`).
+   - Before caching or exporting, check `fit_pi_model_to_openems` / `fit_transformer_model_to_openems` for: `z_rel_rmse_pct < 5%` (`s11_rmse_pct < 3%`), `Q_max < 1000` (flag FDTD zero-crossing noise), and physically plausible `c_ox_ff` / `f_srf_ghz` (e.g., for $1\,\text{mm} \times 1\,\text{mm}$ IC coils, reject fits where `c_ox_ff > 5000 fF` or `f_srf_ghz < 0.5 GHz`).
 4. **Sizing Regression (`sizing_regression.py`):**
    - When adding new Pareto-frontier families, run `run_sizing_sweep` and `fit_scaling_laws` to update closed-form geometric surrogates and quantify unseen holdout MAPE.
 
