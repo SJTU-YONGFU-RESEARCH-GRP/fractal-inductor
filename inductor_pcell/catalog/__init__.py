@@ -27,6 +27,7 @@ from .standalone import (
     BroadsideStackedTransformer,
     CoupledHairpinResonator,
     DiffStackedInductor,
+    DiffSym2T_CT,
     DifferentialSymmetricInductor,
     DualBandNestedInductor,
     DualLayerFigure8Inductor,
@@ -37,6 +38,7 @@ from .standalone import (
     InterdigitalCoupler,
     InterleavedDiffTransformer_CT,
     InterleavedTransformer,
+    LangeCoupler,
     MultiPortCoupledArray,
     OctagonalTaperedSpiral,
     ParallelFigure8Inductor,
@@ -53,6 +55,7 @@ from .standalone import (
     StackedSpiralInductor,
     StackedStepUpTransformer,
     StepDownTransformer_2to1,
+    Trifilar3WindingTransformer,
 )
 
 __all__ = [
@@ -67,7 +70,6 @@ __all__ = [
     "DiffStackedInductor",
     "DifferentialSymmetricInductor",
     "BroadsideCenterTappedTransformer",
-    "DualBandNestedInductor",
     "DualLayerFigure8Inductor",
     "DualLayerSolenoidInductor",
     "Figure8DifferentialInductor",
@@ -82,7 +84,6 @@ __all__ = [
     "MeanderBroadsideTile",
     "MeanderedDiffTile",
     "MultiPortCoupledArray",
-    "OctagonalTaperedSpiral",
     "ParallelDiffTank",
     "ParallelFigure8Inductor",
     "ParallelStackedInductor",
@@ -93,7 +94,6 @@ __all__ = [
     "QuadrupoleFigure8Inductor",
     "QuarterBroadsideTile",
     "QuarterSpiralTile",
-    "RatRace180Hybrid",
     "SerpentineMeanderTile",
     "SingleLayerSpiral",
     "SlowWaveStubTile",

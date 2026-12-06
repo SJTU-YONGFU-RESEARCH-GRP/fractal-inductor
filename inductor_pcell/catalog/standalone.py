@@ -2555,3 +2555,221 @@ class DualBandNestedInductor(PCell):
             cell_size_um=(cw, ch),
             metadata={"topology": "dual_band_nested_inductor", "tapped": True},
         )
+
+
+class DiffSym2T_CT(PCell):
+    """2-turn symmetric differential inductor with a primary-layer South center tap (CT)."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        l_0 = 0.5 * w + margin
+        r_0 = cw - 0.5 * w - margin
+        b_0 = 0.5 * w + margin
+        t_0 = ch - 0.5 * w - margin
+
+        l_1 = l_0 + pitch
+        r_1 = r_0 - pitch
+        b_1 = b_0 + pitch
+        t_1 = t_0 - 2.0 * pitch
+
+        cx = 0.5 * cw
+        x_p1 = cx - 1.5 * pitch
+        x_p2 = cx + 1.5 * pitch
+        dx = 0.75 * pitch
+
+        p1_outer = TracePath(
+            points=((x_p1, 0.0), (x_p1, b_0), (l_0, b_0), (l_0, t_0), (cx - dx, t_0), (cx + dx, t_1), (r_1, t_1), (r_1, b_1), (cx, b_1)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="diff_coil",
+            bend_style="manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style,
+        )
+        p2_outer = TracePath(
+            points=((x_p2, 0.0), (x_p2, b_0), (r_0, b_0), (r_0, t_0), (cx + dx, t_0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="diff_coil",
+            bend_style="manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style,
+        )
+        underpass = TracePath(
+            points=((cx + dx, t_0), (cx - dx, t_1)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="diff_coil",
+            bend_style="manhattan",
+        )
+        p2_inner = TracePath(
+            points=((cx - dx, t_1), (l_1, t_1), (l_1, b_1), (cx, b_1)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="diff_coil",
+            bend_style="manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style,
+        )
+        ct_feed = TracePath(
+            points=((cx, b_1), (cx, 0.0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="diff_coil",
+            bend_style="manhattan",
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array((cx + dx, t_0), w, vspec, net_name="diff_coil"),
+            max_via_array((cx - dx, t_1), w, vspec, net_name="diff_coil"),
+        ]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="diff_coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="diff_coil"),
+            Port(name="CT", side="S", xy=(cx, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="diff_coil"),
+        ]
+        return PCellSpec(
+            name=f"DiffSym2T_CT_{self.bend_style}",
+            traces=[p1_outer, p2_outer, underpass, p2_inner, ct_feed],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "diff_sym_2t_ct", "symmetry": "differential_center_tapped", "tapped": True},
+        )
+
+
+class LangeCoupler(PCell):
+    """4-finger interdigitated quadrature (90 deg) Lange coupler with 2-layer crossover straps."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "manhattan",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + max(s, 0.25 * w)
+
+        cy = 0.5 * ch
+        y0 = cy + 1.5 * pitch
+        y1 = cy + 0.5 * pitch
+        y2 = cy - 0.5 * pitch
+        y3 = cy - 1.5 * pitch
+
+        margin = max(2.0, s)
+        x_l0 = 0.5 * w + margin
+        x_l1 = x_l0 + w + 2.0 * s
+        x_r0 = cw - 0.5 * w - margin
+        x_r1 = x_r0 - (w + 2.0 * s)
+
+        f0 = TracePath(points=((0.0, y0), (x_r0, y0)), width_um=w, layer=stackup.primary_layer, net_name="net_a", bend_style="manhattan")
+        f2 = TracePath(points=((x_l0, y2), (cw, y2)), width_um=w, layer=stackup.primary_layer, net_name="net_a", bend_style="manhattan")
+        strap_a_w = TracePath(points=((x_l0, y0), (x_l0, y2)), width_um=w, layer=stackup.secondary_layer, net_name="net_a", bend_style="manhattan")
+        strap_a_e = TracePath(points=((x_r0, y0), (x_r0, y2)), width_um=w, layer=stackup.secondary_layer, net_name="net_a", bend_style="manhattan")
+
+        f1 = TracePath(points=((x_l1, y1), (cw, y1)), width_um=w, layer=stackup.primary_layer, net_name="net_b", bend_style="manhattan")
+        f3 = TracePath(points=((0.0, y3), (x_r1, y3)), width_um=w, layer=stackup.primary_layer, net_name="net_b", bend_style="manhattan")
+        strap_b_w = TracePath(points=((x_l1, y1), (x_l1, y3)), width_um=w, layer=stackup.secondary_layer, net_name="net_b", bend_style="manhattan")
+        strap_b_e = TracePath(points=((x_r1, y1), (x_r1, y3)), width_um=w, layer=stackup.secondary_layer, net_name="net_b", bend_style="manhattan")
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array((x_l0, y0), w, vspec, net_name="net_a"),
+            max_via_array((x_l0, y2), w, vspec, net_name="net_a"),
+            max_via_array((x_r0, y0), w, vspec, net_name="net_a"),
+            max_via_array((x_r0, y2), w, vspec, net_name="net_a"),
+            max_via_array((x_l1, y1), w, vspec, net_name="net_b"),
+            max_via_array((x_l1, y3), w, vspec, net_name="net_b"),
+            max_via_array((x_r1, y1), w, vspec, net_name="net_b"),
+            max_via_array((x_r1, y3), w, vspec, net_name="net_b"),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, y0), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="net_a"),
+            Port(name="P1_N", side="E", xy=(cw, y2), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="net_a"),
+            Port(name="P2_P", side="E", xy=(cw, y1), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="net_b"),
+            Port(name="P2_N", side="W", xy=(0.0, y3), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="net_b"),
+        ]
+        return PCellSpec(
+            name=f"LangeCoupler_{self.bend_style}",
+            traces=[f0, f2, strap_a_w, strap_a_e, f1, f3, strap_b_w, strap_b_e],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "lange_coupler", "coupling_mode": "interdigitated_4finger_quadrature"},
+        )
+
+
+class Trifilar3WindingTransformer(PCell):
+    """6-port 1:1:1 trifilar transformer combining broadside and nested planar windings."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        l_0 = 0.5 * w + margin
+        r_0 = cw - 0.5 * w - margin
+        b_0 = 0.5 * w + margin
+        t_0 = ch - 0.5 * w - margin
+
+        l_1 = l_0 + pitch
+        r_1 = r_0 - pitch
+        b_1 = b_0 + pitch
+        t_1 = t_0 - pitch
+
+        bs: BendStyle = "manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style
+
+        w1_pts: List[Point2D] = [(0.0, t_0), (r_0, t_0), (r_0, b_0), (0.0, b_0)]
+        w2_pts: List[Point2D] = [(cw, t_0), (l_0, t_0), (l_0, b_0), (cw, b_0)]
+        w3_pts: List[Point2D] = [(0.0, t_1), (r_1, t_1), (r_1, b_1), (0.0, b_1)]
+
+        traces = [
+            TracePath(points=tuple(w1_pts), width_um=w, layer=stackup.primary_layer, net_name="w1", bend_style=bs),
+            TracePath(points=tuple(w2_pts), width_um=w, layer=stackup.secondary_layer, net_name="w2", bend_style=bs),
+            TracePath(points=tuple(w3_pts), width_um=w, layer=stackup.primary_layer, net_name="w3", bend_style=bs),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, t_0), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="w1"),
+            Port(name="P1_N", side="W", xy=(0.0, b_0), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="w1"),
+            Port(name="P2_P", side="E", xy=(cw, t_0), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="w2"),
+            Port(name="P2_N", side="E", xy=(cw, b_0), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="w2"),
+            Port(name="P3_P", side="W", xy=(0.0, t_1), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="w3"),
+            Port(name="P3_N", side="W", xy=(0.0, b_1), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="w3"),
+        ]
+        return PCellSpec(
+            name=f"Trifilar3WindingTransformer_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "trifilar_3winding_transformer", "coupling_mode": "broadside_and_nested_planar"},
+        )

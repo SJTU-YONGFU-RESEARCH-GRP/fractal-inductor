@@ -21,6 +21,7 @@ from .catalog import (
     CrossCoupledQuadTile,
     CrossoverBridgeTile,
     DiffStackedInductor,
+    DiffSym2T_CT,
     DifferentialSymmetricInductor,
     DualBandNestedInductor,
     DualLayerFigure8Inductor,
@@ -34,6 +35,7 @@ from .catalog import (
     InterleavedDiffTransformer_CT,
     InterleavedQuarterTile,
     InterleavedTransformer,
+    LangeCoupler,
     MeanderBroadsideTile,
     MeanderedDiffTile,
     MultiPortCoupledArray,
@@ -59,6 +61,7 @@ from .catalog import (
     SymmetricHalfTurnTile,
     TapJunctionTile,
     TappedQuarterTile,
+    Trifilar3WindingTransformer,
     TwinLoopTile,
 )
 from .compose import AbutmentComposer, TilePlacement
@@ -256,6 +259,9 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("OctagonalTaperedSpiral", "Tapered-Width 2-Turn Spiral", "standalone", "Width-tapered 2-turn spiral (wide outer turn for low Rdc, narrow inner turn for low eddy loss)", OctagonalTaperedSpiral()),
         ("DualBandNestedInductor", "Dual-Band Nested Tapped Inductor", "standalone", "2-turn nested dual-band inductor with mid-turn North tap (TAP_MID) for switched L_low/L_high", DualBandNestedInductor()),
         ("RatRace180Hybrid", "Planar 180° Rat-Race Hybrid", "standalone", "4-port planar 180-degree rat-race ring hybrid with meandered 3-lambda/4 delay arm", RatRace180Hybrid()),
+        ("DiffSym2T_CT", "2-Turn Center-Tapped Diff Inductor", "standalone", "2-turn symmetric differential inductor with primary-layer South center tap and North crossover", DiffSym2T_CT()),
+        ("LangeCoupler", "4-Finger Lange Quadrature Coupler", "standalone", "4-finger interdigitated 90-degree Lange coupler with 2-layer crossover straps", LangeCoupler()),
+        ("Trifilar3WindingTransformer", "Trifilar 3-Winding Transformer", "standalone", "6-port 1:1:1 trifilar transformer combining broadside and nested planar windings", Trifilar3WindingTransformer()),
         ("DiffSymInductor", "Differential Symmetric Inductor", "standalone", "Continuous M2 symmetric differential inductor with M1 crossover and center tap", DifferentialSymmetricInductor(center_tap=True)),
         ("StackedDiffSymInductor", "2-Layer Stacked Differential Inductor", "standalone", "2-layer series-aiding symmetric differential inductor with top X-bridge and South center tap", StackedDiffSymInductor(center_tap=True)),
         ("Figure8DiffInductor", "Figure-8 Differential Inductor", "standalone", "Counter-wound 2-lobe Figure-8 inductor for far-field magnetic EMI cancellation", Figure8DifferentialInductor(center_tap=True)),
