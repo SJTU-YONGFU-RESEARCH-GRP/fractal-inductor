@@ -507,3 +507,63 @@ class SerpentineMeanderTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "serpentine_meander"},
         )
+
+
+class TwinLoopTile(PCell):
+    """Twisted figure-8 half-loop motif; pairing invert=False & invert=True forms a 2x1 figure-8 choke."""
+
+    def __init__(
+        self,
+        invert: bool = False,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "manhattan",
+    ) -> None:
+        self.invert = invert
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        edge_margin = max(2.0, s)
+        x_in = cw - 0.5 * w - edge_margin
+        x_out = 0.5 * w + edge_margin
+        y_b = 0.5 * w + edge_margin
+        y_t = ch - 0.5 * w - edge_margin
+        vspec = stackup.get_via(stackup.default_via)
+
+        if not self.invert:
+            via_pt = (x_out, y_t)
+            traces = [
+                TracePath(points=((x_in, 0.0), (x_in, y_b), (x_out, y_b), via_pt), width_um=w, layer=stackup.primary_layer, net_name="loop", bend_style=self.bend_style),
+                TracePath(points=(via_pt, (0.85 * cw, y_b), (cw, y_b)), width_um=w, layer=stackup.secondary_layer, net_name="loop", bend_style="manhattan"),
+            ]
+            vias = [max_via_array(via_pt, w, vspec, net_name="loop")]
+            ports = [
+                Port(name="P", side="S", xy=(x_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="loop"),
+                Port(name="ABUT_E", side="E", xy=(cw, y_b), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="loop"),
+            ]
+        else:
+            via_pt = (x_out, y_b)
+            traces = [
+                TracePath(points=((cw, y_b), via_pt), width_um=w, layer=stackup.secondary_layer, net_name="loop", bend_style="manhattan"),
+                TracePath(points=(via_pt, (x_out, y_t), (x_in, y_t), (x_in, 0.0)), width_um=w, layer=stackup.primary_layer, net_name="loop", bend_style=self.bend_style),
+            ]
+            vias = [max_via_array(via_pt, w, vspec, net_name="loop")]
+            ports = [
+                Port(name="P", side="S", xy=(x_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="loop"),
+                Port(name="ABUT_E", side="E", xy=(cw, y_b), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="loop"),
+            ]
+
+        return PCellSpec(
+            name=f"TwinLoopTile_{'inv' if self.invert else 'fwd'}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "twin_loop_figure8", "invert": self.invert},
+        )

@@ -17,22 +17,27 @@ from .catalog import (
     CoupledHairpinResonator,
     CoupledSegmentTile,
     CrossoverBridgeTile,
+    DiffStackedInductor,
     DifferentialSymmetricInductor,
     DualLayerSolenoidInductor,
     Figure8DifferentialInductor,
     FractalMeanderTile,
     FractalTurnTile,
+    InterdigitalCoupler,
     InterleavedTransformer,
     MultiPortCoupledArray,
     PlanarMarchandBalun,
+    QuadrupoleFigure8Inductor,
     QuarterBroadsideTile,
     QuarterSpiralTile,
     SerpentineMeanderTile,
     SingleLayerSpiral,
     StackedAutotransformer,
     StackedSpiralInductor,
+    StackedStepUpTransformer,
     SymmetricHalfTurnTile,
     TapJunctionTile,
+    TwinLoopTile,
 )
 from .compose import AbutmentComposer, TilePlacement
 from .em_openems import OpenEMSResult, fit_pi_model_to_openems, fit_transformer_model_to_openems
@@ -125,6 +130,16 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ],
     )
 
+    twin_fwd = TwinLoopTile(invert=False)
+    twin_inv = TwinLoopTile(invert=True)
+    figure8_2x1 = AbutmentComposer(
+        "Abutted_2x1_Figure8Choke",
+        [
+            TilePlacement(twin_fwd, row=0, col=0, rot_deg=0),
+            TilePlacement(twin_inv, row=0, col=1, mirror_x=True),
+        ],
+    )
+
     fm = FractalMeanderTile()
     fm_port = FractalMeanderTile(port_w=True)
     ft = FractalTurnTile()
@@ -144,17 +159,22 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("SingleLayerSpiral_3T", "3-Turn Planar Spiral", "standalone", "3-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=3, exit_via_underpass=True)),
         ("DiffSymInductor", "Differential Symmetric Inductor", "standalone", "Continuous M2 symmetric differential inductor with M1 crossover and center tap", DifferentialSymmetricInductor(center_tap=True)),
         ("Figure8DiffInductor", "Figure-8 Differential Inductor", "standalone", "Counter-wound 2-lobe Figure-8 inductor for far-field magnetic EMI cancellation", Figure8DifferentialInductor(center_tap=True)),
+        ("QuadrupoleDiffInductor", "Quadrupole 4-Lobe Differential Inductor", "standalone", "2x2 checkerboard counter-wound quadrupole inductor for octupole far-field EMI cancellation", QuadrupoleFigure8Inductor()),
         ("InterleavedTransformer", "Interleaved 2-Port Transformer", "standalone", "Planar interleaved 2-port transformer with M1 exit bridges", InterleavedTransformer()),
         ("BroadsideTransformer", "Broadside Stacked Transformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
         ("AsymmetricTransformer_1to2", "Asymmetric 1:2 Transformer", "standalone", "1:2 turns-ratio planar impedance-matching transformer", AsymmetricTransformer(sec_turns=2)),
+        ("StackedStepUpTransformer", "Stacked 1:2 Step-Up Transformer", "standalone", "2-layer 1:2 broadside + interleaved stacked step-up transformer", StackedStepUpTransformer()),
         ("PlanarMarchandBalun", "Planar Marchand Balun", "standalone", "2-layer broadside-coupled Marchand/Guanella single-ended-to-differential balun", PlanarMarchandBalun()),
         ("StackedSpiral_2Lx2", "2-Layer Stacked Spiral", "standalone", "2-layer series-aiding stacked spiral (constructive mutual flux, ~3x inductance density)", StackedSpiralInductor(turns_per_layer=2)),
         ("StackedAutotransformer", "Stacked Tapped Autotransformer", "standalone", "3-terminal 2-layer series-aiding tapped autotransformer with edge tap", StackedAutotransformer()),
         ("CoupledHairpinResonator", "Coupled Hairpin Resonator", "standalone", "2-port edge-coupled U-hairpin bandpass resonator pair", CoupledHairpinResonator()),
         ("DualLayerSolenoid", "2-Layer Toroidal Solenoid", "standalone", "2-layer horizontal-flux solenoid confining magnetic field between M2 and M1", DualLayerSolenoidInductor()),
         ("BroadsideTransformer_2T", "2-Turn Broadside Transformer", "standalone", "Nested 2-loop broadside-coupled 2-port transformer (M2 primary over M1 secondary)", Broadside2TurnTransformer()),
+        ("DiffStackedInductor", "2-Layer Diff Stacked Inductor", "standalone", "3-terminal 2-layer symmetric differential stacked inductor with center tap", DiffStackedInductor()),
+        ("InterdigitalCoupler", "Interdigital Finger Coupler", "standalone", "2-port interleaved 4-finger M2/M1 edge-and-broadside coupler", InterdigitalCoupler()),
         ("MultiPortCoupled_3L", "3-Line Coupled Array", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
         ("Abutted_2x1_SymInductor", "2×1 Abutted Symmetric Inductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
+        ("Abutted_2x1_Figure8Choke", "2×1 Abutted Figure-8 Choke", "abutted", "2x1 mirrored TwinLoopTile forming an EMI-cancelling figure-8 choke", figure8_2x1),
         ("Abutted_2x2_Spiral", "2×2 Abutted Quarter Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um 1-port spiral", spiral_2x2),
         ("Abutted_2x2_SerpentineChoke", "2×2 Abutted Serpentine Choke", "abutted", "2x2 rotated SerpentineMeanderTile array forming a compact meander RF choke", serpentine_2x2),
         ("Abutted_4x4_FractalCoil", "4×4 Abutted Fractal Coil", "abutted", "4x4 self-similar Peano/Hilbert meander tiling forming a high-density 1-port coil", fractal_4x4),
@@ -168,6 +188,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("FractalTurnTile", "Fractal Turn Motif", "motif", "Incomplete 90-degree corner meander motif for NxN fractal coils", ft),
         ("QuarterBroadsideTile", "Quarter Broadside Motif", "motif", "Incomplete 2-layer broadside quarter-turn motif (valid upon 2x2 abutment)", qb_closed),
         ("SymmetricHalfTurnTile", "Symmetric Half-Turn Motif", "motif", "Left-half differential loop motif (valid upon 2x1 mirror)", half_tile),
+        ("TwinLoopTile", "Twin-Loop Figure-8 Motif", "motif", "Twisted half-figure-8 motif with M2/M1 crossover (valid upon 2x1 abutment)", twin_fwd),
         ("CrossoverBridgeTile", "M2/M1 Crossover Bridge Motif", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
         ("TapJunctionTile", "Center-Tap Junction Motif", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),
     ]
@@ -249,7 +270,7 @@ def _serialize_pcell(
     xf_params = extract_transformer_model(spec, stackup) if topo_kind == "2-port" else None
     pi_for_spice = pi
 
-    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None and cached["openems"].get("abcd_b_re") is None:
+    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None and cached["openems"].get("k_coupling") is not None:
         em = cached["openems"]
         fit_xf = fit_transformer_model_to_openems(OpenEMSResult(**em), xf_params)
         xf_params = fit_xf.params
@@ -287,7 +308,7 @@ def _serialize_pcell(
         pi_for_spice = fit_pi.params
         em_source = (
             f"openEMS 3D FDTD + ABCD Transmission-Line (Z_RMSE={fit_pi.z_rel_rmse_pct}%)"
-            if em.get("abcd_b_re") is not None
+            if em.get("abcd_b_re") is not None and em.get("k_coupling") is None
             else f"openEMS 3D FDTD + 2-RL Model (Z_RMSE={fit_pi.z_rel_rmse_pct}%, S11_err={fit_pi.s11_rmse_pct}%)"
         )
         pi_dict = asdict(pi_for_spice)
