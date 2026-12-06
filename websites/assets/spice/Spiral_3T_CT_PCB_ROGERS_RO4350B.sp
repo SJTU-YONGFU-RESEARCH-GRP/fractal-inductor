@@ -1,5 +1,5 @@
 * Sizing-aware lumped SPICE subcircuit for Spiral_3T_CT_octagonal (PCB_ROGERS_RO4350B)
-* Topology kind: tapped | Cell: 4000.0x4000.0 um
+* Topology kind: tapped | Cell: 100000.0x100000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt Spiral_3T_CT_PCB_ROGERS_RO4350B P1 P2 CT GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
 R_h1_dc P1 _h1_dc {0.07975*scale_r}

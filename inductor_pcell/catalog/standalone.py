@@ -3604,14 +3604,17 @@ class StackedDualBandInductor(PCell):
             net_name="coil",
             bend_style=bs,
         )
-        tap_arm = TracePath(points=((r1, t1), (cw, t1)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
+        tap_arm = TracePath(points=((cx, t1), (cx, ch)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
 
         vspec = stackup.get_via(stackup.default_via)
-        vias = [max_via_array(center=(r1, t1), trace_width_um=w, via_spec=vspec, net_name="coil")]
+        vias = [
+            max_via_array(center=(r1, t1), trace_width_um=w, via_spec=vspec, net_name="coil"),
+            max_via_array(center=(cx, t1), trace_width_um=w, via_spec=vspec, net_name="coil"),
+        ]
         ports = [
             Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
             Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
-            Port(name="TAP", side="E", xy=(cw, t1), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="tap", net_name="coil"),
+            Port(name="TAP", side="N", xy=(cx, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil"),
         ]
         return PCellSpec(
             name=f"StackedDualBand_2L_{self.bend_style}",
@@ -3646,8 +3649,8 @@ class BroadsideDualSpiralTransformer(PCell):
             (0.15 * cw, 0.65 * ch), (0.65 * cw, 0.65 * ch), (0.65 * cw, 0.35 * ch), (0.0, 0.35 * ch),
         ]
         sec_pts: List[Point2D] = [
-            (cw, 0.15 * ch), (0.15 * cw, 0.15 * ch), (0.15 * cw, 0.85 * ch), (0.85 * cw, 0.85 * ch),
-            (0.85 * cw, 0.35 * ch), (0.35 * cw, 0.35 * ch), (0.35 * cw, 0.65 * ch), (cw, 0.65 * ch),
+            (cw, 0.20 * ch), (0.20 * cw, 0.20 * ch), (0.20 * cw, 0.80 * ch), (0.80 * cw, 0.80 * ch),
+            (0.80 * cw, 0.40 * ch), (0.40 * cw, 0.40 * ch), (0.40 * cw, 0.60 * ch), (cw, 0.60 * ch),
         ]
         traces = [
             TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=bs),
@@ -3656,8 +3659,8 @@ class BroadsideDualSpiralTransformer(PCell):
         ports = [
             Port(name="P1_P", side="W", xy=(0.0, 0.85 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
             Port(name="P1_N", side="W", xy=(0.0, 0.35 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
-            Port(name="P2_P", side="E", xy=(cw, 0.15 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
-            Port(name="P2_N", side="E", xy=(cw, 0.65 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_P", side="E", xy=(cw, 0.20 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, 0.60 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
         ]
         return PCellSpec(
             name=f"BroadsideDualSpiral_Xfmr_{self.bend_style}",
@@ -3979,4 +3982,63 @@ class Quadrature4PortCoupler90(PCell):
             ports=ports,
             cell_size_um=(cw, ch),
             metadata={"topology": "quadrature_4port_coupler_90", "phase_deg": 90},
+        )
+
+
+class StackedHairpinFilter(PCell):
+    """2-port broadside-coupled U-hairpin bandpass filter (M2 over M1).
+
+    Resonator 1 (primary_layer, West ports P1_P/P1_N) and Resonator 2
+    (secondary_layer, East ports P2_P/P2_N) form opposite-facing U-hairpins
+    overlapping broadside along the top and bottom arms for strong coupling.
+    """
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        margin = max(2.0, s)
+        x_l = 0.5 * w + margin
+        x_r = cw - 0.5 * w - margin
+        y_b = 0.5 * w + margin
+        y_t = ch - 0.5 * w - margin
+
+        res1 = TracePath(
+            points=((0.0, y_t), (x_r, y_t), (x_r, y_b), (0.0, y_b)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="res1",
+            bend_style=self.bend_style,
+        )
+        res2 = TracePath(
+            points=((cw, y_t), (x_l, y_t), (x_l, y_b), (cw, y_b)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="res2",
+            bend_style=self.bend_style,
+        )
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, y_t), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="res1"),
+            Port(name="P1_N", side="W", xy=(0.0, y_b), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="res1"),
+            Port(name="P2_P", side="E", xy=(cw, y_t), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="res2"),
+            Port(name="P2_N", side="E", xy=(cw, y_b), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="res2"),
+        ]
+        return PCellSpec(
+            name=f"StackedHairpinBPF_{self.bend_style}",
+            traces=[res1, res2],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "2-port_stacked_hairpin_bpf", "coupling": "broadside_u_hairpin"},
         )

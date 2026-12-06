@@ -2,29 +2,20 @@
 * Topology kind: 2-port | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt BroadsideDualSpiral_Xfmr_GENERIC_2L_10U_1U P1_P P1_N P2_P P2_N GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_pri_dc P1_P _pri_dc {1.6536*scale_r}
-R_pri_sk1 _pri_dc _pri_sk1 {0.1587*scale_r}
-L_pri_sk1 _pri_dc _pri_sk1 {0.0063n*scale_l}
-R_pri_sk2 _pri_sk1 _pri_sk2 {0.5953*scale_r}
-L_pri_sk2 _pri_sk1 _pri_sk2 {0.0059n*scale_l}
-L_pri _pri_sk2 P1_N {3.5282n*scale_l}
-R_sec_dc P2_P _sec_dc {2.4805*scale_r}
-R_sec_sk1 _sec_dc _sec_sk1 {0.2381*scale_r}
-L_sec_sk1 _sec_dc _sec_sk1 {0.0095n*scale_l}
-R_sec_sk2 _sec_sk1 _sec_sk2 {0.893*scale_r}
-L_sec_sk2 _sec_sk1 _sec_sk2 {0.0089n*scale_l}
-L_sec _sec_sk2 P2_N {3.5546n*scale_l}
-K_pri_sec L_pri L_sec 0.609
-Cp1 P1_P P1_N {76.17f*scale_c}
-Cp2 P2_P P2_N {114.26f*scale_c}
-Ciw_p P1_P P2_P {639.87f*scale_c}
-Ciw_n P1_N P2_N {639.87f*scale_c}
-C_p1a_ox P1_P _p1a_sub {304.7f*scale_c}
-R_p1a_sub _p1a_sub GND {250*scale_r}
-C_p1b_ox P1_N _p1b_sub {304.7f*scale_c}
-R_p1b_sub _p1b_sub GND {250*scale_r}
-C_p2a_ox P2_P _p2a_sub {457.05f*scale_c}
-R_p2a_sub _p2a_sub GND {250*scale_r}
-C_p2b_ox P2_N _p2b_sub {457.05f*scale_c}
-R_p2b_sub _p2b_sub GND {250*scale_r}
+R_pri_dc P1_P _pri_dc {2.0194*scale_r}
+L_pri _pri_dc P1_N {3.0357n*scale_l}
+R_sec_dc P2_P _sec_dc {0.4241*scale_r}
+L_sec _sec_dc P2_N {2.7754n*scale_l}
+K_pri_sec L_pri L_sec 0.99
+Cp1 P1_P P1_N {384.27f*scale_c}
+Ciw_p P1_P P2_P {6238.08f*scale_c}
+Ciw_n P1_N P2_N {6238.08f*scale_c}
+C_p1a_ox P1_P _p1a_sub {298.8f*scale_c}
+R_p1a_sub _p1a_sub GND {0.1*scale_r}
+C_p1b_ox P1_N _p1b_sub {298.8f*scale_c}
+R_p1b_sub _p1b_sub GND {0.1*scale_r}
+C_p2a_ox P2_P _p2a_sub {1f*scale_c}
+R_p2a_sub _p2a_sub GND {0.1*scale_r}
+C_p2b_ox P2_N _p2b_sub {1f*scale_c}
+R_p2b_sub _p2b_sub GND {0.1*scale_r}
 .ends BroadsideDualSpiral_Xfmr_GENERIC_2L_10U_1U
