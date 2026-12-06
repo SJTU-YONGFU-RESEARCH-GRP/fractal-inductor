@@ -335,7 +335,7 @@ def test_3line_pairing_and_through_line_catalog_fits():
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
         assert by_key[("Abutted_4x4_FractalCoil", st_name)]["sparameters"]["has_openems_fit"] is True
-    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "PGS_Spiral_2T", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1"):
+    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):

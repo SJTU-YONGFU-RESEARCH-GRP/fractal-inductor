@@ -2,15 +2,15 @@
 * Topology kind: 1-port | Cell: 100.0x100.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt QuadrupoleDiffInductor_GENERIC_2L_10U_1U P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_s_dc P1 _s_dc {0.337*scale_r}
-R_s_sk1 _s_dc _s_sk1 {0.4138*scale_r}
-L_s_sk1 _s_dc _s_sk1 {0.0126n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {95.0959*scale_r}
-L_s_sk2 _s_sk1 _s_sk2 {0.0249n*scale_l}
-L_s _s_sk2 P2 {0.0828n*scale_l}
-Cp P1 P2 {11.62f*scale_c}
+R_s_dc P1 _s_dc {0.6632*scale_r}
+R_s_sk1 _s_dc _s_sk1 {0.6651*scale_r}
+L_s_sk1 _s_dc _s_sk1 {0.0217n*scale_l}
+R_s_sk2 _s_sk1 _s_sk2 {0.532*scale_r}
+L_s_sk2 _s_sk1 _s_sk2 {0.0041n*scale_l}
+L_s _s_sk2 P2 {0.1557n*scale_l}
+Cp P1 P2 {7.34f*scale_c}
 C_p1_ox P1 _p1_sub {0.05f*scale_c}
-R_p1_sub _p1_sub GND {96.8*scale_r}
+R_p1_sub _p1_sub GND {7.1*scale_r}
 C_p2_ox P2 _p2_sub {0.05f*scale_c}
-R_p2_sub _p2_sub GND {96.8*scale_r}
+R_p2_sub _p2_sub GND {7.1*scale_r}
 .ends QuadrupoleDiffInductor_GENERIC_2L_10U_1U
