@@ -16,6 +16,7 @@ from .motifs import (
     StackedQuarterTile,
     SymmetricHalfTurnTile,
     TapJunctionTile,
+    TappedQuarterTile,
     TwinLoopTile,
 )
 from .standalone import (
@@ -27,6 +28,7 @@ from .standalone import (
     CoupledHairpinResonator,
     DiffStackedInductor,
     DifferentialSymmetricInductor,
+    DualLayerFigure8Inductor,
     DualLayerSolenoidInductor,
     Figure8DifferentialInductor,
     Hybrid90BranchCoupler,
@@ -38,6 +40,7 @@ from .standalone import (
     ParallelFigure8Inductor,
     ParallelStackedInductor,
     PatternedGroundShieldSpiral,
+    PlanarEdgeCoupler_90,
     PlanarMarchandBalun,
     PlanarTopMetalTransformer,
     QuadrupoleFigure8Inductor,
@@ -61,6 +64,7 @@ __all__ = [
     "DiffStackedInductor",
     "DifferentialSymmetricInductor",
     "BroadsideCenterTappedTransformer",
+    "DualLayerFigure8Inductor",
     "DualLayerSolenoidInductor",
     "Figure8DifferentialInductor",
     "FractalMeanderTile",
@@ -78,6 +82,7 @@ __all__ = [
     "ParallelFigure8Inductor",
     "ParallelStackedInductor",
     "PatternedGroundShieldSpiral",
+    "PlanarEdgeCoupler_90",
     "PlanarMarchandBalun",
     "PlanarTopMetalTransformer",
     "QuadrupoleFigure8Inductor",
@@ -94,5 +99,6 @@ __all__ = [
     "StepDownTransformer_2to1",
     "SymmetricHalfTurnTile",
     "TapJunctionTile",
+    "TappedQuarterTile",
     "TwinLoopTile",
 ]

@@ -2190,3 +2190,146 @@ class InterleavedDiffTransformer_CT(PCell):
             cell_size_um=(cw, ch),
             metadata={"topology": "interleaved_diff_ct_transformer", "coupling": "planar_edge_coupled", "symmetry": "differential_ct"},
         )
+
+
+class DualLayerFigure8Inductor(PCell):
+    """2-layer series-aiding Figure-8 differential inductor for ~3x L density and EMI cancellation."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        x_l = margin + 0.5 * w
+        x_r = cw - margin - 0.5 * w
+        y_b = margin + 0.5 * w
+        y_t = ch - margin - 0.5 * w
+        cx = 0.5 * cw
+        cy = 0.5 * ch
+
+        x_cl = cx - 0.8 * pitch
+        x_cr = cx + 0.8 * pitch
+        y_hi = cy + 0.8 * pitch
+        y_lo = cy - 0.8 * pitch
+        x_p1 = 0.5 * (x_l + x_cl)
+
+        # M2: P1 -> Left lobe (CW) -> cross to Right lobe (CCW) -> via at (x_cr, y_t)
+        m2_path = TracePath(
+            points=(
+                (x_p1, 0.0), (x_p1, y_b), (x_l, y_b), (x_l, y_t), (x_cl, y_t), (x_cl, y_hi),
+                (x_cr, y_lo), (x_cr, y_b), (x_r, y_b), (x_r, y_t), (x_cr, y_t),
+            ),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        # M1: single continuous path from via at (x_cr, y_t) -> Right lobe (CCW) -> cross -> Left lobe (CW) -> P2 (N)
+        m1_path = TracePath(
+            points=(
+                (x_cr, y_t), (x_r, y_t), (x_r, y_b), (x_cr, y_b), (x_cr, y_hi),
+                (x_cl, y_lo), (x_cl, y_b), (x_l, y_b), (x_l, y_t), (x_cl, y_t), (x_cl, ch),
+            ),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [max_via_array(center=(x_cr, y_t), trace_width_um=w, via_spec=vspec, net_name="coil")]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="N", xy=(x_cl, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="signal", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"Figure8_2L_Stacked_{self.bend_style}",
+            traces=[m2_path, m1_path],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "2layer_stacked_figure8", "emi_cancellation": "counter_wound_stacked"},
+        )
+
+
+class PlanarEdgeCoupler_90(PCell):
+    """2-port coplanar edge-coupled backward-wave directional coupler on M2 with M1 exit straps."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        x_l = margin + 0.5 * w
+        x_r = cw - margin - 0.5 * w
+        y_b = margin + 0.5 * w
+        y_t = ch - margin - 0.5 * w
+
+        cx = 0.5 * cw
+        cy = 0.5 * ch
+        x_c1 = cx - 0.5 * pitch
+        x_c2 = cx + 0.5 * pitch
+        y_p1 = cy + 1.1 * pitch
+        y_p2 = cy - 1.1 * pitch
+
+        pri = TracePath(
+            points=((0.0, y_p1), (x_l, y_p1), (x_l, y_t), (x_c1, y_t), (x_c1, y_b), (x_l, y_b), (x_l, y_p2), (0.0, y_p2)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="pri",
+            bend_style=self.bend_style,
+        )
+        sec = TracePath(
+            points=((cw, y_p1), (x_r, y_p1), (x_r, y_t), (x_c2, y_t), (x_c2, y_b), (x_r, y_b), (x_r, y_p2), (cw, y_p2)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="sec",
+            bend_style=self.bend_style,
+        )
+        # M1 parallel coupling strap under center gap to boost quadrature capacitance & coupling
+        strap_top = TracePath(points=((x_c1, y_t), (x_c1, y_p1)), width_um=w, layer=stackup.secondary_layer, net_name="pri", bend_style="manhattan")
+        strap_bot = TracePath(points=((x_c2, y_b), (x_c2, y_p2)), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style="manhattan")
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array(center=(x_c1, y_t), trace_width_um=w, via_spec=vspec, net_name="pri"),
+            max_via_array(center=(x_c2, y_b), trace_width_um=w, via_spec=vspec, net_name="sec"),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, y_p1), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="W", xy=(0.0, y_p2), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="E", xy=(cw, y_p1), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, y_p2), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"PlanarEdgeCoupler_90_{self.bend_style}",
+            traces=[pri, sec, strap_top, strap_bot],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "planar_edge_coupler_90", "coupling": "coplanar_edge"},
+        )

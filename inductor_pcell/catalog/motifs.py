@@ -919,3 +919,50 @@ class MeanderBroadsideTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "meander_broadside_coupler"},
         )
+
+
+class TappedQuarterTile(PCell):
+    """90-degree quarter-turn motif with an M1 center-tap breakout to South for 2x2 tapped spirals."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        edge_margin = max(2.0, s)
+        r = cw - (0.5 * w + edge_margin)
+        px = cw - r
+        py = ch - r
+
+        p_n = (px, ch)
+        p_e = (cw, py)
+        corner = (px, py)
+
+        arc = TracePath(points=(p_n, corner, p_e), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style)
+        tap_arm = TracePath(points=(corner, (px, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [max_via_array(center=corner, trace_width_um=w, via_spec=vspec, net_name="coil")]
+        ports = [
+            Port(name="N_ABUT", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
+            Port(name="E_ABUT", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil"),
+            Port(name="CT", side="S", xy=(px, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="tap", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"TappedQuarterTile_{self.bend_style}",
+            traces=[arc, tap_arm],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "quarter_tapped"},
+        )
