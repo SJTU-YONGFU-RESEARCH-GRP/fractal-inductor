@@ -973,7 +973,6 @@ class Broadside2TurnTransformer(PCell):
 
     def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
         w = self.width_um or stackup.default_width_um
-        s = self.space_um or stackup.default_space_um
         cw, ch = stackup.default_cell_size_um
 
         pri_pts: List[Point2D] = [

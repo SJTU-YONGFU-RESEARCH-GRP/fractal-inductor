@@ -249,7 +249,7 @@ def _serialize_pcell(
     xf_params = extract_transformer_model(spec, stackup) if topo_kind == "2-port" else None
     pi_for_spice = pi
 
-    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None and cached["openems"].get("k_coupling") is not None:
+    if cached and topo_kind == "2-port" and cached["openems"].get("s21_db") is not None and cached["openems"].get("abcd_b_re") is None:
         em = cached["openems"]
         fit_xf = fit_transformer_model_to_openems(OpenEMSResult(**em), xf_params)
         xf_params = fit_xf.params
