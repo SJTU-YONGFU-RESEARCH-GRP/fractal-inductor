@@ -1,0 +1,26 @@
+* Sizing-aware lumped SPICE subcircuit for CommonModeChoke_2L_manhattan (PCB_FR4_2L)
+* Topology kind: 2-port | Cell: 100000.0x100000.0 um
+* Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
+.subckt CommonModeChoke_2L_PCB_FR4_2L W1 W2 E1 E2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
+R_pri_dc W1 _pri_dc {0.073*scale_r}
+R_pri_sk1 _pri_dc _pri_sk1 {0.427*scale_r}
+L_pri_sk1 _pri_dc _pri_sk1 {0.017n*scale_l}
+R_pri_sk2 _pri_sk1 _pri_sk2 {1.6013*scale_r}
+L_pri_sk2 _pri_sk1 _pri_sk2 {0.0159n*scale_l}
+L_pri _pri_sk2 E1 {239.772n*scale_l}
+R_sec_dc W2 _sec_dc {0.073*scale_r}
+R_sec_sk1 _sec_dc _sec_sk1 {0.427*scale_r}
+L_sec_sk1 _sec_dc _sec_sk1 {0.017n*scale_l}
+R_sec_sk2 _sec_sk1 _sec_sk2 {1.6013*scale_r}
+L_sec_sk2 _sec_sk1 _sec_sk2 {0.0159n*scale_l}
+L_sec _sec_sk2 E2 {239.772n*scale_l}
+K_pri_sec L_pri L_sec 0.95
+Cp1 W1 E1 {23160.4f*scale_c}
+Cp2 W2 E2 {23160.4f*scale_c}
+Ciw_p W1 W2 {9953.88f*scale_c}
+Ciw_n E1 E2 {9953.88f*scale_c}
+C_p1a_ox W1 GND {6811.89f*scale_c}
+C_p1b_ox E1 GND {6811.89f*scale_c}
+C_p2a_ox W2 GND {6811.89f*scale_c}
+C_p2b_ox E2 GND {6811.89f*scale_c}
+.ends CommonModeChoke_2L_PCB_FR4_2L

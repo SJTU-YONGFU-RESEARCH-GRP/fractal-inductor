@@ -262,7 +262,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 372
+    assert len(catalog["items"]) == 384
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -345,6 +345,9 @@ def test_3line_pairing_and_through_line_catalog_fits():
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
     assert by_key[("StackedSeriesAidingTapped", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
     assert by_key[("LangeCoupler", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
+    assert by_key[("StackedDualBand_2L", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
+    for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
+        assert by_key[("BroadsideDualSpiral_Xfmr", st_name)]["sparameters"]["has_openems_fit"] is True
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
         assert by_key[("Abutted_2x2_SlowWaveCoil", st_name)]["sparameters"]["has_openems_fit"] is True
         assert by_key[("Abutted_2x1_DiffMeander", st_name)]["sparameters"]["has_openems_fit"] is True
@@ -355,12 +358,14 @@ def test_phase5_new_topologies_all_stackups():
         AsymmetricTransformer,
         BroadsideCenterTappedTransformer,
         BroadsideMeanderTransformer,
+        CommonModeChoke_2L,
         CoupledSplitRingResonator,
         DiffSym2T_CT,
         DualBandNestedInductor,
         Figure8DifferentialInductor,
         FractalMeanderTile,
         FractalTurnTile,
+        InterleavedMarchandBalun,
         LangeCoupler,
         LangeInterleavedCoupler,
         OctagonalTaperedSpiral,
@@ -371,6 +376,7 @@ def test_phase5_new_topologies_all_stackups():
         RatRace180Hybrid,
         StackedDiffSymInductor,
         StackedSeriesAidingTapped,
+        StackedSpiral_1Lx2,
         StackedStepUpTransformer,
         Trifilar3WindingTransformer,
         WilkinsonMeanderDivider,
@@ -410,6 +416,9 @@ def test_phase5_new_topologies_all_stackups():
         CoupledSplitRingResonator(),
         StackedSeriesAidingTapped(),
         WilkinsonMeanderDivider(),
+        InterleavedMarchandBalun(),
+        CommonModeChoke_2L(),
+        StackedSpiral_1Lx2(),
         fractal_4x4,
     ):
         for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):
