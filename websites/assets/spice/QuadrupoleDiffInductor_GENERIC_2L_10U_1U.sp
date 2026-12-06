@@ -5,12 +5,12 @@
 R_s_dc P1 _s_dc {0.6632*scale_r}
 R_s_sk1 _s_dc _s_sk1 {0.6651*scale_r}
 L_s_sk1 _s_dc _s_sk1 {0.0217n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {0.532*scale_r}
+R_s_sk2 _s_sk1 _s_sk2 {0.5318*scale_r}
 L_s_sk2 _s_sk1 _s_sk2 {0.0041n*scale_l}
 L_s _s_sk2 P2 {0.1557n*scale_l}
 Cp P1 P2 {7.34f*scale_c}
 C_p1_ox P1 _p1_sub {0.05f*scale_c}
-R_p1_sub _p1_sub GND {7.1*scale_r}
+R_p1_sub _p1_sub GND {6.2*scale_r}
 C_p2_ox P2 _p2_sub {0.05f*scale_c}
-R_p2_sub _p2_sub GND {7.1*scale_r}
+R_p2_sub _p2_sub GND {6.2*scale_r}
 .ends QuadrupoleDiffInductor_GENERIC_2L_10U_1U

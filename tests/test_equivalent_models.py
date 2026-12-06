@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 236
+    assert len(catalog["items"]) == 264
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -335,7 +335,7 @@ def test_3line_pairing_and_through_line_catalog_fits():
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
         assert by_key[("Abutted_4x4_FractalCoil", st_name)]["sparameters"]["has_openems_fit"] is True
-    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "BranchLine90Coupler", "Abutted_2x2_InterleavedTransformer", "Abutted_2x2_StackedSpiral", "HybridSeriesParallel_2L", "InterleavedDiffTransformer_CT", "Abutted_2x1_MeanderCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1"):
+    for topo in ("Figure8DiffInductor", "Figure8_2L_Stacked", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "BranchLine90Coupler", "PlanarEdgeCoupler_90", "Abutted_2x2_InterleavedTransformer", "Abutted_2x2_StackedSpiral", "Abutted_2x2_TappedSpiral", "HybridSeriesParallel_2L", "InterleavedDiffTransformer_CT", "Abutted_2x1_MeanderCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
@@ -347,13 +347,16 @@ def test_phase5_new_topologies_all_stackups():
     from inductor_pcell.catalog import (
         AsymmetricTransformer,
         BroadsideCenterTappedTransformer,
+        DualBandNestedInductor,
         Figure8DifferentialInductor,
         FractalMeanderTile,
         FractalTurnTile,
+        OctagonalTaperedSpiral,
         ParallelFigure8Inductor,
         PlanarMarchandBalun,
         PlanarTopMetalTransformer,
         QuadrupoleFigure8Inductor,
+        RatRace180Hybrid,
         StackedDiffSymInductor,
         StackedStepUpTransformer,
     )
@@ -381,6 +384,9 @@ def test_phase5_new_topologies_all_stackups():
         PlanarMarchandBalun(),
         ParallelFigure8Inductor(),
         PlanarTopMetalTransformer(),
+        OctagonalTaperedSpiral(),
+        RatRace180Hybrid(),
+        DualBandNestedInductor(),
         fractal_4x4,
     ):
         for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):

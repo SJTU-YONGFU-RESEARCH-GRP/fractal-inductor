@@ -12,7 +12,7 @@ L_sb_sk1 _sb_dc _sb_sk1 {0.2232n*scale_l}
 L_sb _sb_sk1 P2 {33.5328n*scale_l}
 Cp1 P1 _mid {0.05f*scale_c}
 Cp2 _mid P2 {0.05f*scale_c}
-C_mid _mid GND {198.02f*scale_c}
+C_mid _mid GND {214.81f*scale_c}
 C_p1_ox P1 GND {128.97f*scale_c}
 C_p2_ox P2 GND {128.97f*scale_c}
 .ends StackedSpiral_2Lx2_PCB_ROGERS_RO4350B

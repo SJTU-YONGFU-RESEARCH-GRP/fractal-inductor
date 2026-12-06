@@ -13,7 +13,7 @@ L_sb _sb_sk1 P2 {0.1546n*scale_l}
 K_sec L_sa L_sb 0.366
 Cp1 P1 _mid {0.05f*scale_c}
 Cp2 _mid P2 {0.05f*scale_c}
-C_mid _mid GND {50.78f*scale_c}
+C_mid _mid GND {45.77f*scale_c}
 C_p1_ox P1 GND {29.17f*scale_c}
 C_p2_ox P2 GND {29.17f*scale_c}
 .ends StackedSpiral_2Lx2_IHP_SG13G2_THICK

@@ -10,7 +10,7 @@ L_s_sk2 _s_sk1 _s_sk2 {0.0032n*scale_l}
 L_s _s_sk2 P2 {0.1595n*scale_l}
 Cp P1 P2 {5.25f*scale_c}
 C_p1_ox P1 _p1_sub {1.81f*scale_c}
-R_p1_sub _p1_sub GND {2145.6*scale_r}
+R_p1_sub _p1_sub GND {2145.8*scale_r}
 C_p2_ox P2 _p2_sub {1.81f*scale_c}
-R_p2_sub _p2_sub GND {2145.6*scale_r}
+R_p2_sub _p2_sub GND {2145.8*scale_r}
 .ends SingleLayerSpiral_1T_GENERIC_2L_10U_1U

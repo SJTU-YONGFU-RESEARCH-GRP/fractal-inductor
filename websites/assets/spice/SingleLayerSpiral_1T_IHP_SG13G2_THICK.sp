@@ -9,8 +9,8 @@ R_s_sk2 _s_sk1 _s_sk2 {0.2489*scale_r}
 L_s_sk2 _s_sk1 _s_sk2 {0.0027n*scale_l}
 L_s _s_sk2 P2 {0.1608n*scale_l}
 Cp P1 P2 {5.23f*scale_c}
-C_p1_ox P1 _p1_sub {8.25f*scale_c}
-R_p1_sub _p1_sub GND {3539.5*scale_r}
-C_p2_ox P2 _p2_sub {8.25f*scale_c}
-R_p2_sub _p2_sub GND {3539.5*scale_r}
+C_p1_ox P1 _p1_sub {8.26f*scale_c}
+R_p1_sub _p1_sub GND {3539.2*scale_r}
+C_p2_ox P2 _p2_sub {8.26f*scale_c}
+R_p2_sub _p2_sub GND {3539.2*scale_r}
 .ends SingleLayerSpiral_1T_IHP_SG13G2_THICK
