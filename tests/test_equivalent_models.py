@@ -257,7 +257,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 152
+    assert len(catalog["items"]) == 168
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -335,10 +335,10 @@ def test_3line_pairing_and_through_line_catalog_fits():
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
         assert by_key[("Abutted_4x4_FractalCoil", st_name)]["sparameters"]["has_openems_fit"] is True
-    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T"):
+    for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "PGS_Spiral_2T", "GuanellaBalun_1to1"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
-    for topo in ("DualLayerSolenoid", "DiffStackedInductor"):
+    for topo in ("DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_QuadChoke"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
 

@@ -1133,6 +1133,113 @@ class InterdigitalCoupler(PCell):
         )
 
 
+class PatternedGroundShieldSpiral(PCell):
+    """1-port spiral over an orthogonal slotted M1 Patterned Ground Shield (PGS)."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        x_p1 = 0.5 * cw - 0.5 * pitch
+        x_p2 = 0.5 * cw + 0.5 * pitch
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
+
+        coil_pts: List[Point2D] = [
+            (x_p1, 0.0), (x_p1, bottom), (left, bottom), (left, top),
+            (right, top), (right, bottom), (x_p2, bottom), (x_p2, 0.0),
+        ]
+        traces = [
+            TracePath(points=tuple(coil_pts), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
+        ]
+        # Slotted M1 PGS: spine near N edge + 3 orthogonal fingers (breaks eddy currents)
+        y_spine = ch - 0.5 * w - margin
+        y_fing_bot = 0.22 * ch
+        x_fings = [0.25 * cw, 0.50 * cw, 0.75 * cw]
+        traces.append(
+            TracePath(points=((0.25 * cw, y_spine), (0.75 * cw, y_spine)), width_um=w, layer=stackup.secondary_layer, net_name="pgs", bend_style="manhattan")
+        )
+        traces.append(
+            TracePath(points=((0.50 * cw, y_spine), (0.50 * cw, ch)), width_um=w, layer=stackup.secondary_layer, net_name="pgs", bend_style="manhattan")
+        )
+        for xf in x_fings:
+            traces.append(
+                TracePath(points=((xf, y_spine), (xf, y_fing_bot)), width_um=w, layer=stackup.secondary_layer, net_name="pgs", bend_style="manhattan")
+            )
+
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="SHIELD", side="N", xy=(0.50 * cw, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="pgs"),
+        ]
+        return PCellSpec(
+            name=f"PGS_Spiral_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "pgs_spiral", "shield": "orthogonal_slotted_m1"},
+        )
+
+
+class BroadsideGuanellaBalun(PCell):
+    """2-port twisted broadside Guanella 1:1 transmission-line transformer."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        y_top = ch - max(0.5 * w + s, 0.22 * ch)
+        y_bot = max(0.5 * w + s, 0.22 * ch)
+
+        x_pri_end = 0.80 * cw
+        x_sec_end = 0.20 * cw
+        traces = [
+            TracePath(points=((0.0, y_top), (x_pri_end, y_top), (x_pri_end, y_bot), (0.0, y_bot)), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
+            TracePath(points=((cw, y_bot), (x_sec_end, y_bot), (x_sec_end, y_top), (cw, y_top)), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="W", xy=(0.0, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="E", xy=(cw, y_bot), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, y_top), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"GuanellaBalun_1to1_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "guanella_balun", "coupling": "broadside_inverted"},
+        )
+
+
 class QuadrupoleFigure8Inductor(PCell):
     """2x2 checkerboard 4-lobe quadrupole inductor for octupole far-field EMI cancellation.
 

@@ -2,6 +2,7 @@
 
 from .motifs import (
     CoupledSegmentTile,
+    CrossCoupledQuadTile,
     CrossoverBridgeTile,
     FractalMeanderTile,
     FractalTurnTile,
@@ -15,6 +16,7 @@ from .motifs import (
 from .standalone import (
     AsymmetricTransformer,
     Broadside2TurnTransformer,
+    BroadsideGuanellaBalun,
     BroadsideStackedTransformer,
     CoupledHairpinResonator,
     DiffStackedInductor,
@@ -24,6 +26,7 @@ from .standalone import (
     InterdigitalCoupler,
     InterleavedTransformer,
     MultiPortCoupledArray,
+    PatternedGroundShieldSpiral,
     PlanarMarchandBalun,
     QuadrupoleFigure8Inductor,
     SingleLayerSpiral,
@@ -36,9 +39,11 @@ from .standalone import (
 __all__ = [
     "AsymmetricTransformer",
     "Broadside2TurnTransformer",
+    "BroadsideGuanellaBalun",
     "BroadsideStackedTransformer",
     "CoupledHairpinResonator",
     "CoupledSegmentTile",
+    "CrossCoupledQuadTile",
     "CrossoverBridgeTile",
     "DiffStackedInductor",
     "DifferentialSymmetricInductor",
@@ -49,6 +54,7 @@ __all__ = [
     "InterdigitalCoupler",
     "InterleavedTransformer",
     "MultiPortCoupledArray",
+    "PatternedGroundShieldSpiral",
     "PlanarMarchandBalun",
     "QuadrupoleFigure8Inductor",
     "QuarterBroadsideTile",
