@@ -1354,7 +1354,7 @@ class PatternedGroundShieldSpiral(PCell):
 
 
 class Hybrid90BranchCoupler(PCell):
-    """2-port folded branch-line / quadrature bridge coupler on M2 and M1."""
+    """2-port 90-degree branch-line quadrature coupler (M2 series arms + M1 shunt arms)."""
 
     def __init__(
         self,
@@ -1373,41 +1373,59 @@ class Hybrid90BranchCoupler(PCell):
 
         y_top = ch - max(0.5 * w + s, 0.22 * ch)
         y_bot = max(0.5 * w + s, 0.22 * ch)
-        x_b1 = 0.34 * cw
-        x_b2 = 0.66 * cw
+        x_b1 = 0.28 * cw
+        x_b2 = 0.72 * cw
 
-        pri_pts: List[Point2D] = [
-            (0.0, y_top), (x_b1, y_top), (x_b1, y_bot), (0.0, y_bot),
-        ]
-        pri_shunt: List[Point2D] = [
-            (x_b1, y_top), (x_b2, y_top), (x_b2, y_bot), (x_b1, y_bot),
-        ]
-        sec_pts: List[Point2D] = [
-            (cw, y_top), (x_b2, y_top), (x_b2, y_bot), (cw, y_bot),
-        ]
-        sec_shunt: List[Point2D] = [
-            (x_b2, y_top), (x_b1, y_top), (x_b1, y_bot), (x_b2, y_bot),
-        ]
-
-        traces = [
-            TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
-            TracePath(points=tuple(pri_shunt), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
-            TracePath(points=tuple(sec_pts), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style),
-            TracePath(points=tuple(sec_shunt), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style),
+        # Top and bottom M2 series through-arms connecting West (P1_P/P1_N) to East (P2_P/P2_N)
+        top_arm = TracePath(
+            points=((0.0, y_top), (cw, y_top)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="hybrid90",
+            bend_style="manhattan",
+        )
+        bot_arm = TracePath(
+            points=((0.0, y_bot), (cw, y_bot)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="hybrid90",
+            bend_style="manhattan",
+        )
+        # Left and right M1 shunt branch-lines connecting top_arm and bot_arm via max_via_arrays
+        shunt_l = TracePath(
+            points=((x_b1, y_top), (x_b1, y_bot)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="hybrid90",
+            bend_style="manhattan",
+        )
+        shunt_r = TracePath(
+            points=((x_b2, y_top), (x_b2, y_bot)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="hybrid90",
+            bend_style="manhattan",
+        )
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array((x_b1, y_top), w, vspec, net_name="hybrid90"),
+            max_via_array((x_b1, y_bot), w, vspec, net_name="hybrid90"),
+            max_via_array((x_b2, y_top), w, vspec, net_name="hybrid90"),
+            max_via_array((x_b2, y_bot), w, vspec, net_name="hybrid90"),
         ]
         ports = [
-            Port(name="P1_P", side="W", xy=(0.0, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
-            Port(name="P1_N", side="W", xy=(0.0, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
-            Port(name="P2_P", side="E", xy=(cw, y_top), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
-            Port(name="P2_N", side="E", xy=(cw, y_bot), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P1_P", side="W", xy=(0.0, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="hybrid90"),
+            Port(name="P1_N", side="W", xy=(0.0, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="hybrid90"),
+            Port(name="P2_P", side="E", xy=(cw, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="hybrid90"),
+            Port(name="P2_N", side="E", xy=(cw, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="hybrid90"),
         ]
         return PCellSpec(
             name=f"BranchLine90Coupler_{self.bend_style}",
-            traces=traces,
-            vias=[],
+            traces=[top_arm, bot_arm, shunt_l, shunt_r],
+            vias=vias,
             ports=ports,
             cell_size_um=(cw, ch),
-            metadata={"topology": "branch_line_90_coupler", "coupling": "broadside_quadrature"},
+            metadata={"topology": "branch_line_90_coupler", "coupling": "2layer_quadrature_ring"},
         )
 
 
@@ -1980,12 +1998,12 @@ class ParallelFigure8Inductor(PCell):
         x_p1 = cx - 0.65 * pitch
         x_p2 = cx + 0.65 * pitch
 
-        p_split = (x_p1, bottom)
+        p_split = (cx, bottom)
         p_join = (cx, top)
         p_via_p2 = (x_p2, y_pad)
 
         left_branch = TracePath(
-            points=((x_p1, 0.0), p_split, (left, bottom), (left, top), p_join),
+            points=((x_p1, 0.0), (x_p1, bottom), p_split, (left, bottom), (left, top), p_join),
             width_um=w,
             layer=stackup.primary_layer,
             net_name="coil",
@@ -1999,7 +2017,7 @@ class ParallelFigure8Inductor(PCell):
             bend_style=self.bend_style,
         )
         ret_m1 = TracePath(
-            points=(p_join, (x_p2, top), p_via_p2),
+            points=(p_join, (cx, y_pad), p_via_p2),
             width_um=w,
             layer=stackup.secondary_layer,
             net_name="coil",
@@ -3604,17 +3622,14 @@ class StackedDualBandInductor(PCell):
             net_name="coil",
             bend_style=bs,
         )
-        tap_arm = TracePath(points=((cx, t1), (cx, ch)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
+        tap_arm = TracePath(points=((r1, t1), (cw, t1)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
 
         vspec = stackup.get_via(stackup.default_via)
-        vias = [
-            max_via_array(center=(r1, t1), trace_width_um=w, via_spec=vspec, net_name="coil"),
-            max_via_array(center=(cx, t1), trace_width_um=w, via_spec=vspec, net_name="coil"),
-        ]
+        vias = [max_via_array(center=(r1, t1), trace_width_um=w, via_spec=vspec, net_name="coil")]
         ports = [
             Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
             Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
-            Port(name="TAP", side="N", xy=(cx, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil"),
+            Port(name="TAP", side="E", xy=(cw, t1), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="tap", net_name="coil"),
         ]
         return PCellSpec(
             name=f"StackedDualBand_2L_{self.bend_style}",
@@ -3649,8 +3664,8 @@ class BroadsideDualSpiralTransformer(PCell):
             (0.15 * cw, 0.65 * ch), (0.65 * cw, 0.65 * ch), (0.65 * cw, 0.35 * ch), (0.0, 0.35 * ch),
         ]
         sec_pts: List[Point2D] = [
-            (cw, 0.20 * ch), (0.20 * cw, 0.20 * ch), (0.20 * cw, 0.80 * ch), (0.80 * cw, 0.80 * ch),
-            (0.80 * cw, 0.40 * ch), (0.40 * cw, 0.40 * ch), (0.40 * cw, 0.60 * ch), (cw, 0.60 * ch),
+            (cw, 0.15 * ch), (0.15 * cw, 0.15 * ch), (0.15 * cw, 0.85 * ch), (0.85 * cw, 0.85 * ch),
+            (0.85 * cw, 0.35 * ch), (0.35 * cw, 0.35 * ch), (0.35 * cw, 0.65 * ch), (cw, 0.65 * ch),
         ]
         traces = [
             TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=bs),
@@ -3659,8 +3674,8 @@ class BroadsideDualSpiralTransformer(PCell):
         ports = [
             Port(name="P1_P", side="W", xy=(0.0, 0.85 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
             Port(name="P1_N", side="W", xy=(0.0, 0.35 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
-            Port(name="P2_P", side="E", xy=(cw, 0.20 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
-            Port(name="P2_N", side="E", xy=(cw, 0.60 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_P", side="E", xy=(cw, 0.15 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, 0.65 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
         ]
         return PCellSpec(
             name=f"BroadsideDualSpiral_Xfmr_{self.bend_style}",

@@ -1321,6 +1321,7 @@ def fit_transformer_model_to_openems(
             max(200.0, 4.0 * l1_0), max(200.0, 4.0 * l2_0), 0.99, max(20.0, 4.0 * r1_0), max(20.0, 4.0 * r2_0), 50.0,
             50000.0, 50000.0, 50000.0, 500.0, 0.1, 10000.0, 10000.0, 10000.0, 10.0,
         ], dtype=float)
+        ub_d = np.maximum(ub_d, lb_d + 1e-6)
         best_d = None
         for ciw_r in (0.5, 2.0, 6.0):
             x0_d = np.array([
