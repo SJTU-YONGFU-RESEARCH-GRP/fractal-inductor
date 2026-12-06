@@ -330,9 +330,10 @@ def test_3line_pairing_and_through_line_catalog_fits():
 
     data = json.loads(Path("outputs/openems_cache.json").read_text(encoding="utf-8"))
     assert fit_pi_model_to_openems(OpenEMSResult(**data["Abutted_2x1_TappedLine__PCB_ROGERS_RO4350B"]["openems"])).z_rel_rmse_pct < 1.0
-    assert fit_pi_model_to_openems(OpenEMSResult(**data["Abutted_2x1_TappedLine__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 3.5
+    assert fit_pi_model_to_openems(OpenEMSResult(**data["Abutted_2x1_TappedLine__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 1.5
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_ROGERS_RO4350B"]["openems"])).z_rel_rmse_pct < 0.5
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
+    assert by_key[("Abutted_4x4_FractalCoil", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
     for topo in ("Figure8DiffInductor", "AsymmetricTransformer_1to2", "PlanarMarchandBalun"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True

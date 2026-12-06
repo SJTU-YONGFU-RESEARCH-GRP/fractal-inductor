@@ -205,9 +205,9 @@ def _add_differential_port(
     z_p1 = pri_l.z_bottom_um + pri_l.thickness_um
 
     side = pa.side if pa.side == pb.side else pa.side
-    lead_ext = max(4.0, 0.25 * max(pa.width_um, pb.width_um))
-    lead_end = max(1.0, 0.25 * lead_ext)
-    overlap = max(0.5, 0.05 * max(pa.width_um, pb.width_um))
+    lead_ext = max(4.0, 0.25 * max(pa.width_um, pb.width_um), 0.02 * max(cw, ch))
+    lead_end = max(1.0, 0.25 * lead_ext, 0.0075 * max(cw, ch))
+    overlap = max(0.5, 0.05 * max(pa.width_um, pb.width_um), 0.0075 * max(cw, ch))
 
     # Case 1: Broadside vertical port (same x,y on different metal layers)
     if math.hypot(pa.xy[0] - pb.xy[0], pa.xy[1] - pb.xy[1]) < 1.0:
@@ -292,6 +292,25 @@ def _add_differential_port(
             excite=excite,
             priority=15,
         )
+
+    if abs(pa.xy[1] - pb.xy[1]) > 0.25 * ch and abs(pa.xy[0] - pb.xy[0]) < 1.0:
+        w = max(pa.width_um, pb.width_um)
+        hw = 0.5 * w
+        ym = 0.5 * (pa.xy[1] + pb.xy[1])
+        gap = 2.0 * w
+        p_hi, p_lo = (pa, pb) if pa.xy[1] >= pb.xy[1] else (pb, pa)
+        for p, y_gap_edge, is_top in [(p_hi, ym + 0.5 * gap, True), (p_lo, ym - 0.5 * gap, False)]:
+            pl = stackup.get_layer(p.layer)
+            port_mat.AddBox([x_lo, p.xy[1] - hw, pl.z_bottom_um], [x_hi, p.xy[1] + hw, pl.z_bottom_um + pl.thickness_um], priority=12)
+            y_b0 = y_gap_edge if is_top else p.xy[1] - hw
+            y_b1 = p.xy[1] + hw if is_top else y_gap_edge
+            port_mat.AddBox([px_lo, y_b0, z_p0], [px_hi, y_b1, z_p1], priority=12)
+            if pl.name != pri_l.name:
+                port_mat.AddBox([px_lo, p.xy[1] - hw, min(pl.z_bottom_um, z_p0)], [px_hi, p.xy[1] + hw, max(pl.z_bottom_um + pl.thickness_um, z_p1)], priority=12)
+        y_bot, y_top = ym - 0.5 * gap, ym + 0.5 * gap
+        x_key_lines.extend([px_lo, px_hi])
+        y_key_lines.extend([y_bot, y_top])
+        return FDTD.AddLumpedPort(port_nr=port_nr, R=50.0, start=[px_lo, y_bot, z_p0], stop=[px_hi, y_top, z_p1], p_dir="y", excite=excite, priority=15)
 
     for p in (pa, pb):
         pl = stackup.get_layer(p.layer)
@@ -866,7 +885,7 @@ def fit_pi_model_to_openems(
         s11_rmse = float(np.sqrt(np.mean(np.abs(s11_fit - s11_target) ** 2)) * 100.0)
 
         if em.abcd_b_re is not None and len(em.l_eff_nh) >= 2 and em.l_eff_nh[-1] < 0.92 * em.l_eff_nh[0]:
-            def eval_tline_b(xt: np.ndarray) -> np.ndarray:
+            def _eval_tline(xt: np.ndarray, two_sec: bool) -> np.ndarray:
                 la_t, lb_t = xt[0] * 1e-9, xt[1] * 1e-9
                 r_dc_t, r1_t, l1_t = xt[2], xt[3], xt[4] * 1e-9
                 cmid_t, tan_dt = xt[5] * 1e-15, xt[6]
@@ -874,29 +893,36 @@ def fit_pi_model_to_openems(
                 za_t = 0.5 * (r_dc_t + z_sk_t) + 1j * omega * la_t
                 zb_t = 0.5 * (r_dc_t + z_sk_t) + 1j * omega * lb_t
                 y_midt = omega * cmid_t * (tan_dt + 1j)
-                return za_t + zb_t + za_t * zb_t * y_midt
+                if not two_sec:
+                    return za_t + zb_t + za_t * zb_t * y_midt
+                zh = 0.5 * (za_t + zb_t)
+                yh = 0.5 * y_midt
+                a1 = 1.0 + zh * yh
+                b1 = zh * (2.0 + zh * yh)
+                return 2.0 * a1 * b1
 
             lb_t = np.array([0.05, 0.05, 0.2 * r0, 0.0, 1e-4, 0.05, 0.0], dtype=float)
             ub_t = np.array([250.0, 250.0, 50.0, 200.0, 50.0, 50000.0, 0.1], dtype=float)
-            best_t = None
-            for c_init in (200.0, 1000.0, 3000.0):
-                x0_t = np.array([0.5 * l0, 0.5 * l0, r0, 0.5, 0.05 * l0, c_init, max(1e-4, td0)], dtype=float)
+            for two_sec in (False, True):
+                best_t = None
+                for c_init in (200.0, 1000.0, 3000.0):
+                    x0_t = np.array([0.5 * l0, 0.5 * l0, r0, 0.5, 0.05 * l0, c_init, max(1e-4, td0)], dtype=float)
 
-                def res_t(xt: np.ndarray) -> np.ndarray:
-                    zp = eval_tline_b(xt)
-                    s11p = (zp - 50.0) / (zp + 50.0)
-                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
+                    def res_t(xt: np.ndarray, ts: bool = two_sec) -> np.ndarray:
+                        zp = _eval_tline(xt, ts)
+                        s11p = (zp - 50.0) / (zp + 50.0)
+                        return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
 
-                sol_t = least_squares(res_t, np.clip(x0_t, lb_t, ub_t), bounds=(lb_t, ub_t), max_nfev=450)
-                if best_t is None or sol_t.cost < best_t.cost:
-                    best_t = sol_t
-            zf_t = eval_tline_b(best_t.x)
-            s11f_t = (zf_t - 50.0) / (zf_t + 50.0)
-            s11_rmse_t = float(np.sqrt(np.mean(np.abs(s11f_t - s11_target) ** 2)) * 100.0)
-            if s11_rmse_t < s11_rmse:
-                xt = best_t.x
-                z_fit, s11_fit, s11_rmse = zf_t, s11f_t, s11_rmse_t
-                xf = np.array([xt[0], xt[1], 0.0, xt[2], xt[3], xt[4], 0.0, 0.0, xt[5], 0.0, xt[6]], dtype=float)
+                    sol_t = least_squares(res_t, np.clip(x0_t, lb_t, ub_t), bounds=(lb_t, ub_t), max_nfev=450)
+                    if best_t is None or sol_t.cost < best_t.cost:
+                        best_t = sol_t
+                zf_t = _eval_tline(best_t.x, two_sec)
+                s11f_t = (zf_t - 50.0) / (zf_t + 50.0)
+                s11_rmse_t = float(np.sqrt(np.mean(np.abs(s11f_t - s11_target) ** 2)) * 100.0)
+                if s11_rmse_t < s11_rmse:
+                    xt = best_t.x
+                    z_fit, s11_fit, s11_rmse = zf_t, s11f_t, s11_rmse_t
+                    xf = np.array([xt[0], xt[1], 0.0, xt[2], xt[3], xt[4], 0.0, 0.0, xt[5], 0.0, xt[6]], dtype=float)
 
         # 3-section distributed pi-ladder fallback for multi-resonance PCB coils (e.g. 3T FR-4)
         if s11_rmse > 1.5 and em.f_srf_ghz is not None:
