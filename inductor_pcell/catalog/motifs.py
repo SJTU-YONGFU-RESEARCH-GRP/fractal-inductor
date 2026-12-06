@@ -843,19 +843,19 @@ class StackedQuarterTile(PCell):
             x_via = px + pitch
             y_via = py + pitch
             traces.extend([
-                TracePath(points=(p_n, (px, 0.0)), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
-                TracePath(points=(p_e, (x_via, py), (x_via, y_via)), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
-                TracePath(points=((x_via, y_via), (px, y_via), p_n), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style=self.bend_style),
+                TracePath(points=(p_n, (px, 0.0)), width_um=w, layer=stackup.primary_layer, net_name="coil_a", bend_style=self.bend_style),
+                TracePath(points=(p_e, (x_via, py), (x_via, y_via)), width_um=w, layer=stackup.primary_layer, net_name="coil_b", bend_style=self.bend_style),
+                TracePath(points=((x_via, y_via), (px, y_via), p_n), width_um=w, layer=stackup.secondary_layer, net_name="coil_b", bend_style=self.bend_style),
                 TracePath(points=(p_e, (x_via, py), (x_via, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="coil_exit", bend_style=self.bend_style),
             ])
             vspec = stackup.get_via(stackup.default_via)
-            vias.append(max_via_array(center=(x_via, y_via), trace_width_um=w, via_spec=vspec, net_name="coil"))
+            vias.append(max_via_array(center=(x_via, y_via), trace_width_um=w, via_spec=vspec, net_name="coil_b"))
             ports.extend([
-                Port(name="TOP_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
-                Port(name="TOP_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil"),
-                Port(name="BOT_N", side="N", xy=p_n, layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
+                Port(name="TOP_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil_a"),
+                Port(name="TOP_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil_b"),
+                Port(name="BOT_N", side="N", xy=p_n, layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil_b"),
                 Port(name="BOT_E", side="E", xy=p_e, layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil_exit"),
-                Port(name="P1", side="S", xy=(px, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+                Port(name="P1", side="S", xy=(px, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil_a"),
                 Port(name="P2", side="S", xy=(x_via, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil_exit"),
             ])
 
