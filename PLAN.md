@@ -36,3 +36,40 @@ Build an automated synthesis pipeline that generates verified inductors/transfor
   - **Tier 1 (Static GitHub Pages):** Add a **Synthesizer** tab using exported `scaling_regression` coefficients and `stackups` in `websites/data/catalog.json` for instant client-side surrogate optimization, live SVG layout & $Q(f)/S_{11}$ preview, `.sp` download, and copyable `agent_synth` CLI commands.
   - **Tier 2 (Optional FastAPI Backend, `inductor_pcell/api.py`):** Progressive enhancement when a local or hosted Python backend is reachable, unlocking live `gdstk` DRC/LVS, synthesized `.gds`/Gerber downloads, and `openEMS` 3D FDTD verification.
   - *Deferred / Future Exploration:* Browser-native JS/WebGPU EM simulation tool (PEEC or FDTD in-browser) — parked for now.
+
+---
+
+## Publication & Experimental Validation Plan (IEEE T-MTT Priority / TCAD-Compatible)
+
+### Core Framing: Agentic Inductor Structure Discovery & Design Space Exploration
+- **Positioning:** Frame the work as an **agentic AI-driven design-space exploration and structure-discovery framework** for planar passive components (inductors, transformers, baluns, and coupled-line structures), extending our prior `icas2026-fractal-capacitor` (`momcap`) work from electrostatic MOM capacitance to **3D magnetic coupling, multi-port ABCD/coupled-$2\pi$ modeling, and experimental RF validation**.
+- **Target Venues:**
+  - **Primary Target:** **IEEE Transactions on Microwave Theory and Techniques (T-MTT)** — framed around agentic topology discovery + coupled-$2\pi$/ABCD extraction + fabricated VNA experimental validation.
+  - **Alternative / Companion Framing:** **IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)** — emphasizing DRC/LVS-clean modular tile abutment, surrogate-assisted design space exploration, and spec-driven synthesis (`agent_synth.py`).
+- **Four Paper Pillars:**
+  1. **Agentic Structure Discovery & Composable Abutment Grammar:** Autonomous ideation, formulation, and composition of non-pixelated 1–2 layer motifs (`AbutmentComposer`, Manhattan/$45^\circ$ `TracePath`, full-width `max_via_array`, `.agents/skills/inductor/SKILL.md`), guaranteed DRC/LVS-clean by construction across IC (`GENERIC_2L_10U_1U`, `IHP_SG13G2_THICK`) and PCB (`PCB_FR4_2L`, `PCB_ROGERS_RO4350B`) stackups.
+  2. **Discovered Topological Library:** Systematic design-space coverage across 72+ catalog structures, highlighting agent-discovered/composed topologies (`Abutted_4x4_FractalCoil`, `Figure8DifferentialInductor`, `AsymmetricTransformer`, `PlanarMarchandBalun`, `Abutted_2x2_BroadsideTransformer`, `Abutted_3x1_CoupledLine`).
+  3. **Surrogate-Assisted Sizing & Coupled-$2\pi$/ABCD Extraction:** Physics-informed scaling regression (`sizing_regression.py` with `<10%` holdout MAPE), 6-section coupled ABCD & $2\pi$ fitting (`fit_transformer_model_to_openems`), `ngspice` `.subckt` parity, and closed-loop spec-driven synthesis (`agent_synth.py`).
+  4. **Experimental Fabrication & Cross-Solver Validation (Mandatory for T-MTT):** VNA $S$-parameter measurements on fabricated PCB coupons co-plotted against `openEMS` 3D FDTD, an independent commercial EM solver (e.g., HFSS/ADS), and `ngspice` equivalent circuits.
+
+### Phase 6: PCB Fabrication, VNA Measurement & T-MTT Readiness
+- **Fabrication Vehicle:** `PCB_ROGERS_RO4350B` (primary low-loss RF substrate up to 20–40 GHz) and optionally `PCB_FR4_2L` via `inductor_pcell` Gerber export; optionally pair with `IHP_SG13G2_THICK` if an IC MPW shuttle is available.
+- **Representative DUT Selection (5–6 Prototypes + De-Embedding):**
+  1. `SingleLayerSpiral` — baseline $L_s$, $Q(f)$, and $f_{\text{SRF}}$ reference.
+  2. `Abutted_4x4_FractalCoil` — recursive Peano/Hilbert tile abutment and inductance density.
+  3. `Figure8DifferentialInductor` — differential 2-port/center-tapped EMI-cancelling topology.
+  4. `Abutted_2x2_BroadsideTransformer` (or `AsymmetricTransformer`) — coupled-$2\pi$ / 6-section ABCD and $k$/$S_{21}$ validation.
+  5. `PlanarMarchandBalun` (or `Abutted_3x1_CoupledLine`) — broadband amplitude/phase balance and transmission-line extraction.
+  6. **Calibration / De-Embedding Structures:** On-board **TRL (Thru–Reflect–Line)** or **2x-Thru / Open–Short** coupons matching the exact SMA/end-launch or GSG pad transitions.
+- **Pre-Tapeout & Measurement Checklist:**
+  - Complete Phase 2 (`agent_synth.py`) so fabricated DUTs are generated via the automated spec-driven agentic pipeline.
+  - Verify copper conductivity, thickness, surface roughness, and dielectric $\tan\delta$ settings in `em_openems.py` for Rogers RO4350B / FR-4.
+  - Run 2–3 cross-solver checks (e.g., HFSS or CST/Momentum vs. `openEMS` FDTD) on the exact fabricated geometries.
+  - Measure 1-port/2-port/4-port $S$-parameters on VNA, apply TRL/2x-Thru de-embedding, and co-plot **Measured vs. `openEMS` vs. HFSS vs. `ngspice`** ($S_{11}$, $S_{21}$, $L_{\text{eff}}(f)$, $Q(f)$, $k(f)$, phase/amplitude imbalance).
+  - Compile State-of-the-Art (SOTA) comparison table and archive reproducible release tag on GitHub.
+
+### Target Execution Timeline
+- **Weeks 1–2:** Complete `agent_synth.py` (Phase 2) and run cross-solver EM verification on candidate PCB geometries.
+- **Weeks 3–4:** Generate Gerber layout for `PCB_ROGERS_RO4350B` test board (5–6 DUTs + TRL/2x-Thru de-embedding) and submit for fabrication.
+- **Weeks 5–6:** Conduct VNA measurements, de-embed launches, and correlate `openEMS` + `ngspice` models with hardware data.
+- **Weeks 7–8:** Draft T-MTT manuscript framed around **Agentic Inductor Structure Discovery & Design Space Exploration**, generate publication figures, and finalize GitHub artifact release.
