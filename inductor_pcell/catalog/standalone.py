@@ -1942,3 +1942,90 @@ class PlanarTopMetalTransformer(PCell):
             cell_size_um=(cw, ch),
             metadata={"topology": "2-port_top_metal_interleaved_transformer", "port_layer": "primary_only"},
         )
+
+
+class ParallelFigure8Inductor(PCell):
+    """Parallel-connected 2-lobe counter-wound Figure-8 inductor for ultra-low ESR.
+
+    Current from P1 splits into two parallel counter-wound branches (Left CW,
+    Right CCW) on ``primary_layer`` that recombine at the North M2->M1 via and
+    return via a localized M1 underpass to P2 on ``primary_layer``, achieving
+    far-field magnetic dipole cancellation with ~4x lower DC resistance.
+    """
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        y_pad = 0.5 * w + margin
+        bottom = y_pad + 1.2 * pitch
+        top = ch - 0.5 * w - margin
+        cx = 0.5 * cw
+        x_p1 = cx - 0.65 * pitch
+        x_p2 = cx + 0.65 * pitch
+
+        p_split = (x_p1, bottom)
+        p_join = (cx, top)
+        p_via_p2 = (x_p2, y_pad)
+
+        left_branch = TracePath(
+            points=((x_p1, 0.0), p_split, (left, bottom), (left, top), p_join),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        right_branch = TracePath(
+            points=(p_split, (right, bottom), (right, top), p_join),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=self.bend_style,
+        )
+        ret_m1 = TracePath(
+            points=(p_join, (x_p2, top), p_via_p2),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+        p2_m2 = TracePath(
+            points=(p_via_p2, (x_p2, 0.0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array(p_join, w, vspec, net_name="coil"),
+            max_via_array(p_via_p2, w, vspec, net_name="coil"),
+        ]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"ParallelFigure8_{self.bend_style}",
+            traces=[left_branch, right_branch, ret_m1, p2_m2],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "parallel_figure8_inductor", "emi_cancellation": "anti-phase_parallel"},
+        )
