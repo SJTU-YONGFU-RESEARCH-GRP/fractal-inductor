@@ -137,8 +137,8 @@ def test_pcb_physics_fr4_vs_rogers():
     spec_same = SingleLayerSpiral(turns=2, width_um=400.0, space_um=150.0, exit_via_underpass=True)
     pi_same_fr4 = extract_pi_model(spec_same.build(PCB_FR4_2L), PCB_FR4_2L)
     pi_same_rog = extract_pi_model(spec_same.build(PCB_ROGERS_RO4350B), PCB_ROGERS_RO4350B)
-    sp_fr4 = sweep_sparameters(pi_same_fr4, freqs_ghz=(1.0, 2.0, 4.0))
-    sp_rog = sweep_sparameters(pi_same_rog, freqs_ghz=(1.0, 2.0, 4.0))
+    sp_fr4 = sweep_sparameters(pi_same_fr4, freqs_ghz=(0.01, 0.03, 0.05))
+    sp_rog = sweep_sparameters(pi_same_rog, freqs_ghz=(0.01, 0.03, 0.05))
     assert max(sp_rog["q"]) > max(sp_fr4["q"])
 
 

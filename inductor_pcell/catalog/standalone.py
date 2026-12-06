@@ -2482,7 +2482,7 @@ class OctagonalTaperedSpiral(PCell):
         pri_min_w = stackup.get_layer(stackup.primary_layer).min_width_um
         w_out = round(1.25 * w, 2)
         w_in = max(pri_min_w, round(0.85 * w, 2))
-        pitch_oi = 0.5 * w_out + s + 0.5 * w_in
+        pitch_oi = 0.5 * w_out + max(s, 0.8 * w_out) + 0.5 * w_in
         pitch_in = w_in + s
 
         margin = max(2.0, s)

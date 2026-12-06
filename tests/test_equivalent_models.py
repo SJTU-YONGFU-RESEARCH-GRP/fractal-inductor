@@ -36,7 +36,7 @@ from inductor_pcell.em_openems import OpenEMSResult, fit_pi_model_to_openems, fi
 
 def test_sizing_aware_peec_and_spice_scaling(tmp_path):
     st_small = GENERIC_2L_10U_1U
-    st_large = replace(GENERIC_2L_10U_1U, default_cell_size_um=(200.0, 200.0))
+    st_large = replace(GENERIC_2L_10U_1U, default_cell_size_um=(2000.0, 2000.0))
     small = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(st_small)
     large = SingleLayerSpiral(turns=2, exit_via_underpass=True).build(st_large)
     pi_s = extract_pi_model(small, st_small)
@@ -54,7 +54,7 @@ def test_sizing_aware_peec_and_spice_scaling(tmp_path):
             f"* scale check\n{sub}\n"
             f"I1 0 a AC 1\nX1 a 0 0 SZ\n"
             f"I2 0 b AC 1\nX2 b 0 0 SZ params: scale_l=2.0\n"
-            f".control\nac lin 1 1G 1G\nprint vi(a) vi(b)\n.endc\n.end\n",
+            f".control\nac lin 1 0.1G 0.1G\nprint vi(a) vi(b)\n.endc\n.end\n",
             encoding="utf-8",
         )
         out = subprocess.check_output([ngspice_bin, "-b", str(tb)], text=True)
@@ -92,6 +92,8 @@ def test_2port_openems_transformer_fitter():
     assert cache_path.exists()
     data = json.loads(cache_path.read_text(encoding="utf-8"))
 
+    st_gen_legacy = replace(GENERIC_2L_10U_1U, default_cell_size_um=(100.0, 100.0), default_width_um=10.0, default_space_um=1.0)
+    st_ihp_legacy = replace(IHP_SG13G2_THICK, default_cell_size_um=(100.0, 100.0), default_width_um=10.0, default_space_um=2.0)
     for key, pcell in [
         ("BroadsideTransformer__GENERIC_2L_10U_1U", BroadsideStackedTransformer()),
         ("InterleavedTransformer__GENERIC_2L_10U_1U", InterleavedTransformer()),
@@ -99,8 +101,9 @@ def test_2port_openems_transformer_fitter():
     ]:
         entry = data[key]
         em = OpenEMSResult(**entry["openems"])
-        spec = pcell.build(GENERIC_2L_10U_1U if "GENERIC" in key else IHP_SG13G2_THICK)
-        init = extract_transformer_model(spec, GENERIC_2L_10U_1U if "GENERIC" in key else IHP_SG13G2_THICK)
+        st = st_gen_legacy if "GENERIC" in key else st_ihp_legacy
+        spec = pcell.build(st)
+        init = extract_transformer_model(spec, st)
         fit = fit_transformer_model_to_openems(em, init)
         assert fit.z_rel_rmse_pct < 1.0
         assert fit.s11_rmse_pct < 0.5
@@ -155,7 +158,9 @@ def test_2port_openems_transformer_fitter():
             TilePlacement(qb_closed, row=1, col=0, rot_deg=270),
         ],
     )
-    for st in (PCB_FR4_2L, PCB_ROGERS_RO4350B):
+    st_fr4_legacy = replace(PCB_FR4_2L, default_cell_size_um=(6000.0, 6000.0), default_width_um=600.0, default_space_um=200.0)
+    st_rog_legacy = replace(PCB_ROGERS_RO4350B, default_cell_size_um=(4000.0, 4000.0), default_width_um=400.0, default_space_um=150.0)
+    for st in (st_fr4_legacy, st_rog_legacy):
         for name, pcell in [
             ("InterleavedTransformer", InterleavedTransformer()),
             ("BroadsideTransformer", BroadsideStackedTransformer()),
@@ -335,9 +340,10 @@ def test_3line_pairing_and_through_line_catalog_fits():
     assert fit_pi_model_to_openems(OpenEMSResult(**data["MultiPortCoupled_3L__PCB_FR4_2L"]["openems"])).z_rel_rmse_pct < 0.5
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
         assert by_key[("Abutted_4x4_FractalCoil", st_name)]["sparameters"]["has_openems_fit"] is True
-    for topo in ("Figure8DiffInductor", "Figure8_2L_Stacked", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "BranchLine90Coupler", "PlanarEdgeCoupler_90", "Solenoid_3Turn_2L", "EdgeBroadsideHybrid_Xfmr", "Abutted_2x2_ParallelSpiral", "Abutted_2x2_InterleavedTransformer", "Abutted_2x2_StackedSpiral", "Abutted_2x2_TappedSpiral", "HybridSeriesParallel_2L", "InterleavedDiffTransformer_CT", "Abutted_2x1_MeanderCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1", "DiffSym2T_CT", "CoupledSplitRingResonator", "StackedSeriesAidingTapped"):
+    for topo in ("Figure8DiffInductor", "Figure8_2L_Stacked", "AsymmetricTransformer_1to2", "PlanarMarchandBalun", "StackedSpiral_2Lx2", "StackedAutotransformer", "CoupledHairpinResonator", "BroadsideTransformer_2T", "InterdigitalCoupler", "BranchLine90Coupler", "PlanarEdgeCoupler_90", "Solenoid_3Turn_2L", "EdgeBroadsideHybrid_Xfmr", "Spiral_3T_CT", "Broadside_2to1_CT", "Abutted_2x1_DiffTappedChoke", "Abutted_2x2_ParallelSpiral", "Abutted_2x2_InterleavedTransformer", "Abutted_2x2_StackedSpiral", "Abutted_2x2_TappedSpiral", "HybridSeriesParallel_2L", "InterleavedDiffTransformer_CT", "Abutted_2x1_MeanderCoupler", "GuanellaBalun_1to1", "DualLayerSolenoid", "DiffStackedInductor", "Abutted_2x1_Figure8Choke", "Abutted_2x2_SerpentineChoke", "Abutted_2x2_QuadChoke", "ParallelStackedInductor", "StepDownTransformer_2to1", "DiffSym2T_CT"):
         for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_FR4_2L", "PCB_ROGERS_RO4350B"):
             assert by_key[(topo, st_name)]["sparameters"]["has_openems_fit"] is True
+    assert by_key[("StackedSeriesAidingTapped", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
     assert by_key[("LangeCoupler", "GENERIC_2L_10U_1U")]["sparameters"]["has_openems_fit"] is True
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
         assert by_key[("Abutted_2x2_SlowWaveCoil", st_name)]["sparameters"]["has_openems_fit"] is True

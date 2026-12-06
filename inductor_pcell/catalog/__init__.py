@@ -82,6 +82,7 @@ __all__ = [
     "CenterTapped3TurnSpiral",
     "CoupledHairpinResonator",
     "CoupledSegmentTile",
+    "CoupledSplitRingResonator",
     "CrossCoupledQuadTile",
     "CrossoverBridgeTile",
     "DifferentialTapTile",
@@ -129,6 +130,7 @@ __all__ = [
     "StackedAutotransformer",
     "StackedDiffSymInductor",
     "StackedQuarterTile",
+    "StackedSeriesAidingTapped",
     "StackedSpiralInductor",
     "StackedStepUpTransformer",
     "StepDownTransformer_2to1",
@@ -138,4 +140,5 @@ __all__ = [
     "TappedQuarterTile",
     "Trifilar3WindingTransformer",
     "TwinLoopTile",
+    "WilkinsonMeanderDivider",
 ]
