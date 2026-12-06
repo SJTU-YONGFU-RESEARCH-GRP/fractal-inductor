@@ -615,3 +615,51 @@ class CrossCoupledQuadTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "cross_coupled_quad"},
         )
+
+
+class SlowWaveStubTile(PCell):
+    """90-degree corner motif with orthogonal M1 slow-wave capacitive loading stub."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        edge_margin = max(2.0, s)
+        r = cw - (0.5 * w + edge_margin)
+        x_in = cw - r
+        y_in = ch - r
+
+        p_n = (x_in, ch)
+        p_e = (cw, y_in)
+        corner = (x_in, y_in)
+        via_pt = (0.5 * cw, y_in)
+        stub_end = (0.5 * cw, 0.72 * ch)
+        vspec = stackup.get_via(stackup.default_via)
+
+        traces = [
+            TracePath(points=(p_n, corner, p_e), width_um=w, layer=stackup.primary_layer, net_name="turn0", bend_style=self.bend_style),
+            TracePath(points=(via_pt, stub_end), width_um=w, layer=stackup.secondary_layer, net_name="turn0", bend_style="manhattan"),
+        ]
+        vias = [max_via_array(via_pt, w, vspec, net_name="turn0")]
+        ports = [
+            Port(name="N0", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="turn0"),
+            Port(name="E0", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="turn0"),
+        ]
+        return PCellSpec(
+            name=f"SlowWaveStubTile_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "slow_wave_stub"},
+        )

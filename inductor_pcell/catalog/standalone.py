@@ -1240,6 +1240,119 @@ class BroadsideGuanellaBalun(PCell):
         )
 
 
+class ParallelStackedInductor(PCell):
+    """1-port 2-layer parallel-shunted spiral (M2 || M1 via max_via_arrays for low ESR)."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        x_p1 = 0.5 * cw - 0.5 * pitch
+        x_p2 = 0.5 * cw + 0.5 * pitch
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
+
+        loop_pts: List[Point2D] = [
+            (x_p1, bottom), (left, bottom), (left, top),
+            (right, top), (right, bottom), (x_p2, bottom),
+        ]
+        via_1 = (x_p1, bottom)
+        via_2 = (x_p2, bottom)
+        vspec = stackup.get_via(stackup.default_via)
+
+        traces = [
+            TracePath(points=((x_p1, 0.0), via_1), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style="manhattan"),
+            TracePath(points=((x_p2, 0.0), via_2), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style="manhattan"),
+            TracePath(points=tuple(loop_pts), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
+            TracePath(points=tuple(loop_pts), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style=self.bend_style),
+        ]
+        vias = [
+            max_via_array(via_1, w, vspec, net_name="coil"),
+            max_via_array(via_2, w, vspec, net_name="coil"),
+        ]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"ParallelStackedInductor_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "parallel_stacked_inductor", "layers": "M2_parallel_M1"},
+        )
+
+
+class StepDownTransformer_2to1(PCell):
+    """2-port 2:1 step-down transformer (2-loop M2 primary over 1-loop M1 secondary)."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        cw, ch = stackup.default_cell_size_um
+
+        pri_pts: List[Point2D] = [
+            (0.0, 0.85 * ch),
+            (0.85 * cw, 0.85 * ch),
+            (0.85 * cw, 0.15 * ch),
+            (0.20 * cw, 0.15 * ch),
+            (0.20 * cw, 0.65 * ch),
+            (0.65 * cw, 0.65 * ch),
+            (0.65 * cw, 0.35 * ch),
+            (0.0, 0.35 * ch),
+        ]
+        sec_pts: List[Point2D] = [
+            (cw, 0.85 * ch),
+            (0.20 * cw, 0.85 * ch),
+            (0.20 * cw, 0.35 * ch),
+            (cw, 0.35 * ch),
+        ]
+
+        traces = [
+            TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
+            TracePath(points=tuple(sec_pts), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, 0.85 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="W", xy=(0.0, 0.35 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="E", xy=(cw, 0.85 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, 0.35 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"StepDownTransformer_2to1_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "step_down_transformer", "turns_ratio": "2:1"},
+        )
+
+
 class QuadrupoleFigure8Inductor(PCell):
     """2x2 checkerboard 4-lobe quadrupole inductor for octupole far-field EMI cancellation.
 
