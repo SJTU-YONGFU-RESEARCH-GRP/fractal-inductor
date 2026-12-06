@@ -12,10 +12,13 @@ import zipfile
 
 from .catalog import (
     AsymmetricTransformer,
+    Broadside2TurnTransformer,
     BroadsideStackedTransformer,
+    CoupledHairpinResonator,
     CoupledSegmentTile,
     CrossoverBridgeTile,
     DifferentialSymmetricInductor,
+    DualLayerSolenoidInductor,
     Figure8DifferentialInductor,
     FractalMeanderTile,
     FractalTurnTile,
@@ -24,7 +27,10 @@ from .catalog import (
     PlanarMarchandBalun,
     QuarterBroadsideTile,
     QuarterSpiralTile,
+    SerpentineMeanderTile,
     SingleLayerSpiral,
+    StackedAutotransformer,
+    StackedSpiralInductor,
     SymmetricHalfTurnTile,
     TapJunctionTile,
 )
@@ -108,6 +114,17 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ],
     )
 
+    serp = SerpentineMeanderTile()
+    serpentine_2x2 = AbutmentComposer(
+        "Abutted_2x2_SerpentineChoke",
+        [
+            TilePlacement(q_open, row=0, col=0, rot_deg=0),
+            TilePlacement(serp, row=0, col=1, rot_deg=90),
+            TilePlacement(serp, row=1, col=1, rot_deg=180),
+            TilePlacement(serp, row=1, col=0, rot_deg=270),
+        ],
+    )
+
     fm = FractalMeanderTile()
     fm_port = FractalMeanderTile(port_w=True)
     ft = FractalTurnTile()
@@ -131,15 +148,22 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("BroadsideTransformer", "Broadside Stacked Transformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
         ("AsymmetricTransformer_1to2", "Asymmetric 1:2 Transformer", "standalone", "1:2 turns-ratio planar impedance-matching transformer", AsymmetricTransformer(sec_turns=2)),
         ("PlanarMarchandBalun", "Planar Marchand Balun", "standalone", "2-layer broadside-coupled Marchand/Guanella single-ended-to-differential balun", PlanarMarchandBalun()),
+        ("StackedSpiral_2Lx2", "2-Layer Stacked Spiral", "standalone", "2-layer series-aiding stacked spiral (constructive mutual flux, ~3x inductance density)", StackedSpiralInductor(turns_per_layer=2)),
+        ("StackedAutotransformer", "Stacked Tapped Autotransformer", "standalone", "3-terminal 2-layer series-aiding tapped autotransformer with edge tap", StackedAutotransformer()),
+        ("CoupledHairpinResonator", "Coupled Hairpin Resonator", "standalone", "2-port edge-coupled U-hairpin bandpass resonator pair", CoupledHairpinResonator()),
+        ("DualLayerSolenoid", "2-Layer Toroidal Solenoid", "standalone", "2-layer horizontal-flux solenoid confining magnetic field between M2 and M1", DualLayerSolenoidInductor()),
+        ("BroadsideTransformer_2T", "2-Turn Broadside Transformer", "standalone", "Nested 2-loop broadside-coupled 2-port transformer (M2 primary over M1 secondary)", Broadside2TurnTransformer()),
         ("MultiPortCoupled_3L", "3-Line Coupled Array", "standalone", "3-line 2-layer N-port coupled transmission array", MultiPortCoupledArray(num_lines=3)),
         ("Abutted_2x1_SymInductor", "2×1 Abutted Symmetric Inductor", "abutted", "2x1 mirrored SymmetricHalfTurnTile forming a 1-port inductor", sym_2x1),
         ("Abutted_2x2_Spiral", "2×2 Abutted Quarter Spiral", "abutted", "2x2 rotated QuarterSpiralTile array forming a 200x200um 1-port spiral", spiral_2x2),
+        ("Abutted_2x2_SerpentineChoke", "2×2 Abutted Serpentine Choke", "abutted", "2x2 rotated SerpentineMeanderTile array forming a compact meander RF choke", serpentine_2x2),
         ("Abutted_4x4_FractalCoil", "4×4 Abutted Fractal Coil", "abutted", "4x4 self-similar Peano/Hilbert meander tiling forming a high-density 1-port coil", fractal_4x4),
         ("Abutted_2x2_BroadsideTransformer", "2×2 Abutted Broadside Transformer", "abutted", "2x2 rotated QuarterBroadsideTile array forming a 200x200um 2-port transformer", xfmr_2x2),
         ("Abutted_3x1_CoupledLine", "3×1 Abutted Coupled Line", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
         ("Abutted_2x1_TwistedCoupler", "2×1 Abutted Twisted Coupler", "abutted", "2x1 chained CrossoverBridgeTile twisted differential coupler", twisted_2x1),
         ("Abutted_2x1_TappedLine", "2×1 Abutted Tapped Line", "abutted", "2x1 chained TapJunctionTile multi-tap line", tapped_2x1),
         ("QuarterSpiralTile", "Quarter Spiral Motif", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
+        ("SerpentineMeanderTile", "Serpentine Meander Motif", "motif", "Incomplete 90-degree serpentine meander motif (valid upon 2x2 abutment)", serp),
         ("FractalMeanderTile", "Fractal Meander Motif", "motif", "Incomplete Peano/Hilbert U-meander motif for NxN fractal coils", fm),
         ("FractalTurnTile", "Fractal Turn Motif", "motif", "Incomplete 90-degree corner meander motif for NxN fractal coils", ft),
         ("QuarterBroadsideTile", "Quarter Broadside Motif", "motif", "Incomplete 2-layer broadside quarter-turn motif (valid upon 2x2 abutment)", qb_closed),

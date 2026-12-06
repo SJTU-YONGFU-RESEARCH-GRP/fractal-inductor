@@ -668,3 +668,324 @@ class PlanarMarchandBalun(PCell):
             cell_size_um=(cw, ch),
             metadata={"topology": "planar_marchand_balun", "coupling": "broadside"},
         )
+
+
+class StackedSpiralInductor(PCell):
+    """2-layer series-aiding stacked spiral inductor (constructive mutual flux)."""
+
+    def __init__(
+        self,
+        turns_per_layer: int = 2,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.turns_per_layer = turns_per_layer
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        x_p1 = 0.5 * cw - 0.5 * pitch
+        x_p2 = 0.5 * cw + 0.5 * pitch
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
+
+        pri_pts: List[Point2D] = [(x_p1, 0.0)]
+        sec_pts_rev: List[Point2D] = [(x_p2, 0.0)]
+        for t in range(self.turns_per_layer):
+            l_t = left + t * pitch
+            r_t = right - t * pitch
+            b_t = bottom + t * pitch
+            t_t = top - t * pitch
+            if l_t + 0.5 * w >= r_t - 0.5 * w or b_t + 0.5 * w >= t_t - 0.5 * w:
+                break
+            if t == 0:
+                pri_pts.append((x_p1, b_t))
+                sec_pts_rev.append((x_p2, b_t))
+            pri_pts.extend([(l_t, b_t), (l_t, t_t), (r_t, t_t)])
+            sec_pts_rev.extend([(r_t, b_t), (r_t, t_t), (l_t, t_t)])
+            if t < self.turns_per_layer - 1:
+                pri_pts.append((r_t, b_t + pitch))
+                sec_pts_rev.append((l_t, b_t + pitch))
+            else:
+                pri_pts.append((r_t, 0.5 * ch))
+                sec_pts_rev.append((l_t, 0.5 * ch))
+
+        via_pt = (0.5 * cw, 0.5 * ch)
+        pri_pts.append(via_pt)
+        sec_pts = list(reversed(sec_pts_rev))
+        sec_pts.insert(0, via_pt)
+
+        vspec = stackup.get_via(stackup.default_via)
+        traces = [
+            TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
+            TracePath(points=tuple(sec_pts), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style=self.bend_style),
+        ]
+        vias = [max_via_array(via_pt, w, vspec, net_name="coil")]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"StackedSpiral_{self.turns_per_layer}Lx2_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "stacked_spiral", "turns_per_layer": self.turns_per_layer, "coupling": "series_aiding"},
+        )
+
+
+class StackedAutotransformer(PCell):
+    """3-terminal 2-layer tapped autotransformer with series-aiding primary/secondary."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        x_p1 = 0.5 * cw - 0.5 * pitch
+        x_p2 = 0.5 * cw + 0.5 * pitch
+        margin = max(1.0, 0.5 * s)
+        left = 0.5 * w + margin
+        right = cw - 0.5 * w - margin
+        bottom = 0.5 * w + margin
+        top = ch - 0.5 * w - margin
+
+        l_in = left + pitch
+        r_in = right - pitch
+        b_in = bottom + pitch
+        t_in = top - pitch
+        tap_pt = (0.5 * cw, t_in)
+        pri_pts: List[Point2D] = [
+            (x_p1, 0.0), (x_p1, bottom), (left, bottom), (left, top),
+            (right, top), (right, b_in), (l_in, b_in), (l_in, t_in), tap_pt,
+        ]
+        sec_pts: List[Point2D] = [tap_pt, (r_in, t_in), (r_in, b_in), (x_p2, b_in), (x_p2, 0.0)]
+        tap_lead: List[Point2D] = [tap_pt, (0.5 * cw, ch)]
+
+        vspec = stackup.get_via(stackup.default_via)
+        traces = [
+            TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="auto", bend_style=self.bend_style),
+            TracePath(points=tuple(sec_pts), width_um=w, layer=stackup.secondary_layer, net_name="auto", bend_style=self.bend_style),
+            TracePath(points=tuple(tap_lead), width_um=w, layer=stackup.secondary_layer, net_name="auto", bend_style="manhattan"),
+        ]
+        vias = [max_via_array(tap_pt, w, vspec, net_name="auto")]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="auto"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="auto"),
+            Port(name="TAP", side="N", xy=(0.5 * cw, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="auto"),
+        ]
+        return PCellSpec(
+            name=f"StackedAutotransformer_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "stacked_autotransformer", "coupling": "series_aiding"},
+        )
+
+
+class CoupledHairpinResonator(PCell):
+    """2-port edge-coupled U-hairpin bandpass resonator pair on primary metal."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        x_left = 0.5 * cw - 0.5 * pitch
+        x_right = 0.5 * cw + 0.5 * pitch
+        y_top = ch - max(0.5 * w + s, 0.18 * ch)
+        y_bot = max(0.5 * w + s, 0.18 * ch)
+
+        pri_pts: List[Point2D] = [(0.0, y_top), (x_left, y_top), (x_left, y_bot), (0.0, y_bot)]
+        sec_pts: List[Point2D] = [(cw, y_top), (x_right, y_top), (x_right, y_bot), (cw, y_bot)]
+
+        traces = [
+            TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="res1", bend_style=self.bend_style),
+            TracePath(points=tuple(sec_pts), width_um=w, layer=stackup.primary_layer, net_name="res2", bend_style=self.bend_style),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="res1"),
+            Port(name="P1_N", side="W", xy=(0.0, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="res1"),
+            Port(name="P2_P", side="E", xy=(cw, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="res2"),
+            Port(name="P2_N", side="E", xy=(cw, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="res2"),
+        ]
+        return PCellSpec(
+            name=f"CoupledHairpinResonator_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "coupled_hairpin_resonator", "coupling": "edge_coupled"},
+        )
+
+
+class DualLayerSolenoidInductor(PCell):
+    """1-port 2-layer planar-integrated solenoid confining magnetic flux horizontally."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "manhattan",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        x_cols = [0.18 * cw, 0.36 * cw, 0.54 * cw, 0.72 * cw]
+        x_exit = 0.88 * cw
+        y_bot = max(0.5 * w + s, 0.22 * ch)
+        y_top = ch - max(0.5 * w + s, 0.22 * ch)
+
+        vspec = stackup.get_via(stackup.default_via)
+        traces: List[TracePath] = []
+        vias: List[ViaArray] = []
+
+        # Entry on primary layer -> first vertical bridge
+        traces.append(
+            TracePath(
+                points=((x_cols[0], 0.0), (x_cols[0], y_top)),
+                width_um=w,
+                layer=stackup.primary_layer,
+                net_name="coil",
+                bend_style=self.bend_style,
+            )
+        )
+        for i in range(len(x_cols) - 1):
+            pt_top = (x_cols[i], y_top)
+            pt_next_bot = (x_cols[i + 1], y_bot)
+            pt_next_top = (x_cols[i + 1], y_top)
+            vias.append(max_via_array(pt_top, w, vspec, net_name="coil"))
+            traces.append(
+                TracePath(
+                    points=(pt_top, pt_next_bot),
+                    width_um=w,
+                    layer=stackup.secondary_layer,
+                    net_name="coil",
+                    bend_style="manhattan",
+                )
+            )
+            vias.append(max_via_array(pt_next_bot, w, vspec, net_name="coil"))
+            traces.append(
+                TracePath(
+                    points=(pt_next_bot, pt_next_top),
+                    width_um=w,
+                    layer=stackup.primary_layer,
+                    net_name="coil",
+                    bend_style=self.bend_style,
+                )
+            )
+
+        last_top = (x_cols[-1], y_top)
+        vias.append(max_via_array(last_top, w, vspec, net_name="coil"))
+        traces.append(
+            TracePath(
+                points=(last_top, (x_exit, y_top), (x_exit, 0.0)),
+                width_um=w,
+                layer=stackup.secondary_layer,
+                net_name="coil",
+                bend_style=self.bend_style,
+            )
+        )
+
+        ports = [
+            Port(name="P1", side="S", xy=(x_cols[0], 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_exit, 0.0), layer=stackup.secondary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"DualLayerSolenoid_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "dual_layer_solenoid", "flux_orientation": "horizontal_toroidal"},
+        )
+
+
+class Broadside2TurnTransformer(PCell):
+    """2-port nested 2-loop broadside-coupled transformer (M2 primary over M1 secondary)."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        pri_pts: List[Point2D] = [
+            (0.0, 0.85 * ch),
+            (0.85 * cw, 0.85 * ch),
+            (0.85 * cw, 0.15 * ch),
+            (0.20 * cw, 0.15 * ch),
+            (0.20 * cw, 0.65 * ch),
+            (0.65 * cw, 0.65 * ch),
+            (0.65 * cw, 0.35 * ch),
+            (0.0, 0.35 * ch),
+        ]
+        sec_pts: List[Point2D] = [(cw - x, y) for x, y in pri_pts]
+
+        traces = [
+            TracePath(points=tuple(pri_pts), width_um=w, layer=stackup.primary_layer, net_name="pri", bend_style=self.bend_style),
+            TracePath(points=tuple(sec_pts), width_um=w, layer=stackup.secondary_layer, net_name="sec", bend_style=self.bend_style),
+        ]
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, 0.85 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="W", xy=(0.0, 0.35 * ch), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="E", xy=(cw, 0.85 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, 0.35 * ch), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"Broadside2TurnTransformer_{self.bend_style}",
+            traces=traces,
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "broadside_2turn_transformer", "coupling": "broadside"},
+        )
