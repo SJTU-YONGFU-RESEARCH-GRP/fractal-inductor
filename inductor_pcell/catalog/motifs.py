@@ -1042,3 +1042,58 @@ class ParallelQuarterTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "quarter_parallel", "open_end": self.open_end},
         )
+
+
+class DifferentialTapTile(PCell):
+    """Left-half differential loop motif with an M1 North center-tap breakout for 2x1 tapped chokes."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+
+        edge_margin = max(2.0, s)
+        x_in = cw - 0.5 * w - edge_margin
+        x_out = 0.5 * w + edge_margin
+        y_b = 0.5 * w + edge_margin
+        y_t = ch - 0.5 * w - edge_margin
+
+        trace = TracePath(
+            points=((x_in, 0.0), (x_in, y_b), (x_out, y_b), (x_out, y_t), (cw, y_t)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="half",
+            bend_style=self.bend_style,
+        )
+        ct_tap = TracePath(
+            points=((x_in, y_t), (x_in, ch)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="half",
+            bend_style="manhattan",
+        )
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [max_via_array(center=(x_in, y_t), trace_width_um=w, via_spec=vspec, net_name="half")]
+        ports = [
+            Port(name="P", side="S", xy=(x_in, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="half"),
+            Port(name="ABUT_E", side="E", xy=(cw, y_t), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="half"),
+            Port(name="CT", side="N", xy=(x_in, ch), layer=stackup.secondary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="half"),
+        ]
+        return PCellSpec(
+            name=f"DifferentialTapTile_{self.bend_style}",
+            traces=[trace, ct_tap],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "differential_tap_half"},
+        )
