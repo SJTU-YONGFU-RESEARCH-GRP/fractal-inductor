@@ -859,6 +859,15 @@ def fit_pi_model_to_openems(
         if np.sum(sub_srf_mask) < 4:
             sub_srf_mask = np.ones(len(freqs), dtype=bool)
 
+    q_em = np.asarray(em.q, dtype=float)
+    q_mask = sub_srf_mask & (q_em > 0.2) & (q_em < 200.0) & (z_target.imag > 0)
+
+    def _q_residual(zp: np.ndarray) -> np.ndarray:
+        if not np.any(q_mask):
+            return np.empty(0, dtype=float)
+        qp = np.where(zp.imag > 0, zp.imag / np.maximum(zp.real, 1e-4), 0.0)
+        return 0.25 * (qp[q_mask] - q_em[q_mask]) / np.maximum(q_em[q_mask], 1.0)
+
     use_two_sec = (em.f_srf_ghz is not None and em.f_srf_ghz > 0.1) or (freqs[-1] <= 6.0 and l0 > 2.0)
     if use_two_sec:
         f_srf_est = em.f_srf_ghz if (em.f_srf_ghz is not None and em.f_srf_ghz > 0.1) else (freqs[-1] * 1.15)
@@ -892,7 +901,7 @@ def fit_pi_model_to_openems(
                 def res2(x: np.ndarray) -> np.ndarray:
                     zp = eval_z_2sec(x)
                     s11p = (zp - 50.0) / (zp + 50.0)
-                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
+                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag), _q_residual(zp)])
 
                 sol2 = least_squares(res2, np.clip(x0_2, lb2, ub2), bounds=(lb2, ub2), max_nfev=450)
                 if sol2.cost < best_cost:
@@ -930,7 +939,7 @@ def fit_pi_model_to_openems(
                     def res_t(xt: np.ndarray, ts: bool = two_sec) -> np.ndarray:
                         zp = _eval_tline(xt, ts)
                         s11p = (zp - 50.0) / (zp + 50.0)
-                        return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
+                        return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag), _q_residual(zp)])
 
                     sol_t = least_squares(res_t, np.clip(x0_t, lb_t, ub_t), bounds=(lb_t, ub_t), max_nfev=450)
                     if best_t is None or sol_t.cost < best_t.cost:
@@ -967,7 +976,7 @@ def fit_pi_model_to_openems(
                 def res3(x3: np.ndarray) -> np.ndarray:
                     zp = eval_z_3sec(x3)
                     s11p = (zp - 50.0) / (zp + 50.0)
-                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag)])
+                    return np.concatenate([(s11p.real - s11_target.real), (s11p.imag - s11_target.imag), _q_residual(zp)])
                 sol3 = least_squares(res3, np.clip(x0_3, lb3, ub3), bounds=(lb3, ub3), max_nfev=500)
                 if best3 is None or sol3.cost < best3.cost:
                     best3 = sol3
@@ -1038,6 +1047,7 @@ def fit_pi_model_to_openems(
                 (s11_pred.imag - s11_target.imag) * 2.0,
                 (z_pred.real - z_target.real) / scale,
                 (z_pred.imag - z_target.imag) / scale,
+                _q_residual(z_pred),
             ])
 
         sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=600)
@@ -1153,6 +1163,15 @@ def fit_transformer_model_to_openems(
     ratio_r = r2_0 / max(r1_0, 1e-4)
     s11_target = np.asarray(em.s11_re, dtype=float) + 1j * np.asarray(em.s11_im, dtype=float)
     sub_srf_mask = np.ones_like(freqs, dtype=bool) if em.f_srf_ghz is None else (freqs <= 0.7 * em.f_srf_ghz)
+    q_em_xf = np.asarray(em.q, dtype=float)
+    z11_target_arr = np.asarray(em.z11_re, dtype=float) + 1j * np.asarray(em.z11_im, dtype=float)
+    q_mask_xf = sub_srf_mask & (q_em_xf > 0.2) & (q_em_xf < 200.0) & (z11_target_arr.imag > 0)
+
+    def _q_residual_xf(zp: np.ndarray) -> np.ndarray:
+        if not np.any(q_mask_xf):
+            return np.empty(0, dtype=float)
+        qp = np.where(zp.imag > 0, zp.imag / np.maximum(zp.real, 1e-4), 0.0)
+        return 0.25 * (qp[q_mask_xf] - q_em_xf[q_mask_xf]) / np.maximum(q_em_xf[q_mask_xf], 1.0)
     if np.sum(sub_srf_mask) < 4:
         sub_srf_mask = np.ones_like(freqs, dtype=bool)
 
@@ -1248,6 +1267,8 @@ def fit_transformer_model_to_openems(
                 0.2 * ((x[14] - x[13]) / max(x[13], 1.0)),
                 0.2 * ((x[16] - x[15]) / max(x[15], 1.0)),
             ]))
+        if np.any(q_mask_xf):
+            parts.append(_q_residual_xf(z11_p))
         return np.concatenate(parts)
 
     sol = least_squares(residual, np.clip(x0, lb, ub), bounds=(lb, ub), max_nfev=700)
@@ -1329,12 +1350,13 @@ def fit_transformer_model_to_openems(
                 5.0, max(1e-4, td0), 10.0, 10.0, 10.0, 0.5,
             ], dtype=float)
             def res_d(xd: np.ndarray) -> np.ndarray:
-                _, s11p, s21p = eval_dist_2p(xd)
+                z11p, s11p, s21p = eval_dist_2p(xd)
                 s21db = 20.0 * np.log10(np.maximum(np.abs(s21p), 1e-6))
                 return np.concatenate([
                     (s11p.real - s11_target.real) * 3.0,
                     (s11p.imag - s11_target.imag) * 3.0,
                     (s21db - s21_db_target) / 15.0,
+                    _q_residual_xf(z11p),
                     np.array([0.5 * ((xd[1] / max(xd[0], 1e-4)) - ratio_l)]),
                 ])
             sol_d = least_squares(res_d, np.clip(x0_d, lb_d, ub_d), bounds=(lb_d, ub_d), max_nfev=800)
