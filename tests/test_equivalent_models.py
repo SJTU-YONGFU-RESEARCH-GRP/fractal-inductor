@@ -262,7 +262,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 384
+    assert len(catalog["items"]) == 388
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -375,6 +375,7 @@ def test_phase5_new_topologies_all_stackups():
         StackedDiffSymInductor,
         StackedSeriesAidingTapped,
         StackedStepUpTransformer,
+        StackedTaperedSpiral,
         Trifilar3WindingTransformer,
         WilkinsonMeanderDivider,
     )
@@ -401,6 +402,7 @@ def test_phase5_new_topologies_all_stackups():
         StackedDiffSymInductor(center_tap=True),
         AsymmetricTransformer(sec_turns=2),
         StackedStepUpTransformer(),
+        StackedTaperedSpiral(),
         PlanarMarchandBalun(),
         ParallelFigure8Inductor(),
         PlanarTopMetalTransformer(),

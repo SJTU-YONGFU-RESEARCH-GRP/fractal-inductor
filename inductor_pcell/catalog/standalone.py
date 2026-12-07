@@ -4255,7 +4255,7 @@ class StackedTaperedSpiral(PCell):
             bend_style=self.bend_style,
         )
         inner_m1 = TracePath(
-            points=(p_via_mid, (l1, b1), (l1, t1), (r1, t1), (x_p2, t1), p_via_p2),
+            points=(p_via_mid, (l1, b1), (l1, t1), (x_p2, t1), p_via_p2),
             width_um=w_in,
             layer=stackup.secondary_layer,
             net_name="coil",

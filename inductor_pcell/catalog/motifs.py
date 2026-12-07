@@ -948,11 +948,12 @@ class TappedQuarterTile(PCell):
         p_e = (cw, py)
         corner = (px, py)
 
+        v_pt = (px, min(ch - 0.5 * w, py + 2.0 * w))
         arc = TracePath(points=(p_n, corner, p_e), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style)
-        tap_arm = TracePath(points=(corner, (px, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
+        tap_arm = TracePath(points=(v_pt, (px, 0.0)), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style="manhattan")
 
         vspec = stackup.get_via(stackup.default_via)
-        vias = [max_via_array(center=corner, trace_width_um=w, via_spec=vspec, net_name="coil")]
+        vias = [max_via_array(center=v_pt, trace_width_um=w, via_spec=vspec, net_name="coil")]
         ports = [
             Port(name="N_ABUT", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
             Port(name="E_ABUT", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil"),
@@ -1006,7 +1007,8 @@ class ParallelQuarterTile(PCell):
                 TracePath(points=(p_n, (px, py), p_e), width_um=w, layer=stackup.primary_layer, net_name="coil", bend_style=self.bend_style),
                 TracePath(points=(p_n, (px, py), p_e), width_um=w, layer=stackup.secondary_layer, net_name="coil", bend_style=self.bend_style),
             ])
-            vias.append(max_via_array(center=(px, py), trace_width_um=w, via_spec=vspec, net_name="coil"))
+            v_pt = (px, 0.5 * (py + ch))
+            vias.append(max_via_array(center=v_pt, trace_width_um=w, via_spec=vspec, net_name="coil"))
             ports.extend([
                 Port(name="TOP_N", side="N", xy=p_n, layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="abut", net_name="coil"),
                 Port(name="TOP_E", side="E", xy=p_e, layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="coil"),

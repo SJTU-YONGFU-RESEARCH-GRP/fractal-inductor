@@ -329,15 +329,15 @@ function renderEquivalentSchematicSVG(it) {
     s += `<line x1="196" y1="92" x2="196" y2="106" stroke="#151b20" stroke-width="1.8"/>`;
     s += svgInductorV(196, 106, 64, "#f38469", false);
     s += `<line x1="196" y1="170" x2="196" y2="192" stroke="#151b20" stroke-width="1.8"/>`;
-    s += `<text x="148" y="83" text-anchor="end" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">R1=${xf.r1_dc_ohm}&Omega;</text>`;
-    s += `<text x="148" y="142" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" font-weight="800" fill="#151b20">L1=${xf.l1_nh}nH</text>`;
+    s += `<text x="182" y="83" text-anchor="end" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">R1=${xf.r1_dc_ohm}&Omega;</text>`;
+    s += `<text x="180" y="142" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" font-weight="800" fill="#151b20">L1=${xf.l1_nh}nH</text>`;
 
-    // Cp1 parallel to primary (x=110)
-    s += `<circle cx="110" cy="52" r="2.6" fill="#151b20"/><circle cx="110" cy="192" r="2.6" fill="#151b20"/>`;
-    s += `<line x1="110" y1="52" x2="110" y2="118" stroke="#151b20" stroke-width="1.6"/>`;
-    s += svgCapV(110, 122);
-    s += `<line x1="110" y1="126" x2="110" y2="192" stroke="#151b20" stroke-width="1.6"/>`;
-    s += `<text x="102" y="125" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0d9488">C<tspan baseline-shift="sub" font-size="7">p1</tspan>=${xf.c_p1_ff}fF</text>`;
+    // Cp1 parallel to primary (x=88, well clear of R1/L1 labels)
+    s += `<circle cx="88" cy="52" r="2.6" fill="#151b20"/><circle cx="88" cy="192" r="2.6" fill="#151b20"/>`;
+    s += `<line x1="88" y1="52" x2="88" y2="118" stroke="#151b20" stroke-width="1.6"/>`;
+    s += svgCapV(88, 122);
+    s += `<line x1="88" y1="126" x2="88" y2="192" stroke="#151b20" stroke-width="1.6"/>`;
+    s += `<text x="80" y="125" text-anchor="end" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0d9488">C<tspan baseline-shift="sub" font-size="7">p1</tspan>=${xf.c_p1_ff}fF</text>`;
 
     // Secondary winding (x=364): top wire -> R2 -> L2 -> bottom wire
     s += `<line x1="364" y1="52" x2="517.5" y2="52" stroke="#151b20" stroke-width="2"/>`;
@@ -347,15 +347,15 @@ function renderEquivalentSchematicSVG(it) {
     s += `<line x1="364" y1="92" x2="364" y2="106" stroke="#151b20" stroke-width="1.8"/>`;
     s += svgInductorV(364, 106, 64, "#22bfd7", true);
     s += `<line x1="364" y1="170" x2="364" y2="192" stroke="#151b20" stroke-width="1.8"/>`;
-    s += `<text x="380" y="83" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">R2=${xf.r2_dc_ohm}&Omega;</text>`;
+    s += `<text x="378" y="83" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">R2=${xf.r2_dc_ohm}&Omega;</text>`;
     s += `<text x="380" y="142" font-size="10" font-family="JetBrains Mono, monospace" font-weight="800" fill="#151b20">L2=${xf.l2_nh}nH</text>`;
 
-    // Cp2 parallel to secondary (x=454)
-    s += `<circle cx="454" cy="52" r="2.6" fill="#151b20"/><circle cx="454" cy="192" r="2.6" fill="#151b20"/>`;
-    s += `<line x1="454" y1="52" x2="454" y2="118" stroke="#151b20" stroke-width="1.6"/>`;
-    s += svgCapV(454, 122);
-    s += `<line x1="454" y1="126" x2="454" y2="192" stroke="#151b20" stroke-width="1.6"/>`;
-    s += `<text x="464" y="125" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0d9488">C<tspan baseline-shift="sub" font-size="7">p2</tspan>=${xf.c_p2_ff}fF</text>`;
+    // Cp2 parallel to secondary (x=468, well clear of R2/L2 labels)
+    s += `<circle cx="468" cy="52" r="2.6" fill="#151b20"/><circle cx="468" cy="192" r="2.6" fill="#151b20"/>`;
+    s += `<line x1="468" y1="52" x2="468" y2="118" stroke="#151b20" stroke-width="1.6"/>`;
+    s += svgCapV(468, 122);
+    s += `<line x1="468" y1="126" x2="468" y2="192" stroke="#151b20" stroke-width="1.6"/>`;
+    s += `<text x="476" y="125" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0d9488">C<tspan baseline-shift="sub" font-size="7">p2</tspan>=${xf.c_p2_ff}fF</text>`;
 
     // Magnetic core bars & k/M badge
     s += `<line x1="274" y1="96" x2="274" y2="174" stroke="#151b20" stroke-width="2.2"/>`;
@@ -448,8 +448,8 @@ function renderEquivalentSchematicSVG(it) {
     const lLabel = pi.l_s2_nh > 0
       ? `L<tspan baseline-shift="sub" font-size="7">1,2</tspan>=${pi.l_s_nh}+${pi.l_s2_nh}nH (k=${pi.k_sec})`
       : `L<tspan baseline-shift="sub" font-size="7">s</tspan>=${pi.l_s_nh} nH`;
-    s += `<text x="191" y="114" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${rLabel}</text>`;
-    s += `<text x="320" y="114" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="800" fill="#151b20">${lLabel}</text>`;
+    s += `<text x="191" y="68" text-anchor="middle" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" fill="#151b20">${rLabel}</text>`;
+    s += `<text x="309" y="114" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="800" fill="#151b20">${lLabel}</text>`;
 
     // Left & right oxide/substrate shunt branches
     s += svgShuntBranch(120, 88, pi.c_ox_ff, pi.r_sub_ohm, "ox");
