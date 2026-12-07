@@ -1,0 +1,40 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "OPTIMAL INDUCTOR GEOMETRY FOR DIFFERENT DESIGN SPECIFICATIONS, f",
+    "page": 5,
+    "caption_bbox_pt": [
+      70.50023651123047,
+      68.07798767089844,
+      256.8165283203125,
+      93.98839569091797
+    ],
+    "body_bbox_pt": [
+      36.0,
+      101.40008544921875,
+      286.94000244140625,
+      199.40008544921875
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      31.0,
+      61.07798767089844,
+      291.94000244140625,
+      206.40008544921875
+    ],
+    "includes_caption": true,
+    "width_px": 1044,
+    "height_px": 582,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

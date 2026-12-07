@@ -1,0 +1,1172 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Thickness variation by erosion in the CMP stage.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete CMP erosion diagram and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.354,
+      "width_column_ratio": 0.707,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        42.119998931884766,
+        67.0,
+        288.1199951171875,
+        117.0
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          50.37208557128906,
+          286.0,
+          138.80809020996094
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 266
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.119998931884766,
+          50.37208557128906,
+          299.1199951171875,
+          138.80809020996094
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 266
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Electromagnetic coupling between the wire and dummy \ufb01lls.",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete 3D EM coupling diagram and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.424,
+      "width_column_ratio": 0.848,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.303,
+      "width_reference_ratio": 0.605,
+      "spans_midline": false,
+      "bbox": [
+        348.9599914550781,
+        66.9000244140625,
+        506.9599914550781,
+        156.9000244140625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          565.0,
+          178.1083221435547
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 384
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          531.00634765625,
+          178.1083221435547
+        ],
+        "includes_caption": true,
+        "width_px": 708,
+        "height_px": 384
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Square-shaped dummy \ufb01lls.",
+    "page": 2,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete square-shaped dummy fill array with w and s labels and caption",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.223,
+      "width_column_ratio": 0.447,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.226,
+      "width_reference_ratio": 0.452,
+      "spans_midline": false,
+      "bbox": [
+        369.0,
+        193.70001220703125,
+        487.0,
+        290.70001220703125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6398010253906,
+          179.1083221435547,
+          565.0,
+          311.9084167480469
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 399
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6398010253906,
+          179.1083221435547,
+          498.0,
+          311.9084167480469
+        ],
+        "includes_caption": true,
+        "width_px": 608,
+        "height_px": 399
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Dummy \ufb01lls and density check window.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete top-view dummy fill and density check window with caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.3,
+      "width_column_ratio": 0.599,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.385,
+      "width_reference_ratio": 0.77,
+      "spans_midline": false,
+      "bbox": [
+        64.13999938964844,
+        149.760009765625,
+        265.1400146484375,
+        296.760009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          139.80809020996094,
+          286.0,
+          318.6283264160156
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 537
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          139.80809020996094,
+          276.1400146484375,
+          318.6283264160156
+        ],
+        "includes_caption": true,
+        "width_px": 732,
+        "height_px": 537
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Concentrated dummy \ufb01ll insertion in [13].",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip comparing uniform vs concentrated pattern without top margin excess",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.312,
+      "width_column_ratio": 0.623,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.421,
+      "width_reference_ratio": 0.843,
+      "spans_midline": false,
+      "bbox": [
+        53.400001525878906,
+        70.67999267578125,
+        273.3999938964844,
+        151.67999267578125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          286.0,
+          174.68809509277344
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 405
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          44.67999267578125,
+          284.3999938964844,
+          174.68809509277344
+        ],
+        "includes_caption": true,
+        "width_px": 761,
+        "height_px": 391
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          52.67999267578125,
+          284.3999938964844,
+          174.68809509277344
+        ],
+        "includes_caption": true,
+        "width_px": 761,
+        "height_px": 367
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Comparison of the maximum density between square-shaped dummy \ufb01ll and PFD.",
+    "page": 3,
+    "file": "figure_07.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip excluding running header bleed at top edge",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.431,
+      "width_reference_ratio": 0.862,
+      "spans_midline": false,
+      "bbox": [
+        313.8599853515625,
+        68.4000244140625,
+        538.8599853515625,
+        221.4000244140625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          565.0,
+          252.6283416748047
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 638
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.139892578125,
+          42.4000244140625,
+          559.1670532226562,
+          252.6283416748047
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 631
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.139892578125,
+          50.4000244140625,
+          559.1670532226562,
+          252.6283416748047
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 607
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Structure of PFD.",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip showing PFD structure and inset",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.161,
+      "width_column_ratio": 0.322,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        40.619998931884766,
+        208.94000244140625,
+        286.6199951171875,
+        350.94000244140625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          175.68809509277344,
+          286.0,
+          373.9482116699219
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 595
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.619998931884766,
+          182.94000244140625,
+          297.6199951171875,
+          373.9482116699219
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 574
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_06_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          29.619998931884766,
+          190.94000244140625,
+          297.6199951171875,
+          373.9482116699219
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 550
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Top view of the spiral inductor.",
+    "page": 3,
+    "file": "figure_08.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip showing full 400um inductor layout and 4um/1um inset",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.246,
+      "width_column_ratio": 0.491,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.358,
+      "width_reference_ratio": 0.716,
+      "spans_midline": false,
+      "bbox": [
+        332.70001220703125,
+        275.9800109863281,
+        519.7000122070312,
+        475.9800109863281
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1398010253906,
+          253.6283416748047,
+          565.0,
+          498.20831298828125
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 735
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1398010253906,
+          253.6283416748047,
+          530.7000122070312,
+          498.20831298828125
+        ],
+        "includes_caption": true,
+        "width_px": 711,
+        "height_px": 735
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_08_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1398010253906,
+          257.9800109863281,
+          530.7000122070312,
+          498.20831298828125
+        ],
+        "includes_caption": true,
+        "width_px": 711,
+        "height_px": 722
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Density check window and the size of the high-density region.",
+    "page": 4,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete density check window and high-density region diagram with caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.44,
+      "width_column_ratio": 0.881,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.439,
+      "width_reference_ratio": 0.877,
+      "spans_midline": false,
+      "bbox": [
+        313.5,
+        67.6400146484375,
+        542.5,
+        224.6400146484375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          565.0,
+          246.8683319091797
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 590
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          553.5,
+          246.8683319091797
+        ],
+        "includes_caption": true,
+        "width_px": 775,
+        "height_px": 590
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Cross section of the interconnect structure.",
+    "page": 4,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete cross-section interconnect stack diagram and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.314,
+      "width_column_ratio": 0.628,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.362,
+      "width_reference_ratio": 0.724,
+      "spans_midline": false,
+      "bbox": [
+        70.62000274658203,
+        68.1400146484375,
+        259.6199951171875,
+        232.1400146484375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          50.37208557128906,
+          286.0,
+          254.6082000732422
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 613
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          50.37208557128906,
+          270.6199951171875,
+          254.6082000732422
+        ],
+        "includes_caption": true,
+        "width_px": 715,
+        "height_px": 613
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Frequency characteristics of the spiral inductor without dummy \ufb01lls.",
+    "page": 4,
+    "file": "figure_10.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip showing baseline inductance and Q-factor curves",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.477,
+      "width_column_ratio": 0.954,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.42,
+      "width_reference_ratio": 0.839,
+      "spans_midline": false,
+      "bbox": [
+        55.439998626708984,
+        280.0400085449219,
+        274.44000244140625,
+        428.0400085449219
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          255.6082000732422,
+          295.5643615722656,
+          450.5082092285156
+        ],
+        "includes_caption": true,
+        "width_px": 800,
+        "height_px": 586
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          255.6082000732422,
+          295.5643615722656,
+          450.5082092285156
+        ],
+        "includes_caption": true,
+        "width_px": 790,
+        "height_px": 586
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_10_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          32.599998474121094,
+          262.0400085449219,
+          295.5643615722656,
+          450.5082092285156
+        ],
+        "includes_caption": true,
+        "width_px": 790,
+        "height_px": 566
+      }
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Comparison of the frequency characteristics of the Q-factor.",
+    "page": 5,
+    "file": "figure_14.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip excluding running header bleed at top edge",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.429,
+      "width_column_ratio": 0.858,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.402,
+      "width_reference_ratio": 0.805,
+      "spans_midline": false,
+      "bbox": [
+        321.4800109863281,
+        66.41998291015625,
+        531.47998046875,
+        210.41998291015625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_14_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          565.0,
+          230.42832946777344
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 572
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_14_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.139892578125,
+          40.41998291015625,
+          542.47998046875,
+          230.42832946777344
+        ],
+        "includes_caption": true,
+        "width_px": 746,
+        "height_px": 571
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_14_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.139892578125,
+          48.41998291015625,
+          542.47998046875,
+          230.42832946777344
+        ],
+        "includes_caption": true,
+        "width_px": 746,
+        "height_px": 547
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Comparison in the maximum Q-factor.",
+    "page": 5,
+    "file": "figure_12.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing+caption clip excluding running header bleed at top edge",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.3,
+      "width_column_ratio": 0.6,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.421,
+      "width_reference_ratio": 0.843,
+      "spans_midline": false,
+      "bbox": [
+        53.52000045776367,
+        66.3800048828125,
+        273.5199890136719,
+        220.3800048828125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          286.0,
+          240.2682342529297
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 601
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.3800048828125,
+          284.5199890136719,
+          240.2682342529297
+        ],
+        "includes_caption": true,
+        "width_px": 761,
+        "height_px": 600
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_12_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          48.3800048828125,
+          284.5199890136719,
+          240.2682342529297
+        ],
+        "includes_caption": true,
+        "width_px": 761,
+        "height_px": 576
+      }
+    ]
+  },
+  {
+    "figure_number": "15",
+    "caption": "S",
+    "page": 5,
+    "file": "figure_15.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete Smith chart S11 plot and caption",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.069,
+      "width_column_ratio": 0.138,
+      "spans_midline": false,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.291,
+      "width_reference_ratio": 0.582,
+      "spans_midline": false,
+      "bbox": [
+        350.5799865722656,
+        243.5,
+        502.5799865722656,
+        400.5
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_15_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1398010253906,
+          231.42832946777344,
+          565.0,
+          420.5083312988281
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 568
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_15_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1398010253906,
+          231.42832946777344,
+          513.5799560546875,
+          420.5083312988281
+        ],
+        "includes_caption": true,
+        "width_px": 659,
+        "height_px": 568
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "Comparison in the self-resonant frequency.",
+    "page": 5,
+    "file": "figure_13.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete self-resonant frequency comparison plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.324,
+      "width_column_ratio": 0.648,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.431,
+      "width_reference_ratio": 0.862,
+      "spans_midline": false,
+      "bbox": [
+        50.70000076293945,
+        252.33999633789062,
+        275.70001220703125,
+        410.3399963378906
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          241.2682342529297,
+          286.0,
+          430.22821044921875
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 568
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_13_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          241.2682342529297,
+          286.70001220703125,
+          430.22821044921875
+        ],
+        "includes_caption": true,
+        "width_px": 768,
+        "height_px": 568
+      }
+    ]
+  },
+  {
+    "figure_number": "16",
+    "caption": "S",
+    "page": 5,
+    "file": "figure_16.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete S21 frequency plot and caption",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.069,
+      "width_column_ratio": 0.138,
+      "spans_midline": false,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.42,
+      "width_reference_ratio": 0.839,
+      "spans_midline": false,
+      "bbox": [
+        317.0400085449219,
+        433.46002197265625,
+        536.0400390625,
+        578.4600219726562
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_16_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1398010253906,
+          421.5083312988281,
+          565.0,
+          598.4682006835938
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 532
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_16_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1398010253906,
+          421.5083312988281,
+          547.0400390625,
+          598.4682006835938
+        ],
+        "includes_caption": true,
+        "width_px": 760,
+        "height_px": 532
+      }
+    ]
+  }
+]

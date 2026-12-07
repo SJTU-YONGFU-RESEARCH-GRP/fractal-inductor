@@ -1,0 +1,40 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "CHARACTERISTICS OF STANDARD AND MICROMACHINED PLANAR INDUCTOR WITH ISOLATED STRIPS",
+    "page": 5,
+    "caption_bbox_pt": [
+      136.80206298828125,
+      62.82756042480469,
+      456.5265808105469,
+      82.46057891845703
+    ],
+    "body_bbox_pt": [
+      36.0,
+      87.2200927734375,
+      576.0,
+      224.90008544921875
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      31.0,
+      55.82756042480469,
+      581.0,
+      231.90008544921875
+    ],
+    "includes_caption": true,
+    "width_px": 2200,
+    "height_px": 705,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

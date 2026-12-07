@@ -1,0 +1,91 @@
+[
+  {
+    "index": 1,
+    "raw": "J. N. Burghartz, M. Soyuer, and K. A. Jenkins, \"Microwave Inductors and Capacitors in Standard Multilevel Interconnect Silicon Technology,\" *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-44, pp. 100-104, Jan. 1996",
+    "doi": "10.1109/22.481391",
+    "status": "resolved",
+    "title": "Microwave inductors and capacitors in standard multilevel interconnect silicon technology",
+    "score": 139.00809,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.481391"
+  },
+  {
+    "index": 2,
+    "raw": "J. Lin et al., \"Accurate Design of Inductors on Multi-Chip Module using High-Resistivity Silicon Substrate,\" *Proc. IEEE 1996 Mtg. EPEP*, pp. 187-189, Oct. 1996",
+    "doi": "10.1109/epep.1996.564826",
+    "status": "resolved",
+    "title": "Accurate design of inductors on multi-chip module using high-resistivity silicon substrate",
+    "score": 83.23982,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/epep.1996.564826"
+  },
+  {
+    "index": 3,
+    "raw": "J. Y.-C. Chang, A. Abidi, and M. Gaitan, \"Large Suspended Inductors on Silicon and Their Use in a 2-$\\mu$m CMOS RF Amplifier,\" *IEEE Electron Device Letters*, Vol. 14, No. 5, pp. 246-248, May 1993",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Y.-C.+Chang%2C+A.+Abidi%2C+and+M.+Gaitan%2C+%22Large+Suspended+Inductors+on+Silicon+and+Their+Use+in+a+2-%24%5Cmu%24m+CMOS+RF+Amplifier%2C%22+%2AIEEE+Electron+Device+Letters%2A%2C+Vol.+14%2C+No.+5%2C+pp.+246-248%2C+May+1993&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "H. Hasegawa et al., \"Properties of Microstrip Line on Si-$\\text{SiO}_2$ System,\" *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-19, pp. 869-881, Nov. 1971",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Hasegawa+et+al.%2C+%22Properties+of+Microstrip+Line+on+Si-%24%5Ctext%7BSiO%7D_2%24+System%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+Vol.+MTT-19%2C+pp.+869-881%2C+Nov.+1971&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "J. P. K. Gilb and C. A. Balanis, \"MIS Slow-Wave Structures Over a Wide Range of Parameters,\" *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-40, No. 12, pp. 2148-2154, Dec. 1992",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+P.+K.+Gilb+and+C.+A.+Balanis%2C+%22MIS+Slow-Wave+Structures+Over+a+Wide+Range+of+Parameters%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+Vol.+MTT-40%2C+No.+12%2C+pp.+2148-2154%2C+Dec.+1992&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "E. Pettenpaul et al., \"CAD Models of Lumped Elements on GaAs up to 18 GHz,\" *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-36, pp. 294-304, Feb. 1988",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+Pettenpaul+et+al.%2C+%22CAD+Models+of+Lumped+Elements+on+GaAs+up+to+18+GHz%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+Vol.+MTT-36%2C+pp.+294-304%2C+Feb.+1988&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "H. M. Greenhouse, \"Design of Planar Rectangular Microelectronic Inductors,\" *IEEE Trans. Parts, Hybrids, and Packaging*, Vol. PHP-10, pp. 101-109, June 1974",
+    "doi": "10.1109/tphp.1974.1134841",
+    "status": "resolved",
+    "title": "Design of Planar Rectangular Microelectronic Inductors",
+    "score": 113.94897,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tphp.1974.1134841"
+  },
+  {
+    "index": 8,
+    "raw": "A. E. Ruehli, \"Equivalent Circuit Models for Three-Dimensional Multiconductor Systems,\" *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-22, pp. 216-221, Mar. 1974",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+E.+Ruehli%2C+%22Equivalent+Circuit+Models+for+Three-Dimensional+Multiconductor+Systems%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+Vol.+MTT-22%2C+pp.+216-221%2C+Mar.+1974&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "J. R. Long and M. A. Copeland, \"The Modeling, Characterization, and Design of Monolithic Inductors for Silicon RF IC's,\" *IEEE J. Solid-State Circuits*, Vol. 32, No. 3, pp. 357-369, Mar. 1997",
+    "doi": "10.1109/4.557634",
+    "status": "resolved",
+    "title": "The modeling, characterization, and design of monolithic inductors for silicon RF IC's",
+    "score": 110.195305,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.557634"
+  },
+  {
+    "index": 10,
+    "raw": "H. A. Wheeler, \"Formulas for the skin effect,\" *Proc. IRE*, Vol. 30, pp. 412-424, Sept. 1942",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+A.+Wheeler%2C+%22Formulas+for+the+skin+effect%2C%22+%2AProc.+IRE%2A%2C+Vol.+30%2C+pp.+412-424%2C+Sept.+1942&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "R. T. Kollipara and V. K. Tripathi, \"Spectral Domain Analysis of Multiconductor Structures with Rectangular and Trapezoidal Cross Sections,\" *Microwave and Optics Letters*, John Wiley, Jan. 1990",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+T.+Kollipara+and+V.+K.+Tripathi%2C+%22Spectral+Domain+Analysis+of+Multiconductor+Structures+with+Rectangular+and+Trapezoidal+Cross+Sections%2C%22+%2AMicrowave+and+Optics+Letters%2A%2C+John+Wiley%2C+Jan.+1990&rows=1"
+  }
+]

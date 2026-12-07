@@ -1,0 +1,533 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "(a) Scanning electron microscope micrograph. (b) Process sequences of the solenoid inductors on silicon substrates.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.443,
+      "width_reference_ratio": 0.885,
+      "spans_midline": false,
+      "bbox": [
+        311.1000061035156,
+        161.3800048828125,
+        542.0999755859375,
+        394.3800048828125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          50.37208557128906,
+          565.0,
+          423.7481994628906
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 1121
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          135.3800048828125,
+          559.2005004882812,
+          423.7481994628906
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 866
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          143.3800048828125,
+          559.2005004882812,
+          423.7481994628906
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 842
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Schematic diagram of an on-chip solenoid inductor.",
+    "page": 1,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.369,
+      "width_column_ratio": 0.738,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.446,
+      "width_reference_ratio": 0.893,
+      "spans_midline": false,
+      "bbox": [
+        309.89990234375,
+        429.67999267578125,
+        542.89990234375,
+        583.6799926757812
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          424.7481994628906,
+          565.0,
+          604.1080932617188
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 539
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.139892578125,
+          424.7481994628906,
+          553.89990234375,
+          604.1080932617188
+        ],
+        "includes_caption": true,
+        "width_px": 780,
+        "height_px": 539
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Single-\u0019 equivalent circuit for the solenoid inductor on silicon sub- strate.",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        305.159912109375,
+        536.5599975585938,
+        551.159912109375,
+        622.5599975585938
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          520.9000244140625,
+          565.0,
+          653.908203125
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 400
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.159912109375,
+          520.9000244140625,
+          562.159912109375,
+          653.908203125
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 400
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Plots of: (a) quality factor and (b) inductance with respect to frequency for the solenoid inductors with different AR values.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.402,
+      "width_reference_ratio": 0.805,
+      "spans_midline": false,
+      "bbox": [
+        322.7398986816406,
+        66.17999267578125,
+        532.7398681640625,
+        417.17999267578125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          50.37208557128906,
+          565.0,
+          447.628173828125
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 1192
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6400146484375,
+          50.37208557128906,
+          560.6766967773438,
+          447.628173828125
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 1192
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Plots of the modeled quality factors of the AR = 0:1 and AR = 10 solenoid inductors with respect to frequency. (a) Physical model. (b) EM simulations.",
+    "page": 5,
+    "file": "figure_06.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "excludes running header at y=44.37 while keeping full plots and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.375,
+      "width_reference_ratio": 0.751,
+      "spans_midline": false,
+      "bbox": [
+        328.5599060058594,
+        66.76019287109375,
+        524.5599365234375,
+        446.7601013183594
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1398010253906,
+          40.0,
+          565.0,
+          486.50830078125
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 1340
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1398010253906,
+          40.76019287109375,
+          559.225341796875,
+          486.50830078125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1338
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_06_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1398010253906,
+          48.76019287109375,
+          559.225341796875,
+          486.50830078125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1314
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Plots of: (a) substrate loss factor and self-resonance factor and (b) dis- tributed components R",
+    "page": 5,
+    "file": "figure_05.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual clip covering full 3-line caption (y1=504) and excluding page header (y0=58) with 12px white pad",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.423,
+      "width_reference_ratio": 0.847,
+      "spans_midline": false,
+      "bbox": [
+        52.91999816894531,
+        66.30007934570312,
+        273.91998291015625,
+        462.29998779296875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.146240234375,
+          492.20819091796875
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 1357
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.300079345703125,
+          296.146240234375,
+          492.20819091796875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1357
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          48.300079345703125,
+          296.146240234375,
+          492.20819091796875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1333
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_05_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          32.0,
+          58.0,
+          295.0,
+          504.0
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 1362
+      }
+    ],
+    "caption_bbox_pt": [
+      38.099998474121094,
+      472.2980041503906,
+      289.1685791015625,
+      498.2079772949219
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Plots of the substrate loss factor and self-resonance factor with respect to frequency for the inductors with AR = 0:1 and 10.",
+    "page": 6,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.4,
+      "width_reference_ratio": 0.801,
+      "spans_midline": false,
+      "bbox": [
+        60.540000915527344,
+        67.10009765625,
+        269.5400085449219,
+        233.10009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          50.37208557128906,
+          297.6414489746094,
+          262.34906005859375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 637
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          50.37208557128906,
+          297.6414489746094,
+          262.34906005859375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 637
+      }
+    ]
+  }
+]

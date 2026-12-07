@@ -1,0 +1,169 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/a-novel-toroidal-inductor-structure-with-through-hole-vias-in-ground-plane/paper.pdf",
+  "page_count": 6,
+  "figure_caption_count": 7,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Proposed toroidal inductor con\ufb01guration with intermediate ground plane. (a) Stripline geometry. (b) Microstrip geometry. (c) Top metal layer. (d) Bottom metal layer. (e) Top view of the composite structure. (f) Network model for the toroidal structure.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Via through the ground plane. (a) 3-D view. (b) Equivalent circuit.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Frequency response for the stripline toroidal designs. (a) Inductance. (b) Quality factor.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Frequency response for the microstrip toroidal designs. (a) Inductance. (b) Q factor.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Response comparison between a two-turn toroid and a two-turn spiral inductor with same line width and spacing. (a) Inductance. (b) Q factor.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Fabricated microstrip toroidal inductor. (a) Actual device for size com- parison. (b) Test structure for two-port measurement.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "Measurement results for the fabricated two-turn toroidal inductor shown in Fig. 6 (a) Inductance. (b) Q factor.",
+      "page": 5
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "MODEL PARAMETERS FOR STRIPLINE AND MICROSTRIP VIAS",
+      "page": 3
+    },
+    {
+      "number": "II",
+      "caption": "PERFORMANCE COMPARISON FOR VARIOUS INDUCTOR DESIGNS",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 6000,
+      "raster_image_count": 6,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 3676,
+      "raster_image_count": 56,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Proposed toroidal inductor con\ufb01guration with intermediate ground plane. (a) Stripline geometry. (b) Microstrip geometry. (c) Top metal layer. (d) Bottom metal layer. (e) Top view of the composite structure. (f) Network model for the toroidal structure.",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "Via through the ground plane. (a) 3-D view. (b) Equivalent circuit.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2567,
+      "raster_image_count": 5,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Frequency response for the stripline toroidal designs. (a) Inductance. (b) Quality factor.",
+          "page": 3
+        },
+        {
+          "number": "4",
+          "caption": "Frequency response for the microstrip toroidal designs. (a) Inductance. (b) Q factor.",
+          "page": 3
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "MODEL PARAMETERS FOR STRIPLINE AND MICROSTRIP VIAS",
+          "page": 3
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2334,
+      "raster_image_count": 5,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Response comparison between a two-turn toroid and a two-turn spiral inductor with same line width and spacing. (a) Inductance. (b) Q factor.",
+          "page": 4
+        },
+        {
+          "number": "6",
+          "caption": "Fabricated microstrip toroidal inductor. (a) Actual device for size com- parison. (b) Test structure for two-port measurement.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "PERFORMANCE COMPARISON FOR VARIOUS INDUCTOR DESIGNS",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 5326,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Measurement results for the fabricated two-turn toroidal inductor shown in Fig. 6 (a) Inductance. (b) Q factor.",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 4308,
+      "raster_image_count": 2,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/improvement-of-the-quality-factor-of-rf-integrated-inductors-by-layout-optimization/paper.pdf",
+  "page_count": 8,
+  "figure_caption_count": 14,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 0,
+  "unique_table_numbers": [],
+  "figures": [
+    {
+      "number": "1",
+      "caption": ". Top-view photograph of a four-and-one-half-turn square spiral RF integrated inductor, performed using silicon-based MCM technology, complemented with silicon micromachining postprocessing. The light square in the center corresponds to the area where silicon has been removed.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Cross view of the integration substrate underneath the inductor structure after silicon removal.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Equivalent inductance of the structure shown in",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Q factor of the inductor structure shown in",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Qualitative graph showing the two meshing procedures used to simulate the inductor\u2019s electrical behavior. (a) Simple mesh. (b) Edge mesh.",
+      "page": 3
+    },
+    {
+      "number": "6",
+      "caption": "Comparison of the experimental and simulated equivalent inductance before silicon removal. The continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+      "page": 3
+    },
+    {
+      "number": "7",
+      "caption": "Comparison of the experimental and simulated Q factor before silicon removal. Continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+      "page": 4
+    },
+    {
+      "number": "8",
+      "caption": "Comparison of the experimental and simulated Q factor after silicon removal. Continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+      "page": 4
+    },
+    {
+      "number": "9",
+      "caption": "Q factor as a function of the metal strip width for different 20-nH RF integrated inductors. are the obtained Q factors at 0.7-GHz frequency of operation,",
+      "page": 4
+    },
+    {
+      "number": "10",
+      "caption": "Optimized 20-nH inductor\u2019s layout for a working frequency of 3.5 GHz.",
+      "page": 6
+    },
+    {
+      "number": "11",
+      "caption": "Q factor as a function of frequency for different eight-turns 20-nH RF integrated inductors: (\u2013 - \u2013) corresponds to an inductor performed using a metal strip 10-\u0016m wide, (\u2013 \u2013 \u2013) 25 \u0016m, (- - - - - -) 40 \u0016m, and (\u2014) optimized layout of",
+      "page": 6
+    },
+    {
+      "number": "12",
+      "caption": "Top-view photograph of the IC designed to test the inductor\u2019s layout optimization method. Three constant strip-width inductors are integrated together with the optimized layout. Some test structures are also included to allow pad deembedding purposes.",
+      "page": 6
+    },
+    {
+      "number": "13",
+      "caption": "Experimental Q factors as a function of frequency for the inductor structures on",
+      "page": 7
+    },
+    {
+      "number": "14",
+      "caption": "Simulated Q factors as a function of frequency for the inductor structures on",
+      "page": 7
+    }
+  ],
+  "tables": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5845,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4178,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": ". Top-view photograph of a four-and-one-half-turn square spiral RF integrated inductor, performed using silicon-based MCM technology, complemented with silicon micromachining postprocessing. The light square in the center corresponds to the area where silicon has been removed.",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "Cross view of the integration substrate underneath the inductor structure after silicon removal.",
+          "page": 2
+        },
+        {
+          "number": "3",
+          "caption": "Equivalent inductance of the structure shown in",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3891,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Q factor of the inductor structure shown in",
+          "page": 3
+        },
+        {
+          "number": "5",
+          "caption": "Qualitative graph showing the two meshing procedures used to simulate the inductor\u2019s electrical behavior. (a) Simple mesh. (b) Edge mesh.",
+          "page": 3
+        },
+        {
+          "number": "6",
+          "caption": "Comparison of the experimental and simulated equivalent inductance before silicon removal. The continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 3785,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Comparison of the experimental and simulated Q factor before silicon removal. Continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+          "page": 4
+        },
+        {
+          "number": "8",
+          "caption": "Comparison of the experimental and simulated Q factor after silicon removal. Continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+          "page": 4
+        },
+        {
+          "number": "9",
+          "caption": "Q factor as a function of the metal strip width for different 20-nH RF integrated inductors. are the obtained Q factors at 0.7-GHz frequency of operation,",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 3208,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 3502,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "10",
+          "caption": "Optimized 20-nH inductor\u2019s layout for a working frequency of 3.5 GHz.",
+          "page": 6
+        },
+        {
+          "number": "11",
+          "caption": "Q factor as a function of frequency for different eight-turns 20-nH RF integrated inductors: (\u2013 - \u2013) corresponds to an inductor performed using a metal strip 10-\u0016m wide, (\u2013 \u2013 \u2013) 25 \u0016m, (- - - - - -) 40 \u0016m, and (\u2014) optimized layout of",
+          "page": 6
+        },
+        {
+          "number": "12",
+          "caption": "Top-view photograph of the IC designed to test the inductor\u2019s layout optimization method. Three constant strip-width inductors are integrated together with the optimized layout. Some test structures are also included to allow pad deembedding purposes.",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 4840,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "13",
+          "caption": "Experimental Q factors as a function of frequency for the inductor structures on",
+          "page": 7
+        },
+        {
+          "number": "14",
+          "caption": "Simulated Q factors as a function of frequency for the inductor structures on",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 4652,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

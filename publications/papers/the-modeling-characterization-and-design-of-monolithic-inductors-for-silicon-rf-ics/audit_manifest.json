@@ -1,0 +1,273 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/the-modeling-characterization-and-design-of-monolithic-inductors-for-silicon-rf-ics/paper.pdf",
+  "page_count": 13,
+  "figure_caption_count": 11,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Simpli\ufb01ed microstrip spiral inductor layout (three turns).",
+      "page": 3
+    },
+    {
+      "number": "2",
+      "caption": "Lumped-element circuit model for one turn of a spiral inductor.",
+      "page": 4
+    },
+    {
+      "number": "3",
+      "caption": "Compact lumped-element circuit model for a spiral inductor (Nt = 4:5, W = 10 \u0016m, S = 5 \u0016m).",
+      "page": 4
+    },
+    {
+      "number": "4",
+      "caption": "Simulated one-port impedances for a 5 nH inductor (Nt = 4:5, W = 10 \u0016m, S = 5 \u0016m).",
+      "page": 6
+    },
+    {
+      "number": "5",
+      "caption": "Inductor layouts used for characterization experiments.",
+      "page": 6
+    },
+    {
+      "number": "6",
+      "caption": "Q-factor as a function of metal width (L = 5 nH).",
+      "page": 7
+    },
+    {
+      "number": "7",
+      "caption": "Q-factor as a function of metal spacing (L = 5 nH).",
+      "page": 8
+    },
+    {
+      "number": "8",
+      "caption": "Q-factor for different metal thickness (L = 1:8 nH).",
+      "page": 9
+    },
+    {
+      "number": "9",
+      "caption": "Q-factor as a function of oxide thickness (L = 1:8 nH).",
+      "page": 10
+    },
+    {
+      "number": "10",
+      "caption": "Measured one-port impedance versus substrate resistivity (L = 5 nH).",
+      "page": 10
+    },
+    {
+      "number": "11",
+      "caption": "Q-factor surface at 1.9 GHz.",
+      "page": 12
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "MICROSTRIP LINE PARAMETERS [24]",
+      "page": 3
+    },
+    {
+      "number": "II",
+      "caption": "NUMBER OF TURNS VERSUS THE PEAK INDUCTOR Q-FACTOR FOR A CONSTANT INDUCTANCE OF 5 nH (W = 10 \u0016m, S = 1:5 \u0016m)",
+      "page": 8
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5835,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 6583,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 5315,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Simpli\ufb01ed microstrip spiral inductor layout (three turns).",
+          "page": 3
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "MICROSTRIP LINE PARAMETERS [24]",
+          "page": 3
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2345,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Lumped-element circuit model for one turn of a spiral inductor.",
+          "page": 4
+        },
+        {
+          "number": "3",
+          "caption": "Compact lumped-element circuit model for a spiral inductor (Nt = 4:5, W = 10 \u0016m, S = 5 \u0016m).",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 6292,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 3482,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Simulated one-port impedances for a 5 nH inductor (Nt = 4:5, W = 10 \u0016m, S = 5 \u0016m).",
+          "page": 6
+        },
+        {
+          "number": "5",
+          "caption": "Inductor layouts used for characterization experiments.",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 4193,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Q-factor as a function of metal width (L = 5 nH).",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 2850,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Q-factor as a function of metal spacing (L = 5 nH).",
+          "page": 8
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "NUMBER OF TURNS VERSUS THE PEAK INDUCTOR Q-FACTOR FOR A CONSTANT INDUCTANCE OF 5 nH (W = 10 \u0016m, S = 1:5 \u0016m)",
+          "page": 8
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 4279,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "8",
+          "caption": "Q-factor for different metal thickness (L = 1:8 nH).",
+          "page": 9
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 10,
+      "text_chars": 1795,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "9",
+          "caption": "Q-factor as a function of oxide thickness (L = 1:8 nH).",
+          "page": 10
+        },
+        {
+          "number": "10",
+          "caption": "Measured one-port impedance versus substrate resistivity (L = 5 nH).",
+          "page": 10
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 11,
+      "text_chars": 6163,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 12,
+      "text_chars": 6733,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "11",
+          "caption": "Q-factor surface at 1.9 GHz.",
+          "page": 12
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 13,
+      "text_chars": 1931,
+      "raster_image_count": 2,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

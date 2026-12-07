@@ -1,0 +1,78 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "CORE ELECTROMAGNETIC AND OPTIMIZATION CONFIGURATION PARAMETERS",
+    "page": 2,
+    "caption_bbox_pt": [
+      319.50897216796875,
+      58.394535064697266,
+      538.7828369140625,
+      84.296630859375
+    ],
+    "body_bbox_pt": [
+      302.0,
+      93.0,
+      556.0,
+      295.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      298.0,
+      52.0,
+      560.0,
+      315.0
+    ],
+    "includes_caption": true,
+    "width_px": 1072,
+    "height_px": 1076,
+    "csv": "table_i.csv",
+    "markdown": "table_i.md",
+    "extraction_method": "manual_verified",
+    "extraction_score": 119.4,
+    "rows": 14,
+    "cols": 3,
+    "grid_score": 119.4,
+    "word_count_in_body": 96,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "SINGLE-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+    "page": 4,
+    "caption_bbox_pt": [
+      190.25399780273438,
+      58.394596099853516,
+      405.0295715332031,
+      75.3306884765625
+    ],
+    "body_bbox_pt": [
+      39.0,
+      84.0,
+      556.0,
+      166.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      34.0,
+      52.0,
+      560.0,
+      170.0
+    ],
+    "includes_caption": true,
+    "width_px": 2128,
+    "height_px": 496,
+    "csv": "table_ii.csv",
+    "markdown": "table_ii.md",
+    "extraction_method": "manual_verified",
+    "extraction_score": 169.6,
+    "rows": 6,
+    "cols": 6,
+    "grid_score": 169.6,
+    "word_count_in_body": 72,
+    "needs_manual_review": false
+  }
+]

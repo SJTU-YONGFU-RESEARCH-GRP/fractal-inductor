@@ -2,21 +2,17 @@
 * Topology kind: tapped | Cell: 100000.0x100000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt Symmetric3Turn_CT_PCB_FR4_2L P1 P2 CT GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_h1_dc P1 _h1_dc {0.13725*scale_r}
-R_h1_sk1 _h1_dc _h1_sk1 {0.7988*scale_r}
-L_h1_sk1 _h1_dc _h1_sk1 {0.0318n*scale_l}
-R_h1_sk2 _h1_sk1 _h1_sk2 {2.99555*scale_r}
-L_h1_sk2 _h1_sk1 _h1_sk2 {0.0298n*scale_l}
-L_h1 _h1_sk2 CT {845.735n*scale_l}
-R_h2_dc CT _h2_dc {0.13725*scale_r}
-R_h2_sk1 _h2_dc _h2_sk1 {0.7988*scale_r}
-L_h2_sk1 _h2_dc _h2_sk1 {0.0318n*scale_l}
-R_h2_sk2 _h2_sk1 _h2_sk2 {2.99555*scale_r}
-L_h2_sk2 _h2_sk1 _h2_sk2 {0.0298n*scale_l}
-L_h2 _h2_sk2 P2 {845.735n*scale_l}
+R_h1_dc P1 _h1_dc {1.59295*scale_r}
+R_h1_sk1 _h1_dc _h1_sk1 {100*scale_r}
+L_h1_sk1 _h1_dc _h1_sk1 {25n*scale_l}
+L_h1 _h1_sk1 CT {145.036n*scale_l}
+R_h2_dc CT _h2_dc {1.59295*scale_r}
+R_h2_sk1 _h2_dc _h2_sk1 {100*scale_r}
+L_h2_sk1 _h2_dc _h2_sk1 {25n*scale_l}
+L_h2 _h2_sk1 P2 {145.036n*scale_l}
 K_sym L_h1 L_h2 0.35
-Cp P1 P2 {86652.7f*scale_c}
-C_p1_ox P1 GND {25486.1f*scale_c}
-C_p2_ox P2 GND {25486.1f*scale_c}
-C_ct_ox CT GND {12743f*scale_c}
+Cp P1 P2 {0.05f*scale_c}
+C_p1_ox P1 GND {1191.21f*scale_c}
+C_p2_ox P2 GND {1191.21f*scale_c}
+C_ct_ox CT GND {595.605f*scale_c}
 .ends Symmetric3Turn_CT_PCB_FR4_2L

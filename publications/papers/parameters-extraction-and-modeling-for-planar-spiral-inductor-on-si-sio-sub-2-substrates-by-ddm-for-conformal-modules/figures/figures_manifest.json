@@ -1,0 +1,318 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "On-chip inductor and its transformation by the DDM for conformal modules. (a) Square spiral inductor on Si\u2013SiO",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: full-width artwork + complete 2-line caption with 12px white pad",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.724,
+      "width_column_ratio": 1.447,
+      "spans_midline": true,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.856,
+      "width_reference_ratio": 0.856,
+      "spans_midline": true,
+      "bbox": [
+        65.58000183105469,
+        62.27998352050781,
+        527.6998901367188,
+        327.42010498046875
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_01_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          46.299720764160156,
+          583.0,
+          359.539306640625
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 941
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_01_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          32.603546142578125,
+          46.299720764160156,
+          538.6998901367188,
+          359.539306640625
+        ],
+        "includes_caption": true,
+        "width_px": 1520,
+        "height_px": 941
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          35.0,
+          46.0,
+          560.0,
+          368.0
+        ],
+        "includes_caption": true,
+        "width_px": 1599,
+        "height_px": 990
+      }
+    ],
+    "caption_bbox_pt": [
+      39.6,
+      345.91,
+      553.65,
+      365.48
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "(a) Trapezium sub-domain. (b) Half-circular annulus sub-domain.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: left-column sub-domains + caption excluding Fig. 1 caption bleed with 12px white pad",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.441,
+      "width_column_ratio": 0.882,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.261,
+      "width_reference_ratio": 0.523,
+      "spans_midline": false,
+      "bbox": [
+        73.15809631347656,
+        361.0033264160156,
+        214.32000732421875,
+        498.0600891113281
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          354.539306640625,
+          295.0,
+          530.2390747070312
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 528
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.60198974609375,
+          354.539306640625,
+          284.8730163574219,
+          530.2390747070312
+        ],
+        "includes_caption": true,
+        "width_px": 758,
+        "height_px": 528
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_02_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          35.0,
+          370.0,
+          288.0,
+          531.0
+        ],
+        "includes_caption": true,
+        "width_px": 783,
+        "height_px": 507
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Transmission-line model.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight left-column transmission-line schematic + caption",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.204,
+      "width_column_ratio": 0.409,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.194,
+      "width_reference_ratio": 0.387,
+      "spans_midline": false,
+      "bbox": [
+        111.36000061035156,
+        62.28022766113281,
+        215.8800048828125,
+        118.92022705078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          295.0,
+          142.09954833984375
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 307
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.0,
+          226.8800048828125,
+          142.09954833984375
+        ],
+        "includes_caption": true,
+        "width_px": 588,
+        "height_px": 307
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_03_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          44.28022766113281,
+          226.8800048828125,
+          142.09954833984375
+        ],
+        "includes_caption": true,
+        "width_px": 588,
+        "height_px": 295
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Quality factor of the square inductor with difference metal thickness versus frequency.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete right-column Q vs frequency plot + caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.368,
+      "width_reference_ratio": 0.736,
+      "spans_midline": false,
+      "bbox": [
+        327.2998962402344,
+        36.10377883911133,
+        526.0198974609375,
+        225.360107421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          257.48028564453125
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 653
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          559.1787719726562,
+          257.48028564453125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 653
+      }
+    ]
+  }
+]

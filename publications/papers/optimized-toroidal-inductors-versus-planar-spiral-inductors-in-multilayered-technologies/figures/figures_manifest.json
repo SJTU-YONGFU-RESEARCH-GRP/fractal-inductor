@@ -1,0 +1,1007 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Top: schematic of a toroidal inductor in multilayer technology. Bottom: relationship between main geometrical parameters.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        58.248016357421875,
+        298.4519958496094,
+        385.1520080566406
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.83196258544922,
+          306.74639892578125,
+          416.907958984375
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 1120
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          43.83196258544922,
+          309.4519958496094,
+          416.907958984375
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 1120
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Normalized inductance plot of a toroidal inductor as a function of the geometrical ratio R. Insets: layout views of the inductors for different values of R.",
+    "page": 3,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        58.24797058105469,
+        298.4519958496094,
+        244.1519775390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          306.9360046386719,
+          280.828125
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 723
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          40.0,
+          309.4519958496094,
+          280.828125
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 723
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Schematic of a circular planar spiral inductor.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.333,
+      "width_column_ratio": 0.665,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.396,
+      "width_reference_ratio": 0.792,
+      "spans_midline": false,
+      "bbox": [
+        330.4679870605469,
+        58.00799560546875,
+        544.3319702148438,
+        282.0719909667969
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          40.0,
+          583.0,
+          304.9481201171875
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 795
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          305.0,
+          40.0,
+          555.3319702148438,
+          304.9481201171875
+        ],
+        "includes_caption": true,
+        "width_px": 751,
+        "height_px": 795
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Top: prototype examples of PCB spiral. Bottom: optimum toroidal inductors.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        58.727996826171875,
+        298.4519958496094,
+        245.11199951171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.83196258544922,
+          306.7783203125,
+          276.868408203125
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 700
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          43.83196258544922,
+          309.4519958496094,
+          276.868408203125
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 700
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Example of LTCC inductor prototypes. Left (\ufb01rst column): using Themex ceramics technology. Right (two next columns): using Heraeus technology.",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        312.947998046875,
+        58.488006591796875,
+        561.3720092773438,
+        245.11199951171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          43.83196258544922,
+          583.0,
+          285.8682556152344
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 727
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          301.947998046875,
+          43.83196258544922,
+          572.3720092773438,
+          285.8682556152344
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 727
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "PCB single-winding toroidal inductor. Left: using a substrate thickness h = 1.57 mm. Right: same inductor corresponding to the limit h \u22480.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        312.947998046875,
+        292.6080017089844,
+        561.3720092773438,
+        480.6719970703125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          286.8682556152344,
+          583.0,
+          512.3079833984375
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 677
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          301.947998046875,
+          286.8682556152344,
+          572.3720092773438,
+          512.3079833984375
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 677
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Equivalent inductance and quality factor as a function of frequency for an LTCC toroidal inductor. Thin red line: raw data before de-embedding of SMA connector and pad effects from the measurements. Thick black line: data after de-embedding.",
+    "page": 5,
+    "file": "figure_08.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        312.947998046875,
+        50.8079833984375,
+        561.3720092773438,
+        211.031982421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          40.0,
+          583.0,
+          256.82794189453125
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 651
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          301.947998046875,
+          40.0,
+          572.3720092773438,
+          256.82794189453125
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 651
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "PCB custom calibration kit for de-embedding SMA connector and pad effects from the inductor measurements. Clockwise from top-left: open, short, broadband load, and thru.",
+    "page": 5,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.929,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        58.727996826171875,
+        298.4519958496094,
+        245.11199951171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          306.9241638183594,
+          285.8682556152344
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 738
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          40.0,
+          309.4519958496094,
+          285.8682556152344
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 738
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Equivalent inductance and quality factor as a function of frequency for an LTCC toroidal inductor. Thick black line: data after de-embedding of SMA connector and pad effects from the measurements. Thin red line: momentum simulation.",
+    "page": 5,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.921,
+      "spans_midline": false,
+      "bbox": [
+        313.7879943847656,
+        263.0880126953125,
+        562.33203125,
+        420.4320068359375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          257.8279266357422,
+          583.0,
+          466.34808349609375
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 627
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          302.7879943847656,
+          257.8279266357422,
+          573.33203125,
+          466.34808349609375
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 627
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Inductance Lo as a function of the number of turns of PCB toroidal inductors. Solid squares: experimental measurements. Outlined squares: simulation results. Dashed curve: values derived from the average circular loop model. Continuous line: values derived from the proposed corrected model.",
+    "page": 6,
+    "file": "figure_12.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        312.947998046875,
+        58.48797607421875,
+        561.3720092773438,
+        247.27197265625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          43.83196258544922,
+          583.0,
+          305.7879333496094
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 787
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          301.947998046875,
+          43.83196258544922,
+          572.3720092773438,
+          305.7879333496094
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 787
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Plots of the quasi-static inductance of PCB toroidal inductors as a function of the number of turns N. Solid symbols: experimental measurements. Outlined symbols: simulation results. Circles: results for substrate thickness h = 1.57 mm. Triangles: h = 0.83 mm. Squares: h \u22480.",
+    "page": 6,
+    "file": "figure_10.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        58.24797058105469,
+        298.4519958496094,
+        247.27197265625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.83196258544922,
+          306.98541259765625,
+          296.7880859375
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 760
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          43.83196258544922,
+          309.4519958496094,
+          296.7880859375
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 760
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Corrected values of the quasi-static inductance of PCB toroidal inductors after removal of the spur-shaped loop inductance Lo. Solid symbols: experimental measurements. Outlined symbols: simulation results. Circles and triangles: results for substrate thicknesses h = 1.57 mm and h = 0.83 mm, respectively. Dashed lines: theoretical curves given by (7) without considering the effect of Lo.",
+    "page": 6,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        303.52801513671875,
+        298.4519958496094,
+        492.552001953125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          297.7880859375,
+          307.0879821777344,
+          561.0362548828125
+        ],
+        "includes_caption": true,
+        "width_px": 835,
+        "height_px": 791
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          297.7880859375,
+          309.4519958496094,
+          561.0362548828125
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 791
+      }
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Quasi-static inductance of PCB inductors as a function of the external radius b. Solid symbols: experimental measurements. Outlined symbols: simulation results. Squares: optimum toroidal inductor results corrected from Lo. Triangles: spiral inductor results. Dashed line: theoretical dependence given by (8) and (9). Continuous line: closed formula for circular spiral inductors given by (16) and (17) and derived from [5].",
+    "page": 7,
+    "file": "figure_14.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        312.947998046875,
+        58.968017578125,
+        561.3720092773438,
+        243.1920166015625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_14_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          304.9998474121094,
+          40.0,
+          583.0,
+          310.708251953125
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 813
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_14_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          301.947998046875,
+          40.0,
+          572.3720092773438,
+          310.708251953125
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 813
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "Continuous line and dashed line: perimeters of the spur-shaped loop and average circular loop, respectively, as functions of the number of turns N. External radius b = 4.7 mm. Insets: schematic footprints of the loops for different values of N.",
+    "page": 7,
+    "file": "figure_13.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.461,
+      "width_reference_ratio": 0.922,
+      "spans_midline": false,
+      "bbox": [
+        50.02799987792969,
+        58.24797058105469,
+        298.9320068359375,
+        274.1519775390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          307.04681396484375,
+          323.7880859375
+        ],
+        "includes_caption": true,
+        "width_px": 835,
+        "height_px": 852
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_13_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          39.02799987792969,
+          40.0,
+          309.9320068359375,
+          323.7880859375
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 852
+      }
+    ]
+  },
+  {
+    "figure_number": "15",
+    "caption": "Quasi-static inductance ratio of spiral and toroidal inductors as a function of the inductor aspect ratio b/h. Squares: data for PCB inductors. Circles: LTCC inductors. Continuous line: lineal behavior given by (18). Arrow: threshold value of 2.1 derived from theoretical analysis.",
+    "page": 7,
+    "file": "figure_15.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visually verified complete single-column artwork+caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.456,
+      "width_reference_ratio": 0.911,
+      "spans_midline": false,
+      "bbox": [
+        314.02801513671875,
+        327.76800537109375,
+        560.052001953125,
+        514.8720092773438
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_15_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.0,
+          311.708251953125,
+          583.0,
+          564.6280517578125
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 759
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_15_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          303.02801513671875,
+          311.708251953125,
+          571.052001953125,
+          564.6280517578125
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 759
+      }
+    ]
+  }
+]

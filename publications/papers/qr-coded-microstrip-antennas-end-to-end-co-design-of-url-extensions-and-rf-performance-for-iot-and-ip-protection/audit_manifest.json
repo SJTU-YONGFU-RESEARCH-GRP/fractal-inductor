@@ -1,0 +1,126 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/qr-coded-microstrip-antennas-end-to-end-co-design-of-url-extensions-and-rf-performance-for-iot-and-ip-protection/paper.pdf",
+  "page_count": 5,
+  "figure_caption_count": 4,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "End-to-end pipeline from URL extension strings to QR-coded antenna evaluation and optimization.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Candidate evaluation workflow from URL extension to objective computation.",
+      "page": 3
+    },
+    {
+      "number": "3",
+      "caption": "Representative three-band trade-off examples from the multi-objective optimization results. For visualization, non-physical openEMS segments with S11 > 0 dB are omitted from the plotted curve and indicated as solver artifacts.",
+      "page": 4
+    },
+    {
+      "number": "4",
+      "caption": "Three-dimensional Pareto front from NSGA-II optimization in the three-band objective space.",
+      "page": 4
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "SINGLE-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+      "page": 4
+    },
+    {
+      "number": "II",
+      "caption": "MULTI-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5449,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "End-to-end pipeline from URL extension strings to QR-coded antenna evaluation and optimization.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 6148,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 4869,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Candidate evaluation workflow from URL extension to objective computation.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2768,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Representative three-band trade-off examples from the multi-objective optimization results. For visualization, non-physical openEMS segments with S11 > 0 dB are omitted from the plotted curve and indicated as solver artifacts.",
+          "page": 4
+        },
+        {
+          "number": "4",
+          "caption": "Three-dimensional Pareto front from NSGA-II optimization in the three-band objective space.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "SINGLE-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+          "page": 4
+        },
+        {
+          "number": "II",
+          "caption": "MULTI-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 5006,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

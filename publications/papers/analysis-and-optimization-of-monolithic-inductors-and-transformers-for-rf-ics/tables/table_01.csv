@@ -1,0 +1,5 @@
+Layer,rho (Ohm-cm),epsilon_r,thickness (um)
+Substrate,15,11.9,650
+Surface of Sub.,.075,11.9,1
+Metal 1,50 Ohm/sq,n.a.,1.0
+Metal 2,32 Ohm/sq,n.a.,1.3

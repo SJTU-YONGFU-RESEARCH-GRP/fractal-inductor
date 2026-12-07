@@ -1,0 +1,257 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/optimized-toroidal-inductors-versus-planar-spiral-inductors-in-multilayered-technologies/paper.pdf",
+  "page_count": 9,
+  "figure_caption_count": 15,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 0,
+  "unique_table_numbers": [],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Top: schematic of a toroidal inductor in multilayer technology. Bottom: relationship between main geometrical parameters.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Normalized inductance plot of a toroidal inductor as a function of the geometrical ratio R. Insets: layout views of the inductors for different values of R.",
+      "page": 3
+    },
+    {
+      "number": "3",
+      "caption": "Schematic of a circular planar spiral inductor.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Top: prototype examples of PCB spiral. Bottom: optimum toroidal inductors.",
+      "page": 4
+    },
+    {
+      "number": "5",
+      "caption": "Example of LTCC inductor prototypes. Left (\ufb01rst column): using Themex ceramics technology. Right (two next columns): using Heraeus technology.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "PCB single-winding toroidal inductor. Left: using a substrate thickness h = 1.57 mm. Right: same inductor corresponding to the limit h \u22480.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "PCB custom calibration kit for de-embedding SMA connector and pad effects from the inductor measurements. Clockwise from top-left: open, short, broadband load, and thru.",
+      "page": 5
+    },
+    {
+      "number": "8",
+      "caption": "Equivalent inductance and quality factor as a function of frequency for an LTCC toroidal inductor. Thin red line: raw data before de-embedding of SMA connector and pad effects from the measurements. Thick black line: data after de-embedding.",
+      "page": 5
+    },
+    {
+      "number": "9",
+      "caption": "Equivalent inductance and quality factor as a function of frequency for an LTCC toroidal inductor. Thick black line: data after de-embedding of SMA connector and pad effects from the measurements. Thin red line: momentum simulation.",
+      "page": 5
+    },
+    {
+      "number": "10",
+      "caption": "Plots of the quasi-static inductance of PCB toroidal inductors as a function of the number of turns N. Solid symbols: experimental measurements. Outlined symbols: simulation results. Circles: results for substrate thickness h = 1.57 mm. Triangles: h = 0.83 mm. Squares: h \u22480.",
+      "page": 6
+    },
+    {
+      "number": "11",
+      "caption": "Corrected values of the quasi-static inductance of PCB toroidal inductors after removal of the spur-shaped loop inductance Lo. Solid symbols: experimental measurements. Outlined symbols: simulation results. Circles and triangles: results for substrate thicknesses h = 1.57 mm and h = 0.83 mm, respectively. Dashed lines: theoretical curves given by (7) without considering the effect of Lo.",
+      "page": 6
+    },
+    {
+      "number": "12",
+      "caption": "Inductance Lo as a function of the number of turns of PCB toroidal inductors. Solid squares: experimental measurements. Outlined squares: simulation results. Dashed curve: values derived from the average circular loop model. Continuous line: values derived from the proposed corrected model.",
+      "page": 6
+    },
+    {
+      "number": "13",
+      "caption": "Continuous line and dashed line: perimeters of the spur-shaped loop and average circular loop, respectively, as functions of the number of turns N. External radius b = 4.7 mm. Insets: schematic footprints of the loops for different values of N.",
+      "page": 7
+    },
+    {
+      "number": "14",
+      "caption": "Quasi-static inductance of PCB inductors as a function of the external radius b. Solid symbols: experimental measurements. Outlined symbols: simulation results. Squares: optimum toroidal inductor results corrected from Lo. Triangles: spiral inductor results. Dashed line: theoretical dependence given by (8) and (9). Continuous line: closed formula for circular spiral inductors given by (16) and (17) and derived from [5].",
+      "page": 7
+    },
+    {
+      "number": "15",
+      "caption": "Quasi-static inductance ratio of spiral and toroidal inductors as a function of the inductor aspect ratio b/h. Squares: data for PCB inductors. Circles: LTCC inductors. Continuous line: lineal behavior given by (18). Arrow: threshold value of 2.1 derived from theoretical analysis.",
+      "page": 7
+    }
+  ],
+  "tables": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 6420,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 3691,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Top: schematic of a toroidal inductor in multilayer technology. Bottom: relationship between main geometrical parameters.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3617,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Normalized inductance plot of a toroidal inductor as a function of the geometrical ratio R. Insets: layout views of the inductors for different values of R.",
+          "page": 3
+        },
+        {
+          "number": "3",
+          "caption": "Schematic of a circular planar spiral inductor.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 3615,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Top: prototype examples of PCB spiral. Bottom: optimum toroidal inductors.",
+          "page": 4
+        },
+        {
+          "number": "5",
+          "caption": "Example of LTCC inductor prototypes. Left (\ufb01rst column): using Themex ceramics technology. Right (two next columns): using Heraeus technology.",
+          "page": 4
+        },
+        {
+          "number": "6",
+          "caption": "PCB single-winding toroidal inductor. Left: using a substrate thickness h = 1.57 mm. Right: same inductor corresponding to the limit h \u22480.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 4108,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "PCB custom calibration kit for de-embedding SMA connector and pad effects from the inductor measurements. Clockwise from top-left: open, short, broadband load, and thru.",
+          "page": 5
+        },
+        {
+          "number": "8",
+          "caption": "Equivalent inductance and quality factor as a function of frequency for an LTCC toroidal inductor. Thin red line: raw data before de-embedding of SMA connector and pad effects from the measurements. Thick black line: data after de-embedding.",
+          "page": 5
+        },
+        {
+          "number": "9",
+          "caption": "Equivalent inductance and quality factor as a function of frequency for an LTCC toroidal inductor. Thick black line: data after de-embedding of SMA connector and pad effects from the measurements. Thin red line: momentum simulation.",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 3924,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "10",
+          "caption": "Plots of the quasi-static inductance of PCB toroidal inductors as a function of the number of turns N. Solid symbols: experimental measurements. Outlined symbols: simulation results. Circles: results for substrate thickness h = 1.57 mm. Triangles: h = 0.83 mm. Squares: h \u22480.",
+          "page": 6
+        },
+        {
+          "number": "11",
+          "caption": "Corrected values of the quasi-static inductance of PCB toroidal inductors after removal of the spur-shaped loop inductance Lo. Solid symbols: experimental measurements. Outlined symbols: simulation results. Circles and triangles: results for substrate thicknesses h = 1.57 mm and h = 0.83 mm, respectively. Dashed lines: theoretical curves given by (7) without considering the effect of Lo.",
+          "page": 6
+        },
+        {
+          "number": "12",
+          "caption": "Inductance Lo as a function of the number of turns of PCB toroidal inductors. Solid squares: experimental measurements. Outlined squares: simulation results. Dashed curve: values derived from the average circular loop model. Continuous line: values derived from the proposed corrected model.",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 3767,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "13",
+          "caption": "Continuous line and dashed line: perimeters of the spur-shaped loop and average circular loop, respectively, as functions of the number of turns N. External radius b = 4.7 mm. Insets: schematic footprints of the loops for different values of N.",
+          "page": 7
+        },
+        {
+          "number": "14",
+          "caption": "Quasi-static inductance of PCB inductors as a function of the external radius b. Solid symbols: experimental measurements. Outlined symbols: simulation results. Squares: optimum toroidal inductor results corrected from Lo. Triangles: spiral inductor results. Dashed line: theoretical dependence given by (8) and (9). Continuous line: closed formula for circular spiral inductors given by (16) and (17) and derived from [5].",
+          "page": 7
+        },
+        {
+          "number": "15",
+          "caption": "Quasi-static inductance ratio of spiral and toroidal inductors as a function of the inductor aspect ratio b/h. Squares: data for PCB inductors. Circles: LTCC inductors. Continuous line: lineal behavior given by (18). Arrow: threshold value of 2.1 derived from theoretical analysis.",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 7031,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 1782,
+      "raster_image_count": 2,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

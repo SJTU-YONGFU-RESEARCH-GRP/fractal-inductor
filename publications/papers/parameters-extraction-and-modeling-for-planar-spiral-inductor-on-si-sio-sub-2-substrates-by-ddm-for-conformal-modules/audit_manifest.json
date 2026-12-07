@@ -1,0 +1,106 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/parameters-extraction-and-modeling-for-planar-spiral-inductor-on-si-sio-sub-2-substrates-by-ddm-for-conformal-modules/paper.pdf",
+  "page_count": 4,
+  "figure_caption_count": 4,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "table_caption_count": 1,
+  "unique_table_numbers": [
+    "I"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "On-chip inductor and its transformation by the DDM for conformal modules. (a) Square spiral inductor on Si\u2013SiO",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "(a) Trapezium sub-domain. (b) Half-circular annulus sub-domain.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Transmission-line model.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Quality factor of the square inductor with difference metal thickness versus frequency.",
+      "page": 3
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "MEASURED AND SIMULATED RESULTS FOR THE CIRCULAR INDUCTOR",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 4794,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 1531,
+      "raster_image_count": 11,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "On-chip inductor and its transformation by the DDM for conformal modules. (a) Square spiral inductor on Si\u2013SiO",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "(a) Trapezium sub-domain. (b) Half-circular annulus sub-domain.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3201,
+      "raster_image_count": 7,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Transmission-line model.",
+          "page": 3
+        },
+        {
+          "number": "4",
+          "caption": "Quality factor of the square inductor with difference metal thickness versus frequency.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 5456,
+      "raster_image_count": 3,
+      "figure_captions": [],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "MEASURED AND SIMULATED RESULTS FOR THE CIRCULAR INDUCTOR",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "3D of a MOM capacitor and sources of its capacitance (a) 3D view, (b) top view, and (c) cross-sectional view.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip removes title/author bleed from a_column_vector and preserves full (c) Cross-Sectional View label clipped in e_near_caption_drawing",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.45,
+      "width_reference_ratio": 0.899,
+      "spans_midline": false,
+      "bbox": [
+        315.46490478515625,
+        236.81690979003906,
+        558.2080688476562,
+        295.7348937988281
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          304.9729919433594,
+          40.0,
+          583.0,
+          335.4096374511719
+        ],
+        "includes_caption": true,
+        "width_px": 835,
+        "height_px": 887
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          304.46490478515625,
+          218.81690979003906,
+          570.0277099609375,
+          335.4096374511719
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 351
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          304.0,
+          218.0,
+          580.0,
+          336.0
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 378
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Two different methods of implementing multi-layer MOM capacitor (a) parallel-stacked capacitor (b) sandwiched capacitor (c) cross-connected capacitor.",
+    "page": 1,
+    "file": "figure_02.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight vector artwork + full caption with clean margins and no bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.486,
+      "width_reference_ratio": 0.971,
+      "spans_midline": false,
+      "bbox": [
+        315.50836181640625,
+        349.3357238769531,
+        577.7330322265625,
+        406.6723327636719
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          304.9729919433594,
+          336.4096374511719,
+          583.0,
+          465.0136413574219
+        ],
+        "includes_caption": true,
+        "width_px": 835,
+        "height_px": 387
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_02_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          304.50836181640625,
+          336.4096374511719,
+          588.7330322265625,
+          465.0136413574219
+        ],
+        "includes_caption": true,
+        "width_px": 854,
+        "height_px": 387
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Diagonal Distances between the corners of the spiral capacitor.",
+    "page": 2,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete spiral corner-to-corner spacing raster + full caption with clean margins",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.439,
+      "width_column_ratio": 0.877,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.436,
+      "width_reference_ratio": 0.872,
+      "spans_midline": false,
+      "bbox": [
+        318.166015625,
+        54.2352294921875,
+        553.6556396484375,
+        184.88478088378906
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          312.0589904785156,
+          40.0,
+          583.0,
+          201.1406707763672
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 484
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          307.166015625,
+          40.0,
+          564.6556396484375,
+          201.1406707763672
+        ],
+        "includes_caption": true,
+        "width_px": 773,
+        "height_px": 484
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Different types of lithography classi\ufb01cation for metal interconnect",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "wider column bounds keep full left margin around Missing Island label compared to c_column_raster",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.456,
+      "width_column_ratio": 0.913,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.282,
+      "width_reference_ratio": 0.563,
+      "spans_midline": false,
+      "bbox": [
+        102.43488311767578,
+        65.56932067871094,
+        254.52325439453125,
+        196.71298217773438
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          304.73211669921875,
+          214.6636199951172
+        ],
+        "includes_caption": true,
+        "width_px": 828,
+        "height_px": 524
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          44.24399948120117,
+          40.0,
+          304.73211669921875,
+          214.6636199951172
+        ],
+        "includes_caption": true,
+        "width_px": 783,
+        "height_px": 524
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_03_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          44.24399948120117,
+          47.56932067871094,
+          304.73211669921875,
+          214.6636199951172
+        ],
+        "includes_caption": true,
+        "width_px": 783,
+        "height_px": 502
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Examples of Proposed Extensible Spiral Structure Capacitor: (a) spiral capacitor with an iteration of i1=1 with a group of g=1, (b) method #1 is to increase iteration, i1=2 with group of g=1, and (c) method #2 is to increase the number of grouping, i1=2 with group of g=2.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "complete full-width 3-panel spiral structure diagram + full caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.857,
+      "width_reference_ratio": 0.857,
+      "spans_midline": true,
+      "bbox": [
+        78.50772094726562,
+        57.97828674316406,
+        541.3282470703125,
+        241.43212890625
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": false
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_05_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          583.0,
+          277.8459777832031
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 714
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_05_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          41.95899963378906,
+          40.0,
+          570.0280151367188,
+          277.8459777832031
+        ],
+        "includes_caption": true,
+        "width_px": 1586,
+        "height_px": 714
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Lithography simulation result on a 10\u00b5m \u00d7 10\u00b5m with 100nm line-width and 100nm line-space (a) Conventional Interdigital MOM Capacitor and Proposed Extensible Spiral Capacitor with (b) highly extensible and repeatable form with i1=0, g1=1; i2=2, g2=12, (c) highly spiral form with i1=13,g1=1.",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "complete full-width 3-panel lithography simulation contours + full caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.716,
+      "width_reference_ratio": 0.716,
+      "spans_midline": true,
+      "bbox": [
+        79.44102478027344,
+        297.8279113769531,
+        465.9471130371094,
+        342.08026123046875
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_06_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          272.8459777832031,
+          583.0,
+          498.2040100097656
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 677
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_06_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          41.95899963378906,
+          279.8279113769531,
+          570.0305786132812,
+          498.2040100097656
+        ],
+        "includes_caption": true,
+        "width_px": 1586,
+        "height_px": 656
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Lithography hotspot (marked as \u2018Green\u2019 maker) observed at the corner of the MOM capacitor if the line end spacing is 100nm.",
+    "page": 3,
+    "file": "figure_07.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip captures full hotspot raster + 104nm callouts + full caption without Fig. 6 bleed or top truncation",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.214,
+      "width_reference_ratio": 0.429,
+      "spans_midline": false,
+      "bbox": [
+        379.46875,
+        560.1964721679688,
+        495.25933837890625,
+        604.7822265625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          304.9729919433594,
+          493.2040100097656,
+          583.0,
+          674.6366577148438
+        ],
+        "includes_caption": true,
+        "width_px": 835,
+        "height_px": 545
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          304.9729919433594,
+          542.1964721679688,
+          570.0276489257812,
+          674.6366577148438
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 398
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_07_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          306.0,
+          512.0,
+          569.0,
+          676.0
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 516
+      }
+    ]
+  }
+]

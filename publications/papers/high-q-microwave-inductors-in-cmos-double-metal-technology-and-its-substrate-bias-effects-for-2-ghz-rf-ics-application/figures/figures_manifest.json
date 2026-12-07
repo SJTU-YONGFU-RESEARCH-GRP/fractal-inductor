@@ -1,0 +1,557 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Thick-metal inductor fabrication process scheme.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip excluding paper title/authors above diagram",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.331,
+      "width_column_ratio": 0.662,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          326.1197509765625,
+          40.0,
+          601.239501953125,
+          437.7122497558594
+        ],
+        "includes_caption": true,
+        "width_px": 826,
+        "height_px": 1194
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          609.239501953125,
+          745.3194580078125
+        ],
+        "includes_caption": true,
+        "width_px": 1765,
+        "height_px": 2125
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          335.0,
+          174.0,
+          585.0,
+          440.0
+        ],
+        "includes_caption": true,
+        "width_px": 774,
+        "height_px": 822
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Smith chart with measured and simulated SII, SII parameters of circular spiral inductor (SC1002e) fabricated on 2 Kn.cm Si substrate with 4.1 pm-thick metal.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip excluding body prose mentioning Table I/II above Smith chart",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.408,
+      "width_column_ratio": 0.817,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          297.51971435546875,
+          478.833984375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 1317
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          596.0394287109375,
+          735.7196044921875
+        ],
+        "includes_caption": true,
+        "width_px": 1726,
+        "height_px": 2097
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_02_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          40.0,
+          215.0,
+          297.0,
+          479.0
+        ],
+        "includes_caption": true,
+        "width_px": 795,
+        "height_px": 816
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Maximum quality factor (Q,,,,) drawn versus the inductance of different spiral inductors. IND-A-type inductors have a wide metal width and lower number of turns.",
+    "page": 2,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip excluding Results prose above and capturing full y-axis (24)",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.407,
+      "width_column_ratio": 0.815,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.077,
+      "width_reference_ratio": 0.155,
+      "spans_midline": false,
+      "bbox": [
+        425.29998779296875,
+        352.8196105957031,
+        467.5,
+        382.51959228515625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          316.4997253417969,
+          40.0,
+          588.0394287109375,
+          501.63323974609375
+        ],
+        "includes_caption": true,
+        "width_px": 816,
+        "height_px": 1385
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          316.4997253417969,
+          334.8196105957031,
+          552.5765991210938,
+          501.63323974609375
+        ],
+        "includes_caption": true,
+        "width_px": 709,
+        "height_px": 501
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          312.0,
+          304.0,
+          575.0,
+          502.0
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 618
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "The Q as a function of frequency for circular spiral inductors fabricated on 2 K0.cm Si substrate with various kinds of metal thickness.",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean column-bounded plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.405,
+      "width_column_ratio": 0.809,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          479.833984375,
+          297.51971435546875,
+          702.0343627929688
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 668
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_03_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          596.0394287109375,
+          735.7196044921875
+        ],
+        "includes_caption": true,
+        "width_px": 1726,
+        "height_px": 2097
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Lumped equivalent circuit for inductor modeling.",
+    "page": 2,
+    "file": "figure_05.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean column-bounded schematic and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.342,
+      "width_column_ratio": 0.684,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          319.51971435546875,
+          502.63323974609375,
+          588.0394287109375,
+          700.6420288085938
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 595
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_05_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          596.0394287109375,
+          735.7196044921875
+        ],
+        "includes_caption": true,
+        "width_px": 1726,
+        "height_px": 2097
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Measured and modeled Q as a function of frequency using the equivalent circuit for the 4.1 pm-thick metal circular spiral inductor.",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean column-bounded plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.403,
+      "width_column_ratio": 0.806,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          297.815185546875,
+          286.29254150390625
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 739
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_06_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          596.0394287109375,
+          739.7999267578125
+        ],
+        "includes_caption": true,
+        "width_px": 1726,
+        "height_px": 2109
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Micro photo images of inductor for the evaluation of substrate conversion effects. Bias voltage are connected in the region of n+.",
+    "page": 3,
+    "file": "figure_07.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip excluding body prose mentioning Fig. 5/6 above microphotos",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.417,
+      "width_column_ratio": 0.834,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          319.51971435546875,
+          40.0,
+          588.0394287109375,
+          709.8925170898438
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 2010
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_07_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          596.0394287109375,
+          739.7999267578125
+        ],
+        "includes_caption": true,
+        "width_px": 1726,
+        "height_px": 2109
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_07_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          318.0,
+          313.0,
+          575.0,
+          712.0
+        ],
+        "includes_caption": true,
+        "width_px": 795,
+        "height_px": 1221
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Maximum quality factor (Q,,,,) drawn versus the bias voltage with two kinds of spiral inductor.",
+    "page": 4,
+    "file": "figure_08.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean column-bounded plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.4,
+      "width_column_ratio": 0.8,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          299.07977294921875,
+          265.776611328125
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 678
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_08_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.1595458984375,
+          738.1190185546875
+        ],
+        "includes_caption": true,
+        "width_px": 1735,
+        "height_px": 2104
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Measured and modeled Q of rectangular spiral inductor as a function of frequency using the equivalent circuit for the 1.1 Fm- thick metal.",
+    "page": 4,
+    "file": "figure_09.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean column-bounded plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.401,
+      "width_column_ratio": 0.801,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          266.776611328125,
+          299.07977294921875,
+          475.2330017089844
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 626
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_09_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.1595458984375,
+          738.1190185546875
+        ],
+        "includes_caption": true,
+        "width_px": 1735,
+        "height_px": 2104
+      }
+    ]
+  }
+]

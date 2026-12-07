@@ -1,0 +1,256 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/patterned-floating-dummy-fill-for-on-chip-spiral-inductor-considering-the-effect-of-dummy-fill/paper.pdf",
+  "page_count": 6,
+  "figure_caption_count": 16,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 1,
+  "unique_table_numbers": [
+    "I"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Thickness variation by erosion in the CMP stage.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Dummy \ufb01lls and density check window.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Electromagnetic coupling between the wire and dummy \ufb01lls.",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Square-shaped dummy \ufb01lls.",
+      "page": 2
+    },
+    {
+      "number": "5",
+      "caption": "Concentrated dummy \ufb01ll insertion in [13].",
+      "page": 3
+    },
+    {
+      "number": "6",
+      "caption": "Structure of PFD.",
+      "page": 3
+    },
+    {
+      "number": "7",
+      "caption": "Comparison of the maximum density between square-shaped dummy \ufb01ll and PFD.",
+      "page": 3
+    },
+    {
+      "number": "8",
+      "caption": "Top view of the spiral inductor.",
+      "page": 3
+    },
+    {
+      "number": "9",
+      "caption": "Cross section of the interconnect structure.",
+      "page": 4
+    },
+    {
+      "number": "10",
+      "caption": "Frequency characteristics of the spiral inductor without dummy \ufb01lls.",
+      "page": 4
+    },
+    {
+      "number": "11",
+      "caption": "Density check window and the size of the high-density region.",
+      "page": 4
+    },
+    {
+      "number": "12",
+      "caption": "Comparison in the maximum Q-factor.",
+      "page": 5
+    },
+    {
+      "number": "13",
+      "caption": "Comparison in the self-resonant frequency.",
+      "page": 5
+    },
+    {
+      "number": "14",
+      "caption": "Comparison of the frequency characteristics of the Q-factor.",
+      "page": 5
+    },
+    {
+      "number": "15",
+      "caption": "S",
+      "page": 5
+    },
+    {
+      "number": "16",
+      "caption": "S",
+      "page": 5
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "EVALUATED DUMMY FILL STRUCTURES",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 6189,
+      "raster_image_count": 5,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 3871,
+      "raster_image_count": 17,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Thickness variation by erosion in the CMP stage.",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "Dummy \ufb01lls and density check window.",
+          "page": 2
+        },
+        {
+          "number": "3",
+          "caption": "Electromagnetic coupling between the wire and dummy \ufb01lls.",
+          "page": 2
+        },
+        {
+          "number": "4",
+          "caption": "Square-shaped dummy \ufb01lls.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2936,
+      "raster_image_count": 14,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Concentrated dummy \ufb01ll insertion in [13].",
+          "page": 3
+        },
+        {
+          "number": "6",
+          "caption": "Structure of PFD.",
+          "page": 3
+        },
+        {
+          "number": "7",
+          "caption": "Comparison of the maximum density between square-shaped dummy \ufb01ll and PFD.",
+          "page": 3
+        },
+        {
+          "number": "8",
+          "caption": "Top view of the spiral inductor.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2971,
+      "raster_image_count": 26,
+      "figure_captions": [
+        {
+          "number": "9",
+          "caption": "Cross section of the interconnect structure.",
+          "page": 4
+        },
+        {
+          "number": "10",
+          "caption": "Frequency characteristics of the spiral inductor without dummy \ufb01lls.",
+          "page": 4
+        },
+        {
+          "number": "11",
+          "caption": "Density check window and the size of the high-density region.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "EVALUATED DUMMY FILL STRUCTURES",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 2618,
+      "raster_image_count": 23,
+      "figure_captions": [
+        {
+          "number": "12",
+          "caption": "Comparison in the maximum Q-factor.",
+          "page": 5
+        },
+        {
+          "number": "13",
+          "caption": "Comparison in the self-resonant frequency.",
+          "page": 5
+        },
+        {
+          "number": "14",
+          "caption": "Comparison of the frequency characteristics of the Q-factor.",
+          "page": 5
+        },
+        {
+          "number": "15",
+          "caption": "S",
+          "page": 5
+        },
+        {
+          "number": "16",
+          "caption": "S",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 5563,
+      "raster_image_count": 4,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

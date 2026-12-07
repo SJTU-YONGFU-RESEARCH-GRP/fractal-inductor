@@ -1,0 +1,78 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "CALCULATION FORMULAS OF THE INDUCTIVE, RESISTIVE, AND CAPACITIVE COMPONENTS IN THE EQUIVALENT CIRCUIT OF AN ON-CHIP SOLENOID INDUCTOR",
+    "page": 2,
+    "caption_bbox_pt": [
+      45.23966979980469,
+      68.67802429199219,
+      548.0293579101562,
+      85.64922332763672
+    ],
+    "body_bbox_pt": [
+      36.0,
+      92.90011596679688,
+      558.0,
+      518.9000244140625
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      31.0,
+      61.67802429199219,
+      563.0,
+      525.9000244140625
+    ],
+    "includes_caption": true,
+    "width_px": 2128,
+    "height_px": 1858,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "NUMERICAL RESULTS OF THE CALCULATED CIRCUIT COMPONENTS IN A SOLENOID INDUCTOR AND THE MATERIAL PROPERTIES AND PHYSICAL DIMENSIONS EMPLOYED",
+    "page": 3,
+    "caption_bbox_pt": [
+      138.0002899169922,
+      68.67802429199219,
+      452.2693786621094,
+      94.58910369873047
+    ],
+    "body_bbox_pt": [
+      36.0,
+      101.1199951171875,
+      558.0,
+      227.1199951171875
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      31.0,
+      61.67802429199219,
+      563.0,
+      234.1199951171875
+    ],
+    "includes_caption": true,
+    "width_px": 2128,
+    "height_px": 691,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

@@ -1,0 +1,774 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "A typical microstrip line.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: excludes author line above Fig. 1 with white padding",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.192,
+      "width_column_ratio": 0.385,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "ambiguous",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          318.61993408203125,
+          115.67745208740234,
+          586.2398681640625,
+          279.03717041015625
+        ],
+        "includes_caption": true,
+        "width_px": 804,
+        "height_px": 491
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          594.2398681640625,
+          737.0390625
+        ],
+        "includes_caption": true,
+        "width_px": 1720,
+        "height_px": 2101
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          318.0,
+          155.0,
+          545.0,
+          279.0
+        ],
+        "includes_caption": true,
+        "width_px": 705,
+        "height_px": 396
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "The strip conductor with its unknown boundary conditions.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: excludes page number 1269 above Fig. 2 with white padding",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.383,
+      "width_column_ratio": 0.765,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          314.5,
+          40.0,
+          584.5589599609375,
+          162.52415466308594
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 368
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          592.5589599609375,
+          735.83935546875
+        ],
+        "includes_caption": true,
+        "width_px": 1715,
+        "height_px": 2097
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_02_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          315.0,
+          58.0,
+          545.0,
+          163.0
+        ],
+        "includes_caption": true,
+        "width_px": 714,
+        "height_px": 339
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Normalized )E,/Ey'1 field distribution on the boundary of a strip over an infinite ground plane in gold at different normalized frequencies P = 42afA: w / f = 5 and w / h = 0.1.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: fixes flush top edge above Upper Edge label with 12px white padding",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.699,
+      "width_column_ratio": 1.398,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "caption",
+      "caption_layout": "full_width",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_03_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          59.35786056518555,
+          587.559326171875,
+          285.8494873046875
+        ],
+        "includes_caption": true,
+        "width_px": 1676,
+        "height_px": 680
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_03_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          595.559326171875,
+          738.95947265625
+        ],
+        "includes_caption": true,
+        "width_px": 1724,
+        "height_px": 2106
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_03_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          95.0,
+          56.0,
+          530.0,
+          286.0
+        ],
+        "includes_caption": true,
+        "width_px": 1329,
+        "height_px": 714
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Normalized IE,/E:X'I field distribution on the boundaly of a strip over an infinite ground plane in gold with different w / h ratios: w / t = 5 and P = 3.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: excludes running header above Upper Edge with white padding",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.697,
+      "width_column_ratio": 1.394,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "caption",
+      "caption_layout": "full_width",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_04_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          589.119384765625,
+          286.9393005371094
+        ],
+        "includes_caption": true,
+        "width_px": 1681,
+        "height_px": 741
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_04_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          597.119384765625,
+          739.559326171875
+        ],
+        "includes_caption": true,
+        "width_px": 1729,
+        "height_px": 2108
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          95.0,
+          56.0,
+          535.0,
+          287.0
+        ],
+        "includes_caption": true,
+        "width_px": 1344,
+        "height_px": 717
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Normalized surface current density distribution on the ground plane for different w / h ratios.",
+    "page": 5,
+    "file": "figure_06.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean right-column vector plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.412,
+      "width_column_ratio": 0.824,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.79998779296875,
+          56.579410552978516,
+          583.0,
+          251.7794189453125
+        ],
+        "includes_caption": true,
+        "width_px": 832,
+        "height_px": 587
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_06_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          591.0,
+          734.7593994140625
+        ],
+        "includes_caption": true,
+        "width_px": 1710,
+        "height_px": 2094
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Effective cross section of current at high frequency where (a) w / h + 0 and (b) w / h +m.",
+    "page": 5,
+    "file": "figure_07.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean right-column schematic and two-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.412,
+      "width_column_ratio": 0.824,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          305.79998779296875,
+          252.7794189453125,
+          583.0,
+          352.24420166015625
+        ],
+        "includes_caption": true,
+        "width_px": 832,
+        "height_px": 299
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_07_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          591.0,
+          734.7593994140625
+        ],
+        "includes_caption": true,
+        "width_px": 1710,
+        "height_px": 2094
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "The effective cross section of the current in the strip and the ground plane.",
+    "page": 6,
+    "file": "figure_10.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: excludes page number 1273 above Fig. 10 with white padding",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.406,
+      "width_column_ratio": 0.813,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          307.8999938964844,
+          40.0,
+          591.6396484375,
+          162.3995361328125
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 368
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_10_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.6396484375,
+          741.479736328125
+        ],
+        "includes_caption": true,
+        "width_px": 1736,
+        "height_px": 2114
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_10_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          310.0,
+          56.0,
+          545.0,
+          163.0
+        ],
+        "includes_caption": true,
+        "width_px": 729,
+        "height_px": 345
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Comparison of the computed R,, / R d c values (solid lines) with 181 and 191 for w / h - 0 (isolated strip).",
+    "page": 6,
+    "file": "figure_08.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: excludes running header above Fig. 8 with white padding",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.407,
+      "width_column_ratio": 0.813,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          313.00262451171875,
+          251.6969451904297
+        ],
+        "includes_caption": true,
+        "width_px": 853,
+        "height_px": 636
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_08_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.6396484375,
+          741.479736328125
+        ],
+        "includes_caption": true,
+        "width_px": 1736,
+        "height_px": 2114
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_08_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          75.0,
+          56.0,
+          306.0,
+          252.0
+        ],
+        "includes_caption": true,
+        "width_px": 717,
+        "height_px": 612
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Variations of the ground plane ac resistance normalized to the strip ac resistance, R , / R , , with w / h .",
+    "page": 6,
+    "file": "figure_11.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean right-column plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.406,
+      "width_column_ratio": 0.812,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          307.8999938964844,
+          163.3995361328125,
+          591.6396484375,
+          356.66455078125
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 580
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_11_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.6396484375,
+          741.479736328125
+        ],
+        "includes_caption": true,
+        "width_px": 1736,
+        "height_px": 2114
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Variations of I?,/&, with P = , / w for different w / h ratios; the ground plane is in gold and w / t = 5.",
+    "page": 6,
+    "file": "figure_09.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean left-column plot and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.409,
+      "width_column_ratio": 0.818,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          252.6969451904297,
+          314.6698913574219,
+          448.9861145019531
+        ],
+        "includes_caption": true,
+        "width_px": 858,
+        "height_px": 589
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_09_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.6396484375,
+          741.479736328125
+        ],
+        "includes_caption": true,
+        "width_px": 1736,
+        "height_px": 2114
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Comparison of the approximation formula of the normalized ground plane ac resistance (eq. (14)) with the calculated values.",
+    "page": 7,
+    "file": "figure_12.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: separates left-column Fig. 12 from side-by-side Fig. 13",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.839,
+      "width_column_ratio": 1.678,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "manual",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_12_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          57.779483795166016,
+          587.559326171875,
+          246.30108642578125
+        ],
+        "includes_caption": true,
+        "width_px": 1676,
+        "height_px": 566
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_12_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          595.559326171875,
+          738.95947265625
+        ],
+        "includes_caption": true,
+        "width_px": 1724,
+        "height_px": 2106
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_12_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          75.0,
+          55.0,
+          310.0,
+          246.0
+        ],
+        "includes_caption": true,
+        "width_px": 729,
+        "height_px": 597
+      }
+    ],
+    "caption_bbox_pt": [
+      85.1,
+      226.0,
+      308.0,
+      243.3
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Boundary segments and internal subdivisions used in the solution.",
+    "page": 9,
+    "file": "figure_14.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: separates left-column Fig. 14 from side-by-side Fig. 15",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.831,
+      "width_column_ratio": 1.662,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "manual",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_14_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          59.75788497924805,
+          589.119384765625,
+          167.4794921875
+        ],
+        "includes_caption": true,
+        "width_px": 1681,
+        "height_px": 324
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_14_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          597.119384765625,
+          738.95947265625
+        ],
+        "includes_caption": true,
+        "width_px": 1729,
+        "height_px": 2106
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_14_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          78.0,
+          56.0,
+          312.0,
+          168.0
+        ],
+        "includes_caption": true,
+        "width_px": 726,
+        "height_px": 360
+      }
+    ],
+    "caption_bbox_pt": [
+      88.4,
+      145.4,
+      308.0,
+      164.5
+    ]
+  }
+]

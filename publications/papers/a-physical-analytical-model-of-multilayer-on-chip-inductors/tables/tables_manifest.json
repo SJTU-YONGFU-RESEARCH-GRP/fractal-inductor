@@ -1,0 +1,40 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "DIMENSIONS OF INDUCTORS",
+    "page": 4,
+    "caption_bbox_pt": [
+      383.1596374511719,
+      68.07798767089844,
+      473.1044616699219,
+      85.04808807373047
+    ],
+    "body_bbox_pt": [
+      315.0,
+      90.840087890625,
+      558.0,
+      155.840087890625
+    ],
+    "placement": "below_caption",
+    "caption_layout": "ambiguous",
+    "clip_pt": [
+      310.0,
+      61.07798767089844,
+      563.0,
+      162.840087890625
+    ],
+    "includes_caption": true,
+    "width_px": 1012,
+    "height_px": 408,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

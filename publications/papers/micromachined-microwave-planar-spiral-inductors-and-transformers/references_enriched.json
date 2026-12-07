@@ -1,0 +1,186 @@
+[
+  {
+    "index": 1,
+    "raw": "L. M. Burns, \"Integrated circuit technology options for RFIC's\u2014present status and future directions,\" *IEEE J. Solid-State Circuits*, vol. 33, pp. 387\u2013399, Mar. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=L.+M.+Burns%2C+%22Integrated+circuit+technology+options+for+RFIC%27s%E2%80%94present+status+and+future+directions%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+pp.+387%E2%80%93399%2C+Mar.+1998&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "J. N. Burghartz, M. Soyuer, and K. A. Jenkins, \"Microwave inductors and capacitors in standard multilevel interconnect silicon technology,\" *IEEE Trans. Microwave Theory Tech.*, vol. 44, pp. 100\u2013104, Jan. 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz%2C+M.+Soyuer%2C+and+K.+A.+Jenkins%2C+%22Microwave+inductors+and+capacitors+in+standard+multilevel+interconnect+silicon+technology%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+44%2C+pp.+100%E2%80%93104%2C+Jan.+1996&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "A. C. Reyes, S. M. El-Ghazaly, S. J. Dorn, M. Dydyk, D. K. Schroder, and H. Patterson, \"Coplanar waveguides and microwave inductors on silicon substrates,\" *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 2016\u20132022, Sept. 1995",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+C.+Reyes%2C+S.+M.+El-Ghazaly%2C+S.+J.+Dorn%2C+M.+Dydyk%2C+D.+K.+Schroder%2C+and+H.+Patterson%2C+%22Coplanar+waveguides+and+microwave+inductors+on+silicon+substrates%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+43%2C+pp.+2016%E2%80%932022%2C+Sept.+1995&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "K. B. Ashby, I. A. Koullias, W. C. Finley, J. J. Bastek, and S. Moinian, \"High Q inductors for wireless applications in a complementary silicon bipolar process,\" *IEEE J. Solid-State Circuits*, vol. 31, pp. 4\u20139, Jan. 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+B.+Ashby%2C+I.+A.+Koullias%2C+W.+C.+Finley%2C+J.+J.+Bastek%2C+and+S.+Moinian%2C+%22High+Q+inductors+for+wireless+applications+in+a+complementary+silicon+bipolar+process%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+31%2C+pp.+4%E2%80%939%2C+Jan.+1996&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "M. Park, S. Lee, H. K. Yu, J. G. Koo, and K. S. Nam, \"High Q CMOS-compatible microwave inductors using double-metal interconnection silicon technology,\" *IEEE Microwave Guided Wave Lett.*, vol. 7, pp. 45\u201347, Feb. 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Park%2C+S.+Lee%2C+H.+K.+Yu%2C+J.+G.+Koo%2C+and+K.+S.+Nam%2C+%22High+Q+CMOS-compatible+microwave+inductors+using+double-metal+interconnection+silicon+technology%2C%22+%2AIEEE+Microwave+Guided+Wave+Lett.%2A%2C+vol.+7%2C+pp.+45%E2%80%9347%2C+Feb.+1997&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "J. N. Burghartz, D. C. Edelstein, K. A. Jenkins, and Y. H. Kwark, \"Spiral inductor and transmission lines in silicon technology using copper-damascene interconnects and low-loss substrates,\" *IEEE Trans. Microwave Theory Tech.*, vol. 45, pp. 1961\u20131968, Oct. 1997",
+    "doi": "10.1109/22.641804",
+    "status": "resolved",
+    "title": "Spiral inductors and transmission lines in silicon technology using copper-damascene interconnects and low-loss substrates",
+    "score": 144.327,
+    "title_overlap": 0.846,
+    "url": "https://doi.org/10.1109/22.641804"
+  },
+  {
+    "index": 7,
+    "raw": "C.-Y. Chi and G. M. Rebeiz, \"Planar microwave and millimeter-wave lumped elements and coupled-line filters using micro-machining techniques,\" *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 730\u2013738, Apr. 1995",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.-Y.+Chi+and+G.+M.+Rebeiz%2C+%22Planar+microwave+and+millimeter-wave+lumped+elements+and+coupled-line+filters+using+micro-machining+techniques%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+43%2C+pp.+730%E2%80%93738%2C+Apr.+1995&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "T. M. Weller, K. J. Herrick, and L. P. B. Katehi, \"Quasi-static design technique for mm-wave micromachined filters with lumped elements and series stubs,\" *IEEE Trans. Microwave Theory Tech.*, vol. 45, pp. 931\u2013938, June 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=T.+M.+Weller%2C+K.+J.+Herrick%2C+and+L.+P.+B.+Katehi%2C+%22Quasi-static+design+technique+for+mm-wave+micromachined+filters+with+lumped+elements+and+series+stubs%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+45%2C+pp.+931%E2%80%93938%2C+June+1997&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "J. Y.-C. Chang, A. A. Abidi, and M. Gaitan, \"Large suspended inductors on silicon and their use in a 2-\u03bcm CMOS RF amplifier,\" *IEEE Electron Device Lett.*, vol. 14, pp. 246\u2013248, May 1993",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Y.-C.+Chang%2C+A.+A.+Abidi%2C+and+M.+Gaitan%2C+%22Large+suspended+inductors+on+silicon+and+their+use+in+a+2-%CE%BCm+CMOS+RF+amplifier%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+14%2C+pp.+246%E2%80%93248%2C+May+1993&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "V. Milanovic, M. Gaitan, E. D. Bowen, and M. E. Zaghloul, \"Micromachined microwave transmission lines in CMOS technology,\" *IEEE Trans. Microwave Theory Tech.*, vol. 45, pp. 630\u2013635, May 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=V.+Milanovic%2C+M.+Gaitan%2C+E.+D.+Bowen%2C+and+M.+E.+Zaghloul%2C+%22Micromachined+microwave+transmission+lines+in+CMOS+technology%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+45%2C+pp.+630%E2%80%93635%2C+May+1997&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "J. M. L\u00f3pez-Villegas, J. Samitier, J. Bausells, A. Merlos, C. Can\u00e9, and R. Kn\u00f6chel, \"Study of integrated RF passive components performed using CMOS and Si micromachining technologies,\" *J. Micromech. Microeng.*, vol. 7, pp. 162\u2013164, 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+M.+L%C3%B3pez-Villegas%2C+J.+Samitier%2C+J.+Bausells%2C+A.+Merlos%2C+C.+Can%C3%A9%2C+and+R.+Kn%C3%B6chel%2C+%22Study+of+integrated+RF+passive+components+performed+using+CMOS+and+Si+micromachining+technologies%2C%22+%2AJ.+Micromech.+Microeng.%2A%2C+vol.+7%2C+pp.+162%E2%80%93164%2C+1997&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "S. M. Sze, *Semiconductor Sensors*. New York: Wiley, 1994",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+M.+Sze%2C+%2ASemiconductor+Sensors%2A.+New+York%3A+Wiley%2C+1994&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "R. P. Ribas, N. Bennouri, J. M. Karam, and B. Courtois, \"GaAs MEMS design using 0.2 \u03bcm HEMT MMIC technology,\" in *IEEE GaAs IC Tech. Symp. Dig.*, Oct. 1997, pp. 127\u2013130",
+    "doi": "10.1109/gaas.1997.628253",
+    "status": "resolved",
+    "title": "GaAs MEMS design using 0.2 \u03bcm HEMT MMIC technology",
+    "score": 141.53476,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/gaas.1997.628253"
+  },
+  {
+    "index": 14,
+    "raw": "E. Frlan, S. Meszaros, M. Cuhaci, and J. S. Wight, \"Computer aided design of square spiral transformers and inductors,\" in *IEEE MTT-S Int. Microwave Symp. Dig.*, Long Beach, CA, June 1989, pp. 661\u2013664",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+Frlan%2C+S.+Meszaros%2C+M.+Cuhaci%2C+and+J.+S.+Wight%2C+%22Computer+aided+design+of+square+spiral+transformers+and+inductors%2C%22+in+%2AIEEE+MTT-S+Int.+Microwave+Symp.+Dig.%2A%2C+Long+Beach%2C+CA%2C+June+1989%2C+pp.+661%E2%80%93664&rows=1"
+  },
+  {
+    "index": 15,
+    "raw": "G. G. Rabjohn, \"Monolithic microwave transformers,\" M. Eng. thesis, Carleton Univ., Ottawa, Ont., Canada, 1991",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=G.+G.+Rabjohn%2C+%22Monolithic+microwave+transformers%2C%22+M.+Eng.+thesis%2C+Carleton+Univ.%2C+Ottawa%2C+Ont.%2C+Canada%2C+1991&rows=1"
+  },
+  {
+    "index": 16,
+    "raw": "\"D02AH Design Manual,\" Philips Microwave, Limeil, France, Doc. PML-G-SC-0008-E / V2.0, Jan. 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=%22D02AH+Design+Manual%2C%22+Philips+Microwave%2C+Limeil%2C+France%2C+Doc.+PML-G-SC-0008-E+%2F+V2.0%2C+Jan.+1997&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "R. P. Ribas, J. L. Leclercq, J. M. Karam, B. Courtois, and P. Viktorovitch, \"Bulk micromachining characterization of 0.2 \u03bcm HEMT MMIC technology for GaAs MEMS design,\" *Mater. Sci. Eng.*, no. 1\u20133, pp. 267\u2013273, Feb. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+P.+Ribas%2C+J.+L.+Leclercq%2C+J.+M.+Karam%2C+B.+Courtois%2C+and+P.+Viktorovitch%2C+%22Bulk+micromachining+characterization+of+0.2+%CE%BCm+HEMT+MMIC+technology+for+GaAs+MEMS+design%2C%22+%2AMater.+Sci.+Eng.%2A%2C+no.+1%E2%80%933%2C+pp.+267%E2%80%93273%2C+Feb.+1998&rows=1"
+  },
+  {
+    "index": 18,
+    "raw": "W. R. Eisenstadt and Y. Eo, \"S-parameter-based IC interconnect transmission line characterization,\" *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 15, no. 4, Aug. 1992",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+R.+Eisenstadt+and+Y.+Eo%2C+%22S-parameter-based+IC+interconnect+transmission+line+characterization%2C%22+%2AIEEE+Trans.+Comp.%2C+Hybrids%2C+Manufact.+Technol.%2A%2C+vol.+15%2C+no.+4%2C+Aug.+1992&rows=1"
+  },
+  {
+    "index": 19,
+    "raw": "E. Pettenpaul, H. Kaputsa, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, \"CAD models of lumped elements on GaAs up to 18 GHz,\" *IEEE Trans. Microwave Theory Tech.*, vol. 36, pp. 294\u2013304, Feb. 1988",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+Pettenpaul%2C+H.+Kaputsa%2C+A.+Weisgerber%2C+H.+Mampe%2C+J.+Luginsland%2C+and+I.+Wolff%2C+%22CAD+models+of+lumped+elements+on+GaAs+up+to+18+GHz%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+36%2C+pp.+294%E2%80%93304%2C+Feb.+1988&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "F. W. Grover, *Inductance Calculations*. New York: Van Nostrand, 1946",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=F.+W.+Grover%2C+%2AInductance+Calculations%2A.+New+York%3A+Van+Nostrand%2C+1946&rows=1"
+  },
+  {
+    "index": 21,
+    "raw": "D. Krafesik and D. Dawson, \"A closed-form expression for representing the distributed nature of the spiral inductor,\" in *IEEE MTT-S Monolithic Circuits Symp. Dig.*, Baltimore, MD, 1986, pp. 87\u201391",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=D.+Krafesik+and+D.+Dawson%2C+%22A+closed-form+expression+for+representing+the+distributed+nature+of+the+spiral+inductor%2C%22+in+%2AIEEE+MTT-S+Monolithic+Circuits+Symp.+Dig.%2A%2C+Baltimore%2C+MD%2C+1986%2C+pp.+87%E2%80%9391&rows=1"
+  },
+  {
+    "index": 22,
+    "raw": "H. M. Greenhouse, \"Design of planar rectangular microelectronic inductors,\" *IEEE Trans. Parts, Mater., Packag.*, vol. PMP-10, pp. 101\u2013109, June 1974",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+M.+Greenhouse%2C+%22Design+of+planar+rectangular+microelectronic+inductors%2C%22+%2AIEEE+Trans.+Parts%2C+Mater.%2C+Packag.%2A%2C+vol.+PMP-10%2C+pp.+101%E2%80%93109%2C+June+1974&rows=1"
+  },
+  {
+    "index": 23,
+    "raw": "B. Courtois, \"Access to microsystem technology: The MPC services solution,\" *Microelectron. J.*, vol. 28, no. 4, pp. 407\u2013417, May 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=B.+Courtois%2C+%22Access+to+microsystem+technology%3A+The+MPC+services+solution%2C%22+%2AMicroelectron.+J.%2A%2C+vol.+28%2C+no.+4%2C+pp.+407%E2%80%93417%2C+May+1997&rows=1"
+  },
+  {
+    "index": 24,
+    "raw": "P. J. Van Wijnen, H. R. Claessen, and E. A. Wolshereimer, \"A new straight forward calibration and correction procedure for on-wafer high frequency S-parameter measurements (45 MHz\u201318 GHz),\" in *BCTM Dig.*, 1987, pp. 70\u201373",
+    "doi": null,
+    "status": "unresolved",
+    "title": "On-wafer single contact S-parameter measurements to 75 GHz: Calibration procedure and measurement system",
+    "score": 45.557926,
+    "title_overlap": 0.353,
+    "reason": "low_score:45.6"
+  },
+  {
+    "index": 25,
+    "raw": "C. Song, \"Commercial vision of siliconed inertial sensors,\" in *Proc. Int. Solid-State Sens. Actuators\u2014Transducers'97 Conf.*, Chicago, IL, pp. 839\u2013842",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+Song%2C+%22Commercial+vision+of+siliconed+inertial+sensors%2C%22+in+%2AProc.+Int.+Solid-State+Sens.+Actuators%E2%80%94Transducers%2797+Conf.%2A%2C+Chicago%2C+IL%2C+pp.+839%E2%80%93842&rows=1"
+  }
+]

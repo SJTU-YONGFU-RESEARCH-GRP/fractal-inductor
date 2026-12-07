@@ -1,0 +1,175 @@
+[
+  {
+    "index": 1,
+    "raw": "P. R. Gray and R. G. Meyer. \"Future directions in silicon IC's for RF personal communications.\" *Proc. IEEE Custom Integrated Circuits Conf.*, pp. 83\u201390 (1995)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+R.+Gray+and+R.+G.+Meyer.+%22Future+directions+in+silicon+IC%27s+for+RF+personal+communications.%22+%2AProc.+IEEE+Custom+Integrated+Circuits+Conf.%2A%2C+pp.+83%E2%80%9390+%281995%29&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "J. N. Burghartz. \"Progress in RF inductors on silicon\u2014Understanding substrate losses.\" *Proc. IEEE Int. Electron Devices Meeting*, pp. 523\u2013526 (1998)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz.+%22Progress+in+RF+inductors+on+silicon%E2%80%94Understanding+substrate+losses.%22+%2AProc.+IEEE+Int.+Electron+Devices+Meeting%2A%2C+pp.+523%E2%80%93526+%281998%29&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "H. Jiang, Y. Wang, J.-L. A. Yeh, and N. C. Tien. \"On-chip spiral inductors suspended over deep copper-lined cavities.\" *IEEE Trans. Microwave Theory Tech.*, vol. 48, pp. 2415\u20132423 (Dec. 2000)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Jiang%2C+Y.+Wang%2C+J.-L.+A.+Yeh%2C+and+N.+C.+Tien.+%22On-chip+spiral+inductors+suspended+over+deep+copper-lined+cavities.%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+48%2C+pp.+2415%E2%80%932423+%28Dec.+2000%29&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "H. Jiang, J.-L. A. Yeh, Y. Wang, and N. C. Tien. \"Electromagnetically shielded high-Q CMOS-compatible copper inductors.\" *IEEE Int. Solid-State Circuits Conf.*, pp. 330\u2013331 (2000)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Jiang%2C+J.-L.+A.+Yeh%2C+Y.+Wang%2C+and+N.+C.+Tien.+%22Electromagnetically+shielded+high-Q+CMOS-compatible+copper+inductors.%22+%2AIEEE+Int.+Solid-State+Circuits+Conf.%2A%2C+pp.+330%E2%80%93331+%282000%29&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "J. N. Burghartz, D. C. Edelstein, K. A. Jenkins, and Y. H. Kwart. \"Spiral inductors and transmission lines in silicon technology using copper-damascene interconnects and low-loss substrates.\" *IEEE Trans. Microwave Theory Tech.*, vol. 45, pp. 1961\u20131968 (Oct. 1997)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz%2C+D.+C.+Edelstein%2C+K.+A.+Jenkins%2C+and+Y.+H.+Kwart.+%22Spiral+inductors+and+transmission+lines+in+silicon+technology+using+copper-damascene+interconnects+and+low-loss+substrates.%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+45%2C+pp.+1961%E2%80%931968+%28Oct.+1997%29&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "X. Huo, K. J. Chen, and P. C. H. Chan. \"Silicon-based high-Q inductors incorporating electroplated copper and low-K BCB dielectric.\" *IEEE Electron Device Lett.*, vol. 23, pp. 520\u2013522 (Sept. 2002)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=X.+Huo%2C+K.+J.+Chen%2C+and+P.+C.+H.+Chan.+%22Silicon-based+high-Q+inductors+incorporating+electroplated+copper+and+low-K+BCB+dielectric.%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+23%2C+pp.+520%E2%80%93522+%28Sept.+2002%29&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "K. Kamogawa, K. Nishikawa, I. Toyoda, T. Tokumitsu, and M. Tanaka. \"A novel high-Q and wide-frequency-range inductor using Si 3-D MMIC technology.\" *IEEE Microwave Guided Wave Lett.*, vol. 9, pp. 16\u201318 (Jan. 1999)",
+    "doi": "10.1109/75.752110",
+    "status": "resolved",
+    "title": "A novel high-Q and wide-frequency-range inductor using Si 3-D MMIC technology",
+    "score": 137.0356,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/75.752110"
+  },
+  {
+    "index": 8,
+    "raw": "S. Jenei, S. Decoutere, K. Maex, and B. Nauwelaers. \"Add-on Cu/SiLK module for high-Q inductors.\" *IEEE Electron Device Lett.*, vol. 23, pp. 173\u2013175 (Apr. 2002)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Jenei%2C+S.+Decoutere%2C+K.+Maex%2C+and+B.+Nauwelaers.+%22Add-on+Cu%2FSiLK+module+for+high-Q+inductors.%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+23%2C+pp.+173%E2%80%93175+%28Apr.+2002%29&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "K. Benaissa, J.-Y. Yang, D. Crenshaw, B. Williams, S. Sridhar, J. Ai, G. Boselli, S. Zhao, S. Tang, S. Ashburn, P. Madhani, T. Blythe, N. Mahalingam, and H. Shichijo. \"RF CMOS on high-resistivity substrates for system-on-chip applications.\" *IEEE Trans. Electron Devices*, vol. 50, pp. 567\u2013576 (Mar. 2003)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+Benaissa%2C+J.-Y.+Yang%2C+D.+Crenshaw%2C+B.+Williams%2C+S.+Sridhar%2C+J.+Ai%2C+G.+Boselli%2C+S.+Zhao%2C+S.+Tang%2C+S.+Ashburn%2C+P.+Madhani%2C+T.+Blythe%2C+N.+Mahalingam%2C+and+H.+Shichijo.+%22RF+CMOS+on+high-resistivity+substrates+for+system-on-chip+applications.%22+%2AIEEE+Trans.+Electron+Devices%2A%2C+vol.+50%2C+pp.+567%E2%80%93576+%28Mar.+2003%29&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "R. Dekker, P. Baltus, M. van Deurzen, W. v. d. Einden, H. Maas, and A. Wagemans. \"An ultra low-power RF bipolar technology on glass.\" *Proc. IEEE Int. Electron Devices Meeting*, pp. 921\u2013923 (1997)",
+    "doi": "10.1109/iedm.1997.650531",
+    "status": "resolved",
+    "title": "An ultra low-power RF bipolar technology on glass",
+    "score": 150.42566,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/iedm.1997.650531"
+  },
+  {
+    "index": 11,
+    "raw": "J. Burghartz, D. Edelstein, M. Soyuer, H. Ainspan, and K. Jenkins. \"RF circuit design aspects of spiral inductors on silicon.\" *IEEE Int. Solid-State Circuits Conf.*, pp. 246\u2013247 (1998)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Burghartz%2C+D.+Edelstein%2C+M.+Soyuer%2C+H.+Ainspan%2C+and+K.+Jenkins.+%22RF+circuit+design+aspects+of+spiral+inductors+on+silicon.%22+%2AIEEE+Int.+Solid-State+Circuits+Conf.%2A%2C+pp.+246%E2%80%93247+%281998%29&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "D. Hisamoto, S. Tanaka, T. Tanimoto, and S. I. Kimura. \"Suspended SOI structure for advanced 0.1-um CMOS RF devices.\" *IEEE Trans. Electron Devices*, vol. 45, pp. 1039\u20131046 (May 1998)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=D.+Hisamoto%2C+S.+Tanaka%2C+T.+Tanimoto%2C+and+S.+I.+Kimura.+%22Suspended+SOI+structure+for+advanced+0.1-um+CMOS+RF+devices.%22+%2AIEEE+Trans.+Electron+Devices%2A%2C+vol.+45%2C+pp.+1039%E2%80%931046+%28May+1998%29&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "J. Kim, J.-O. Plouchart, N. Zamdmer, N. Fong, L.-H. Lu, Y. Tan, K. A. Jenkins, M. Shcrony, R. Groves, M. Kumar, and A. Ray. \"High-performance three-dimensional on-chip inductors in SOI CMOS technology for monolithic RF circuit applications.\" *IEEE MTT-S Int. Microwave Symp. Dig.*, pp. 77\u201380 (2003)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Kim%2C+J.-O.+Plouchart%2C+N.+Zamdmer%2C+N.+Fong%2C+L.-H.+Lu%2C+Y.+Tan%2C+K.+A.+Jenkins%2C+M.+Shcrony%2C+R.+Groves%2C+M.+Kumar%2C+and+A.+Ray.+%22High-performance+three-dimensional+on-chip+inductors+in+SOI+CMOS+technology+for+monolithic+RF+circuit+applications.%22+%2AIEEE+MTT-S+Int.+Microwave+Symp.+Dig.%2A%2C+pp.+77%E2%80%9380+%282003%29&rows=1"
+  },
+  {
+    "index": 14,
+    "raw": "J. Y.-C. Chang, A. A. Abidi, and M. Gaitan. \"Large suspended inductors on silicon and their use in a 2-um CMOS RF amplifier.\" *IEEE Electron Device Lett.*, vol. 14, pp. 246\u2013248 (May 1993)",
+    "doi": "10.1109/55.215182",
+    "status": "resolved",
+    "title": "Large suspended inductors on silicon and their use in a 2- mu m CMOS RF amplifier",
+    "score": 123.381905,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/55.215182"
+  },
+  {
+    "index": 15,
+    "raw": "C.-J. Chao, S.-C. Wong, C.-H. Kao, M.-J. Chen, L.-Y. Leu, and K.-Y. Chiu. \"Characterization and modeling of on-chip spiral inductors for Si RFICs.\" *IEEE Trans. Semiconduct. Manufact.*, vol. 15, pp. 19\u201329 (Feb. 2002)",
+    "doi": "10.1109/tsm.2002.983440",
+    "status": "resolved",
+    "title": "Characterization and modeling of on-chip spiral inductors for Si RFICs",
+    "score": 118.185,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tsm.2002.983440"
+  },
+  {
+    "index": 16,
+    "raw": "C. P. Yue and S. S. Wong. \"On-chip spiral inductors with patterned ground shields for Si-based RF IC's.\" *IEEE J. Solid-State Circuits*, vol. 33, pp. 743\u2013752 (May 1998)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue+and+S.+S.+Wong.+%22On-chip+spiral+inductors+with+patterned+ground+shields+for+Si-based+RF+IC%27s.%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+pp.+743%E2%80%93752+%28May+1998%29&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "S.-M. Yim, T. Chen, and K. K. O. \"The effects of a ground shield on the characteristics and performance of spiral inductors.\" *IEEE J. Solid-State Circuits*, vol. 37, pp. 237\u2013244 (Feb. 2002)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.-M.+Yim%2C+T.+Chen%2C+and+K.+K.+O.+%22The+effects+of+a+ground+shield+on+the+characteristics+and+performance+of+spiral+inductors.%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+37%2C+pp.+237%E2%80%93244+%28Feb.+2002%29&rows=1"
+  },
+  {
+    "index": 18,
+    "raw": "J. Rogers, T. Liang, T. Smy, N. Tait, and G. Tarr. \"A high Q on-chip Cu inductor post process for Si integrated circuits.\" *Proc. IEEE Int. Interconnect Technology Conf.*, pp. 239\u2013241 (1999)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Rogers%2C+T.+Liang%2C+T.+Smy%2C+N.+Tait%2C+and+G.+Tarr.+%22A+high+Q+on-chip+Cu+inductor+post+process+for+Si+integrated+circuits.%22+%2AProc.+IEEE+Int.+Interconnect+Technology+Conf.%2A%2C+pp.+239%E2%80%93241+%281999%29&rows=1"
+  },
+  {
+    "index": 19,
+    "raw": "S. Jenei, S. Decoutere, G. Winderickx, H. Struyf, Z. Tokei, I. Vervoort, I. Vos, P. Jaenen, L. Carbonell, B. De Jaeger, R. A. Donaton, S. Vanhaelemeersch, K. Maex, and B. Nauwelaers. \"High-Q inductor add-on module in thick Cu/SILK single damascene.\" *Proc. IEEE Int. Interconnect Technology Conf.*, pp. 107\u2013109 (2001)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Jenei%2C+S.+Decoutere%2C+G.+Winderickx%2C+H.+Struyf%2C+Z.+Tokei%2C+I.+Vervoort%2C+I.+Vos%2C+P.+Jaenen%2C+L.+Carbonell%2C+B.+De+Jaeger%2C+R.+A.+Donaton%2C+S.+Vanhaelemeersch%2C+K.+Maex%2C+and+B.+Nauwelaers.+%22High-Q+inductor+add-on+module+in+thick+Cu%2FSILK+single+damascene.%22+%2AProc.+IEEE+Int.+Interconnect+Technology+Conf.%2A%2C+pp.+107%E2%80%93109+%282001%29&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "K. O. \"Estimation methods for quality factors of inductors fabricated in silicon integrated circuit process technologies.\" *IEEE J. Solid-State Circuits*, vol. 33, pp. 1249\u20131252 (Aug. 1998)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+O.+%22Estimation+methods+for+quality+factors+of+inductors+fabricated+in+silicon+integrated+circuit+process+technologies.%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+pp.+1249%E2%80%931252+%28Aug.+1998%29&rows=1"
+  },
+  {
+    "index": 21,
+    "raw": "M. Park, S. Lee, C. S. Kim, H. K. Yu, and K. S. Nam. \"The detailed analysis of high Q CMOS-compatible microwave spiral inductors in silicon technology.\" *IEEE Trans. Electron Devices*, vol. 45, pp. 1953\u20131959 (Sept. 1998)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Park%2C+S.+Lee%2C+C.+S.+Kim%2C+H.+K.+Yu%2C+and+K.+S.+Nam.+%22The+detailed+analysis+of+high+Q+CMOS-compatible+microwave+spiral+inductors+in+silicon+technology.%22+%2AIEEE+Trans.+Electron+Devices%2A%2C+vol.+45%2C+pp.+1953%E2%80%931959+%28Sept.+1998%29&rows=1"
+  },
+  {
+    "index": 22,
+    "raw": "E. P. Vandamme, D. M. M. P. Schreurs, and C. van Dinther. \"Improved three-step de-embedding method to accurately account for the influence of pad parasitics in silicon on-wafer RF test-structures.\" *IEEE Trans. Electron Devices*, vol. 48, pp. 737\u2013742 (Apr. 2001)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+P.+Vandamme%2C+D.+M.+M.+P.+Schreurs%2C+and+C.+van+Dinther.+%22Improved+three-step+de-embedding+method+to+accurately+account+for+the+influence+of+pad+parasitics+in+silicon+on-wafer+RF+test-structures.%22+%2AIEEE+Trans.+Electron+Devices%2A%2C+vol.+48%2C+pp.+737%E2%80%93742+%28Apr.+2001%29&rows=1"
+  },
+  {
+    "index": 23,
+    "raw": "S. Kim and D. P. Neikirk. \"Compact equivalent circuit model for the skin effect.\" *IEEE MTT-S Int. Microwave Symp. Dig.*, pp. 1815\u20131816 (1996)",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Kim+and+D.+P.+Neikirk.+%22Compact+equivalent+circuit+model+for+the+skin+effect.%22+%2AIEEE+MTT-S+Int.+Microwave+Symp.+Dig.%2A%2C+pp.+1815%E2%80%931816+%281996%29&rows=1"
+  }
+]

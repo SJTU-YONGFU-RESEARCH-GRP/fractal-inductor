@@ -1,0 +1,78 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "SINGLE-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+    "page": 4,
+    "caption_bbox_pt": [
+      190.25399780273438,
+      58.394596099853516,
+      405.0295715332031,
+      75.3306884765625
+    ],
+    "body_bbox_pt": [
+      36.0,
+      77.3306884765625,
+      559.2760009765625,
+      175.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      31.0,
+      51.394596099853516,
+      564.2760009765625,
+      181.63360595703125
+    ],
+    "includes_caption": true,
+    "width_px": 2134,
+    "height_px": 522,
+    "csv": "table_i.csv",
+    "markdown": "table_i.md",
+    "extraction_method": "manual_verified_clean",
+    "extraction_score": 366.0,
+    "rows": 8,
+    "cols": 6,
+    "grid_score": 366.0,
+    "word_count_in_body": 65,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "MULTI-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+    "page": 4,
+    "caption_bbox_pt": [
+      191.71600341796875,
+      183.63360595703125,
+      403.5617980957031,
+      200.5706787109375
+    ],
+    "body_bbox_pt": [
+      36.0,
+      202.0,
+      559.2760009765625,
+      269.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      31.0,
+      180.0,
+      564.3,
+      271.0
+    ],
+    "includes_caption": true,
+    "width_px": 2158,
+    "height_px": 388,
+    "csv": "table_ii.csv",
+    "markdown": "table_ii.md",
+    "extraction_method": "manual_clip_verified_clean",
+    "extraction_score": 198.5,
+    "rows": 5,
+    "cols": 5,
+    "grid_score": 198.5,
+    "word_count_in_body": 42,
+    "needs_manual_review": false
+  }
+]

@@ -1,0 +1,1084 @@
+[
+  {
+    "figure_number": "2",
+    "caption": "Cross view of the integration substrate underneath the inductor structure after silicon removal.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.356,
+      "width_reference_ratio": 0.711,
+      "spans_midline": false,
+      "bbox": [
+        330.659912109375,
+        62.28010559082031,
+        522.659912109375,
+        210.360107421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          242.48028564453125
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 608
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          559.1548461914062,
+          242.48028564453125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 608
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_02_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          44.28010559082031,
+          559.1548461914062,
+          242.48028564453125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 596
+      }
+    ]
+  },
+  {
+    "figure_number": "1",
+    "caption": ". Top-view photograph of a four-and-one-half-turn square spiral RF integrated inductor, performed using silicon-based MCM technology, complemented with silicon micromachining postprocessing. The light square in the center corresponds to the area where silicon has been removed.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.359,
+      "width_reference_ratio": 0.719,
+      "spans_midline": false,
+      "bbox": [
+        66.95999908447266,
+        62.263671875,
+        260.9599914550781,
+        254.7000732421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.1708679199219,
+          312.5607604980469
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 818
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.0,
+          296.1708679199219,
+          312.5607604980469
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 818
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          44.263671875,
+          296.1708679199219,
+          312.5607604980469
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 806
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Equivalent inductance of the structure shown in",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.296,
+      "width_reference_ratio": 0.592,
+      "spans_midline": false,
+      "bbox": [
+        346.7998962402344,
+        249.78021240234375,
+        506.6398010253906,
+        444.42010498046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          243.48028564453125,
+          583.0,
+          485.48101806640625
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 727
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          243.48028564453125,
+          559.1866455078125,
+          485.48101806640625
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 727
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Q factor of the inductor structure shown in",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.289,
+      "width_reference_ratio": 0.579,
+      "spans_midline": false,
+      "bbox": [
+        87.0,
+        62.28007507324219,
+        243.24000549316406,
+        253.080078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          46.299720764160156,
+          297.6396484375,
+          285.2003173828125
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 718
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          46.299720764160156,
+          297.6396484375,
+          285.2003173828125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 718
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Qualitative graph showing the two meshing procedures used to simulate the inductor\u2019s electrical behavior. (a) Simple mesh. (b) Edge mesh.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.355,
+      "width_reference_ratio": 0.71,
+      "spans_midline": false,
+      "bbox": [
+        332.33990478515625,
+        62.28010559082031,
+        524.0999145507812,
+        280.92010498046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6407470703125,
+          46.299720764160156,
+          583.0,
+          324.9791564941406
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 837
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6407470703125,
+          46.299720764160156,
+          560.6874389648438,
+          324.9791564941406
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 837
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Comparison of the experimental and simulated equivalent inductance before silicon removal. The continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual clip with full 4-line caption and white pad",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.292,
+      "width_reference_ratio": 0.584,
+      "spans_midline": false,
+      "bbox": [
+        349.31988525390625,
+        336.420166015625,
+        506.9997863769531,
+        527.9400634765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          325.9791564941406,
+          583.0,
+          569.0599975585938
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 731
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6400146484375,
+          325.9791564941406,
+          560.7106323242188,
+          569.0599975585938
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 731
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_06_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          295.64,
+          325.98,
+          560.71,
+          579.0
+        ],
+        "includes_caption": true,
+        "width_px": 821,
+        "height_px": 784
+      }
+    ],
+    "caption_bbox_pt": [
+      302.6400146484375,
+      537.4876098632812,
+      553.7106323242188,
+      575.0592651367188
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Q factor as a function of the metal strip width for different 20-nH RF integrated inductors. are the obtained Q factors at 0.7-GHz frequency of operation,",
+    "page": 4,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.283,
+      "width_reference_ratio": 0.566,
+      "spans_midline": false,
+      "bbox": [
+        350.27978515625,
+        62.28031921386719,
+        503.15966796875,
+        252.480224609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          294.08050537109375
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 763
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          559.2155151367188,
+          294.08050537109375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 763
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_09_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          44.28031921386719,
+          559.2155151367188,
+          294.08050537109375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 751
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Comparison of the experimental and simulated Q factor before silicon removal. Continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual clip with full 4-line caption and white pad",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.286,
+      "width_reference_ratio": 0.572,
+      "spans_midline": false,
+      "bbox": [
+        86.45999908447266,
+        62.27998352050781,
+        240.77999877929688,
+        255.239990234375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.1600341796875,
+          296.95928955078125
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 771
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.0,
+          296.1600341796875,
+          296.95928955078125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 771
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          44.27998352050781,
+          296.1600341796875,
+          296.95928955078125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 759
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_07_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          31.1,
+          40.0,
+          296.19,
+          305.5
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 821
+      }
+    ],
+    "caption_bbox_pt": [
+      38.099998474121094,
+      265.38763427734375,
+      289.1939697265625,
+      302.8995056152344
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Comparison of the experimental and simulated Q factor after silicon removal. Continuous line corresponds to the experimental data, are the simulated results obtained using simple mesh, and",
+    "page": 4,
+    "file": "figure_08.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual clip with full 4-line caption and white pad",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.289,
+      "width_reference_ratio": 0.578,
+      "spans_midline": false,
+      "bbox": [
+        85.62000274658203,
+        322.2601013183594,
+        241.6199951171875,
+        511.9801025390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          306.8995056152344,
+          296.1600341796875,
+          553.6992797851562
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 742
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          306.8995056152344,
+          296.1600341796875,
+          553.6992797851562
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 742
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_08_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          31.1,
+          306.9,
+          296.19,
+          563.5
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 795
+      }
+    ],
+    "caption_bbox_pt": [
+      38.099998474121094,
+      522.1276245117188,
+      289.1939697265625,
+      559.6395263671875
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Optimized 20-nH inductor\u2019s layout for a working frequency of 3.5 GHz.",
+    "page": 6,
+    "file": "figure_10.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.267,
+      "width_reference_ratio": 0.533,
+      "spans_midline": false,
+      "bbox": [
+        91.68000030517578,
+        62.28009033203125,
+        235.67999267578125,
+        249.9600830078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.17083740234375,
+          282.080322265625
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 727
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.0,
+          296.17083740234375,
+          282.080322265625
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 727
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_10_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          44.28009033203125,
+          296.17083740234375,
+          282.080322265625
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 715
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Q factor as a function of frequency for different eight-turns 20-nH RF integrated inductors: (\u2013 - \u2013) corresponds to an inductor performed using a metal strip 10-\u0016m wide, (\u2013 \u2013 \u2013) 25 \u0016m, (- - - - - -) 40 \u0016m, and (\u2014) optimized layout of",
+    "page": 6,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.289,
+      "width_reference_ratio": 0.578,
+      "spans_midline": false,
+      "bbox": [
+        348.659912109375,
+        62.28009033203125,
+        504.659912109375,
+        252.9600830078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          303.0205078125
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 790
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          559.1942749023438,
+          303.0205078125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 790
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_11_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          44.28009033203125,
+          559.1942749023438,
+          303.0205078125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 778
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Top-view photograph of the IC designed to test the inductor\u2019s layout optimization method. Three constant strip-width inductors are integrated together with the optimized layout. Some test structures are also included to allow pad deembedding purposes.",
+    "page": 6,
+    "file": "figure_12.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.356,
+      "width_reference_ratio": 0.711,
+      "spans_midline": false,
+      "bbox": [
+        330.7799072265625,
+        310.9473876953125,
+        522.77978515625,
+        501.42010498046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          304.0205078125,
+          583.0,
+          551.4791870117188
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 743
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          304.0205078125,
+          559.1787719726562,
+          551.4791870117188
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 743
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "Experimental Q factors as a function of frequency for the inductor structures on",
+    "page": 7,
+    "file": "figure_13.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.29,
+      "width_reference_ratio": 0.58,
+      "spans_midline": false,
+      "bbox": [
+        86.87999725341797,
+        62.28007507324219,
+        243.3599853515625,
+        256.080078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          46.299720764160156,
+          297.6861267089844,
+          306.1405029296875
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 781
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_13_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          46.299720764160156,
+          297.6861267089844,
+          306.1405029296875
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 781
+      }
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Simulated Q factors as a function of frequency for the inductor structures on",
+    "page": 7,
+    "file": "figure_14.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.288,
+      "width_reference_ratio": 0.577,
+      "spans_midline": false,
+      "bbox": [
+        87.30000305175781,
+        318.89996337890625,
+        243.05999755859375,
+        514.97998046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_14_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          307.1405029296875,
+          297.67962646484375,
+          565.1002807617188
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 775
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_14_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          307.1405029296875,
+          297.67962646484375,
+          565.1002807617188
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 775
+      }
+    ]
+  }
+]

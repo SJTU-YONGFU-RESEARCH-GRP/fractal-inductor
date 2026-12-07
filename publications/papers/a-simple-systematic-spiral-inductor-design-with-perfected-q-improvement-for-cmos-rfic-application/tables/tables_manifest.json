@@ -1,0 +1,40 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "EXTRACTED PARAMETER VALUES OF THE COMPONENTS IN THE EQUIVALENT-CIRCUIT MODEL",
+    "page": 4,
+    "caption_bbox_pt": [
+      335.9997863769531,
+      255.33860778808594,
+      520.2645263671875,
+      281.2489013671875
+    ],
+    "body_bbox_pt": [
+      315.0,
+      287.5802001953125,
+      558.0,
+      448.580078125
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      310.0,
+      248.33860778808594,
+      563.0,
+      455.580078125
+    ],
+    "includes_caption": true,
+    "width_px": 1012,
+    "height_px": 830,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

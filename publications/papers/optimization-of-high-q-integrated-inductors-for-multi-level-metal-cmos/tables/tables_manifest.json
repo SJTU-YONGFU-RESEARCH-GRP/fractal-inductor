@@ -1,0 +1,230 @@
+[
+  {
+    "file": "table_01.png",
+    "table_number": "1",
+    "caption": "Basic inductor equations",
+    "page": 1,
+    "caption_bbox_pt": [
+      72.4000015258789,
+      461.4859924316406,
+      237.4545440673828,
+      474.548583984375
+    ],
+    "body_bbox_pt": [
+      69.0,
+      480.0,
+      303.0,
+      583.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      66.0,
+      459.0,
+      305.0,
+      585.0
+    ],
+    "includes_caption": true,
+    "width_px": 980,
+    "height_px": 528,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 87,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_02.png",
+    "table_number": "2",
+    "caption": "Process parameters",
+    "page": 1,
+    "caption_bbox_pt": [
+      324.0,
+      555.0679931640625,
+      439.51544189453125,
+      565.9166259765625
+    ],
+    "body_bbox_pt": [
+      320.0,
+      570.0,
+      548.0,
+      696.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "ambiguous",
+    "clip_pt": [
+      318.0,
+      552.0,
+      550.0,
+      698.0
+    ],
+    "includes_caption": true,
+    "width_px": 952,
+    "height_px": 608,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 145,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_03.png",
+    "table_number": "3",
+    "caption": "Comparison of inductor characteristics for different substrates",
+    "page": 2,
+    "caption_bbox_pt": [
+      71.80000305175781,
+      273.6451721191406,
+      302.90966796875,
+      298.7432861328125
+    ],
+    "body_bbox_pt": [
+      69.0,
+      302.0,
+      301.0,
+      383.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      67.0,
+      271.0,
+      305.0,
+      385.0
+    ],
+    "includes_caption": true,
+    "width_px": 976,
+    "height_px": 480,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 117,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_04.png",
+    "table_number": "4",
+    "caption": "Comparison of multiple layer inductors",
+    "page": 2,
+    "caption_bbox_pt": [
+      71.5,
+      536.8124389648438,
+      304.4620666503906,
+      549.54296875
+    ],
+    "body_bbox_pt": [
+      69.0,
+      554.0,
+      304.0,
+      635.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      67.0,
+      534.0,
+      306.0,
+      637.0
+    ],
+    "includes_caption": true,
+    "width_px": 980,
+    "height_px": 436,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 117,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_05.png",
+    "table_number": "5",
+    "caption": "Circular vs square inductor layout.",
+    "page": 2,
+    "caption_bbox_pt": [
+      318.20001220703125,
+      99.91243743896484,
+      528.9253540039062,
+      112.64293670654297
+    ],
+    "body_bbox_pt": [
+      316.0,
+      118.0,
+      542.0,
+      177.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      315.0,
+      97.0,
+      544.0,
+      179.0
+    ],
+    "includes_caption": true,
+    "width_px": 940,
+    "height_px": 352,
+    "csv": "table_05.csv",
+    "markdown": "table_05.md",
+    "extraction_method": "word_grid",
+    "extraction_score": 33.0,
+    "rows": 3,
+    "cols": 5,
+    "grid_score": 33.0,
+    "word_count_in_body": 15,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_06.png",
+    "table_number": "6",
+    "caption": "Calculation of L, R and C",
+    "page": 3,
+    "caption_bbox_pt": [
+      68.30000305175781,
+      413.54412841796875,
+      238.75900268554688,
+      426.3853454589844
+    ],
+    "body_bbox_pt": [
+      63.0,
+      430.0,
+      298.0,
+      670.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      62.0,
+      410.0,
+      300.0,
+      671.0
+    ],
+    "includes_caption": true,
+    "width_px": 976,
+    "height_px": 1068,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 143,
+    "needs_manual_review": true
+  }
+]

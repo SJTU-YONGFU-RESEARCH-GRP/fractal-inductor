@@ -1,0 +1,97 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/modeling-of-spiral-inductors-on-lossy-substrates-for-rfic-applications/paper.pdf",
+  "page_count": 4,
+  "figure_caption_count": 4,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "5"
+  ],
+  "table_caption_count": 0,
+  "unique_table_numbers": [],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Example of a Si-SiOz-based spiral structure",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Equivalent circuit for Si-Si02 microstrip cou- pled lines in skin effect mode",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Synthesis of a ladder network from the dis- tributed model for turns of a spiral inductor",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Comparison of (a) inductance and (b) quality factor for simulations with (-. distributed, .. lad- der) and without (- -) Si substra.te effects, versus measured data (-)",
+      "page": 4
+    }
+  ],
+  "tables": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 2883,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Example of a Si-SiOz-based spiral structure",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4189,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Equivalent circuit for Si-Si02 microstrip cou- pled lines in skin effect mode",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 1714,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Synthesis of a ladder network from the dis- tributed model for turns of a spiral inductor",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 3081,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Comparison of (a) inductance and (b) quality factor for simulations with (-. distributed, .. lad- der) and without (- -) Si substra.te effects, versus measured data (-)",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ],
+  "figure_number_gaps": [
+    4
+  ]
+}

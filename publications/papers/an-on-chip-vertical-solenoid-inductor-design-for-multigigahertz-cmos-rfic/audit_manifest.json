@@ -1,0 +1,252 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/an-on-chip-vertical-solenoid-inductor-design-for-multigigahertz-cmos-rfic/paper.pdf",
+  "page_count": 8,
+  "figure_caption_count": 14,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 1,
+  "unique_table_numbers": [
+    "I"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Equivalent parallel RLC circuit for an inductor. External tuning capacitor C",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Cross-sectional view of the conventional planar spiral inductor.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Cross-sectional view of the vertical solenoid inductor.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Simulated QF of 4.8-nH solenoid inductors with a different number of metal layers using EM simulation. The performance of the inductor in terms of QF and SRF, as well as the area occupied improves with the number of metal layers available from the process.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Single-turn stacked inductor can be represented by the distributed model. It has a smaller effective resonant capacitance, as well as higher SRF, as shown by the simpli\ufb01ed \ufb01rst-order model. For a \ufb01xed inductance, the greater the number of metal layers n, the smaller the metal\u2013metal overlapping capacitance C due to reduced coil radius. As a result, the total capacitance C=n will be reduced even more.",
+      "page": 3
+    },
+    {
+      "number": "6",
+      "caption": "Contour plot of: (a) the impedance and (b) the QF of the LC tank using solenoid inductors resonating at 5.2 GHz with different metal width and coil radius. The two dashed lines indicate the percentages of total tank capacitance available to the external tuning capacitor. Different design goal leads to different optimal design parameters.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "Optimal inductor geometries for the maximum LC-tank impedance and maximum LC-tank QF at 5.2 GHz under the constrain of a \ufb01xed percentage of total tank capacitance available to the external tuning capacitor.",
+      "page": 5
+    },
+    {
+      "number": "8",
+      "caption": "Die photographs of: (top) vertical solenoid inductors and (bottom) planar spiral inductors. Poly PGS is used underneath the inductor.",
+      "page": 5
+    },
+    {
+      "number": "9",
+      "caption": "Measured QFs of solenoid inductors and spiral inductors. The poly PGS improves the maximum QF for the spiral inductors, but not for the solenoid inductors due to their self-shielding property. Poly PGS reduces the SRF for both inductors.",
+      "page": 5
+    },
+    {
+      "number": "10",
+      "caption": "QF of the inductor extracted from the measurement results using (6). Solenoid inductors have higher QF and poly PGS provides only little improvement.",
+      "page": 6
+    },
+    {
+      "number": "11",
+      "caption": "Simple lumped-circuit model for an on-chip inductor. In this model, only the series resistor R",
+      "page": 6
+    },
+    {
+      "number": "12",
+      "caption": "Extracted inductance L",
+      "page": 6
+    },
+    {
+      "number": "13",
+      "caption": "Magnitude of S",
+      "page": 6
+    },
+    {
+      "number": "14",
+      "caption": "Measured inductance and SRF against the inductor coil radius of vertical solenoid inductors. The metal width is \ufb01xed at 14 \u0016m. The inductance is roughly proportional to the inductor coil radius, while the SRF is inversely proportional to the inductance.",
+      "page": 7
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "OPTIMAL INDUCTOR GEOMETRY FOR DIFFERENT DESIGN SPECIFICATIONS, f",
+      "page": 5
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 6247,
+      "raster_image_count": 6,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4567,
+      "raster_image_count": 31,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Equivalent parallel RLC circuit for an inductor. External tuning capacitor C",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "Cross-sectional view of the conventional planar spiral inductor.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 5297,
+      "raster_image_count": 5,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Cross-sectional view of the vertical solenoid inductor.",
+          "page": 3
+        },
+        {
+          "number": "4",
+          "caption": "Simulated QF of 4.8-nH solenoid inductors with a different number of metal layers using EM simulation. The performance of the inductor in terms of QF and SRF, as well as the area occupied improves with the number of metal layers available from the process.",
+          "page": 3
+        },
+        {
+          "number": "5",
+          "caption": "Single-turn stacked inductor can be represented by the distributed model. It has a smaller effective resonant capacitance, as well as higher SRF, as shown by the simpli\ufb01ed \ufb01rst-order model. For a \ufb01xed inductance, the greater the number of metal layers n, the smaller the metal\u2013metal overlapping capacitance C due to reduced coil radius. As a result, the total capacitance C=n will be reduced even more.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4307,
+      "raster_image_count": 27,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Contour plot of: (a) the impedance and (b) the QF of the LC tank using solenoid inductors resonating at 5.2 GHz with different metal width and coil radius. The two dashed lines indicate the percentages of total tank capacitance available to the external tuning capacitor. Different design goal leads to different optimal design parameters.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 2932,
+      "raster_image_count": 6,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Optimal inductor geometries for the maximum LC-tank impedance and maximum LC-tank QF at 5.2 GHz under the constrain of a \ufb01xed percentage of total tank capacitance available to the external tuning capacitor.",
+          "page": 5
+        },
+        {
+          "number": "8",
+          "caption": "Die photographs of: (top) vertical solenoid inductors and (bottom) planar spiral inductors. Poly PGS is used underneath the inductor.",
+          "page": 5
+        },
+        {
+          "number": "9",
+          "caption": "Measured QFs of solenoid inductors and spiral inductors. The poly PGS improves the maximum QF for the spiral inductors, but not for the solenoid inductors due to their self-shielding property. Poly PGS reduces the SRF for both inductors.",
+          "page": 5
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "OPTIMAL INDUCTOR GEOMETRY FOR DIFFERENT DESIGN SPECIFICATIONS, f",
+          "page": 5
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 3278,
+      "raster_image_count": 19,
+      "figure_captions": [
+        {
+          "number": "10",
+          "caption": "QF of the inductor extracted from the measurement results using (6). Solenoid inductors have higher QF and poly PGS provides only little improvement.",
+          "page": 6
+        },
+        {
+          "number": "11",
+          "caption": "Simple lumped-circuit model for an on-chip inductor. In this model, only the series resistor R",
+          "page": 6
+        },
+        {
+          "number": "12",
+          "caption": "Extracted inductance L",
+          "page": 6
+        },
+        {
+          "number": "13",
+          "caption": "Magnitude of S",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 7199,
+      "raster_image_count": 13,
+      "figure_captions": [
+        {
+          "number": "14",
+          "caption": "Measured inductance and SRF against the inductor coil radius of vertical solenoid inductors. The metal width is \ufb01xed at 14 \u0016m. The inductance is roughly proportional to the inductor coil radius, while the SRF is inversely proportional to the inductance.",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 2136,
+      "raster_image_count": 2,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Lumped model of multilayer on-chip inductors.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean lumped circuit diagram and caption without title bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.347,
+      "width_column_ratio": 0.694,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.272,
+      "width_reference_ratio": 0.544,
+      "spans_midline": false,
+      "bbox": [
+        355.31988525390625,
+        165.83999633789062,
+        497.31988525390625,
+        294.8399963378906
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          48.93214416503906,
+          565.0,
+          317.668212890625
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 808
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          139.83999633789062,
+          508.31988525390625,
+          317.668212890625
+        ],
+        "includes_caption": true,
+        "width_px": 643,
+        "height_px": 535
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          147.83999633789062,
+          508.31988525390625,
+          317.668212890625
+        ],
+        "includes_caption": true,
+        "width_px": 643,
+        "height_px": 511
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Cross section of a metal segment showing the normal magnetic \ufb01eld B(x; y), and eddy current with width w",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean cross section diagram and full 2-line caption without header",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.205,
+      "width_reference_ratio": 0.41,
+      "spans_midline": false,
+      "bbox": [
+        111.30000305175781,
+        65.82012939453125,
+        218.3000030517578,
+        137.82012939453125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          297.6509704589844,
+          169.8660125732422
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 364
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          48.93214416503906,
+          297.6509704589844,
+          169.8660125732422
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 364
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Structure of multilayer inductor studied.",
+    "page": 4,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean 3D multilayer inductor diagram with M1/M2/M3 labels and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.302,
+      "width_column_ratio": 0.604,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.435,
+      "width_reference_ratio": 0.87,
+      "spans_midline": false,
+      "bbox": [
+        51.2400016784668,
+        65.380126953125,
+        278.239990234375,
+        199.380126953125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          286.0,
+          224.1282196044922
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 527
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          48.93214416503906,
+          289.239990234375,
+          224.1282196044922
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 527
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Comparison of self-resonant frequencies of inductors with different metal widths: normal samples (O: model, \u0001: experiment), and back-etched samples (",
+    "page": 5,
+    "file": "figure_04.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight SRF plot and full 3-line caption without running header",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.469,
+      "width_reference_ratio": 0.939,
+      "spans_midline": false,
+      "bbox": [
+        40.79999923706055,
+        65.54010009765625,
+        285.79998779296875,
+        261.54010009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.2099304199219,
+          302.3080749511719
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 787
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          29.799999237060547,
+          47.54010009765625,
+          296.79998779296875,
+          302.3080749511719
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 765
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Comparison of metal resistance due to proximity effect (R",
+    "page": 5,
+    "file": "figure_05.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad=12 covering full 3-line caption and excluding running header",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.442,
+      "width_column_ratio": 0.884,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.464,
+      "width_reference_ratio": 0.927,
+      "spans_midline": false,
+      "bbox": [
+        305.33990478515625,
+        65.94012451171875,
+        547.3397827148438,
+        263.94012451171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          565.0,
+          287.046142578125
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 742
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          558.3397827148438,
+          287.046142578125
+        ],
+        "includes_caption": true,
+        "width_px": 794,
+        "height_px": 742
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.139892578125,
+          47.94012451171875,
+          558.3397827148438,
+          287.046142578125
+        ],
+        "includes_caption": true,
+        "width_px": 794,
+        "height_px": 719
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_05_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          294.0,
+          49.0,
+          558.0,
+          305.0
+        ],
+        "includes_caption": true,
+        "width_px": 816,
+        "height_px": 792
+      }
+    ],
+    "caption_bbox_pt": [
+      301.14,
+      275.77,
+      552.2,
+      301.71
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Comparison of resistance due to substrate eddy-current loss (R",
+    "page": 5,
+    "file": "figure_06.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad=12 covering full 3-line caption without bottom truncation",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.454,
+      "width_column_ratio": 0.908,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        303.659912109375,
+        319.3802490234375,
+        549.6597900390625,
+        514.380126953125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          305.7090148925781,
+          565.0,
+          537.4260864257812
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 696
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          292.659912109375,
+          305.7090148925781,
+          560.6597900390625,
+          537.4260864257812
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 696
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_06_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          293.0,
+          306.0,
+          560.0,
+          555.0
+        ],
+        "includes_caption": true,
+        "width_px": 825,
+        "height_px": 771
+      }
+    ],
+    "caption_bbox_pt": [
+      301.14,
+      526.15,
+      552.21,
+      552.09
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Comparison of Q factors of inductors with different metal widths: our model (solid line) and experiment (",
+    "page": 6,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean Q-factor vs frequency plot and full 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.469,
+      "width_reference_ratio": 0.939,
+      "spans_midline": false,
+      "bbox": [
+        42.47999954223633,
+        65.90008544921875,
+        287.4800109863281,
+        261.90008544921875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          297.6365966796875,
+          294.56829833984375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 738
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.479999542236328,
+          48.93214416503906,
+          298.4800109863281,
+          294.56829833984375
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 738
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Comparison of Q factors of inductors with different metal widths after etching the substrate: our model (solid line) and numerical simulation (",
+    "page": 6,
+    "file": "figure_08.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad=12 covering full 3-line caption without bottom truncation",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.458,
+      "width_reference_ratio": 0.916,
+      "spans_midline": false,
+      "bbox": [
+        45.540000915527344,
+        312.7401123046875,
+        284.5398864746094,
+        508.7401123046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          295.5683288574219,
+          297.65399169921875,
+          541.46826171875
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 739
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599830627441406,
+          295.5683288574219,
+          297.65399169921875,
+          541.46826171875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 739
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_08_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          32.0,
+          296.0,
+          298.0,
+          551.0
+        ],
+        "includes_caption": true,
+        "width_px": 822,
+        "height_px": 789
+      }
+    ],
+    "caption_bbox_pt": [
+      39.6,
+      521.42,
+      290.69,
+      547.41
+    ]
+  }
+]

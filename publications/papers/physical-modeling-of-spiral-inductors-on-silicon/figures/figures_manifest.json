@@ -1,0 +1,890 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Top(die photo); Middle, 3-D view; Bottom, the lumped physical model of a spiral inductor on silicon.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.381,
+      "width_reference_ratio": 0.763,
+      "spans_midline": false,
+      "bbox": [
+        325.2598876953125,
+        131.04010009765625,
+        531.1798095703125,
+        525.2401123046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          46.299720764160156,
+          583.0,
+          557.3594970703125
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 1535
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6400146484375,
+          105.04010009765625,
+          560.6548461914062,
+          557.3594970703125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1358
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          295.6400146484375,
+          113.04010009765625,
+          560.6548461914062,
+          557.3594970703125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1334
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Dependency of self inductance on the wire cross-section dimensions for different wire lengths.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.456,
+      "width_reference_ratio": 0.913,
+      "spans_midline": false,
+      "bbox": [
+        40.439998626708984,
+        62.28007507324219,
+        286.91998291015625,
+        233.76007080078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.1310729980469,
+          265.88031005859375
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 678
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.439998626708984,
+          40.0,
+          297.91998291015625,
+          265.88031005859375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 678
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_02_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          29.439998626708984,
+          44.28007507324219,
+          297.91998291015625,
+          265.88031005859375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 666
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Mutual inductance and coupling coefficient between two wires as a function of (a) line-to-line spacing, s; and (b) line pitch, d:",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.459,
+      "width_reference_ratio": 0.918,
+      "spans_midline": false,
+      "bbox": [
+        302.7598876953125,
+        62.280120849609375,
+        550.6798095703125,
+        457.4400634765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          492.2595520019531
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 1357
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.7598876953125,
+          40.0,
+          561.6798095703125,
+          492.2595520019531
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 1357
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_03_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          291.7598876953125,
+          44.280120849609375,
+          561.6798095703125,
+          492.2595520019531
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 1345
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Proximity effect on series resistance for (a) side-by-side and (b) stacked wires.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.432,
+      "width_reference_ratio": 0.865,
+      "spans_midline": false,
+      "bbox": [
+        311.45989990234375,
+        62.28007507324219,
+        544.9799194335938,
+        300.0000915527344
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          46.299720764160156,
+          583.0,
+          332.1195068359375
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 859
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6400146484375,
+          46.299720764160156,
+          560.6868896484375,
+          332.1195068359375
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 859
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Effect of metal material on Q:",
+    "page": 5,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.235,
+      "width_column_ratio": 0.469,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.468,
+      "width_reference_ratio": 0.935,
+      "spans_midline": false,
+      "bbox": [
+        302.639892578125,
+        62.28031921386719,
+        555.1198120117188,
+        254.04022216796875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          46.299720764160156,
+          583.0,
+          288.6795654296875
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 729
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.639892578125,
+          46.299720764160156,
+          566.1198120117188,
+          288.6795654296875
+        ],
+        "includes_caption": true,
+        "width_px": 825,
+        "height_px": 729
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Measured and modeled values of S",
+    "page": 5,
+    "file": "figure_05.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with full 2-line caption and white-pad 12",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.256,
+      "width_column_ratio": 0.512,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.461,
+      "width_reference_ratio": 0.922,
+      "spans_midline": false,
+      "bbox": [
+        40.7400016784668,
+        62.279296875,
+        289.6199951171875,
+        310.2601013183594
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          46.299720764160156,
+          295.0,
+          334.4595642089844
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 866
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.740001678466797,
+          46.299720764160156,
+          300.6199951171875,
+          334.4595642089844
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 866
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_05_z_manual.png",
+        "method": "manual_clip_white_pad",
+        "clip_pt": [
+          35.0,
+          55.0,
+          296.0,
+          344.0
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 891
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Effect of oxide thickness on Q:",
+    "page": 6,
+    "file": "figure_08.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.241,
+      "width_column_ratio": 0.482,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        302.45989990234375,
+        62.28021240234375,
+        550.85986328125,
+        253.68011474609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          276.85955810546875
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 711
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.45989990234375,
+          40.0,
+          561.85986328125,
+          276.85955810546875
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 711
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_08_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          291.45989990234375,
+          44.28021240234375,
+          561.85986328125,
+          276.85955810546875
+        ],
+        "includes_caption": true,
+        "width_px": 812,
+        "height_px": 699
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Effect of metal scheme on Q:",
+    "page": 6,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.231,
+      "width_column_ratio": 0.461,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.461,
+      "width_reference_ratio": 0.922,
+      "spans_midline": false,
+      "bbox": [
+        39.2400016784668,
+        62.28010559082031,
+        288.1199951171875,
+        254.04010009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          295.0,
+          277.21954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 712
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          28.240001678466797,
+          40.0,
+          299.1199951171875,
+          277.21954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 814,
+        "height_px": 712
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          28.240001678466797,
+          44.28010559082031,
+          299.1199951171875,
+          277.21954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 814,
+        "height_px": 700
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Effect of substrate resistivity on Q:",
+    "page": 6,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.263,
+      "width_column_ratio": 0.527,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.459,
+      "width_reference_ratio": 0.917,
+      "spans_midline": false,
+      "bbox": [
+        302.81988525390625,
+        285.2402038574219,
+        550.499755859375,
+        476.6401062011719
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          277.85955810546875,
+          583.0,
+          499.7595520019531
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 667
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.81988525390625,
+          277.85955810546875,
+          561.499755859375,
+          499.7595520019531
+        ],
+        "includes_caption": true,
+        "width_px": 810,
+        "height_px": 667
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Effect of layout dimensions on Q:",
+    "page": 6,
+    "file": "figure_10.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.265,
+      "width_column_ratio": 0.529,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.921,
+      "spans_midline": false,
+      "bbox": [
+        302.3998107910156,
+        508.14019775390625,
+        551.0396728515625,
+        700.6201171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          500.7595520019531,
+          583.0,
+          723.799560546875
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 670
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.3998107910156,
+          500.7595520019531,
+          562.0396728515625,
+          723.799560546875
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 670
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Vertification of the physical model using published data.",
+    "page": 7,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.395,
+      "width_column_ratio": 0.789,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.46,
+      "width_reference_ratio": 0.92,
+      "spans_midline": false,
+      "bbox": [
+        40.97999954223633,
+        62.27998352050781,
+        289.3800048828125,
+        255.239990234375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          46.299720764160156,
+          295.0,
+          278.71954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 699
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.979999542236328,
+          46.299720764160156,
+          300.3800048828125,
+          278.71954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 699
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Contour plots of Q as a function of the inductance and outer dimension of square spiral inductors at (a) 0.6 GHz, (b) 1.0 GHz, (c) 1.6 GHz, and (d) 3.0 GHz.",
+    "page": 7,
+    "file": "figure_12.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "visual QA confirmed complete artwork and full caption without bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.462,
+      "width_reference_ratio": 0.924,
+      "spans_midline": false,
+      "bbox": [
+        303.4198913574219,
+        62.28022766113281,
+        553.019775390625,
+        372.0000915527344
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          46.299720764160156,
+          583.0,
+          413.1200256347656
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 1102
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          292.4198913574219,
+          46.299720764160156,
+          564.019775390625,
+          413.1200256347656
+        ],
+        "includes_caption": true,
+        "width_px": 816,
+        "height_px": 1102
+      }
+    ]
+  }
+]

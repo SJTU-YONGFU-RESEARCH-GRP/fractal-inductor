@@ -1,0 +1,905 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Front-side bulk micromachined structures. (a) Suspended microstrip line. (b) Membrane-supported inductor. (c) Planar spiral inductor with strips suspended individually.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "d_full_width_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.755,
+      "width_reference_ratio": 0.755,
+      "spans_midline": true,
+      "bbox": [
+        91.44000244140625,
+        62.28008270263672,
+        498.9599914550781,
+        517.380126953125
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_01_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          583.0,
+          558.499267578125
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1556
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_01_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          29.0,
+          44.28008270263672,
+          583.0,
+          558.499267578125
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1544
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_01_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          31.103546142578125,
+          44.28008270263672,
+          559.1668701171875,
+          558.499267578125
+        ],
+        "includes_caption": true,
+        "width_px": 1585,
+        "height_px": 1544
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Lumped-element equivalent models. (a) Microstrip line. (b) Planar inductor. (c) Transformer.",
+    "page": 3,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.334,
+      "width_reference_ratio": 0.668,
+      "spans_midline": false,
+      "bbox": [
+        337.9798889160156,
+        62.28009033203125,
+        518.4597778320312,
+        427.14013671875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6412658691406,
+          46.299720764160156,
+          583.0,
+          468.25927734375
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 1267
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6412658691406,
+          46.299720764160156,
+          560.68798828125,
+          468.25927734375
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 1267
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Effective permittivity versus air-gap height of a suspended microstrip line.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.47,
+      "width_reference_ratio": 0.94,
+      "spans_midline": false,
+      "bbox": [
+        302.6398010253906,
+        478.62017822265625,
+        556.5596923828125,
+        639.5401000976562
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          469.25927734375,
+          583.0,
+          671.6594848632812
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 608
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.6398010253906,
+          469.25927734375,
+          567.5596923828125,
+          671.6594848632812
+        ],
+        "includes_caption": true,
+        "width_px": 829,
+        "height_px": 608
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Microphotograph of 12-nH planar spiral inductor with isolated strips.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.462,
+      "width_column_ratio": 0.925,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.438,
+      "width_reference_ratio": 0.875,
+      "spans_midline": false,
+      "bbox": [
+        308.5198059082031,
+        62.236785888671875,
+        544.8106079101562,
+        222.60028076171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          245.8995361328125
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 618
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          557.8397827148438,
+          245.8995361328125
+        ],
+        "includes_caption": true,
+        "width_px": 792,
+        "height_px": 618
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_06_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          44.236785888671875,
+          557.8397827148438,
+          245.8995361328125
+        ],
+        "includes_caption": true,
+        "width_px": 792,
+        "height_px": 606
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Microphotograph of 0.5-mm-long suspended microstrip line.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.413,
+      "width_column_ratio": 0.826,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.445,
+      "width_reference_ratio": 0.89,
+      "spans_midline": false,
+      "bbox": [
+        43.560001373291016,
+        62.29100036621094,
+        283.7781982421875,
+        225.60009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          295.0,
+          255.13958740234375
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 646
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.0,
+          294.7781982421875,
+          255.13958740234375
+        ],
+        "includes_caption": true,
+        "width_px": 792,
+        "height_px": 646
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          44.29100036621094,
+          294.7781982421875,
+          255.13958740234375
+        ],
+        "includes_caption": true,
+        "width_px": 792,
+        "height_px": 634
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Inductance and capacitance, per unit length, of 5 \u0016m-wide and 2 mm-long microstrip versus (a) frequency and (b) air-gap height\u2013etching depth.",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_reference_ratio": 0.928,
+      "spans_midline": false,
+      "bbox": [
+        38.34000015258789,
+        286.9801940917969,
+        288.89990234375,
+        669.0
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          256.13958740234375,
+          296.18414306640625,
+          719.0592651367188
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 1390
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          27.34000015258789,
+          260.9801940917969,
+          299.89990234375,
+          719.0592651367188
+        ],
+        "includes_caption": true,
+        "width_px": 818,
+        "height_px": 1376
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          27.34000015258789,
+          268.9801940917969,
+          299.89990234375,
+          719.0592651367188
+        ],
+        "includes_caption": true,
+        "width_px": 818,
+        "height_px": 1352
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "S-parameter measurements versus inductor lumped model.",
+    "page": 5,
+    "file": "figure_07.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.405,
+      "width_column_ratio": 0.81,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.627,
+      "width_reference_ratio": 0.627,
+      "spans_midline": true,
+      "bbox": [
+        127.43990325927734,
+        241.20010375976562,
+        465.83990478515625,
+        449.04010009765625
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_07_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          226.90008544921875,
+          583.0,
+          472.2195739746094
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 737
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_07_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          32.599998474121094,
+          226.90008544921875,
+          476.83990478515625,
+          472.2195739746094
+        ],
+        "includes_caption": true,
+        "width_px": 1334,
+        "height_px": 737
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Microphotograph of micromachined planar spiral transformer.",
+    "page": 6,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.421,
+      "width_column_ratio": 0.841,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.444,
+      "width_reference_ratio": 0.888,
+      "spans_midline": false,
+      "bbox": [
+        306.71990966796875,
+        62.296722412109375,
+        546.6107177734375,
+        226.26031494140625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          583.0,
+          249.37957763671875
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 629
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1400146484375,
+          40.0,
+          557.6107177734375,
+          249.37957763671875
+        ],
+        "includes_caption": true,
+        "width_px": 791,
+        "height_px": 629
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_09_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1400146484375,
+          44.296722412109375,
+          557.6107177734375,
+          249.37957763671875
+        ],
+        "includes_caption": true,
+        "width_px": 791,
+        "height_px": 617
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Q factor versus air-gap height of (a) 4.9- and (b) 12-nH inductors.",
+    "page": 6,
+    "file": "figure_08.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.444,
+      "width_column_ratio": 0.888,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.467,
+      "width_reference_ratio": 0.934,
+      "spans_midline": false,
+      "bbox": [
+        38.099998474121094,
+        62.28009033203125,
+        290.33990478515625,
+        468.41998291015625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          295.0,
+          500.53955078125
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 1382
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          27.099998474121094,
+          40.0,
+          301.33990478515625,
+          500.53955078125
+        ],
+        "includes_caption": true,
+        "width_px": 824,
+        "height_px": 1382
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_08_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          27.099998474121094,
+          44.28009033203125,
+          301.33990478515625,
+          500.53955078125
+        ],
+        "includes_caption": true,
+        "width_px": 824,
+        "height_px": 1370
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "S-parameter measurements versus lumped-element model of: (a) standard and (b) 42-\u0016m-depth suspended planar spiral transformer.",
+    "page": 6,
+    "file": "figure_10.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.463,
+      "width_reference_ratio": 0.925,
+      "spans_midline": false,
+      "bbox": [
+        301.7998046875,
+        257.64031982421875,
+        551.6397094726562,
+        611.10009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.14019775390625,
+          250.37957763671875,
+          583.0,
+          652.1595458984375
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 1206
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          290.7998046875,
+          250.37957763671875,
+          562.6397094726562,
+          652.1595458984375
+        ],
+        "includes_caption": true,
+        "width_px": 816,
+        "height_px": 1206
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "FEM solid model: temperature distribution on micromachined planar inductors with isolated strips.",
+    "page": 7,
+    "file": "figure_11.png",
+    "selected_candidate": "d_full_width_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.649,
+      "width_column_ratio": 1.298,
+      "spans_midline": true,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.614,
+      "width_reference_ratio": 0.614,
+      "spans_midline": true,
+      "bbox": [
+        130.86000061035156,
+        62.263702392578125,
+        462.3873291015625,
+        330.29998779296875
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_11_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          46.299720764160156,
+          583.0,
+          361.3995666503906
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 947
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_11_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          46.299720764160156,
+          473.3873291015625,
+          361.3995666503906
+        ],
+        "includes_caption": true,
+        "width_px": 1324,
+        "height_px": 947
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Maximum temperature difference and mechanical stress of micromachined structures. (a) Microstrip line. (b) Planar spiral inductors over membrane and with isolated lines.",
+    "page": 8,
+    "file": "figure_12.png",
+    "selected_candidate": "d_full_width_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.632,
+      "width_reference_ratio": 0.632,
+      "spans_midline": true,
+      "bbox": [
+        124.62000274658203,
+        62.27998352050781,
+        465.6600036621094,
+        538.6801147460938
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_12_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          583.0,
+          579.7992553710938
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1620
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_12_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          29.0,
+          44.27998352050781,
+          583.0,
+          579.7992553710938
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1608
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_12_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          31.103424072265625,
+          44.27998352050781,
+          559.1652221679688,
+          579.7992553710938
+        ],
+        "includes_caption": true,
+        "width_px": 1585,
+        "height_px": 1608
+      }
+    ]
+  }
+]

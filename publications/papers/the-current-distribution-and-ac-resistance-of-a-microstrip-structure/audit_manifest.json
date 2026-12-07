@@ -1,0 +1,238 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/the-current-distribution-and-ac-resistance-of-a-microstrip-structure/paper.pdf",
+  "page_count": 10,
+  "figure_caption_count": 12,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "14",
+    "2",
+    "3",
+    "4",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 0,
+  "unique_table_numbers": [],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "A typical microstrip line.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "The strip conductor with its unknown boundary conditions.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Normalized )E,/Ey'1 field distribution on the boundary of a strip over an infinite ground plane in gold at different normalized frequencies P = 42afA: w / f = 5 and w / h = 0.1.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Normalized IE,/E:X'I field distribution on the boundaly of a strip over an infinite ground plane in gold with different w / h ratios: w / t = 5 and P = 3.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Normalized surface current density distribution on the ground plane for different w / h ratios.",
+      "page": 5
+    },
+    {
+      "number": "7",
+      "caption": "Effective cross section of current at high frequency where (a) w / h + 0 and (b) w / h +m.",
+      "page": 5
+    },
+    {
+      "number": "8",
+      "caption": "Comparison of the computed R,, / R d c values (solid lines) with 181 and 191 for w / h - 0 (isolated strip).",
+      "page": 6
+    },
+    {
+      "number": "9",
+      "caption": "Variations of I?,/&, with P = , / w for different w / h ratios; the ground plane is in gold and w / t = 5.",
+      "page": 6
+    },
+    {
+      "number": "10",
+      "caption": "The effective cross section of the current in the strip and the ground plane.",
+      "page": 6
+    },
+    {
+      "number": "11",
+      "caption": "Variations of the ground plane ac resistance normalized to the strip ac resistance, R , / R , , with w / h .",
+      "page": 6
+    },
+    {
+      "number": "12",
+      "caption": "Comparison of the approximation formula of the normalized",
+      "page": 7
+    },
+    {
+      "number": "14",
+      "caption": "Boundary segments and internal subdivisions used in the Fig, A line current over an infinite lossy ground ,,lane and its solution. image.",
+      "page": 9
+    }
+  ],
+  "tables": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 4954,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "A typical microstrip line.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 5055,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "The strip conductor with its unknown boundary conditions.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2215,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Normalized )E,/Ey'1 field distribution on the boundary of a strip over an infinite ground plane in gold at different normalized frequencies P = 42afA: w / f = 5 and w / h = 0.1.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 3987,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Normalized IE,/E:X'I field distribution on the boundaly of a strip over an infinite ground plane in gold with different w / h ratios: w / t = 5 and P = 3.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 2480,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Normalized surface current density distribution on the ground plane for different w / h ratios.",
+          "page": 5
+        },
+        {
+          "number": "7",
+          "caption": "Effective cross section of current at high frequency where (a) w / h + 0 and (b) w / h +m.",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 3353,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "8",
+          "caption": "Comparison of the computed R,, / R d c values (solid lines) with 181 and 191 for w / h - 0 (isolated strip).",
+          "page": 6
+        },
+        {
+          "number": "9",
+          "caption": "Variations of I?,/&, with P = , / w for different w / h ratios; the ground plane is in gold and w / t = 5.",
+          "page": 6
+        },
+        {
+          "number": "10",
+          "caption": "The effective cross section of the current in the strip and the ground plane.",
+          "page": 6
+        },
+        {
+          "number": "11",
+          "caption": "Variations of the ground plane ac resistance normalized to the strip ac resistance, R , / R , , with w / h .",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 4444,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "12",
+          "caption": "Comparison of the approximation formula of the normalized",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 2952,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 4066,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "14",
+          "caption": "Boundary segments and internal subdivisions used in the Fig, A line current over an infinite lossy ground ,,lane and its solution. image.",
+          "page": 9
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 10,
+      "text_chars": 6329,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ],
+  "figure_number_gaps": [
+    5,
+    13
+  ]
+}

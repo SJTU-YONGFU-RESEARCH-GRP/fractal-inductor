@@ -1,0 +1,178 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/a-physical-model-of-solenoid-inductors-on-silicon-substrates/paper.pdf",
+  "page_count": 7,
+  "figure_caption_count": 7,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "(a) Scanning electron microscope micrograph. (b) Process sequences of the solenoid inductors on silicon substrates.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Schematic diagram of an on-chip solenoid inductor.",
+      "page": 1
+    },
+    {
+      "number": "3",
+      "caption": "Single-\u0019 equivalent circuit for the solenoid inductor on silicon sub- strate.",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Plots of: (a) quality factor and (b) inductance with respect to frequency for the solenoid inductors with different AR values.",
+      "page": 4
+    },
+    {
+      "number": "5",
+      "caption": "Plots of: (a) substrate loss factor and self-resonance factor and (b) dis- tributed components R",
+      "page": 5
+    },
+    {
+      "number": "6",
+      "caption": "Plots of the modeled quality factors of the AR = 0:1 and AR = 10 solenoid inductors with respect to frequency. (a) Physical model. (b) EM simulations.",
+      "page": 5
+    },
+    {
+      "number": "7",
+      "caption": "Plots of the substrate loss factor and self-resonance factor with respect to frequency for the inductors with AR = 0:1 and 10.",
+      "page": 6
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "CALCULATION FORMULAS OF THE INDUCTIVE, RESISTIVE, AND CAPACITIVE COMPONENTS IN THE EQUIVALENT CIRCUIT OF AN ON-CHIP SOLENOID INDUCTOR",
+      "page": 2
+    },
+    {
+      "number": "II",
+      "caption": "NUMERICAL RESULTS OF THE CALCULATED CIRCUIT COMPONENTS IN A SOLENOID INDUCTOR AND THE MATERIAL PROPERTIES AND PHYSICAL DIMENSIONS EMPLOYED",
+      "page": 3
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 4158,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "(a) Scanning electron microscope micrograph. (b) Process sequences of the solenoid inductors on silicon substrates.",
+          "page": 1
+        },
+        {
+          "number": "2",
+          "caption": "Schematic diagram of an on-chip solenoid inductor.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 2049,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Single-\u0019 equivalent circuit for the solenoid inductor on silicon sub- strate.",
+          "page": 2
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "CALCULATION FORMULAS OF THE INDUCTIVE, RESISTIVE, AND CAPACITIVE COMPONENTS IN THE EQUIVALENT CIRCUIT OF AN ON-CHIP SOLENOID INDUCTOR",
+          "page": 2
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 4969,
+      "raster_image_count": 52,
+      "figure_captions": [],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "NUMERICAL RESULTS OF THE CALCULATED CIRCUIT COMPONENTS IN A SOLENOID INDUCTOR AND THE MATERIAL PROPERTIES AND PHYSICAL DIMENSIONS EMPLOYED",
+          "page": 3
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2955,
+      "raster_image_count": 47,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Plots of: (a) quality factor and (b) inductance with respect to frequency for the solenoid inductors with different AR values.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 3020,
+      "raster_image_count": 27,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Plots of: (a) substrate loss factor and self-resonance factor and (b) dis- tributed components R",
+          "page": 5
+        },
+        {
+          "number": "6",
+          "caption": "Plots of the modeled quality factors of the AR = 0:1 and AR = 10 solenoid inductors with respect to frequency. (a) Physical model. (b) EM simulations.",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 7027,
+      "raster_image_count": 12,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Plots of the substrate loss factor and self-resonance factor with respect to frequency for the inductors with AR = 0:1 and 10.",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 1736,
+      "raster_image_count": 2,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

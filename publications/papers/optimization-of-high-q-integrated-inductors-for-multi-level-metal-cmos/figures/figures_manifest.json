@@ -1,0 +1,482 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Circular M3/M2/M1 series inductor layout",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes complete top border and caption without body bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.39,
+      "width_column_ratio": 0.781,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          309.6000061035156,
+          301.27337646484375,
+          590.319091796875,
+          461.0813903808594
+        ],
+        "includes_caption": true,
+        "width_px": 843,
+        "height_px": 481
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          598.319091796875,
+          740.3997802734375
+        ],
+        "includes_caption": true,
+        "width_px": 1732,
+        "height_px": 2111
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          312.0,
+          267.0,
+          555.0,
+          461.0
+        ],
+        "includes_caption": true,
+        "width_px": 996,
+        "height_px": 800
+      }
+    ],
+    "caption_bbox_pt": [
+      316.6,
+      446.9,
+      530.2,
+      458.1
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "I ZI vs frequency for 3LW3 turn inductor",
+    "page": 3,
+    "file": "figure_02.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: tight crop of |Z| plot excluding Conclusion and References above",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.454,
+      "width_column_ratio": 0.908,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          300.29998779296875,
+          40.0,
+          591.879150390625,
+          676.563720703125
+        ],
+        "includes_caption": true,
+        "width_px": 876,
+        "height_px": 1910
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.879150390625,
+          741.479736328125
+        ],
+        "includes_caption": true,
+        "width_px": 1737,
+        "height_px": 2114
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_02_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          302.0,
+          464.0,
+          559.0,
+          676.0
+        ],
+        "includes_caption": true,
+        "width_px": 1052,
+        "height_px": 872
+      }
+    ],
+    "caption_bbox_pt": [
+      307.3,
+      660.8,
+      556.5,
+      673.6
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "3 layer three turn inductor on SOI substrate showing the sequential path of current",
+    "page": 4,
+    "file": "figure_03.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: recovered full-width SEM cross section missed by audit_pdf.py",
+    "caption_bbox_pt": [
+      70.8,
+      267.5,
+      524.9,
+      280.6
+    ],
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "manual",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_03_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          62.0,
+          98.0,
+          554.0,
+          285.0
+        ],
+        "includes_caption": true,
+        "width_px": 1992,
+        "height_px": 772
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_03_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          592.4,
+          736.6
+        ],
+        "includes_caption": true,
+        "width_px": 1715,
+        "height_px": 2099
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "LC ring oscillator stage",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full LC ring oscillator schematic (Ibias and PMOS) and caption without Fig. 5 bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.304,
+      "width_column_ratio": 0.609,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          368.24517822265625,
+          295.7196044921875,
+          518.3078002929688
+        ],
+        "includes_caption": true,
+        "width_px": 801,
+        "height_px": 451
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_04_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          592.439208984375,
+          736.5589599609375
+        ],
+        "includes_caption": true,
+        "width_px": 1715,
+        "height_px": 2099
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          66.0,
+          290.0,
+          231.0,
+          518.0
+        ],
+        "includes_caption": true,
+        "width_px": 684,
+        "height_px": 936
+      }
+    ],
+    "caption_bbox_pt": [
+      69.0,
+      502.2,
+      233.7,
+      515.3
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Spectral output of LCVCO",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: tight right-column crop of spectrum plot excluding Fig. 3 and Fig. 4",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.331,
+      "width_column_ratio": 0.662,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_05_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          274.6077575683594,
+          584.439208984375,
+          493.5725402832031
+        ],
+        "includes_caption": true,
+        "width_px": 1667,
+        "height_px": 658
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_05_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          592.439208984375,
+          736.5589599609375
+        ],
+        "includes_caption": true,
+        "width_px": 1715,
+        "height_px": 2099
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_05_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          231.0,
+          288.0,
+          550.0,
+          494.0
+        ],
+        "includes_caption": true,
+        "width_px": 1300,
+        "height_px": 848
+      }
+    ],
+    "caption_bbox_pt": [
+      237.4,
+      477.2,
+      416.7,
+      490.6
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Varactor cross section",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: clean crop with white-pad around varactor cross section and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.289,
+      "width_column_ratio": 0.578,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          519.3078002929688,
+          295.7196044921875,
+          692.7429809570312
+        ],
+        "includes_caption": true,
+        "width_px": 801,
+        "height_px": 522
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_06_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          592.439208984375,
+          736.5589599609375
+        ],
+        "includes_caption": true,
+        "width_px": 1715,
+        "height_px": 2099
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_06_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          66.0,
+          526.0,
+          312.0,
+          693.0
+        ],
+        "includes_caption": true,
+        "width_px": 1008,
+        "height_px": 692
+      }
+    ],
+    "caption_bbox_pt": [
+      71.0,
+      677.0,
+      227.4,
+      689.7
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "VCO tuning characteristic",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: recovered VCO tuning characteristic plot missed by audit_pdf.py",
+    "caption_bbox_pt": [
+      319.0,
+      685.0,
+      495.0,
+      698.5
+    ],
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "manual",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_07_z_manual.png",
+        "method": "manual_pdf_clip",
+        "clip_pt": [
+          316.0,
+          499.0,
+          550.0,
+          701.0
+        ],
+        "includes_caption": true,
+        "width_px": 960,
+        "height_px": 832
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_07_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          592.4,
+          736.6
+        ],
+        "includes_caption": true,
+        "width_px": 1715,
+        "height_px": 2099
+      }
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/physical-modeling-of-spiral-inductors-on-silicon/paper.pdf",
+  "page_count": 9,
+  "figure_caption_count": 12,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 0,
+  "unique_table_numbers": [],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Top(die photo); Middle, 3-D view; Bottom, the lumped physical model of a spiral inductor on silicon.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Dependency of self inductance on the wire cross-section dimensions for different wire lengths.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Mutual inductance and coupling coefficient between two wires as a function of (a) line-to-line spacing, s; and (b) line pitch, d:",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Proximity effect on series resistance for (a) side-by-side and (b) stacked wires.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Measured and modeled values of S",
+      "page": 5
+    },
+    {
+      "number": "6",
+      "caption": "Effect of metal material on Q:",
+      "page": 5
+    },
+    {
+      "number": "7",
+      "caption": "Effect of metal scheme on Q:",
+      "page": 6
+    },
+    {
+      "number": "8",
+      "caption": "Effect of oxide thickness on Q:",
+      "page": 6
+    },
+    {
+      "number": "9",
+      "caption": "Effect of substrate resistivity on Q:",
+      "page": 6
+    },
+    {
+      "number": "10",
+      "caption": "Effect of layout dimensions on Q:",
+      "page": 6
+    },
+    {
+      "number": "11",
+      "caption": "Vertification of the physical model using published data.",
+      "page": 7
+    },
+    {
+      "number": "12",
+      "caption": "Contour plots of Q as a function of the inductance and outer dimension of square spiral inductors at (a) 0.6 GHz, (b) 1.0 GHz, (c) 1.6 GHz, and (d) 3.0 GHz.",
+      "page": 7
+    }
+  ],
+  "tables": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 4155,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Top(die photo); Middle, 3-D view; Bottom, the lumped physical model of a spiral inductor on silicon.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 2752,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Dependency of self inductance on the wire cross-section dimensions for different wire lengths.",
+          "page": 2
+        },
+        {
+          "number": "3",
+          "caption": "Mutual inductance and coupling coefficient between two wires as a function of (a) line-to-line spacing, s; and (b) line pitch, d:",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 4866,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Proximity effect on series resistance for (a) side-by-side and (b) stacked wires.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4694,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 4462,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "5",
+          "caption": "Measured and modeled values of S",
+          "page": 5
+        },
+        {
+          "number": "6",
+          "caption": "Effect of metal material on Q:",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 2844,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Effect of metal scheme on Q:",
+          "page": 6
+        },
+        {
+          "number": "8",
+          "caption": "Effect of oxide thickness on Q:",
+          "page": 6
+        },
+        {
+          "number": "9",
+          "caption": "Effect of substrate resistivity on Q:",
+          "page": 6
+        },
+        {
+          "number": "10",
+          "caption": "Effect of layout dimensions on Q:",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 4313,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "11",
+          "caption": "Vertification of the physical model using published data.",
+          "page": 7
+        },
+        {
+          "number": "12",
+          "caption": "Contour plots of Q as a function of the inductance and outer dimension of square spiral inductors at (a) 0.6 GHz, (b) 1.0 GHz, (c) 1.6 GHz, and (d) 3.0 GHz.",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 7416,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 1176,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

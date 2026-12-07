@@ -1,0 +1,111 @@
+[
+  {
+    "index": 1,
+    "raw": "D. J. Perreault et al., \"Opportunities and challenges in very high frequency power conversion,\" in *Proc. IEEE Appl. Power Electron. Conf. Expo.*, Feb. 2009, pp. 1\u201314",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=D.+J.+Perreault+et+al.%2C+%22Opportunities+and+challenges+in+very+high+frequency+power+conversion%2C%22+in+%2AProc.+IEEE+Appl.+Power+Electron.+Conf.+Expo.%2A%2C+Feb.+2009%2C+pp.+1%E2%80%9314&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "M. Araghchini et al., \"A technology overview of the powerchip development program,\" *IEEE Trans. Power Electron.*, vol. 28, no. 9, pp. 4182\u20134201, Sep. 2013",
+    "doi": null,
+    "status": "unresolved",
+    "title": "A Technology Overview of the PowerChip Development Program",
+    "score": 58.41246,
+    "title_overlap": 1.0,
+    "reason": "low_score:58.4"
+  },
+  {
+    "index": 3,
+    "raw": "J. N. Burghartz, \"On the design of RF spiral inductors on silicon,\" *IEEE Trans. Electron Devices*, vol. 50, no. 3, pp. 718\u2013729, Mar. 2003",
+    "doi": "10.1109/ted.2003.810474",
+    "status": "resolved",
+    "title": "On the design of RF spiral inductors on silicon",
+    "score": 104.908966,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/ted.2003.810474"
+  },
+  {
+    "index": 4,
+    "raw": "J. N. Burghartz, D. C. Edelstein, M. Soyuer, H. A. Ainspan, and K. A. Jenkins, \"RF circuit design aspects of spiral inductors on silicon,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 12, pp. 2028\u20132034, Dec. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz%2C+D.+C.+Edelstein%2C+M.+Soyuer%2C+H.+A.+Ainspan%2C+and+K.+A.+Jenkins%2C+%22RF+circuit+design+aspects+of+spiral+inductors+on+silicon%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+no.+12%2C+pp.+2028%E2%80%932034%2C+Dec.+1998&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "S. S. Mohan, M. del Mar Hershenson, S. P. Boyd, and T. H. Lee, \"Simple accurate expressions for planar spiral inductances,\" *IEEE J. Solid-State Circuits*, vol. 34, no. 10, pp. 1419\u20131425, Oct. 1999",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+S.+Mohan%2C+M.+del+Mar+Hershenson%2C+S.+P.+Boyd%2C+and+T.+H.+Lee%2C+%22Simple+accurate+expressions+for+planar+spiral+inductances%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+34%2C+no.+10%2C+pp.+1419%E2%80%931425%2C+Oct.+1999&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "J. Craninckx and S. J. Steyaert, \"A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors,\" *IEEE J. Solid-State Circuits*, vol. 32, no. 5, pp. 736\u2013744, May 1997",
+    "doi": "10.1109/4.568844",
+    "status": "resolved",
+    "title": "A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors",
+    "score": 152.21101,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.568844"
+  },
+  {
+    "index": 7,
+    "raw": "J. M. Lopez-Villegas, J. Samitier, C. Cane, P. Losantos, and J. Bausells, \"Improvement of the quality factor of RF integrated inductors by layout optimization,\" *IEEE Trans. Microw. Theory Techn.*, vol. 48, no. 1, pp. 76\u201383, Jan. 2000",
+    "doi": "10.1109/22.817474",
+    "status": "resolved",
+    "title": "Improvement of the quality factor of RF integrated inductors by layout optimization",
+    "score": 146.2896,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.817474"
+  },
+  {
+    "index": 8,
+    "raw": "P. N. Murgatroyd, \"Optimal design for multilayer air-cored toroidal inductors with circular windows,\" *Proc. Inst. Electr. Eng.\u2014Electr. Power Appl.*, vol. 135, no. 5, pp. 202\u2013209, Sep. 1988",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+N.+Murgatroyd%2C+%22Optimal+design+for+multilayer+air-cored+toroidal+inductors+with+circular+windows%2C%22+%2AProc.+Inst.+Electr.+Eng.%E2%80%94Electr.+Power+Appl.%2A%2C+vol.+135%2C+no.+5%2C+pp.+202%E2%80%93209%2C+Sep.+1988&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "J. M. Lopez-Villegas, N. Vidal, and J. A. del Alamo, \"Toroidal versus spiral inductors in multilayered technologies,\" in *Proc. IEEE Radio Freq. Integr. Circuit Symp. (RFIC)*, May 2016, pp. 55\u201358",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+M.+Lopez-Villegas%2C+N.+Vidal%2C+and+J.+A.+del+Alamo%2C+%22Toroidal+versus+spiral+inductors+in+multilayered+technologies%2C%22+in+%2AProc.+IEEE+Radio+Freq.+Integr.+Circuit+Symp.+%28RFIC%29%2A%2C+May+2016%2C+pp.+55%E2%80%9358&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "E. B. Rosa, \"The self-inductance of a toroidal coil of rectangular section,\" *Bull. Bureau Standards*, vol. 4, no. 1, pp. 141\u2013148, 1907",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+B.+Rosa%2C+%22The+self-inductance+of+a+toroidal+coil+of+rectangular+section%2C%22+%2ABull.+Bureau+Standards%2A%2C+vol.+4%2C+no.+1%2C+pp.+141%E2%80%93148%2C+1907&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "J. Pejtersen and A. Knott, \"Design and measurement of planar toroidal transformers for very high frequency power applications,\" in *Proc. IEEE 7th Int. Power Electron. Motion Control Conf.*, 2012, pp. 688\u2013692",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Pejtersen+and+A.+Knott%2C+%22Design+and+measurement+of+planar+toroidal+transformers+for+very+high+frequency+power+applications%2C%22+in+%2AProc.+IEEE+7th+Int.+Power+Electron.+Motion+Control+Conf.%2A%2C+2012%2C+pp.+688%E2%80%93692&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "R. C. Sullivan, W. Li, S. Prabhakaran, and S. Lu, \"Design and fabrication of low-loss toroidal air-core inductors,\" in *Proc. IEEE Power Electron. Motion Control Conf. (ECCE)*, Jun. 2007, pp. 1754\u20131759",
+    "doi": "10.1109/pesc.2007.4342265",
+    "status": "resolved",
+    "title": "Design and Fabrication of Low-Loss Toroidal Air-Core Inductors",
+    "score": 114.20118,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/pesc.2007.4342265"
+  },
+  {
+    "index": 13,
+    "raw": "J. Sieiro, J. M. L\u00f3pez-Villegas, J. Cabanillas, J. A. Osorio, and J. Samitier, \"A physical frequency-dependent compact model for RF integrated inductors,\" *IEEE Trans. Microw. Theory Techn.*, vol. 50, no. 1, pp. 384\u2013392, Jan. 2002",
+    "doi": "10.1109/22.981290",
+    "status": "resolved",
+    "title": "A physical frequency-dependent compact model for RF integrated inductors",
+    "score": 140.3733,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.981290"
+  }
+]

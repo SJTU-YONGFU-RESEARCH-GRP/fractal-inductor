@@ -1,0 +1,298 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "System architecture showing the closed-loop workflow from binary genome generation to deterministic mapping and two-tier FDTD evaluation.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete system architecture diagram and caption in left column",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_column_ratio": 0.96,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_reference_ratio": 0.96,
+      "spans_midline": false,
+      "bbox": [
+        40.60200119018555,
+        56.066375732421875,
+        291.662353515625,
+        164.843017578125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          298.6599426269531,
+          196.66766357421875
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 471
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.602001190185547,
+          40.0,
+          302.662353515625,
+          196.66766357421875
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 471
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Visualization of the closed-loop optimization architecture, illustrating the integration of discrete binary genome generation, deterministic microstrip mapping, two-tier FDTD electromagnetic evaluation, and continuous fitness feedback.",
+    "page": 3,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete closed-loop optimization diagram and caption in left column",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_column_ratio": 0.96,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_reference_ratio": 0.96,
+      "spans_midline": false,
+      "bbox": [
+        40.60200119018555,
+        56.069854736328125,
+        291.6630859375,
+        164.29302978515625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          298.6600036621094,
+          214.0506591796875
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 523
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.602001190185547,
+          40.0,
+          302.6630859375,
+          214.0506591796875
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 523
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Visual representation of the top 5 single-objective optimization results (broadband 2.0\u20132.5 GHz), showcasing the evolved inductor topologies alongside their corresponding S11 spectral response.",
+    "page": 4,
+    "file": "figure_03.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "full-width 5-panel topology and S11 response plots with full caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.982,
+      "width_column_ratio": 1.965,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.96,
+      "width_reference_ratio": 0.96,
+      "spans_midline": true,
+      "bbox": [
+        46.57899856567383,
+        179.158203125,
+        548.709716796875,
+        316.9320068359375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_03_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          169.010986328125,
+          566.2760009765625,
+          349.8636779785156
+        ],
+        "includes_caption": true,
+        "width_px": 1612,
+        "height_px": 543
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_03_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          33.60200119018555,
+          169.010986328125,
+          561.6731567382812,
+          349.8636779785156
+        ],
+        "includes_caption": true,
+        "width_px": 1586,
+        "height_px": 543
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "3D distribution of top 10 designs for each optimizer (PSO, DE, GA, SA, BO) across S11, Q, and frequency, illustrating comparative peak performance and search stability.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad 12 excluding Fig. 3 caption bleed at top edge",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_column_ratio": 0.96,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_reference_ratio": 0.96,
+      "spans_midline": false,
+      "bbox": [
+        40.60200119018555,
+        363.68743896484375,
+        291.65625,
+        616.052001953125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          344.8636779785156,
+          298.6598815917969,
+          656.8436889648438
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 937
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.602001190185547,
+          344.8636779785156,
+          302.65625,
+          656.8436889648438
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 937
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          29.602001190185547,
+          345.68743896484375,
+          302.65625,
+          656.8436889648438
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 934
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          34.0,
+          356.0,
+          298.0,
+          658.0
+        ],
+        "includes_caption": true,
+        "width_px": 816,
+        "height_px": 930
+      }
+    ]
+  }
+]

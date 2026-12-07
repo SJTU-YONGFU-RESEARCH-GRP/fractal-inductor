@@ -1,0 +1,78 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "LISTED PARAMETERS OF SPIRAL GEOMETRY",
+    "page": 3,
+    "caption_bbox_pt": [
+      92.8203125,
+      294.7579650878906,
+      234.4625701904297,
+      311.72833251953125
+    ],
+    "body_bbox_pt": [
+      36.0,
+      316.90008544921875,
+      288.0,
+      474.26007080078125
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      31.0,
+      287.7579650878906,
+      293.0,
+      481.26007080078125
+    ],
+    "includes_caption": true,
+    "width_px": 1048,
+    "height_px": 775,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "COMPARISON OF EXTRACTED VALUES OF INDUCTOR PARAMETERS FOR REFERENCE INDUCTOR (Ind-R), INDUCTOR WITH FLOATING METAL POLES (Ind-M), AND INDUCTOR WITH TRENCH ISOLATION (Ind-T)",
+    "page": 5,
+    "caption_bbox_pt": [
+      49.44065856933594,
+      236.4982147216797,
+      277.8794250488281,
+      271.34893798828125
+    ],
+    "body_bbox_pt": [
+      36.0,
+      277.840087890625,
+      288.0,
+      463.8800048828125
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      31.0,
+      229.4982147216797,
+      293.0,
+      470.8800048828125
+    ],
+    "includes_caption": true,
+    "width_px": 1048,
+    "height_px": 967,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "index": 1,
+    "raw": "A. Sutono, D. Heo, Y. Chen, and J. Lasker, \"High-Q LTCC-based passive library for wireless system-on-package module development,\" IEEE Trans. Microw. Theory Tech., vol. 49, no. 10, pp. 1715-1724, Oct. 2001",
+    "doi": "10.1109/22.954775",
+    "status": "resolved",
+    "title": "High-Q LTCC-based passive library for wireless system-on-package (SOP) module development",
+    "score": 116.927826,
+    "title_overlap": 0.909,
+    "url": "https://doi.org/10.1109/22.954775"
+  },
+  {
+    "index": 2,
+    "raw": "P. Pieters, K. Vaesen, S. Brebels, S. Mahmoud, W. Raedt, E. Byne, and R. P. Mertens, \"Accurate modeling of high-Q spiral inductors in thin-film multilayer technology for wireless telecommunication application,\" IEEE Trans. Microw. Theory Tech., vol. 49, no. 4, pp. 589-599, Apr. 2001",
+    "doi": "10.1109/22.915431",
+    "status": "resolved",
+    "title": "Accurate modeling of high-Q spiral inductors in thin-film multilayer technology for wireless telecommunication applications",
+    "score": 148.17548,
+    "title_overlap": 0.846,
+    "url": "https://doi.org/10.1109/22.915431"
+  },
+  {
+    "index": 3,
+    "raw": "I. J. Bahl, \"Improved quality factor spiral inductors on GaAs substrates,\" IEEE Microw. Guided Wave Lett., vol. 9, no. 10, pp. 398-400, Oct. 1999",
+    "doi": "10.1109/75.798028",
+    "status": "resolved",
+    "title": "Improved quality factor spiral inductors on GaAs substrates",
+    "score": 123.41224,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/75.798028"
+  },
+  {
+    "index": 4,
+    "raw": "I. J. Bahl, \"High-performance inductors,\" IEEE Trans. Microw. Theory Tech., vol. 49, no. 4, pp. 654-664, Apr. 2001",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=I.+J.+Bahl%2C+%22High-performance+inductors%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+49%2C+no.+4%2C+pp.+654-664%2C+Apr.+2001&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "C. P. Yue and S. S. Wong, \"Physical modeling of spiral inductors on silicon,\" IEEE Trans. Electron Devices, vol. 47, no. 3, pp. 560-568, Mar. 2000",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue+and+S.+S.+Wong%2C+%22Physical+modeling+of+spiral+inductors+on+silicon%2C%22+IEEE+Trans.+Electron+Devices%2C+vol.+47%2C+no.+3%2C+pp.+560-568%2C+Mar.+2000&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "A. Watson, P. Francis, K. Hwang, and A. Weisshaar, \"Wide-band distributed modeling of spiral inductors in RFICs,\" in IEEE MTT-S Int. Microw. Symp. Dig., Jan. 2003, pp. 1011-1015",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Watson%2C+P.+Francis%2C+K.+Hwang%2C+and+A.+Weisshaar%2C+%22Wide-band+distributed+modeling+of+spiral+inductors+in+RFICs%2C%22+in+IEEE+MTT-S+Int.+Microw.+Symp.+Dig.%2C+Jan.+2003%2C+pp.+1011-1015&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "A. Watson, D. Melendy, P. Francis, K. Hwang, and A. Weisshaar, \"A comprehensive compact-modeling methodology for spiral inductors in silicon-based RFICs,\" IEEE Trans. Microw. Theory Tech., vol. 52, no. 3, pp. 849-857, Mar. 2004",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Watson%2C+D.+Melendy%2C+P.+Francis%2C+K.+Hwang%2C+and+A.+Weisshaar%2C+%22A+comprehensive+compact-modeling+methodology+for+spiral+inductors+in+silicon-based+RFICs%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+52%2C+no.+3%2C+pp.+849-857%2C+Mar.+2004&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "N. Talwalkar, C. P. Yue, and S. Wong, \"Analysis and synthesis of on-chip spiral inductors,\" IEEE Trans. Electron Devices, vol. 52, no. 2, pp. 176-182, Feb. 2005",
+    "doi": "10.1109/ted.2004.842535",
+    "status": "resolved",
+    "title": "Analysis and Synthesis of On-Chip Spiral Inductors",
+    "score": 109.73497,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/ted.2004.842535"
+  },
+  {
+    "index": 9,
+    "raw": "I. Bahl, Lumped Elements for RF and Microwave Circuits. Norwood, MA: Artech House, 2003, p. 88, 284-286",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Distributed and Lumped Elements of Integrated Circuits",
+    "score": 44.886818,
+    "title_overlap": 0.231,
+    "reason": "low_score:44.9"
+  },
+  {
+    "index": 10,
+    "raw": "Y. Kim and M. G. Allen, \"Surface micromachined solenoid inductors for high frequency applications,\" IEEE Trans. Comp., Packag. Manuf. Technol., vol. 21, no. 1, pp. 26-33, Jan. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Y.+Kim+and+M.+G.+Allen%2C+%22Surface+micromachined+solenoid+inductors+for+high+frequency+applications%2C%22+IEEE+Trans.+Comp.%2C+Packag.+Manuf.+Technol.%2C+vol.+21%2C+no.+1%2C+pp.+26-33%2C+Jan.+1998&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "S. Lee, J. Choi, and I. Yung, \"Modeling and analysis of 3-D solenoid embedded inductors,\" IEEE Trans. Electron. Packag. Manuf., vol. 25, no. 1, pp. 34-41, Jan. 2002",
+    "doi": "10.1109/tepm.2002.1000481",
+    "status": "resolved",
+    "title": "Modeling and analysis of 3-D solenoid embedded inductors",
+    "score": 87.7404,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tepm.2002.1000481"
+  },
+  {
+    "index": 12,
+    "raw": "V. Ermolov, T. Lindstrom, H. Nieminen, M. Olsson, M. Read, T. Ryhanen, S. Silanto, and S. Uhrberg, \"Microreplicated RF toroidal inductors,\" IEEE Trans. Microw. Theory Tech., vol. 52, no. 1, pp. 29-37, Jan. 2004",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=V.+Ermolov%2C+T.+Lindstrom%2C+H.+Nieminen%2C+M.+Olsson%2C+M.+Read%2C+T.+Ryhanen%2C+S.+Silanto%2C+and+S.+Uhrberg%2C+%22Microreplicated+RF+toroidal+inductors%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+52%2C+no.+1%2C+pp.+29-37%2C+Jan.+2004&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "W. Liu, J. Suryanarayanan, J. Nath, S. Mohammadi, L. P. B. Katehi, and M. B. Steer, \"Toroidal inductors for radio frequency integrated circuits,\" IEEE Trans. Microw. Theory Tech., vol. 52, no. 2, pp. 646-654, Feb. 2004",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+Liu%2C+J.+Suryanarayanan%2C+J.+Nath%2C+S.+Mohammadi%2C+L.+P.+B.+Katehi%2C+and+M.+B.+Steer%2C+%22Toroidal+inductors+for+radio+frequency+integrated+circuits%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+52%2C+no.+2%2C+pp.+646-654%2C+Feb.+2004&rows=1"
+  },
+  {
+    "index": 14,
+    "raw": "P. Murgatroyd, \"The optimal form for coreless inductors,\" IEEE Trans. Magn., vol. 25, no. 5, pp. 2670-2677, May 1989",
+    "doi": "10.1109/20.24507",
+    "status": "resolved",
+    "title": "The optimal form for coreless inductors",
+    "score": 105.130196,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/20.24507"
+  },
+  {
+    "index": 15,
+    "raw": "M. Phillips and R. K. Settaluri, \"New toroidal inductor configurations for LTCC applications,\" in Proc. Ceram. Interconnect Technol.: Next Generation II, Denver, CO, Apr. 26-28, 2004, pp. 100-105",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Phillips+and+R.+K.+Settaluri%2C+%22New+toroidal+inductor+configurations+for+LTCC+applications%2C%22+in+Proc.+Ceram.+Interconnect+Technol.%3A+Next+Generation+II%2C+Denver%2C+CO%2C+Apr.+26-28%2C+2004%2C+pp.+100-105&rows=1"
+  },
+  {
+    "index": 16,
+    "raw": "R. K. Settaluri, A. Weisshaar, C. Lim, and V. K. Tripathi, \"Design of compact multilevel folded-line RF couplers,\" IEEE Trans. Microw. Theory Tech., vol. 47, no. 12, pp. 2331-2339, Dec. 1999",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+K.+Settaluri%2C+A.+Weisshaar%2C+C.+Lim%2C+and+V.+K.+Tripathi%2C+%22Design+of+compact+multilevel+folded-line+RF+couplers%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+47%2C+no.+12%2C+pp.+2331-2339%2C+Dec.+1999&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "A. Tripathi and V. K. Tripathi, \"A configuration oriented SPICE model for multiconductor transmission lines in an inhomogeneous medium,\" IEEE Trans. Microw. Theory Tech., vol. 46, no. 12, pp. 1999-2005, Dec. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Tripathi+and+V.+K.+Tripathi%2C+%22A+configuration+oriented+SPICE+model+for+multiconductor+transmission+lines+in+an+inhomogeneous+medium%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+46%2C+no.+12%2C+pp.+1999-2005%2C+Dec.+1998&rows=1"
+  },
+  {
+    "index": 18,
+    "raw": "V. K. Tripathi, \"On the analysis of symmetrical three-line microstrip circuits,\" IEEE Trans. Microw. Theory Tech., vol. MTT-25, no. 9, pp. 726-729, Sep. 1977",
+    "doi": "10.1109/tmtt.1977.1129202",
+    "status": "resolved",
+    "title": "On the Analysis of Symmetrical Three-Line Microstrip Circuits",
+    "score": 92.336784,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1977.1129202"
+  },
+  {
+    "index": 19,
+    "raw": "K. D. Marx and R. I. Eastin, \"A configuration-oriented SPICE model for multiconductor transmission lines with homogeneous dielectrics,\" IEEE Trans. Microw. Theory Tech., vol. 38, no. 8, pp. 1123-1129, Aug. 1990",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+D.+Marx+and+R.+I.+Eastin%2C+%22A+configuration-oriented+SPICE+model+for+multiconductor+transmission+lines+with+homogeneous+dielectrics%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+38%2C+no.+8%2C+pp.+1123-1129%2C+Aug.+1990&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "Z. Chen, \"Fast computation of multiport parameters of multiconductor coupled microstrip lines,\" IEEE Trans. Microw. Theory Tech., vol. 43, no. 6, pp. 1393-1395, Jun. 1995",
+    "doi": "10.1109/22.390202",
+    "status": "resolved",
+    "title": "Fast computation of multiport parameters of multiconductor coupled microstrip lines",
+    "score": 112.1198,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.390202"
+  },
+  {
+    "index": 21,
+    "raw": "D. Pozar, Microwave Engineering, 2nd ed. New York: Wiley, 1998, pp. 217-222",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=D.+Pozar%2C+Microwave+Engineering%2C+2nd+ed.+New+York%3A+Wiley%2C+1998%2C+pp.+217-222&rows=1"
+  },
+  {
+    "index": 22,
+    "raw": "H. Santos, G. Fischer, H. Tilmans, and J. van Beek, \"RF MEMS for umbiquitous wireless connectivity part 2\u2014Application,\" IEEE Micro, vol. 5, no. 12, pp. 50-65, Dec. 2004",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Santos%2C+G.+Fischer%2C+H.+Tilmans%2C+and+J.+van+Beek%2C+%22RF+MEMS+for+umbiquitous+wireless+connectivity+part+2%E2%80%94Application%2C%22+IEEE+Micro%2C+vol.+5%2C+no.+12%2C+pp.+50-65%2C+Dec.+2004&rows=1"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "index": 1,
+    "raw": "P. R. Gray and R. G. Meyer, \"Future directions in silicon IC's for RF personal communications,\" in *Proc. IEEE 1995 Custom Integrated Circuits Conf.*, May 1995, pp. 83\u201390",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+R.+Gray+and+R.+G.+Meyer%2C+%22Future+directions+in+silicon+IC%27s+for+RF+personal+communications%2C%22+in+%2AProc.+IEEE+1995+Custom+Integrated+Circuits+Conf.%2A%2C+May+1995%2C+pp.+83%E2%80%9390&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "C. P. Yue, C. Ryu, J. Lau, T. H. Lee, and S. S. Wong, \"A physical model for planar spiral inductors on silicon,\" in *Int. Electron Devices Meet. Tech. Dig.*, Dec. 1996, pp. 155\u2013158",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue%2C+C.+Ryu%2C+J.+Lau%2C+T.+H.+Lee%2C+and+S.+S.+Wong%2C+%22A+physical+model+for+planar+spiral+inductors+on+silicon%2C%22+in+%2AInt.+Electron+Devices+Meet.+Tech.+Dig.%2A%2C+Dec.+1996%2C+pp.+155%E2%80%93158&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "M. Pfost, H.-M. Rein, and T. Holzwarth, \"Modeling substrate effects in the design of high speed Si-bipolar IC's,\" *IEEE J. Solid-State Circuits*, vol. 31, pp. 1493\u20131501, Oct. 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Pfost%2C+H.-M.+Rein%2C+and+T.+Holzwarth%2C+%22Modeling+substrate+effects+in+the+design+of+high+speed+Si-bipolar+IC%27s%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+31%2C+pp.+1493%E2%80%931501%2C+Oct.+1996&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "K. B. Ashby, I. A. Koullias, W. C. Finley, J. J. Bastek, and S. Moinian, \"High Q inductors for wireless applications in a complementary silicon bipolar process,\" *IEEE J. Solid-State Circuits*, vol. 31, pp. 4\u20139, Jan. 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+B.+Ashby%2C+I.+A.+Koullias%2C+W.+C.+Finley%2C+J.+J.+Bastek%2C+and+S.+Moinian%2C+%22High+Q+inductors+for+wireless+applications+in+a+complementary+silicon+bipolar+process%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+31%2C+pp.+4%E2%80%939%2C+Jan.+1996&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "J. Y.-C. Chang, A. A. Abidi, and M. Gaitan, \"Large suspended inductors on silicon and their use in a 2-mm CMOS RF amplifier,\" *IEEE Electron Device Lett.*, vol. 14, pp. 246\u2013248, May 1993",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Y.-C.+Chang%2C+A.+A.+Abidi%2C+and+M.+Gaitan%2C+%22Large+suspended+inductors+on+silicon+and+their+use+in+a+2-mm+CMOS+RF+amplifier%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+14%2C+pp.+246%E2%80%93248%2C+May+1993&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "H. G. Booker, *Energy in Electromagnetism*. London/New York: Peter Peregrinus (on behalf of the IEE), 1982",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+G.+Booker%2C+%2AEnergy+in+Electromagnetism%2A.+London%2FNew+York%3A+Peter+Peregrinus+%28on+behalf+of+the+IEE%29%2C+1982&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "H. M. Greenhouse, \"Design of planar rectangular microelectronic inductors,\" *IEEE Trans. Parts, Hybrids, Packaging*, vol. PHP-10, pp. 101\u2013109, June 1974",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+M.+Greenhouse%2C+%22Design+of+planar+rectangular+microelectronic+inductors%2C%22+%2AIEEE+Trans.+Parts%2C+Hybrids%2C+Packaging%2A%2C+vol.+PHP-10%2C+pp.+101%E2%80%93109%2C+June+1974&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "L. Wiemer and R. H. Jansen, \"Determination of coupling capacitance of underpasses, air bridges and crossings in MIC's and MMIC's,\" *Electron. Lett.*, vol. 23, pp. 344\u2013346, Mar. 1987",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=L.+Wiemer+and+R.+H.+Jansen%2C+%22Determination+of+coupling+capacitance+of+underpasses%2C+air+bridges+and+crossings+in+MIC%27s+and+MMIC%27s%2C%22+%2AElectron.+Lett.%2A%2C+vol.+23%2C+pp.+344%E2%80%93346%2C+Mar.+1987&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "I. T. Ho and S. K. Mullick, \"Analysis of transmission lines on integrated-circuit chips,\" *IEEE J. Solid-State Circuits*, vol. SC-2, pp. 201\u2013208, Dec. 1967",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=I.+T.+Ho+and+S.+K.+Mullick%2C+%22Analysis+of+transmission+lines+on+integrated-circuit+chips%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+SC-2%2C+pp.+201%E2%80%93208%2C+Dec.+1967&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "H. Hasegawa, M. Furukawa, and H. Yanai, \"Properties of microstrip line on Si\u2013SiO2 system,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869\u2013881, Nov. 1971",
+    "doi": "10.1109/tmtt.1971.1127658",
+    "status": "resolved",
+    "title": "Properties of Microstrip Line on Si-SiO/sub 2/ System",
+    "score": 104.3249,
+    "title_overlap": 0.571,
+    "url": "https://doi.org/10.1109/tmtt.1971.1127658"
+  },
+  {
+    "index": 11,
+    "raw": "A. Rofougaran, J. Y.-C. Chang, M. Rofougaran, and A. A. Abidi, \"A 1 GHz CMOS RF front-end IC for a direct-conversion wireless receiver,\" *IEEE J. Solid-State Circuits*, vol. 31, pp. 880\u2013889, July 1996",
+    "doi": "10.1109/4.508199",
+    "status": "resolved",
+    "title": "A 1 GHz CMOS RF front-end IC for a direct-conversion wireless receiver",
+    "score": 164.65088,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.508199"
+  },
+  {
+    "index": 12,
+    "raw": "T. Tsukahara and M. Ishikawa, \"A 2 GHz 60 dB dynamic-range Si logarithmic/limiting amplifier with low-phase deviations,\" in *Int. Solid-State Circuits Conf. Dig. Tech. Papers*, Feb. 1997, pp. 82\u201383",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=T.+Tsukahara+and+M.+Ishikawa%2C+%22A+2+GHz+60+dB+dynamic-range+Si+logarithmic%2Flimiting+amplifier+with+low-phase+deviations%2C%22+in+%2AInt.+Solid-State+Circuits+Conf.+Dig.+Tech.+Papers%2A%2C+Feb.+1997%2C+pp.+82%E2%80%9383&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "P. H. Young, *Electronic Communication Techniques*. New Jersey: Macmillan, 1994",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+H.+Young%2C+%2AElectronic+Communication+Techniques%2A.+New+Jersey%3A+Macmillan%2C+1994&rows=1"
+  },
+  {
+    "index": 14,
+    "raw": "H. A. Wheeler, \"Formulas for the skin effect,\" *Proc. IRE*, vol. 30, pp. 412\u2013424, Sept. 1942",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+A.+Wheeler%2C+%22Formulas+for+the+skin+effect%2C%22+%2AProc.+IRE%2A%2C+vol.+30%2C+pp.+412%E2%80%93424%2C+Sept.+1942&rows=1"
+  }
+]

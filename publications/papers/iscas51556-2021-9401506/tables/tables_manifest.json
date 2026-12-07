@@ -1,0 +1,78 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "A LIST OF DESIGN RULES USED IN THE CAPACITOR",
+    "page": 2,
+    "caption_bbox_pt": [
+      88.822998046875,
+      223.3046417236328,
+      260.15631103515625,
+      240.2406463623047
+    ],
+    "body_bbox_pt": [
+      63.19099044799805,
+      250.76800537109375,
+      285.7869873046875,
+      298.1410217285156
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      58.0,
+      219.0,
+      291.0,
+      304.0
+    ],
+    "includes_caption": true,
+    "width_px": 956,
+    "height_px": 364,
+    "csv": "table_i.csv",
+    "markdown": "table_i.md",
+    "extraction_method": "manual_verified",
+    "extraction_score": 18.2,
+    "rows": 4,
+    "cols": 4,
+    "grid_score": 18.2,
+    "word_count_in_body": 24,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_ii.png",
+    "table_number": "II",
+    "caption": "COMPARISONS BETWEEN INTERDIGITAL CAPACITOR AND THE PROPOSED CAPACITOR OF DIFFERENT ITERATIONS",
+    "page": 4,
+    "caption_bbox_pt": [
+      113.19300079345703,
+      53.27961349487305,
+      498.8023681640625,
+      70.21561431884766
+    ],
+    "body_bbox_pt": [
+      66.67400360107422,
+      80.7440185546875,
+      545.3159790039062,
+      235.7119903564453
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      60.0,
+      47.0,
+      552.0,
+      242.0
+    ],
+    "includes_caption": true,
+    "width_px": 1992,
+    "height_px": 804,
+    "csv": "table_ii.csv",
+    "markdown": "table_ii.md",
+    "extraction_method": "manual_verified",
+    "extraction_score": 188.0,
+    "rows": 15,
+    "cols": 10,
+    "grid_score": 188.0,
+    "word_count_in_body": 148,
+    "needs_manual_review": false
+  }
+]

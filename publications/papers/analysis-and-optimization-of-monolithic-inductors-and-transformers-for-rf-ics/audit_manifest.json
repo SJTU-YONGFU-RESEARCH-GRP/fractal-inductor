@@ -1,0 +1,115 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/analysis-and-optimization-of-monolithic-inductors-and-transformers-for-rf-ics/paper.pdf",
+  "page_count": 4,
+  "figure_caption_count": 6,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "table_caption_count": 0,
+  "unique_table_numbers": [],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Measured and simulated YIi of square spirals.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Effective series resistance and inductance of square spirals. - - - - - 16.3.2",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Measured and simulated y-parameters of coupled inductors.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Measured and simulated y-parameters of transformer.",
+      "page": 3
+    },
+    {
+      "number": "5",
+      "caption": "Lumped circuit model of spiral.",
+      "page": 3
+    },
+    {
+      "number": "6",
+      "caption": "Lumped circuit model of coupled inductors.",
+      "page": 4
+    }
+  ],
+  "tables": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5463,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4120,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Measured and simulated YIi of square spirals.",
+          "page": 2
+        },
+        {
+          "number": "2",
+          "caption": "Effective series resistance and inductance of square spirals. - - - - - 16.3.2",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3936,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Measured and simulated y-parameters of coupled inductors.",
+          "page": 3
+        },
+        {
+          "number": "4",
+          "caption": "Measured and simulated y-parameters of transformer.",
+          "page": 3
+        },
+        {
+          "number": "5",
+          "caption": "Lumped circuit model of spiral.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4959,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Lumped circuit model of coupled inductors.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

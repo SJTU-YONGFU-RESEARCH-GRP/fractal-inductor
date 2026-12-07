@@ -1,0 +1,594 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Schematic of loss mechanism of magnetic energy due to the eddy current induced in a silicon substrate.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.451,
+      "width_reference_ratio": 0.902,
+      "spans_midline": false,
+      "bbox": [
+        43.380001068115234,
+        62.274681091308594,
+        286.87091064453125,
+        184.02008056640625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          45.99214172363281,
+          297.6453857421875,
+          215.7882537841797
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 511
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.380001068115234,
+          45.99214172363281,
+          297.87091064453125,
+          215.7882537841797
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 511
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Schematic of floating metal poles and eddy current flowing within the metal poles.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.38,
+      "width_reference_ratio": 0.76,
+      "spans_midline": false,
+      "bbox": [
+        325.5599060058594,
+        62.24188232421875,
+        530.7598876953125,
+        212.4600830078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          45.99214172363281,
+          583.0,
+          244.28892517089844
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 596
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          45.99214172363281,
+          560.6885986328125,
+          244.28892517089844
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 596
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Schematic of patterned trench isolation with both p-wells and n-wells.",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.395,
+      "width_reference_ratio": 0.79,
+      "spans_midline": false,
+      "bbox": [
+        321.4798889160156,
+        252.86740112304688,
+        534.861572265625,
+        400.1401062011719
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          245.28892517089844,
+          583.0,
+          422.9082336425781
+        ],
+        "includes_caption": true,
+        "width_px": 863,
+        "height_px": 534
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          245.28892517089844,
+          560.686279296875,
+          422.9082336425781
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 534
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Deembedding procedure: the DUT with pads minus open probing pads equals to the DUT itself.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.455,
+      "width_reference_ratio": 0.91,
+      "spans_midline": false,
+      "bbox": [
+        303.7799072265625,
+        62.247623443603516,
+        549.5615844726562,
+        119.52032470703125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          583.0,
+          151.3489227294922
+        ],
+        "includes_caption": true,
+        "width_px": 867,
+        "height_px": 335
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          292.7799072265625,
+          40.0,
+          560.5615844726562,
+          151.3489227294922
+        ],
+        "includes_caption": true,
+        "width_px": 804,
+        "height_px": 335
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          292.7799072265625,
+          44.247623443603516,
+          560.5615844726562,
+          151.3489227294922
+        ],
+        "includes_caption": true,
+        "width_px": 804,
+        "height_px": 323
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Schematic of layers definitions of fabrication in this paper (not to scale) Metal 5 (1.5-\u0016m thick) and Metal 4 (0.57-\u0016m thick) are used in spiral inductors. Metal 1 (0.5-\u0016m thick) and via12 (1-\u0016m thick) are used in metal poles. Trench isolation inside silicon substrates is formed between the p-well and n-well.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.456,
+      "width_reference_ratio": 0.912,
+      "spans_midline": false,
+      "bbox": [
+        40.619998931884766,
+        62.241790771484375,
+        286.7290954589844,
+        226.8599853515625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.1764221191406,
+          276.6898193359375
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 711
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.619998931884766,
+          40.0,
+          297.7290954589844,
+          276.6898193359375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 711
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          29.619998931884766,
+          44.241790771484375,
+          297.7290954589844,
+          276.6898193359375
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 699
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Correlation between modeling and measurement for the inductors. (a) Ind-R, (b) Ind-M, and (c) Ind-T in a Smith chart. The results shown in the upper half-plane and lower half-plane are S",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.745,
+      "width_reference_ratio": 0.745,
+      "spans_midline": true,
+      "bbox": [
+        95.4000015258789,
+        62.28021240234375,
+        497.8798828125,
+        485.6401062011719
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_06_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          45.99214172363281,
+          583.0,
+          518.3081665039062
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1418
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_06_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          32.599998474121094,
+          45.99214172363281,
+          560.6420288085938,
+          518.3081665039062
+        ],
+        "includes_caption": true,
+        "width_px": 1585,
+        "height_px": 1418
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Measured quality factors (Q) of the reference inductor (Ind-R), inductor with floating metal poles (Ind-M), and inductor with trench isolation (Ind-T).",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight drawing near caption excludes Fig. 6 caption bleed at top",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.456,
+      "width_reference_ratio": 0.911,
+      "spans_midline": false,
+      "bbox": [
+        42.119998931884766,
+        533.4000244140625,
+        288.1199951171875,
+        682.4400024414062
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          513.3081665039062,
+          297.67156982421875,
+          723.1480102539062
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 631
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.119998931884766,
+          513.3081665039062,
+          299.1199951171875,
+          723.1480102539062
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 631
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.119998931884766,
+          515.4000244140625,
+          299.1199951171875,
+          723.1480102539062
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 624
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Fourth-order ladder-type model for inductors.",
+    "page": 5,
+    "file": "figure_08.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.324,
+      "width_column_ratio": 0.648,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.456,
+      "width_reference_ratio": 0.911,
+      "spans_midline": false,
+      "bbox": [
+        40.619998931884766,
+        62.28007507324219,
+        286.6199951171875,
+        199.080078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          295.0,
+          221.90818786621094
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 546
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.619998931884766,
+          40.0,
+          297.6199951171875,
+          221.90818786621094
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 546
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_08_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          29.619998931884766,
+          44.28007507324219,
+          297.6199951171875,
+          221.90818786621094
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 534
+      }
+    ]
+  }
+]

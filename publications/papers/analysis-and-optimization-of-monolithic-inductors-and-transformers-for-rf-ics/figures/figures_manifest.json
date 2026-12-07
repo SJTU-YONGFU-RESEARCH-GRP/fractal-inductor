@@ -1,0 +1,387 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Measured and simulated YIi of square spirals.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "full plot with top Frequency axis, Mag/Phase axes, legend, and caption; e_near_caption_drawing cut off top and right",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.329,
+      "width_column_ratio": 0.658,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.008,
+      "width_reference_ratio": 0.016,
+      "spans_midline": false,
+      "bbox": [
+        425.0,
+        120.45977783203125,
+        429.6000061035156,
+        125.259765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          318.70001220703125,
+          40.0,
+          601.9591064453125,
+          243.37974548339844
+        ],
+        "includes_caption": true,
+        "width_px": 850,
+        "height_px": 611
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          318.70001220703125,
+          102.45977783203125,
+          516.5769653320312,
+          243.37974548339844
+        ],
+        "includes_caption": true,
+        "width_px": 594,
+        "height_px": 424
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Effective series resistance and inductance of square spirals.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip right-column plot + caption only; excludes page 2 left-column equations and 16.3.2 footer",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.353,
+      "width_column_ratio": 0.705,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.008,
+      "width_reference_ratio": 0.008,
+      "spans_midline": false,
+      "bbox": [
+        425.0,
+        120.45977783203125,
+        429.6000061035156,
+        125.259765625
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": false
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "agent_manual",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_02_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          238.37974548339844,
+          601.9591064453125,
+          730.3333740234375
+        ],
+        "includes_caption": true,
+        "width_px": 1719,
+        "height_px": 1476
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          609.9591064453125,
+          746.759765625
+        ],
+        "includes_caption": true,
+        "width_px": 1767,
+        "height_px": 2130
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_02_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          314.0,
+          534.0,
+          575.0,
+          704.0
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 534
+      }
+    ],
+    "caption_bbox_pt": [
+      327.4,
+      689.4,
+      549.9,
+      698.6
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Measured and simulated y-parameters of transformer.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column plot with Frequency, Mag, Phase axes, legend, and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.376,
+      "width_column_ratio": 0.752,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          321.07977294921875,
+          40.0,
+          591.1595458984375,
+          276.1885070800781
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 709
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_04_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.1595458984375,
+          737.638916015625
+        ],
+        "includes_caption": true,
+        "width_px": 1735,
+        "height_px": 2102
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Measured and simulated y-parameters of coupled inductors.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column plot with Frequency, Mag, Phase axes, legend, and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.415,
+      "width_column_ratio": 0.829,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          301.2535705566406,
+          277.6533203125
+        ],
+        "includes_caption": true,
+        "width_px": 817,
+        "height_px": 713
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_03_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.1595458984375,
+          737.638916015625
+        ],
+        "includes_caption": true,
+        "width_px": 1735,
+        "height_px": 2102
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Lumped circuit model of spiral.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip schematic + caption only; excludes three paragraphs of body prose above schematic",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.248,
+      "width_column_ratio": 0.496,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "ambiguous",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          321.07977294921875,
+          277.1885070800781,
+          591.1595458984375,
+          715.231689453125
+        ],
+        "includes_caption": true,
+        "width_px": 811,
+        "height_px": 1315
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_05_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          599.1595458984375,
+          737.638916015625
+        ],
+        "includes_caption": true,
+        "width_px": 1735,
+        "height_px": 2102
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_05_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          315.0,
+          601.0,
+          560.0,
+          716.0
+        ],
+        "includes_caption": true,
+        "width_px": 759,
+        "height_px": 369
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Lumped circuit model of coupled inductors.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean single-column schematic + caption with full headroom",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.317,
+      "width_column_ratio": 0.633,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          306.759765625,
+          259.3397521972656
+        ],
+        "includes_caption": true,
+        "width_px": 834,
+        "height_px": 659
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_06_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          614.51953125,
+          750.8389892578125
+        ],
+        "includes_caption": true,
+        "width_px": 1781,
+        "height_px": 2142
+      }
+    ]
+  }
+]

@@ -1,0 +1,996 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Lumped physical model of a spiral inductor on silicon.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column circuit schematic with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.39,
+      "width_column_ratio": 0.781,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.378,
+      "width_reference_ratio": 0.756,
+      "spans_midline": false,
+      "bbox": [
+        329.45989990234375,
+        59.580078125,
+        533.6998901367188,
+        179.580078125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          43.779701232910156,
+          583.0,
+          199.21954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 467
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          43.779701232910156,
+          544.6998901367188,
+          199.21954345703125
+        ],
+        "includes_caption": true,
+        "width_px": 738,
+        "height_px": 467
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Equivalent model with the combined impedance of Cox, CSi, and RSi in Fig. 1 substituted by Rp and Cp.",
+    "page": 3,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column equivalent model schematic with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.378,
+      "width_reference_ratio": 0.756,
+      "spans_midline": false,
+      "bbox": [
+        329.45989990234375,
+        59.58008575439453,
+        533.6998901367188,
+        179.340087890625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          40.0,
+          583.0,
+          209.1795654296875
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 508
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          40.0,
+          564.0855102539062,
+          209.1795654296875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 508
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_02_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          299.05999755859375,
+          41.58008575439453,
+          564.0855102539062,
+          209.1795654296875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 504
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Typical frequency behavior of (a) Q and (b) the degradation factors.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column two-panel plot (a) and (b) with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.422,
+      "width_reference_ratio": 0.844,
+      "spans_midline": false,
+      "bbox": [
+        317.7598876953125,
+        220.56008911132812,
+        545.519775390625,
+        545.64013671875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.06304931640625,
+          210.1795654296875,
+          583.0,
+          574.161376953125
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 1093
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.06304931640625,
+          210.1795654296875,
+          564.1373291015625,
+          574.161376953125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1093
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Circuit model for illustrating the effects of negative mutual coupling between a spiral inductor and a solid ground shield.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column transformer coupling circuit model with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.378,
+      "width_reference_ratio": 0.756,
+      "spans_midline": false,
+      "bbox": [
+        329.45989990234375,
+        59.580078125,
+        533.6998901367188,
+        195.90008544921875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          43.779701232910156,
+          583.0,
+          224.36187744140625
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 543
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          43.779701232910156,
+          564.0907592773438,
+          224.36187744140625
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 543
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Close-up photo of the patterned ground shield.",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column close-up die photo with labels and full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.34,
+      "width_column_ratio": 0.681,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.269,
+      "width_reference_ratio": 0.537,
+      "spans_midline": false,
+      "bbox": [
+        359.09991455078125,
+        239.08370971679688,
+        504.09991455078125,
+        400.0837097167969
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          225.36187744140625,
+          583.0,
+          418.6995544433594
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 581
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          225.36187744140625,
+          515.0999145507812,
+          418.6995544433594
+        ],
+        "includes_caption": true,
+        "width_px": 649,
+        "height_px": 581
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Die photos of ground\u2013signal\u2013ground (GSG) test structure and the inductors: (a) spiral inductor with no ground shield (NGS), (b) solid ground shield (SGS) shown without spiral, and (c) patterned ground shield shown without and with spiral.",
+    "page": 5,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column three-part die photos (a)-(c) with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.298,
+      "width_reference_ratio": 0.596,
+      "spans_midline": false,
+      "bbox": [
+        351.4198913574219,
+        59.56378173828125,
+        512.419921875,
+        370.60009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.0597839355469,
+          40.0,
+          583.0,
+          428.6642150878906
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 1166
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.0597839355469,
+          40.0,
+          564.114501953125,
+          428.6642150878906
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1166
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_06_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          299.0597839355469,
+          41.56378173828125,
+          564.114501953125,
+          428.6642150878906
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1162
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Two-port test structure for measuring crosstalk via substrate between two adjacent inductors (shown with unshielded inductors).",
+    "page": 5,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column crosstalk test structure die photo with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.298,
+      "width_reference_ratio": 0.596,
+      "spans_midline": false,
+      "bbox": [
+        351.4197998046875,
+        443.345703125,
+        512.419677734375,
+        574.3455810546875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          429.6642150878906,
+          583.0,
+          602.181884765625
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 519
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          429.6642150878906,
+          564.1148071289062,
+          602.181884765625
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 519
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Parameter extraction procedure for the lumped elements in the inductor model shown in Fig. 2 (l is the overall length of a spiral inductor).",
+    "page": 6,
+    "file": "figure_08.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column extraction flowchart with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.344,
+      "width_reference_ratio": 0.689,
+      "spans_midline": false,
+      "bbox": [
+        338.6400146484375,
+        59.580108642578125,
+        524.6400146484375,
+        373.7401123046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          43.779701232910156,
+          583.0,
+          402.201904296875
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 1076
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          43.779701232910156,
+          564.0987548828125,
+          402.201904296875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1076
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Effect of aluminum ground shields on: (a) spiral inductance (Ls), (b) series resistance (Rs), (c) parasitic capacitance (Cp), and (d) para- sitic resistance (Rp).",
+    "page": 7,
+    "file": "figure_09.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "clean full-width 2x2 plot (a)-(d) with full caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.77,
+      "width_reference_ratio": 0.77,
+      "spans_midline": true,
+      "bbox": [
+        92.27999877929688,
+        54.9600830078125,
+        507.95989990234375,
+        384.90008544921875
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_09_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          583.0,
+          425.9814453125
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1158
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_09_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000427246094,
+          40.0,
+          564.088134765625,
+          425.9814453125
+        ],
+        "includes_caption": true,
+        "width_px": 1585,
+        "height_px": 1158
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Effect of polysilicon ground shields on: (a) spiral inductance (Ls), (b) series resistance (Rs), (c) parasitic capacitance (Cp), and (d) para- sitic resistance (Rp).",
+    "page": 8,
+    "file": "figure_10.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "clean full-width 2x2 plot (a)-(d) with full caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.952,
+      "width_column_ratio": 1.904,
+      "spans_midline": true,
+      "centered": true
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.766,
+      "width_reference_ratio": 0.766,
+      "spans_midline": true,
+      "bbox": [
+        93.30000305175781,
+        55.02008056640625,
+        506.81988525390625,
+        386.9400939941406
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_10_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.779701232910156,
+          583.0,
+          428.2014465332031
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 1154
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_10_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000427246094,
+          43.779701232910156,
+          564.0921630859375,
+          428.2014465332031
+        ],
+        "includes_caption": true,
+        "width_px": 1585,
+        "height_px": 1154
+      }
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Effect of polysilicon ground shields on Q.",
+    "page": 8,
+    "file": "figure_12.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column Q vs frequency plot with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.323,
+      "width_column_ratio": 0.646,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.386,
+      "width_reference_ratio": 0.772,
+      "spans_midline": false,
+      "bbox": [
+        327.2998046875,
+        440.8202209472656,
+        535.8597412109375,
+        603.0601196289062
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05999755859375,
+          423.2014465332031,
+          583.0,
+          622.5795288085938
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 599
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05999755859375,
+          423.2014465332031,
+          546.8597412109375,
+          622.5795288085938
+        ],
+        "includes_caption": true,
+        "width_px": 744,
+        "height_px": 599
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Effect of aluminum ground shields on Q.",
+    "page": 8,
+    "file": "figure_11.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual clip y0=433 excludes Fig. 10 caption bleed and adds 12px white padding",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.317,
+      "width_column_ratio": 0.635,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.386,
+      "width_reference_ratio": 0.772,
+      "spans_midline": false,
+      "bbox": [
+        64.44000244140625,
+        440.820068359375,
+        272.7598876953125,
+        603.7800903320312
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          423.2014465332031,
+          295.0,
+          623.299560546875
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 601
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          36.02000045776367,
+          423.2014465332031,
+          283.7598876953125,
+          623.299560546875
+        ],
+        "includes_caption": true,
+        "width_px": 744,
+        "height_px": 601
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_11_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          36.02,
+          433.0,
+          283.76,
+          623.3
+        ],
+        "includes_caption": true,
+        "width_px": 768,
+        "height_px": 595
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "Effect of polysilicon patterned ground shield on Q of a 2-GHz LC tank.",
+    "page": 9,
+    "file": "figure_13.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "clean single-column 2-GHz LC tank impedance plot with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.928,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.395,
+      "width_reference_ratio": 0.79,
+      "spans_midline": false,
+      "bbox": [
+        61.91999816894531,
+        272.2200927734375,
+        275.2799987792969,
+        426.78009033203125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          256.41998291015625,
+          300.5048522949219,
+          455.4195556640625
+        ],
+        "includes_caption": true,
+        "width_px": 815,
+        "height_px": 598
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_13_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          36.02000045776367,
+          256.41998291015625,
+          300.5048522949219,
+          455.4195556640625
+        ],
+        "includes_caption": true,
+        "width_px": 794,
+        "height_px": 598
+      }
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Effect of polysilicon patterned ground shield on substrate coupling between two adjacent inductors.",
+    "page": 9,
+    "file": "figure_14.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight near-caption single-column S21 crosstalk plot with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.465,
+      "width_column_ratio": 0.93,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.4,
+      "width_reference_ratio": 0.799,
+      "spans_midline": false,
+      "bbox": [
+        60.65999984741211,
+        480.0601806640625,
+        276.4198913574219,
+        642.5401000976562
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_14_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          456.4195556640625,
+          301.1068115234375,
+          671.1218872070312
+        ],
+        "includes_caption": true,
+        "width_px": 817,
+        "height_px": 645
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_14_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          36.02000045776367,
+          456.4195556640625,
+          301.1068115234375,
+          671.1218872070312
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 645
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_14_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          36.02000045776367,
+          462.0601806640625,
+          301.1068115234375,
+          671.1218872070312
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 628
+      }
+    ]
+  }
+]

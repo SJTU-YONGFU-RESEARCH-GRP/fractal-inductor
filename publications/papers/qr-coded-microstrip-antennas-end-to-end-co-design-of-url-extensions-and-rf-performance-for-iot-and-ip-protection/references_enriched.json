@@ -1,0 +1,181 @@
+[
+  {
+    "index": 1,
+    "raw": "A. Cirne, P. R. Sousa et al., \"Hardware Security for Internet of Things Identity Assurance,\" *IEEE Communications Surveys & Tutorials*, vol. 26, no. 2, pp. 1041\u20131079, Secondquarter 2024",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Cirne%2C+P.+R.+Sousa+et+al.%2C+%22Hardware+Security+for+Internet+of+Things+Identity+Assurance%2C%22+%2AIEEE+Communications+Surveys+%26+Tutorials%2A%2C+vol.+26%2C+no.+2%2C+pp.+1041%E2%80%931079%2C+Secondquarter+2024&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "V. Hassija, V. Chamola et al., \"A Survey on IoT Security: Application Areas, Security Threats, and Solution Architectures,\" *IEEE Access*, vol. 7, pp. 82721\u201382743, 2019",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=V.+Hassija%2C+V.+Chamola+et+al.%2C+%22A+Survey+on+IoT+Security%3A+Application+Areas%2C+Security+Threats%2C+and+Solution+Architectures%2C%22+%2AIEEE+Access%2A%2C+vol.+7%2C+pp.+82721%E2%80%9382743%2C+2019&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "M. N. Aman, M. H. Basheer, and B. Sikdar, \"Two-Factor Authentication for IoT With Location Information,\" *IEEE Internet of Things Journal*, vol. 6, no. 2, pp. 3335\u20133351, April 2019",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+N.+Aman%2C+M.+H.+Basheer%2C+and+B.+Sikdar%2C+%22Two-Factor+Authentication+for+IoT+With+Location+Information%2C%22+%2AIEEE+Internet+of+Things+Journal%2A%2C+vol.+6%2C+no.+2%2C+pp.+3335%E2%80%933351%2C+April+2019&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "K. Bu, M. Weng et al., \"You Can Clone But You Cannot Hide: A Survey of Clone Prevention and Detection for RFID,\" *IEEE Communications Surveys & Tutorials*, vol. 19, no. 3, pp. 1682\u20131700, thirdquarter 2017",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+Bu%2C+M.+Weng+et+al.%2C+%22You+Can+Clone+But+You+Cannot+Hide%3A+A+Survey+of+Clone+Prevention+and+Detection+for+RFID%2C%22+%2AIEEE+Communications+Surveys+%26+Tutorials%2A%2C+vol.+19%2C+no.+3%2C+pp.+1682%E2%80%931700%2C+thirdquarter+2017&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "Q. Xu, R. Zheng et al., \"Device fingerprinting in wireless networks: Challenges and opportunities,\" *IEEE Communications Surveys & Tutorials*, vol. 18, no. 1, pp. 94\u2013104, Firstquarter 2016",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Q.+Xu%2C+R.+Zheng+et+al.%2C+%22Device+fingerprinting+in+wireless+networks%3A+Challenges+and+opportunities%2C%22+%2AIEEE+Communications+Surveys+%26+Tutorials%2A%2C+vol.+18%2C+no.+1%2C+pp.+94%E2%80%93104%2C+Firstquarter+2016&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "\"ISO/IEC 18004:2024 \u2013 Information technology \u2014 Automatic identification and data capture techniques \u2014 QR code bar code symbology specification,\" International Organization for Standardization (ISO) and International Electrotechnical Commission (IEC), Aug. 2024. Available: https://www.iso.org/standard/83389.html",
+    "doi": "10.3403/30401701u",
+    "status": "resolved",
+    "title": "Automatic identification and data capture techniques - Bar code print quality test specification - Evolution of linear symbols in ISO/IEC 15416",
+    "score": 119.96378,
+    "title_overlap": 0.455,
+    "url": "https://doi.org/10.3403/30401701u"
+  },
+  {
+    "index": 7,
+    "raw": "A. Vena, E. Perret et al., \"Design of chipless rfid tags printed on paper by flexography,\" *IEEE Transactions on Antennas and Propagation*, vol. 61, no. 12, pp. 5868\u20135877, Dec. 2013",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Vena%2C+E.+Perret+et+al.%2C+%22Design+of+chipless+rfid+tags+printed+on+paper+by+flexography%2C%22+%2AIEEE+Transactions+on+Antennas+and+Propagation%2A%2C+vol.+61%2C+no.+12%2C+pp.+5868%E2%80%935877%2C+Dec.+2013&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "Z. Ning, M. Li et al., \"Multifunctional time-modulated metasurface-enabled electromagnetic tags for cooperative target recognition,\" *IEEE Transactions on Microwave Theory and Techniques*, vol. 73, no. 5, pp. 2978\u20132991, May 2025",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Z.+Ning%2C+M.+Li+et+al.%2C+%22Multifunctional+time-modulated+metasurface-enabled+electromagnetic+tags+for+cooperative+target+recognition%2C%22+%2AIEEE+Transactions+on+Microwave+Theory+and+Techniques%2A%2C+vol.+73%2C+no.+5%2C+pp.+2978%E2%80%932991%2C+May+2025&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "D. R. Reising, M. A. Temple, and J. A. Jackson, \"Authorized and rogue device discrimination using dimensionally reduced rf-dna fingerprints,\" *IEEE Transactions on Information Forensics and Security*, vol. 10, no. 6, pp. 1180\u20131192, June 2015",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=D.+R.+Reising%2C+M.+A.+Temple%2C+and+J.+A.+Jackson%2C+%22Authorized+and+rogue+device+discrimination+using+dimensionally+reduced+rf-dna+fingerprints%2C%22+%2AIEEE+Transactions+on+Information+Forensics+and+Security%2A%2C+vol.+10%2C+no.+6%2C+pp.+1180%E2%80%931192%2C+June+2015&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "W. E. Cobb, E. D. Laspe et al., \"Intrinsic physical-layer authentication of integrated circuits,\" *IEEE Transactions on Information Forensics and Security*, vol. 7, no. 1, pp. 14\u201324, Feb. 2012",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+E.+Cobb%2C+E.+D.+Laspe+et+al.%2C+%22Intrinsic+physical-layer+authentication+of+integrated+circuits%2C%22+%2AIEEE+Transactions+on+Information+Forensics+and+Security%2A%2C+vol.+7%2C+no.+1%2C+pp.+14%E2%80%9324%2C+Feb.+2012&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "A. Md Numan-Al-Mobin, W. M. Cross et al., \"RFID integrated QR code tag antenna,\" in *IEEE MTT-S International Microwave Symposium*, May 2015, pp. 1\u20133",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Md+Numan-Al-Mobin%2C+W.+M.+Cross+et+al.%2C+%22RFID+integrated+QR+code+tag+antenna%2C%22+in+%2AIEEE+MTT-S+International+Microwave+Symposium%2A%2C+May+2015%2C+pp.+1%E2%80%933&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "D. Betancourt, M. Barahona et al., \"Design of Printed Chipless-RFID Tags With QR-Code Appearance Based on Genetic Algorithm,\" *IEEE Transactions on Antennas and Propagation*, vol. 65, no. 5, pp. 2190\u20132195, May 2017",
+    "doi": "10.1109/tap.2017.2684193",
+    "status": "resolved",
+    "title": "Design of Printed Chipless-RFID Tags With QR-Code Appearance Based on Genetic Algorithm",
+    "score": 130.11156,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2017.2684193"
+  },
+  {
+    "index": 13,
+    "raw": "X. Wang, Y. Tao et al., \"Design of High-Data-Density Chipless RFID Tag Embedded in QR Code,\" *IEEE Transactions on Antennas and Propagation*, vol. 70, no. 3, pp. 2189\u20132198, March 2022",
+    "doi": "10.1109/tap.2021.3111335",
+    "status": "resolved",
+    "title": "Design of High-Data-Density Chipless RFID Tag Embedded in QR Code",
+    "score": 122.130424,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2021.3111335"
+  },
+  {
+    "index": 14,
+    "raw": "S. Tomasin, H. Zhang et al., \"Challenge-response physical layer authentication over partially controllable channels,\" *IEEE Communications Magazine*, vol. 60, no. 12, pp. 138\u2013144, Dec. 2022",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Tomasin%2C+H.+Zhang+et+al.%2C+%22Challenge-response+physical+layer+authentication+over+partially+controllable+channels%2C%22+%2AIEEE+Communications+Magazine%2A%2C+vol.+60%2C+no.+12%2C+pp.+138%E2%80%93144%2C+Dec.+2022&rows=1"
+  },
+  {
+    "index": 15,
+    "raw": "K. Deb, A. Pratap et al., \"A fast and elitist multiobjective genetic algorithm: Nsga-ii,\" *IEEE Transactions on Evolutionary Computation*, vol. 6, no. 2, pp. 182\u2013197, April 2002",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+Deb%2C+A.+Pratap+et+al.%2C+%22A+fast+and+elitist+multiobjective+genetic+algorithm%3A+Nsga-ii%2C%22+%2AIEEE+Transactions+on+Evolutionary+Computation%2A%2C+vol.+6%2C+no.+2%2C+pp.+182%E2%80%93197%2C+April+2002&rows=1"
+  },
+  {
+    "index": 16,
+    "raw": "K. Deb and H. Jain, \"An evolutionary many-objective optimization algorithm using reference-point-based nondominated sorting approach, part i: Solving problems with box constraints,\" *IEEE Transactions on Evolutionary Computation*, vol. 18, no. 4, pp. 577\u2013601, Aug. 2014",
+    "doi": "10.1109/tevc.2013.2281535",
+    "status": "resolved",
+    "title": "An Evolutionary Many-Objective Optimization Algorithm Using Reference-Point-Based Nondominated Sorting Approach, Part I: Solving Problems With Box Constraints",
+    "score": 152.04474,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tevc.2013.2281535"
+  },
+  {
+    "index": 17,
+    "raw": "A. A. Minasian and T. S. Bird, \"Particle swarm optimization of microstrip antennas for wireless communication systems,\" *IEEE Transactions on Antennas and Propagation*, vol. 61, no. 12, pp. 6214\u20136217, Dec. 2013",
+    "doi": "10.1109/tap.2013.2281517",
+    "status": "resolved",
+    "title": "Particle Swarm Optimization of Microstrip Antennas for Wireless Communication Systems",
+    "score": 128.36465,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2013.2281517"
+  },
+  {
+    "index": 18,
+    "raw": "P. J. Gorman, M. D. Gregory, and D. H. Werner, \"Design of ultra-wideband, aperiodic antenna arrays with the cma evolutionary strategy,\" *IEEE Transactions on Antennas and Propagation*, vol. 62, no. 4, pp. 1663\u20131672, April 2014",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+J.+Gorman%2C+M.+D.+Gregory%2C+and+D.+H.+Werner%2C+%22Design+of+ultra-wideband%2C+aperiodic+antenna+arrays+with+the+cma+evolutionary+strategy%2C%22+%2AIEEE+Transactions+on+Antennas+and+Propagation%2A%2C+vol.+62%2C+no.+4%2C+pp.+1663%E2%80%931672%2C+April+2014&rows=1"
+  },
+  {
+    "index": 19,
+    "raw": "B. Liu, H. Aliakbarian et al., \"An efficient method for antenna design optimization based on evolutionary computation and machine learning techniques,\" *IEEE Transactions on Antennas and Propagation*, vol. 62, no. 1, pp. 7\u201318, Jan. 2014",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=B.+Liu%2C+H.+Aliakbarian+et+al.%2C+%22An+efficient+method+for+antenna+design+optimization+based+on+evolutionary+computation+and+machine+learning+techniques%2C%22+%2AIEEE+Transactions+on+Antennas+and+Propagation%2A%2C+vol.+62%2C+no.+1%2C+pp.+7%E2%80%9318%2C+Jan.+2014&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "Y. Liu, B. Liu et al., \"An efficient method for antenna design based on a self-adaptive bayesian neural network-assisted global optimization technique,\" *IEEE Transactions on Antennas and Propagation*, vol. 70, no. 12, pp. 11375\u201311388, Dec. 2022",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Y.+Liu%2C+B.+Liu+et+al.%2C+%22An+efficient+method+for+antenna+design+based+on+a+self-adaptive+bayesian+neural+network-assisted+global+optimization+technique%2C%22+%2AIEEE+Transactions+on+Antennas+and+Propagation%2A%2C+vol.+70%2C+no.+12%2C+pp.+11375%E2%80%9311388%2C+Dec.+2022&rows=1"
+  },
+  {
+    "index": 21,
+    "raw": "B. Liu, M. O. Akinsolu et al., \"An efficient method for complex antenna design based on a self adaptive surrogate model-assisted optimization technique,\" *IEEE Transactions on Antennas and Propagation*, vol. 69, no. 4, pp. 2302\u20132315, April 2021",
+    "doi": "10.1109/tap.2021.3051034",
+    "status": "resolved",
+    "title": "An Efficient Method for Complex Antenna Design Based on a Self Adaptive Surrogate Model-Assisted Optimization Technique",
+    "score": 109.65933,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2021.3051034"
+  },
+  {
+    "index": 22,
+    "raw": "P. J. Bevelacqua and C. A. Balanis, \"Optimizing antenna array geometry for interference suppression,\" *IEEE Transactions on Antennas and Propagation*, vol. 55, no. 3, pp. 637\u2013641, March 2007",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+J.+Bevelacqua+and+C.+A.+Balanis%2C+%22Optimizing+antenna+array+geometry+for+interference+suppression%2C%22+%2AIEEE+Transactions+on+Antennas+and+Propagation%2A%2C+vol.+55%2C+no.+3%2C+pp.+637%E2%80%93641%2C+March+2007&rows=1"
+  },
+  {
+    "index": 23,
+    "raw": "P. Rocca, L. Manica, and A. Massa, \"An improved excitation matching method based on an ant colony optimization for suboptimal-free clustering in sum-difference compromise synthesis,\" *IEEE Transactions on Antennas and Propagation*, vol. 57, no. 8, pp. 2297\u20132306, Aug. 2009",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+Rocca%2C+L.+Manica%2C+and+A.+Massa%2C+%22An+improved+excitation+matching+method+based+on+an+ant+colony+optimization+for+suboptimal-free+clustering+in+sum-difference+compromise+synthesis%2C%22+%2AIEEE+Transactions+on+Antennas+and+Propagation%2A%2C+vol.+57%2C+no.+8%2C+pp.+2297%E2%80%932306%2C+Aug.+2009&rows=1"
+  }
+]

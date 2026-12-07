@@ -1,0 +1,284 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "End-to-end pipeline from URL extension strings to QR-coded antenna evaluation and optimization.",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "tight diagram+caption frame avoiding author/title block in a_column_vector",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.48,
+      "width_column_ratio": 0.96,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.48,
+      "width_reference_ratio": 0.96,
+      "spans_midline": false,
+      "bbox": [
+        303.614990234375,
+        235.39706420898438,
+        554.6726684570312,
+        345.9480285644531
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          296.614990234375,
+          36.0,
+          566.2760009765625,
+          374.78466796875
+        ],
+        "includes_caption": true,
+        "width_px": 810,
+        "height_px": 1017
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          292.614990234375,
+          209.39706420898438,
+          565.6726684570312,
+          374.78466796875
+        ],
+        "includes_caption": true,
+        "width_px": 821,
+        "height_px": 497
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          292.614990234375,
+          217.39706420898438,
+          565.6726684570312,
+          374.78466796875
+        ],
+        "includes_caption": true,
+        "width_px": 821,
+        "height_px": 473
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Candidate evaluation workflow from URL extension to objective computation.",
+    "page": 3,
+    "file": "figure_02.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "full-width 5-step evaluation workflow diagram and caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.542,
+      "width_column_ratio": 1.084,
+      "spans_midline": true,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.982,
+      "width_reference_ratio": 0.982,
+      "spans_midline": true,
+      "bbox": [
+        40.60200119018555,
+        52.083343505859375,
+        554.67333984375,
+        168.009033203125
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_02_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          566.2760009765625,
+          187.878662109375
+        ],
+        "includes_caption": true,
+        "width_px": 1612,
+        "height_px": 444
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_02_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          29.602001190185547,
+          40.0,
+          565.67333984375,
+          187.878662109375
+        ],
+        "includes_caption": true,
+        "width_px": 1610,
+        "height_px": 444
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Three-dimensional Pareto front from NSGA-II optimization in the three-band objective space.",
+    "page": 4,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete 3D NSGA-II Pareto front plot with legend and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.48,
+      "width_column_ratio": 0.96,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.48,
+      "width_reference_ratio": 0.96,
+      "spans_midline": false,
+      "bbox": [
+        303.614990234375,
+        274.41192626953125,
+        554.6703491210938,
+        471.18505859375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          296.614990234375,
+          271.43603515625,
+          566.2760009765625,
+          500.0216979980469
+        ],
+        "includes_caption": true,
+        "width_px": 810,
+        "height_px": 687
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          292.614990234375,
+          271.43603515625,
+          565.6703491210938,
+          500.0216979980469
+        ],
+        "includes_caption": true,
+        "width_px": 821,
+        "height_px": 687
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Representative three-band trade-off examples from the multi-objective optimization results. For visualization, non-physical openEMS segments with S11 > 0 dB are omitted from the plotted curve and indicated as solver artifacts.",
+    "page": 4,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete 3-panel QR+S11 trade-off plots with legend and 4-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_column_ratio": 0.96,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.48,
+      "width_reference_ratio": 0.96,
+      "spans_midline": false,
+      "bbox": [
+        40.60200119018555,
+        278.3947448730469,
+        291.6512756347656,
+        538.5400390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          271.43603515625,
+          298.65997314453125,
+          585.3087158203125
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 942
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          29.602001190185547,
+          271.43603515625,
+          302.6512756347656,
+          585.3087158203125
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 942
+      }
+    ]
+  }
+]

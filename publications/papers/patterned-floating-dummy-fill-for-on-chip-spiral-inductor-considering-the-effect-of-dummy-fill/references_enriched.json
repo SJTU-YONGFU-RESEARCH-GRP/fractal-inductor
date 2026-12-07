@@ -1,0 +1,107 @@
+[
+  {
+    "index": 1,
+    "raw": "Semiconductor Industry Association, \"International Technology Roadmap for Semiconductors 2005 Edition,\" San Jose, CA, 2005",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Semiconductor+Industry+Association%2C+%22International+Technology+Roadmap+for+Semiconductors+2005+Edition%2C%22+San+Jose%2C+CA%2C+2005&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "K.-H. Lee, J.-K. Park, Y.-N. Yoon, D.-H. Jung, J.-P. Shin, Y.-K. Park, and J.-T. Kong, \"Analyzing the effects of floating dummy-fills: From feature scale analysis to full-chip rc extraction,\" in Tech. Dig. Int. Electron Devices Meeting, 2001, pp. 31.3.1\u201331.3.4",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.-H.+Lee%2C+J.-K.+Park%2C+Y.-N.+Yoon%2C+D.-H.+Jung%2C+J.-P.+Shin%2C+Y.-K.+Park%2C+and+J.-T.+Kong%2C+%22Analyzing+the+effects+of+floating+dummy-fills%3A+From+feature+scale+analysis+to+full-chip+rc+extraction%2C%22+in+Tech.+Dig.+Int.+Electron+Devices+Meeting%2C+2001%2C+pp.+31.3.1%E2%80%9331.3.4&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "A. Kurokawa, T. Kanamoto, T. I. A. Kasebe, C. W. Fong, T. Kage, Y. Inoue, and H. Masuda, \"Dummy filling methods for reducing interconnect capacitance and number of fills,\" in Proc. Int. Symp. Quality Electron. Design, Mar. 2005, pp. 586\u2013591",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Kurokawa%2C+T.+Kanamoto%2C+T.+I.+A.+Kasebe%2C+C.+W.+Fong%2C+T.+Kage%2C+Y.+Inoue%2C+and+H.+Masuda%2C+%22Dummy+filling+methods+for+reducing+interconnect+capacitance+and+number+of+fills%2C%22+in+Proc.+Int.+Symp.+Quality+Electron.+Design%2C+Mar.+2005%2C+pp.+586%E2%80%93591&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "A. Tsuchiya and H. Onodera, \"Analytical estimation of interconnect loss due to dummy fills,\" in Proc. 15th Topical Meeting Elect. Performance Electron. Packaging, Oct. 2006, pp. 149\u2013152",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Tsuchiya+and+H.+Onodera%2C+%22Analytical+estimation+of+interconnect+loss+due+to+dummy+fills%2C%22+in+Proc.+15th+Topical+Meeting+Elect.+Performance+Electron.+Packaging%2C+Oct.+2006%2C+pp.+149%E2%80%93152&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "A. Tsuchiya and H. Onodera, \"Measurement of interconnect loss due to dummy fills,\" in Proc. 11th IEEE Workshop on Signal Propagation on Interconnects, May 2007, pp. 241\u2013244",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Tsuchiya+and+H.+Onodera%2C+%22Measurement+of+interconnect+loss+due+to+dummy+fills%2C%22+in+Proc.+11th+IEEE+Workshop+on+Signal+Propagation+on+Interconnects%2C+May+2007%2C+pp.+241%E2%80%93244&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "L. Nan, K. Mouthaan, Y.-Z. Xiong, J. Shi, S. C. Rustagi, and B.-L. Ooi, \"Experimental characterization of the effect of metal dummy fills on spiral inductors,\" in Proc. IEEE Radio Frequency Integrated Circuits (RFIC) Symp., Jun. 2007, pp. 307\u2013310",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=L.+Nan%2C+K.+Mouthaan%2C+Y.-Z.+Xiong%2C+J.+Shi%2C+S.+C.+Rustagi%2C+and+B.-L.+Ooi%2C+%22Experimental+characterization+of+the+effect+of+metal+dummy+fills+on+spiral+inductors%2C%22+in+Proc.+IEEE+Radio+Frequency+Integrated+Circuits+%28RFIC%29+Symp.%2C+Jun.+2007%2C+pp.+307%E2%80%93310&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "J.-H. Chang, Y.-S. Youn, H.-K. Yu, and C.-K. Kim, \"Effects of dummy patterns and substrate on spiral inductors for sub-micron RF ICs,\" in 2002 IEEE MTT-S Int. Microw. Symp. Dig., Jun. 2002, pp. 529\u2013532",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.-H.+Chang%2C+Y.-S.+Youn%2C+H.-K.+Yu%2C+and+C.-K.+Kim%2C+%22Effects+of+dummy+patterns+and+substrate+on+spiral+inductors+for+sub-micron+RF+ICs%2C%22+in+2002+IEEE+MTT-S+Int.+Microw.+Symp.+Dig.%2C+Jun.+2002%2C+pp.+529%E2%80%93532&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "F. Zhang, C.-F. Chu, and P. Kinget, \"Voltage-controlled oscillator in the coil,\" in Proc. IEEE Custom Integrated Circuits Conf., Sep. 2005, pp. 587\u2013590",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=F.+Zhang%2C+C.-F.+Chu%2C+and+P.+Kinget%2C+%22Voltage-controlled+oscillator+in+the+coil%2C%22+in+Proc.+IEEE+Custom+Integrated+Circuits+Conf.%2C+Sep.+2005%2C+pp.+587%E2%80%93590&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "C. Detcheverry, W. van Noort, R. Hoofman, L. Tiemeijer, V. H. Nguyen, G. Verheyden, P. Bancken, R. Daamen, and R. Havens, \"The effect of copper design rules on inductor performance,\" in Proc. 33rd Conf. Eur. Solid-State Device Res., Sep. 2003, pp. 107\u2013110",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+Detcheverry%2C+W.+van+Noort%2C+R.+Hoofman%2C+L.+Tiemeijer%2C+V.+H.+Nguyen%2C+G.+Verheyden%2C+P.+Bancken%2C+R.+Daamen%2C+and+R.+Havens%2C+%22The+effect+of+copper+design+rules+on+inductor+performance%2C%22+in+Proc.+33rd+Conf.+Eur.+Solid-State+Device+Res.%2C+Sep.+2003%2C+pp.+107%E2%80%93110&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "H. Jiang, Y. Wang, J.-L. A. Yeh, and N. C. Tien, \"On-chip spiral inductors suspended over deep copper-lined cavities,\" IEEE Trans. Microw. Theory Tech., vol. 48, no. 12, pp. 2415\u20132423, Dec. 2000",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Jiang%2C+Y.+Wang%2C+J.-L.+A.+Yeh%2C+and+N.+C.+Tien%2C+%22On-chip+spiral+inductors+suspended+over+deep+copper-lined+cavities%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+48%2C+no.+12%2C+pp.+2415%E2%80%932423%2C+Dec.+2000&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "C. A. Chang, S.-P. Tseng, J. Y. Chuang, S.-S. Jiang, and J. A. Yeh, \"Characterization of spiral inductors with patterned floating structures,\" IEEE Trans. Microw. Theory Tech., vol. 52, no. 5, pp. 1375\u20131381, May 2004",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+A.+Chang%2C+S.-P.+Tseng%2C+J.+Y.+Chuang%2C+S.-S.+Jiang%2C+and+J.+A.+Yeh%2C+%22Characterization+of+spiral+inductors+with+patterned+floating+structures%2C%22+IEEE+Trans.+Microw.+Theory+Tech.%2C+vol.+52%2C+no.+5%2C+pp.+1375%E2%80%931381%2C+May+2004&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "K. Kang, J. Shi, S. C. Rustagi, L.-W. Li, K. Mouthaan, W.-Y. Yin, and S. Zouhdi, \"On-chip vertical tapered solenoid inductor with high self-resonance frequency,\" Electron. Lett., vol. 43, no. 16, pp. 867\u2013869, Aug. 2007",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+Kang%2C+J.+Shi%2C+S.+C.+Rustagi%2C+L.-W.+Li%2C+K.+Mouthaan%2C+W.-Y.+Yin%2C+and+S.+Zouhdi%2C+%22On-chip+vertical+tapered+solenoid+inductor+with+high+self-resonance+frequency%2C%22+Electron.+Lett.%2C+vol.+43%2C+no.+16%2C+pp.+867%E2%80%93869%2C+Aug.+2007&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "A. Tsuchiya and H. Onodera, \"Dummy fill insertion considering the effect on high-frequency characteristics of spiral inductors,\" in IEEE MTT-S Int. Microw. Symp. Dig., Jun. 2008, pp. 787\u2013790",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+Tsuchiya+and+H.+Onodera%2C+%22Dummy+fill+insertion+considering+the+effect+on+high-frequency+characteristics+of+spiral+inductors%2C%22+in+IEEE+MTT-S+Int.+Microw.+Symp.+Dig.%2C+Jun.+2008%2C+pp.+787%E2%80%93790&rows=1"
+  },
+  {
+    "index": 14,
+    "raw": "C. P. Yue and S. S. Wong, \"On-chip spiral inductors with patterned ground shields for Si-based RF ICs,\" IEEE J. Solid-State Circuits, vol. 33, no. 5, pp. 743\u2013752, May 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue+and+S.+S.+Wong%2C+%22On-chip+spiral+inductors+with+patterned+ground+shields+for+Si-based+RF+ICs%2C%22+IEEE+J.+Solid-State+Circuits%2C+vol.+33%2C+no.+5%2C+pp.+743%E2%80%93752%2C+May+1998&rows=1"
+  },
+  {
+    "index": 15,
+    "raw": "Ansoft Corporation, \"HFSS Manual,\" Pittsburgh, PA, 2001",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Ansoft+Corporation%2C+%22HFSS+Manual%2C%22+Pittsburgh%2C+PA%2C+2001&rows=1"
+  }
+]

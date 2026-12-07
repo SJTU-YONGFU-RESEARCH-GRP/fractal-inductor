@@ -1,0 +1,127 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/a-binary-matrix-optimization-framework-for-the-automated-design-of-broadband-microstrip-resonators/paper.pdf",
+  "page_count": 5,
+  "figure_caption_count": 4,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "II"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "System architecture showing the closed-loop workflow from binary genome generation to deterministic mapping and two-tier FDTD evaluation.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Visualization of the closed-loop optimization architecture, illustrating the integration of discrete binary genome generation, deterministic microstrip mapping, two-tier FDTD electromagnetic evaluation, and continuous fitness feedback.",
+      "page": 3
+    },
+    {
+      "number": "3",
+      "caption": "Visual representation of the top 5 single-objective optimization results (broadband 2.0\u20132.5 GHz), showcasing the evolved inductor topologies alongside their corresponding S11 spectral response.",
+      "page": 4
+    },
+    {
+      "number": "4",
+      "caption": "3D distribution of top 10 designs for each optimizer (PSO, DE, GA, SA, BO) across S11, Q, and frequency, illustrating comparative peak performance and search stability.",
+      "page": 4
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "CORE ELECTROMAGNETIC AND OPTIMIZATION CONFIGURATION PARAMETERS",
+      "page": 2
+    },
+    {
+      "number": "II",
+      "caption": "SINGLE-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5918,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 5189,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "System architecture showing the closed-loop workflow from binary genome generation to deterministic mapping and two-tier FDTD evaluation.",
+          "page": 2
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "CORE ELECTROMAGNETIC AND OPTIMIZATION CONFIGURATION PARAMETERS",
+          "page": 2
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 5473,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Visualization of the closed-loop optimization architecture, illustrating the integration of discrete binary genome generation, deterministic microstrip mapping, two-tier FDTD electromagnetic evaluation, and continuous fitness feedback.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2635,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Visual representation of the top 5 single-objective optimization results (broadband 2.0\u20132.5 GHz), showcasing the evolved inductor topologies alongside their corresponding S11 spectral response.",
+          "page": 4
+        },
+        {
+          "number": "4",
+          "caption": "3D distribution of top 10 designs for each optimizer (PSO, DE, GA, SA, BO) across S11, Q, and frequency, illustrating comparative peak performance and search stability.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "II",
+          "caption": "SINGLE-OBJECTIVE ALGORITHM PERFORMANCE COMPARISON",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 5804,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

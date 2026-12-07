@@ -1,0 +1,1076 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Equivalent parallel RLC circuit for an inductor. External tuning capacitor C_t can be added in parallel to change the resonant frequency of the LC tank.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad 12 to include full caption line 3",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.312,
+      "width_reference_ratio": 0.625,
+      "spans_midline": false,
+      "bbox": [
+        83.22000122070312,
+        65.5001220703125,
+        246.22000122070312,
+        163.5001220703125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          297.66607666015625,
+          189.26829528808594
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 422
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          48.93214416503906,
+          297.66607666015625,
+          189.26829528808594
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 422
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          35.0,
+          55.0,
+          294.0,
+          198.0
+        ],
+        "includes_caption": true,
+        "width_px": 801,
+        "height_px": 453
+      }
+    ],
+    "caption_bbox_pt": [
+      39.6,
+      169.28,
+      290.67,
+      195.27
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Cross-sectional view of the conventional planar spiral inductor.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.441,
+      "width_column_ratio": 0.882,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.356,
+      "width_reference_ratio": 0.713,
+      "spans_midline": false,
+      "bbox": [
+        334.6799011230469,
+        66.1002197265625,
+        520.679931640625,
+        194.1002197265625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          565.0,
+          216.92832946777344
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 505
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          539.7886352539062,
+          216.92832946777344
+        ],
+        "includes_caption": true,
+        "width_px": 734,
+        "height_px": 505
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Cross-sectional view of the vertical solenoid inductor.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean top edge below running header without header bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.385,
+      "width_column_ratio": 0.77,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.27,
+      "width_reference_ratio": 0.54,
+      "spans_midline": false,
+      "bbox": [
+        93.05999755859375,
+        66.10009765625,
+        234.05999755859375,
+        173.10009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          286.0,
+          195.92820739746094
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 468
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          40.10009765625,
+          246.08990478515625,
+          195.92820739746094
+        ],
+        "includes_caption": true,
+        "width_px": 646,
+        "height_px": 468
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_03_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          48.10009765625,
+          246.08990478515625,
+          195.92820739746094
+        ],
+        "includes_caption": true,
+        "width_px": 646,
+        "height_px": 444
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Single-turn stacked inductor can be represented by the distributed model. It has a smaller effective resonant capacitance, as well as higher SRF, as shown by the simpli\ufb01ed \ufb01rst-order model. For a \ufb01xed inductance, the greater the number of metal layers n, the smaller the metal\u2013metal overlapping capacitance C due to reduced coil radius. As a result, the total capacitance C=n will be reduced even more.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean top edge below running header without header bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.259,
+      "width_reference_ratio": 0.517,
+      "spans_midline": false,
+      "bbox": [
+        359.159912109375,
+        65.8201904296875,
+        494.159912109375,
+        188.8201904296875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1390686035156,
+          40.0,
+          565.0,
+          256.57952880859375
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 650
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1390686035156,
+          40.0,
+          559.2119750976562,
+          256.57952880859375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 650
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.1390686035156,
+          47.8201904296875,
+          559.2119750976562,
+          256.57952880859375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 627
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Simulated QF of 4.8-nH solenoid inductors with a different number of metal layers using EM simulation. The performance of the inductor in terms of QF and SRF, as well as the area occupied improves with the number of metal layers available from the process.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.375,
+      "width_reference_ratio": 0.751,
+      "spans_midline": false,
+      "bbox": [
+        65.45999908447266,
+        203.14010620117188,
+        261.4599914550781,
+        337.1401062011719
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          196.92820739746094,
+          296.16766357421875,
+          386.8495788574219
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 571
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          196.92820739746094,
+          296.16766357421875,
+          386.8495788574219
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 571
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Contour plot of: (a) the impedance and (b) the QF of the LC tank using solenoid inductors resonating at 5.2 GHz with different metal width and coil radius. The two dashed lines indicate the percentages of total tank capacitance available to the external tuning capacitor. Different design goal leads to different optimal design parameters.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.364,
+      "width_reference_ratio": 0.728,
+      "spans_midline": false,
+      "bbox": [
+        333.0599060058594,
+        65.46011352539062,
+        523.0599365234375,
+        428.4601135253906
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6400146484375,
+          48.93214416503906,
+          565.0,
+          482.1879577636719
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 1301
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.6400146484375,
+          48.93214416503906,
+          560.7045288085938,
+          482.1879577636719
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 1301
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Die photographs of: (top) vertical solenoid inductors and (bottom) planar spiral inductors. Poly PGS is used underneath the inductor.",
+    "page": 5,
+    "file": "figure_08.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean top edge below running header without header bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.276,
+      "width_reference_ratio": 0.552,
+      "spans_midline": false,
+      "bbox": [
+        354.3598937988281,
+        65.860107421875,
+        498.3598937988281,
+        244.860107421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          565.0,
+          270.68841552734375
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 693
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          559.2108154296875,
+          270.68841552734375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 693
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_08_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.139892578125,
+          47.860107421875,
+          559.2108154296875,
+          270.68841552734375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 670
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Optimal inductor geometries for the maximum LC-tank impedance and maximum LC-tank QF at 5.2 GHz under the constrain of a \ufb01xed percentage of total tank capacitance available to the external tuning capacitor.",
+    "page": 5,
+    "file": "figure_07.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.414,
+      "width_reference_ratio": 0.828,
+      "spans_midline": false,
+      "bbox": [
+        55.619998931884766,
+        221.08010864257812,
+        271.6199951171875,
+        379.0801086425781
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          201.40008544921875,
+          296.1860046386719,
+          415.1681213378906
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 642
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099990844726562,
+          201.40008544921875,
+          296.1860046386719,
+          415.1681213378906
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 642
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099990844726562,
+          203.08010864257812,
+          296.1860046386719,
+          415.1681213378906
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 637
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Measured QFs of solenoid inductors and spiral inductors. The poly PGS improves the maximum QF for the spiral inductors, but not for the solenoid inductors due to their self-shielding property. Poly PGS reduces the SRF for both inductors.",
+    "page": 5,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.423,
+      "width_reference_ratio": 0.847,
+      "spans_midline": false,
+      "bbox": [
+        315.9598083496094,
+        280.5003356933594,
+        536.959716796875,
+        616.5001220703125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.1398010253906,
+          271.68841552734375,
+          565.0,
+          660.2687377929688
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 1166
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.1398010253906,
+          271.68841552734375,
+          559.1812744140625,
+          660.2687377929688
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1166
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Simple lumped-circuit model for an on-chip inductor. In this model, only the series resistor R_s is frequency dependent.",
+    "page": 6,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.115,
+      "width_reference_ratio": 0.23,
+      "spans_midline": false,
+      "bbox": [
+        398.0398864746094,
+        66.14007568359375,
+        458.0398864746094,
+        163.14007568359375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          565.0,
+          194.90904235839844
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 439
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          560.6878051757812,
+          194.90904235839844
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 439
+      }
+    ],
+    "caption_bbox_pt": [
+      302.64,
+      175.0,
+      553.69,
+      191.91
+    ]
+  },
+  {
+    "figure_number": "12",
+    "caption": "Extracted inductance L_s when C_s is constant. The inductance of vertical solenoid inductors remain roughly flat over a wide frequency range.",
+    "page": 6,
+    "file": "figure_12.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad 12 to include full caption line 2",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.212,
+      "width_column_ratio": 0.424,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.443,
+      "width_reference_ratio": 0.885,
+      "spans_midline": false,
+      "bbox": [
+        312.2998962402344,
+        202.26010131835938,
+        543.2998046875,
+        370.2601013183594
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_12_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          195.90904235839844,
+          565.0,
+          393.0282287597656
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 593
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_12_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          195.90904235839844,
+          554.2998046875,
+          393.0282287597656
+        ],
+        "includes_caption": true,
+        "width_px": 777,
+        "height_px": 593
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_12_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          300.0,
+          198.0,
+          556.0,
+          402.0
+        ],
+        "includes_caption": true,
+        "width_px": 792,
+        "height_px": 636
+      }
+    ],
+    "caption_bbox_pt": [
+      302.64,
+      380.4,
+      553.65,
+      399.03
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "QF of the inductor extracted from the measurement results using (6). Solenoid inductors have higher QF and poly PGS provides only little improvement.",
+    "page": 6,
+    "file": "figure_10.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "auto_heuristic_pending_agent_review",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.423,
+      "width_reference_ratio": 0.847,
+      "spans_midline": false,
+      "bbox": [
+        54.41999816894531,
+        65.66000366210938,
+        275.41998291015625,
+        396.6600036621094
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          297.682861328125,
+          437.3682556152344
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 1167
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          48.93214416503906,
+          297.682861328125,
+          437.3682556152344
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 1167
+      }
+    ]
+  },
+  {
+    "figure_number": "13",
+    "caption": "Magnitude of S_21 without pad deembedding for different inductor pairs and floating probes. The solenoid inductors have much better isolation due to the size reduction. The nwell with substrate contacts is more effective for substrate noise absorption. At 11 GHz, the signal coupling between solenoid inductors with nwell is dominated by that of probes and is still approximately 10 dB lower than that of spiral inductors with nwell.",
+    "page": 6,
+    "file": "figure_13.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip with white-pad 12 to include full 5-line caption",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "right",
+      "width_page_ratio": 0.163,
+      "width_column_ratio": 0.326,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        305.159912109375,
+        410.1202392578125,
+        551.1597900390625,
+        570.1201171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_13_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.6398010253906,
+          403.028076171875,
+          565.0,
+          586.9482421875
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 552
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_13_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.159912109375,
+          403.028076171875,
+          562.1597900390625,
+          586.9482421875
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 552
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_13_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          300.0,
+          406.0,
+          556.0,
+          631.0
+        ],
+        "includes_caption": true,
+        "width_px": 792,
+        "height_px": 699
+      }
+    ],
+    "caption_bbox_pt": [
+      302.64,
+      574.32,
+      553.7,
+      628.83
+    ]
+  },
+  {
+    "figure_number": "14",
+    "caption": "Measured inductance and SRF against the inductor coil radius of vertical solenoid inductors. The metal width is \ufb01xed at 14 \u0016m. The inductance is roughly proportional to the inductor coil radius, while the SRF is inversely proportional to the inductance.",
+    "page": 7,
+    "file": "figure_14.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean top edge below running header without header bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.389,
+      "width_reference_ratio": 0.778,
+      "spans_midline": false,
+      "bbox": [
+        61.86000061035156,
+        65.54010009765625,
+        264.8599853515625,
+        198.54010009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_14_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.18890380859375,
+          242.6083221435547
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 608
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_14_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099716186523438,
+          40.0,
+          296.18890380859375,
+          242.6083221435547
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 608
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_14_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099716186523438,
+          47.54010009765625,
+          296.18890380859375,
+          242.6083221435547
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 586
+      }
+    ]
+  }
+]

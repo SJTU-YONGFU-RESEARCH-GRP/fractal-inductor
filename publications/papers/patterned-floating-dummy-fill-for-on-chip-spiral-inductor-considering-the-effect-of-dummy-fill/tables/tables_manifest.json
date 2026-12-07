@@ -1,0 +1,40 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "EVALUATED DUMMY FILL STRUCTURES",
+    "page": 4,
+    "caption_bbox_pt": [
+      364.9796142578125,
+      269.1980895996094,
+      491.3892517089844,
+      286.16851806640625
+    ],
+    "body_bbox_pt": [
+      315.0,
+      300.5799865722656,
+      558.0,
+      385.5799865722656
+    ],
+    "placement": "below_caption",
+    "caption_layout": "ambiguous",
+    "clip_pt": [
+      310.0,
+      262.1980895996094,
+      563.0,
+      392.5799865722656
+    ],
+    "includes_caption": true,
+    "width_px": 1012,
+    "height_px": 523,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

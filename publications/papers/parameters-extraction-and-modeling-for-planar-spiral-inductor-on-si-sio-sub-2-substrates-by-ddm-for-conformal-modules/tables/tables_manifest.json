@@ -1,0 +1,40 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "MEASURED AND SIMULATED RESULTS FOR THE CIRCULAR INDUCTOR",
+    "page": 4,
+    "caption_bbox_pt": [
+      185.52146911621094,
+      62.82756042480469,
+      407.75994873046875,
+      82.45954132080078
+    ],
+    "body_bbox_pt": [
+      105.0,
+      87.22,
+      488.0,
+      265.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "full_width",
+    "clip_pt": [
+      105.0,
+      56.0,
+      488.0,
+      268.0
+    ],
+    "includes_caption": true,
+    "width_px": 1556,
+    "height_px": 872,
+    "csv": "",
+    "markdown": "",
+    "extraction_method": "image_only",
+    "extraction_score": 0.0,
+    "rows": 0,
+    "cols": 0,
+    "grid_score": 0.0,
+    "word_count_in_body": 0,
+    "needs_manual_review": true
+  }
+]

@@ -1,0 +1,175 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/high-q-microwave-inductors-in-cmos-double-metal-technology-and-its-substrate-bias-effects-for-2-ghz-rf-ics-application/paper.pdf",
+  "page_count": 4,
+  "figure_caption_count": 9,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 2,
+  "unique_table_numbers": [
+    "I",
+    "IV"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Thick-metal inductor fabrication process scheme.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Smith chart with measured and simulated SII, SII parameters of circular spiral inductor (SC1002e) fabricated on 2 Kn.cm Si substrate with 4.1 pm-thick metal.",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "The Q as a function of frequency for circular spiral inductors fabricated on 2 K0.cm Si substrate with various kinds of metal thickness.",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Maximum quality factor (Q,,,,) drawn versus the inductance of different spiral inductors. IND-A-type inductors have a wide metal width and lower number of turns.",
+      "page": 2
+    },
+    {
+      "number": "5",
+      "caption": "Lumped equivalent circuit for inductor modeling.",
+      "page": 2
+    },
+    {
+      "number": "6",
+      "caption": "Measured and modeled Q as a function of frequency using the equivalent circuit for the 4.1 pm-thick metal circular spiral inductor.",
+      "page": 3
+    },
+    {
+      "number": "7",
+      "caption": "Micro photo images of inductor for the evaluation of substrate conversion effects. Bias voltage are connected in the region of n+.",
+      "page": 3
+    },
+    {
+      "number": "8",
+      "caption": "Maximum quality factor (Q,,,,) drawn versus the bias voltage with two kinds of spiral inductor.",
+      "page": 4
+    },
+    {
+      "number": "9",
+      "caption": "Measured and modeled Q of rectangular spiral inductor as a function of frequency using the equivalent circuit for the 1.1 Fm- thick metal.",
+      "page": 4
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "Process parameters of the metal interconnection Metal structure [TiW/AIl %Si/TiW)",
+      "page": 1
+    },
+    {
+      "number": "IV",
+      "caption": "Summary of performance parameters and equivalent circuit lumped-element data for inductors with various bias condition.",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 3465,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Thick-metal inductor fabrication process scheme.",
+          "page": 1
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "Process parameters of the metal interconnection Metal structure [TiW/AIl %Si/TiW)",
+          "page": 1
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 2728,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Smith chart with measured and simulated SII, SII parameters of circular spiral inductor (SC1002e) fabricated on 2 Kn.cm Si substrate with 4.1 pm-thick metal.",
+          "page": 2
+        },
+        {
+          "number": "3",
+          "caption": "The Q as a function of frequency for circular spiral inductors fabricated on 2 K0.cm Si substrate with various kinds of metal thickness.",
+          "page": 2
+        },
+        {
+          "number": "4",
+          "caption": "Maximum quality factor (Q,,,,) drawn versus the inductance of different spiral inductors. IND-A-type inductors have a wide metal width and lower number of turns.",
+          "page": 2
+        },
+        {
+          "number": "5",
+          "caption": "Lumped equivalent circuit for inductor modeling.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3338,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Measured and modeled Q as a function of frequency using the equivalent circuit for the 4.1 pm-thick metal circular spiral inductor.",
+          "page": 3
+        },
+        {
+          "number": "7",
+          "caption": "Micro photo images of inductor for the evaluation of substrate conversion effects. Bias voltage are connected in the region of n+.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 3614,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "8",
+          "caption": "Maximum quality factor (Q,,,,) drawn versus the bias voltage with two kinds of spiral inductor.",
+          "page": 4
+        },
+        {
+          "number": "9",
+          "caption": "Measured and modeled Q of rectangular spiral inductor as a function of frequency using the equivalent circuit for the 1.1 Fm- thick metal.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "IV",
+          "caption": "Summary of performance parameters and equivalent circuit lumped-element data for inductors with various bias condition.",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    }
+  ]
+}

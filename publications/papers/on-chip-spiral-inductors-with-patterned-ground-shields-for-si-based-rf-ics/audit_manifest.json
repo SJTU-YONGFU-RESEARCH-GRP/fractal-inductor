@@ -1,0 +1,270 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/on-chip-spiral-inductors-with-patterned-ground-shields-for-si-based-rf-ics/paper.pdf",
+  "page_count": 10,
+  "figure_caption_count": 14,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 1,
+  "unique_table_numbers": [
+    "I"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Lumped physical model of a spiral inductor on silicon.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Equivalent model with the combined impedance of Cox, CSi, and RSi in Fig. 1 substituted by Rp and Cp.",
+      "page": 3
+    },
+    {
+      "number": "3",
+      "caption": "Typical frequency behavior of (a) Q and (b) the degradation factors.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Circuit model for illustrating the effects of negative mutual coupling between a spiral inductor and a solid ground shield.",
+      "page": 4
+    },
+    {
+      "number": "5",
+      "caption": "Close-up photo of the patterned ground shield.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Die photos of ground\u2013signal\u2013ground (GSG) test structure and the inductors: (a) spiral inductor with no ground shield (NGS), (b) solid ground shield (SGS) shown without spiral, and (c) patterned ground shield shown without and with spiral.",
+      "page": 5
+    },
+    {
+      "number": "7",
+      "caption": "Two-port test structure for measuring crosstalk via substrate between two adjacent inductors (shown with unshielded inductors).",
+      "page": 5
+    },
+    {
+      "number": "8",
+      "caption": "Parameter extraction procedure for the lumped elements in the inductor model shown in Fig. 2 (l is the overall length of a spiral inductor).",
+      "page": 6
+    },
+    {
+      "number": "9",
+      "caption": "Effect of aluminum ground shields on: (a) spiral inductance (Ls), (b) series resistance (Rs), (c) parasitic capacitance (Cp), and (d) para- sitic resistance (Rp).",
+      "page": 7
+    },
+    {
+      "number": "10",
+      "caption": "Effect of polysilicon ground shields on: (a) spiral inductance (Ls), (b) series resistance (Rs), (c) parasitic capacitance (Cp), and (d) para- sitic resistance (Rp).",
+      "page": 8
+    },
+    {
+      "number": "11",
+      "caption": "Effect of aluminum ground shields on Q.",
+      "page": 8
+    },
+    {
+      "number": "12",
+      "caption": "Effect of polysilicon ground shields on Q.",
+      "page": 8
+    },
+    {
+      "number": "13",
+      "caption": "Effect of polysilicon patterned ground shield on Q of a 2-GHz LC tank.",
+      "page": 9
+    },
+    {
+      "number": "14",
+      "caption": "Effect of polysilicon patterned ground shield on substrate coupling between two adjacent inductors.",
+      "page": 9
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "COMPARISON OF MEASURED INDUCTOR PARAMETERS FOR THE NGS (11 \u0001 cm) AND POLYSILICON PGS CASES AT 2 GHz",
+      "page": 9
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 5628,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 3719,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Lumped physical model of a spiral inductor on silicon.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2971,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Equivalent model with the combined impedance of Cox, CSi, and RSi in Fig. 1 substituted by Rp and Cp.",
+          "page": 3
+        },
+        {
+          "number": "3",
+          "caption": "Typical frequency behavior of (a) Q and (b) the degradation factors.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4857,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Circuit model for illustrating the effects of negative mutual coupling between a spiral inductor and a solid ground shield.",
+          "page": 4
+        },
+        {
+          "number": "5",
+          "caption": "Close-up photo of the patterned ground shield.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 4207,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "6",
+          "caption": "Die photos of ground\u2013signal\u2013ground (GSG) test structure and the inductors: (a) spiral inductor with no ground shield (NGS), (b) solid ground shield (SGS) shown without spiral, and (c) patterned ground shield shown without and with spiral.",
+          "page": 5
+        },
+        {
+          "number": "7",
+          "caption": "Two-port test structure for measuring crosstalk via substrate between two adjacent inductors (shown with unshielded inductors).",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 5222,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "8",
+          "caption": "Parameter extraction procedure for the lumped elements in the inductor model shown in Fig. 2 (l is the overall length of a spiral inductor).",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 3239,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "9",
+          "caption": "Effect of aluminum ground shields on: (a) spiral inductance (Ls), (b) series resistance (Rs), (c) parasitic capacitance (Cp), and (d) para- sitic resistance (Rp).",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 1700,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "10",
+          "caption": "Effect of polysilicon ground shields on: (a) spiral inductance (Ls), (b) series resistance (Rs), (c) parasitic capacitance (Cp), and (d) para- sitic resistance (Rp).",
+          "page": 8
+        },
+        {
+          "number": "11",
+          "caption": "Effect of aluminum ground shields on Q.",
+          "page": 8
+        },
+        {
+          "number": "12",
+          "caption": "Effect of polysilicon ground shields on Q.",
+          "page": 8
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 4281,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "13",
+          "caption": "Effect of polysilicon patterned ground shield on Q of a 2-GHz LC tank.",
+          "page": 9
+        },
+        {
+          "number": "14",
+          "caption": "Effect of polysilicon patterned ground shield on substrate coupling between two adjacent inductors.",
+          "page": 9
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "COMPARISON OF MEASURED INDUCTOR PARAMETERS FOR THE NGS (11 \u0001 cm) AND POLYSILICON PGS CASES AT 2 GHz",
+          "page": 9
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 10,
+      "text_chars": 1657,
+      "raster_image_count": 2,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

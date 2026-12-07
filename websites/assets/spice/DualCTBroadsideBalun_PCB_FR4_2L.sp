@@ -2,25 +2,19 @@
 * Topology kind: 2-port | Cell: 100000.0x100000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt DualCTBroadsideBalun_PCB_FR4_2L P1_P P1_N CT1 P2_P P2_N CT2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_pri_dc P1_P _pri_dc {0.0735*scale_r}
-R_pri_sk1 _pri_dc _pri_sk1 {0.4299*scale_r}
-L_pri_sk1 _pri_dc _pri_sk1 {0.0171n*scale_l}
-R_pri_sk2 _pri_sk1 _pri_sk2 {1.6123*scale_r}
-L_pri_sk2 _pri_sk1 _pri_sk2 {0.016n*scale_l}
-L_pri _pri_sk2 P1_N {277.159n*scale_l}
-R_sec_dc P2_P _sec_dc {0.0735*scale_r}
-R_sec_sk1 _sec_dc _sec_sk1 {0.4299*scale_r}
-L_sec_sk1 _sec_dc _sec_sk1 {0.0171n*scale_l}
-R_sec_sk2 _sec_sk1 _sec_sk2 {1.6123*scale_r}
-L_sec_sk2 _sec_sk1 _sec_sk2 {0.016n*scale_l}
-L_sec _sec_sk2 P2_N {277.159n*scale_l}
-K_pri_sec L_pri L_sec 0.91
-Cp1 P1_P P1_N {23319.1f*scale_c}
-Cp2 P2_P P2_N {23319.1f*scale_c}
-Ciw_p P1_P P2_P {10022.1f*scale_c}
-Ciw_n P1_N P2_N {10022.1f*scale_c}
-C_p1a_ox P1_P GND {6858.55f*scale_c}
-C_p1b_ox P1_N GND {6858.55f*scale_c}
-C_p2a_ox P2_P GND {6858.55f*scale_c}
-C_p2b_ox P2_N GND {6858.55f*scale_c}
+R_pri_dc P1_P _pri_dc {1.057*scale_r}
+L_pri _pri_dc P1_N {275.933n*scale_l}
+R_sec_dc P2_P _sec_dc {9.4444*scale_r}
+L_sec _sec_dc P2_N {213.868n*scale_l}
+K_pri_sec L_pri L_sec 0.769
+Ciw_p P1_P P2_P {21066.1f*scale_c}
+Ciw_n P1_N P2_N {21066.1f*scale_c}
+C_p1a_ox P1_P _p1a_sub {49999.4f*scale_c}
+R_p1a_sub _p1a_sub GND {140.6*scale_r}
+C_p1b_ox P1_N _p1b_sub {49999.4f*scale_c}
+R_p1b_sub _p1b_sub GND {140.6*scale_r}
+C_p2a_ox P2_P _p2a_sub {1f*scale_c}
+R_p2a_sub _p2a_sub GND {140.6*scale_r}
+C_p2b_ox P2_N _p2b_sub {1f*scale_c}
+R_p2b_sub _p2b_sub GND {140.6*scale_r}
 .ends DualCTBroadsideBalun_PCB_FR4_2L

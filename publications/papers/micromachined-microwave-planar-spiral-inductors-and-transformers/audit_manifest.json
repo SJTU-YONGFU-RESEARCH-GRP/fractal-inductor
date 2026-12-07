@@ -1,0 +1,247 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/micromachined-microwave-planar-spiral-inductors-and-transformers/paper.pdf",
+  "page_count": 10,
+  "figure_caption_count": 12,
+  "unique_figure_numbers": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "table_caption_count": 1,
+  "unique_table_numbers": [
+    "I"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Front-side bulk micromachined structures. (a) Suspended microstrip line. (b) Membrane-supported inductor. (c) Planar spiral inductor with strips suspended individually.",
+      "page": 2
+    },
+    {
+      "number": "2",
+      "caption": "Lumped-element equivalent models. (a) Microstrip line. (b) Planar inductor. (c) Transformer.",
+      "page": 3
+    },
+    {
+      "number": "3",
+      "caption": "Effective permittivity versus air-gap height of a suspended microstrip line.",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "Microphotograph of 0.5-mm-long suspended microstrip line.",
+      "page": 4
+    },
+    {
+      "number": "5",
+      "caption": "Inductance and capacitance, per unit length, of 5 \u0016m-wide and 2 mm-long microstrip versus (a) frequency and (b) air-gap height\u2013etching depth.",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Microphotograph of 12-nH planar spiral inductor with isolated strips.",
+      "page": 4
+    },
+    {
+      "number": "7",
+      "caption": "S-parameter measurements versus inductor lumped model.",
+      "page": 5
+    },
+    {
+      "number": "8",
+      "caption": "Q factor versus air-gap height of (a) 4.9- and (b) 12-nH inductors.",
+      "page": 6
+    },
+    {
+      "number": "9",
+      "caption": "Microphotograph of micromachined planar spiral transformer.",
+      "page": 6
+    },
+    {
+      "number": "10",
+      "caption": "S-parameter measurements versus lumped-element model of: (a) standard and (b) 42-\u0016m-depth suspended planar spiral transformer.",
+      "page": 6
+    },
+    {
+      "number": "11",
+      "caption": "FEM solid model: temperature distribution on micromachined planar inductors with isolated strips.",
+      "page": 7
+    },
+    {
+      "number": "12",
+      "caption": "Maximum temperature difference and mechanical stress of micromachined structures. (a) Microstrip line. (b) Planar spiral inductors over membrane and with isolated lines.",
+      "page": 8
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "CHARACTERISTICS OF STANDARD AND MICROMACHINED PLANAR INDUCTOR WITH ISOLATED STRIPS",
+      "page": 5
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 6202,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 2114,
+      "raster_image_count": 3,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Front-side bulk micromachined structures. (a) Suspended microstrip line. (b) Membrane-supported inductor. (c) Planar spiral inductor with strips suspended individually.",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 3193,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Lumped-element equivalent models. (a) Microstrip line. (b) Planar inductor. (c) Transformer.",
+          "page": 3
+        },
+        {
+          "number": "3",
+          "caption": "Effective permittivity versus air-gap height of a suspended microstrip line.",
+          "page": 3
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 2176,
+      "raster_image_count": 4,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Microphotograph of 0.5-mm-long suspended microstrip line.",
+          "page": 4
+        },
+        {
+          "number": "5",
+          "caption": "Inductance and capacitance, per unit length, of 5 \u0016m-wide and 2 mm-long microstrip versus (a) frequency and (b) air-gap height\u2013etching depth.",
+          "page": 4
+        },
+        {
+          "number": "6",
+          "caption": "Microphotograph of 12-nH planar spiral inductor with isolated strips.",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 2559,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "S-parameter measurements versus inductor lumped model.",
+          "page": 5
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "CHARACTERISTICS OF STANDARD AND MICROMACHINED PLANAR INDUCTOR WITH ISOLATED STRIPS",
+          "page": 5
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 2133,
+      "raster_image_count": 5,
+      "figure_captions": [
+        {
+          "number": "8",
+          "caption": "Q factor versus air-gap height of (a) 4.9- and (b) 12-nH inductors.",
+          "page": 6
+        },
+        {
+          "number": "9",
+          "caption": "Microphotograph of micromachined planar spiral transformer.",
+          "page": 6
+        },
+        {
+          "number": "10",
+          "caption": "S-parameter measurements versus lumped-element model of: (a) standard and (b) 42-\u0016m-depth suspended planar spiral transformer.",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 3427,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "11",
+          "caption": "FEM solid model: temperature distribution on micromachined planar inductors with isolated strips.",
+          "page": 7
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 1711,
+      "raster_image_count": 2,
+      "figure_captions": [
+        {
+          "number": "12",
+          "caption": "Maximum temperature difference and mechanical stress of micromachined structures. (a) Microstrip line. (b) Planar spiral inductors over membrane and with isolated lines.",
+          "page": 8
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 9,
+      "text_chars": 6955,
+      "raster_image_count": 0,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 10,
+      "text_chars": 6155,
+      "raster_image_count": 5,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

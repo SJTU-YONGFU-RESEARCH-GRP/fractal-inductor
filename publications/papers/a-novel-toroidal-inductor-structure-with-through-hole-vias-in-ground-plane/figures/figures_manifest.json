@@ -1,0 +1,499 @@
+[
+  {
+    "figure_number": "2",
+    "caption": "Via through the ground plane. (a) 3-D view. (b) Equivalent circuit.",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete 3-D via view (a) and pi equivalent circuit (b) with full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.457,
+      "width_column_ratio": 0.914,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_reference_ratio": 0.962,
+      "spans_midline": false,
+      "bbox": [
+        302.639892578125,
+        66.5601806640625,
+        553.6397705078125,
+        172.5601806640625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          565.0,
+          193.1082000732422
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 429
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          291.639892578125,
+          50.37208557128906,
+          564.6397705078125,
+          193.1082000732422
+        ],
+        "includes_caption": true,
+        "width_px": 820,
+        "height_px": 429
+      }
+    ]
+  },
+  {
+    "figure_number": "1",
+    "caption": "Proposed toroidal inductor con\ufb01guration with intermediate ground plane. (a) Stripline geometry. (b) Microstrip geometry. (c) Top metal layer. (d) Bottom metal layer. (e) Top view of the composite structure. (f) Network model for the toroidal structure.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete multi-panel diagram (a)-(f) and full caption, clean margins",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        42.060001373291016,
+        67.080078125,
+        288.05999755859375,
+        379.0799865722656
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          50.37208557128906,
+          297.6781005859375,
+          426.9281005859375
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 1130
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.060001373291016,
+          50.37208557128906,
+          299.05999755859375,
+          426.9281005859375
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 1130
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Frequency response for the microstrip toroidal designs. (a) Inductance. (b) Q factor.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "near-caption drawing excludes running header and has clean top padding",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.446,
+      "width_reference_ratio": 0.893,
+      "spans_midline": false,
+      "bbox": [
+        309.89990234375,
+        66.940185546875,
+        542.8997802734375,
+        461.9400939941406
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          565.0,
+          491.188232421875
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 1354
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          294.139892578125,
+          40.940185546875,
+          559.1677856445312,
+          491.188232421875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1352
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          294.139892578125,
+          48.940185546875,
+          559.1677856445312,
+          491.188232421875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1328
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Frequency response for the stripline toroidal designs. (a) Inductance. (b) Quality factor.",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete stripline L and Q plots (a)-(b) and full caption without Table I bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.397,
+      "width_reference_ratio": 0.793,
+      "spans_midline": false,
+      "bbox": [
+        59.880001068115234,
+        218.70016479492188,
+        266.8800048828125,
+        557.7000732421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          212.56011962890625,
+          296.1883239746094,
+          586.88818359375
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 1124
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          212.56011962890625,
+          296.1883239746094,
+          586.88818359375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1124
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Fabricated microstrip toroidal inductor. (a) Actual device for size com- parison. (b) Test structure for two-port measurement.",
+    "page": 4,
+    "file": "figure_06.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete fabricated device photos (a)-(b) and full caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.414,
+      "width_reference_ratio": 0.828,
+      "spans_midline": false,
+      "bbox": [
+        320.159912109375,
+        66.98028564453125,
+        536.1597900390625,
+        382.9801940917969
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          565.0,
+          413.1282958984375
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 1089
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          50.37208557128906,
+          560.668701171875,
+          413.1282958984375
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 1089
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Response comparison between a two-turn toroid and a two-turn spiral inductor with same line width and spacing. (a) Inductance. (b) Q factor.",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete toroid vs spiral L and Q plots (a)-(b) and full caption without Table II bleed",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.437,
+      "width_reference_ratio": 0.874,
+      "spans_midline": false,
+      "bbox": [
+        50.7599983215332,
+        289.3600769042969,
+        278.760009765625,
+        675.3599853515625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          281.7401123046875,
+          297.6398010253906,
+          705.088134765625
+        ],
+        "includes_caption": true,
+        "width_px": 806,
+        "height_px": 1271
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          281.7401123046875,
+          297.6398010253906,
+          705.088134765625
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1271
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Measurement results for the fabricated two-turn toroidal inductor shown in Fig. 6 (a) Inductance. (b) Q factor.",
+    "page": 5,
+    "file": "figure_07.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "near-caption drawing excludes running header and has clean top padding",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.402,
+      "width_reference_ratio": 0.805,
+      "spans_midline": false,
+      "bbox": [
+        58.619998931884766,
+        67.06008911132812,
+        268.6199951171875,
+        414.05999755859375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.1795959472656,
+          444.8681335449219
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 1215
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          41.060089111328125,
+          296.1795959472656,
+          444.8681335449219
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1212
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_07_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099998474121094,
+          49.060089111328125,
+          296.1795959472656,
+          444.8681335449219
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1188
+      }
+    ]
+  }
+]

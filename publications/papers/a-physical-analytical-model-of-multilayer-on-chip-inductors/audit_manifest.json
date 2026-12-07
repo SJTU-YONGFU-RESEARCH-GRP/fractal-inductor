@@ -1,0 +1,177 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/a-physical-analytical-model-of-multilayer-on-chip-inductors/paper.pdf",
+  "page_count": 7,
+  "figure_caption_count": 8,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "table_caption_count": 1,
+  "unique_table_numbers": [
+    "I"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Lumped model of multilayer on-chip inductors.",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Cross section of a metal segment showing the normal magnetic \ufb01eld B(x; y), and eddy current with width w",
+      "page": 2
+    },
+    {
+      "number": "3",
+      "caption": "Structure of multilayer inductor studied.",
+      "page": 4
+    },
+    {
+      "number": "4",
+      "caption": "Comparison of self-resonant frequencies of inductors with different metal widths: normal samples (O: model, \u0001: experiment), and back-etched samples (",
+      "page": 5
+    },
+    {
+      "number": "5",
+      "caption": "Comparison of metal resistance due to proximity effect (R",
+      "page": 5
+    },
+    {
+      "number": "6",
+      "caption": "Comparison of resistance due to substrate eddy-current loss (R",
+      "page": 5
+    },
+    {
+      "number": "7",
+      "caption": "Comparison of Q factors of inductors with different metal widths: our model (solid line) and experiment (",
+      "page": 6
+    },
+    {
+      "number": "8",
+      "caption": "Comparison of Q factors of inductors with different metal widths after etching the substrate: our model (solid line) and numerical simulation (",
+      "page": 6
+    }
+  ],
+  "tables": [
+    {
+      "number": "I",
+      "caption": "DIMENSIONS OF INDUCTORS",
+      "page": 4
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 4932,
+      "raster_image_count": 26,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Lumped model of multilayer on-chip inductors.",
+          "page": 1
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 5191,
+      "raster_image_count": 62,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "Cross section of a metal segment showing the normal magnetic \ufb01eld B(x; y), and eddy current with width w",
+          "page": 2
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 5500,
+      "raster_image_count": 62,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 4449,
+      "raster_image_count": 40,
+      "figure_captions": [
+        {
+          "number": "3",
+          "caption": "Structure of multilayer inductor studied.",
+          "page": 4
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "I",
+          "caption": "DIMENSIONS OF INDUCTORS",
+          "page": 4
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 3397,
+      "raster_image_count": 56,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "Comparison of self-resonant frequencies of inductors with different metal widths: normal samples (O: model, \u0001: experiment), and back-etched samples (",
+          "page": 5
+        },
+        {
+          "number": "5",
+          "caption": "Comparison of metal resistance due to proximity effect (R",
+          "page": 5
+        },
+        {
+          "number": "6",
+          "caption": "Comparison of resistance due to substrate eddy-current loss (R",
+          "page": 5
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 6,
+      "text_chars": 5472,
+      "raster_image_count": 14,
+      "figure_captions": [
+        {
+          "number": "7",
+          "caption": "Comparison of Q factors of inductors with different metal widths: our model (solid line) and experiment (",
+          "page": 6
+        },
+        {
+          "number": "8",
+          "caption": "Comparison of Q factors of inductors with different metal widths after etching the substrate: our model (solid line) and numerical simulation (",
+          "page": 6
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 999,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ]
+}

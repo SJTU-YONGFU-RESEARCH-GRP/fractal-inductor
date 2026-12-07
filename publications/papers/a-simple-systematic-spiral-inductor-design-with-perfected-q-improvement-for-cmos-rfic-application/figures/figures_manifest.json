@@ -1,0 +1,809 @@
+[
+  {
+    "figure_number": "2",
+    "caption": "Q curve of a spiral inductor with the Q",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full 2-line caption and Q_max/f_Qmax subscripts with white-pad 12",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.301,
+      "width_column_ratio": 0.601,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.366,
+      "width_reference_ratio": 0.732,
+      "spans_midline": false,
+      "bbox": [
+        332.39990234375,
+        66.0601806640625,
+        523.39990234375,
+        216.0601806640625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          565.0,
+          238.88829040527344
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 571
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_02_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          534.39990234375,
+          238.88829040527344
+        ],
+        "includes_caption": true,
+        "width_px": 718,
+        "height_px": 571
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_02_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          298.0,
+          54.0,
+          558.0,
+          248.5
+        ],
+        "includes_caption": true,
+        "width_px": 804,
+        "height_px": 608
+      }
+    ]
+  },
+  {
+    "figure_number": "1",
+    "caption": "Circuit model and corresponding element parameters determined by the device structure and process conditions.",
+    "page": 2,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "default OK: complete spiral model + schematic + 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.366,
+      "width_reference_ratio": 0.732,
+      "spans_midline": false,
+      "bbox": [
+        69.23999786376953,
+        65.860107421875,
+        260.239990234375,
+        244.860107421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          297.6780700683594,
+          276.688720703125
+        ],
+        "includes_caption": true,
+        "width_px": 807,
+        "height_px": 685
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          48.93214416503906,
+          297.6780700683594,
+          276.688720703125
+        ],
+        "includes_caption": true,
+        "width_px": 797,
+        "height_px": 685
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "General trend of maximum Q factor with corresponding variations of element parameters.",
+    "page": 2,
+    "file": "figure_03.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "default OK: complete plot + legend + 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.377,
+      "width_reference_ratio": 0.755,
+      "spans_midline": false,
+      "bbox": [
+        329.5198974609375,
+        261.0000915527344,
+        526.519775390625,
+        411.0000915527344
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          248.8282928466797,
+          565.0,
+          442.82806396484375
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 583
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_03_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          248.8282928466797,
+          560.6534423828125,
+          442.82806396484375
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 583
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "In\ufb02uence of element-parameter variation on key factors of spiral inductors.",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "excludes running header at top while keeping full plot + 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.412,
+      "width_reference_ratio": 0.824,
+      "spans_midline": false,
+      "bbox": [
+        56.040000915527344,
+        66.10009765625,
+        271.0400085449219,
+        215.10009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_04_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.140625,
+          246.86827087402344
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 621
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_04_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099201202392578,
+          40.10009765625,
+          296.140625,
+          246.86827087402344
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 621
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_04_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.099201202392578,
+          48.10009765625,
+          296.140625,
+          246.86827087402344
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 597
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Micrograph and corresponding cross-sectional view of the test structure with a poly shielding layer.",
+    "page": 3,
+    "file": "figure_06.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "excludes running header at top while keeping micrograph + cross-section + 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.471,
+      "width_reference_ratio": 0.943,
+      "spans_midline": false,
+      "bbox": [
+        303.59991455078125,
+        66.18028259277344,
+        549.5997924804688,
+        246.18017578125
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_06_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          294.139892578125,
+          40.0,
+          565.0,
+          277.94915771484375
+        ],
+        "includes_caption": true,
+        "width_px": 813,
+        "height_px": 714
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_06_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          292.59991455078125,
+          40.18028259277344,
+          560.5997924804688,
+          277.94915771484375
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 714
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_06_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          292.59991455078125,
+          48.18028259277344,
+          560.5997924804688,
+          277.94915771484375
+        ],
+        "includes_caption": true,
+        "width_px": 805,
+        "height_px": 690
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Flowchart of designing optimal spiral inductors.",
+    "page": 3,
+    "file": "figure_05.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "default OK: complete flowchart + caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.35,
+      "width_column_ratio": 0.701,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.372,
+      "width_reference_ratio": 0.743,
+      "spans_midline": false,
+      "bbox": [
+        66.54000091552734,
+        262.2001647949219,
+        260.5400085449219,
+        538.2000732421875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          247.86827087402344,
+          286.0,
+          561.0881958007812
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 941
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.099998474121094,
+          247.86827087402344,
+          271.5400085449219,
+          561.0881958007812
+        ],
+        "includes_caption": true,
+        "width_px": 722,
+        "height_px": 941
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Process window of poly-silicon thickness for Q",
+    "page": 4,
+    "file": "figure_07.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "includes complete right edge of caption ('improvement.') clipped in c_column_raster",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.346,
+      "width_column_ratio": 0.693,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.383,
+      "width_reference_ratio": 0.766,
+      "spans_midline": false,
+      "bbox": [
+        64.91999816894531,
+        66.18011474609375,
+        264.91998291015625,
+        219.18011474609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_07_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          48.93214416503906,
+          286.0,
+          242.0082244873047
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 581
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_07_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          48.93214416503906,
+          275.91998291015625,
+          242.0082244873047
+        ],
+        "includes_caption": true,
+        "width_px": 731,
+        "height_px": 581
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Improvement of Q curve with various proton implant conditions.",
+    "page": 4,
+    "file": "figure_09.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "default OK: complete plot + legend + caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.453,
+      "width_column_ratio": 0.905,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.377,
+      "width_reference_ratio": 0.755,
+      "spans_midline": false,
+      "bbox": [
+        329.5198974609375,
+        65.98033142089844,
+        526.519775390625,
+        220.980224609375
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_09_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          565.0,
+          243.80833435058594
+        ],
+        "includes_caption": true,
+        "width_px": 809,
+        "height_px": 586
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_09_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          295.639892578125,
+          48.93214416503906,
+          545.8987426757812,
+          243.80833435058594
+        ],
+        "includes_caption": true,
+        "width_px": 752,
+        "height_px": 586
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Process window of poly-silicon doping concentration for Q",
+    "page": 4,
+    "file": "figure_08.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip: includes full 2-line caption ('refinement.') and Q_max subscript with white-pad 12",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.456,
+      "width_column_ratio": 0.912,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.381,
+      "width_reference_ratio": 0.762,
+      "spans_midline": false,
+      "bbox": [
+        65.58000183105469,
+        252.7401123046875,
+        264.58001708984375,
+        406.7401123046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_08_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          243.0082244873047,
+          286.0,
+          429.5682373046875
+        ],
+        "includes_caption": true,
+        "width_px": 771,
+        "height_px": 560
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_08_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          32.599998474121094,
+          243.0082244873047,
+          284.74114990234375,
+          429.5682373046875
+        ],
+        "includes_caption": true,
+        "width_px": 758,
+        "height_px": 560
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_08_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          34.0,
+          246.0,
+          293.0,
+          439.0
+        ],
+        "includes_caption": true,
+        "width_px": 801,
+        "height_px": 603
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "(a) Q-value improvement by various test structures and process conditions. (b) Inductance of various test structures and process conditions.",
+    "page": 5,
+    "file": "figure_10.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "excludes running header at top while keeping both (a) and (b) panels + 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.387,
+      "width_reference_ratio": 0.774,
+      "spans_midline": false,
+      "bbox": [
+        62.15999984741211,
+        65.29998779296875,
+        264.1600036621094,
+        387.60009765625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_10_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.15496826171875,
+          428.30828857421875
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 1165
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_10_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.100032806396484,
+          40.0,
+          296.15496826171875,
+          428.30828857421875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1165
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_10_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          31.100032806396484,
+          47.29998779296875,
+          296.15496826171875,
+          428.30828857421875
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 1144
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Frequency dependence of a Q factor for 3.5-turn inductors with different matallization technology.",
+    "page": 5,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "default OK: complete plot + legend + 2-line caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.481,
+      "width_column_ratio": 0.962,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.389,
+      "width_reference_ratio": 0.778,
+      "spans_midline": false,
+      "bbox": [
+        62.099998474121094,
+        443.480224609375,
+        265.0998840332031,
+        594.4801025390625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          429.30828857421875,
+          296.146728515625,
+          626.2481689453125
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 592
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          31.09979248046875,
+          429.30828857421875,
+          296.146728515625,
+          626.2481689453125
+        ],
+        "includes_caption": true,
+        "width_px": 796,
+        "height_px": 592
+      }
+    ]
+  }
+]

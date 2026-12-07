@@ -1,0 +1,78 @@
+[
+  {
+    "file": "table_i.png",
+    "table_number": "I",
+    "caption": "Process parameters of the metal interconnection Metal structure [TiW/AIl %Si/TiW)",
+    "page": 1,
+    "caption_bbox_pt": [
+      347.29998779296875,
+      447.0350646972656,
+      535.1737060546875,
+      477.1790771484375
+    ],
+    "body_bbox_pt": [
+      333.0,
+      480.0,
+      580.0,
+      560.0
+    ],
+    "placement": "below_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      328.0,
+      440.0,
+      585.0,
+      566.0
+    ],
+    "includes_caption": true,
+    "width_px": 1052,
+    "height_px": 528,
+    "csv": "table_i.csv",
+    "markdown": "table_i.md",
+    "extraction_method": "word_grid",
+    "extraction_score": 27.0,
+    "rows": 3,
+    "cols": 5,
+    "grid_score": 27.0,
+    "word_count_in_body": 7,
+    "needs_manual_review": false
+  },
+  {
+    "file": "table_iv.png",
+    "table_number": "IV",
+    "caption": "Summary of performance parameters and equivalent circuit lumped-element data for inductors with various bias condition.",
+    "page": 4,
+    "caption_bbox_pt": [
+      326.8999938964844,
+      81.5346450805664,
+      547.8106079101562,
+      110.03302764892578
+    ],
+    "body_bbox_pt": [
+      315.0,
+      118.0,
+      578.0,
+      224.0
+    ],
+    "placement": "above_caption",
+    "caption_layout": "single_column",
+    "clip_pt": [
+      312.0,
+      74.0,
+      582.0,
+      229.0
+    ],
+    "includes_caption": true,
+    "width_px": 1104,
+    "height_px": 644,
+    "csv": "table_iv.csv",
+    "markdown": "table_iv.md",
+    "extraction_method": "image_only",
+    "extraction_score": 17.1,
+    "rows": 6,
+    "cols": 11,
+    "grid_score": 17.1,
+    "word_count_in_body": 17,
+    "needs_manual_review": true
+  }
+]

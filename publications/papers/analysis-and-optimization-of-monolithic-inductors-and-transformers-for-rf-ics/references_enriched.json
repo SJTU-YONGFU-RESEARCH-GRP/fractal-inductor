@@ -1,0 +1,98 @@
+[
+  {
+    "index": 1,
+    "raw": "N. M. Nguyen and R. G. Meyer, \"Si IC-compatible inductors and LC passive filters,\" *IEEE J. Solid-State Circuits*, vol. 27, no. 10, pp. 1028-1031, Aug. 1990",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=N.+M.+Nguyen+and+R.+G.+Meyer%2C+%22Si+IC-compatible+inductors+and+LC+passive+filters%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+27%2C+no.+10%2C+pp.+1028-1031%2C+Aug.+1990&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "K. B. Ashby, W. C. Finley, J. J. Bastek, S. Moinian, and I. A. Koullias, \"High Q inductors for wireless applications in a complementary silicon bipolar process,\" in *Proc. Bipolar and BiCMOS Circuits and Technol. Meet.*, Minneapolis, MN, 1994, pp. 179-182",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+B.+Ashby%2C+W.+C.+Finley%2C+J.+J.+Bastek%2C+S.+Moinian%2C+and+I.+A.+Koullias%2C+%22High+Q+inductors+for+wireless+applications+in+a+complementary+silicon+bipolar+process%2C%22+in+%2AProc.+Bipolar+and+BiCMOS+Circuits+and+Technol.+Meet.%2A%2C+Minneapolis%2C+MN%2C+1994%2C+pp.+179-182&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "J. N. Burghartz, M. Soyuer, and K. Jenkins, \"Microwave inductors and capacitors in standard multilevel interconnect silicon technology,\" *IEEE Trans. Microwave Theory Tech.*, vol. 44, no. 1, pp. 100-103, Jan. 1996",
+    "doi": "10.1109/22.481391",
+    "status": "resolved",
+    "title": "Microwave inductors and capacitors in standard multilevel interconnect silicon technology",
+    "score": 133.70004,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.481391"
+  },
+  {
+    "index": 4,
+    "raw": "D. Krafcsik and D. Dawson, \"A closed-form expression for representing the distributed nature of the spiral inductor,\" *Proc. IEEE-MTT Monolithic Circuits Symp. Dig.*, pp. 87-91, 1986",
+    "doi": "10.1109/mcs.1986.1114485",
+    "status": "resolved",
+    "title": "A Closed-Form Expression for Representing the Distributed Nature of the Spiral Inductor",
+    "score": 114.136696,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mcs.1986.1114485"
+  },
+  {
+    "index": 5,
+    "raw": "F. W. Grover, *Inductance Calculations*. Princeton, N.J.: Van Nostrand, 1946, reprinted by Dover Publications, New York, 1954",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Kropotkin's Revolutionary Pamphlets. Edited by Rodger N. Baldwin. New York: Dover Publications. 1970. 307 pp. paperback, $2.50. Anarchism and Other Essays. Emma Goldman. New York: Dover Publications, 1969. 271 pp. paperback, $2.50. The Russian Anarchists. Paul Avrich. Princeton: Princeton University Press, 1967. 303 pp. $2.95",
+    "score": 40.3676,
+    "title_overlap": 0.135,
+    "reason": "low_score:40.4"
+  },
+  {
+    "index": 6,
+    "raw": "W. T. Weeks, L. L. Wu, M. F. McAllister, and A. Singh, \"Resistive and inductive skin effect in rectangular conductors,\" *IBM J. Res. Develop.*, vol. 23, pp. 652-660, Nov. 1979",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+T.+Weeks%2C+L.+L.+Wu%2C+M.+F.+McAllister%2C+and+A.+Singh%2C+%22Resistive+and+inductive+skin+effect+in+rectangular+conductors%2C%22+%2AIBM+J.+Res.+Develop.%2A%2C+vol.+23%2C+pp.+652-660%2C+Nov.+1979&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "J. R. Long and M. A. Copeland, \"A 1.9 GHz low-voltage silicon bipolar receiver front-end for wireless personal communications systems,\" *IEEE J. Solid-State Circuits*, vol. 30, no. 12, Dec. 1995",
+    "doi": "10.1109/4.482191",
+    "status": "resolved",
+    "title": "A 1.9 GHz low-voltage silicon bipolar receiver front-end for wireless personal communications systems",
+    "score": 121.54963,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.482191"
+  },
+  {
+    "index": 8,
+    "raw": "S. Ramo, J. R. Whinnery, and T. Van Duzer, *Fields and Waves in Communication Electronics*, 3rd ed., John Wiley and Sons, Inc., 1994, pp. 324-330",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Ramo%2C+J.+R.+Whinnery%2C+and+T.+Van+Duzer%2C+%2AFields+and+Waves+in+Communication+Electronics%2A%2C+3rd+ed.%2C+John+Wiley+and+Sons%2C+Inc.%2C+1994%2C+pp.+324-330&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "R. Gharpurey and R. G. Meyer, \"Analysis and simulation of substrate coupling in integrated circuits,\" *IEEE J. Solid-State Circuits*, vol. 31, no. 3, pp. 344-353, March 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+Gharpurey+and+R.+G.+Meyer%2C+%22Analysis+and+simulation+of+substrate+coupling+in+integrated+circuits%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+31%2C+no.+3%2C+pp.+344-353%2C+March+1996&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "E. Pettenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, \"CAD models of lumped elements on GaAs up to 18 GHz,\" *IEEE Trans. Microwave Theory Tech.*, vol. 36, no. 2, pp. 294-304, Feb. 1988",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+Pettenpaul%2C+H.+Kapusta%2C+A.+Weisgerber%2C+H.+Mampe%2C+J.+Luginsland%2C+and+I.+Wolff%2C+%22CAD+models+of+lumped+elements+on+GaAs+up+to+18+GHz%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+36%2C+no.+2%2C+pp.+294-304%2C+Feb.+1988&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "ASITIC: Analysis of Si Inductors and Transformers for ICs, http://www.eecs.berkeley.edu/~niknejad",
+    "doi": null,
+    "status": "unresolved",
+    "reason": "non_doi_source"
+  },
+  {
+    "index": 12,
+    "raw": "R. Garg and I. J. Bahl, \"Characteristics of coupled microstriplines,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-27, pp. 700-705, 1979",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+Garg+and+I.+J.+Bahl%2C+%22Characteristics+of+coupled+microstriplines%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+MTT-27%2C+pp.+700-705%2C+1979&rows=1"
+  }
+]

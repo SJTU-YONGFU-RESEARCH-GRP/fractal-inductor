@@ -1,0 +1,292 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Example of a Si-SiOz-based spiral structure",
+    "page": 1,
+    "file": "figure_01.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip_excludes_title_and_author_block_above_spiral",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.399,
+      "width_column_ratio": 0.798,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          300.1000061035156,
+          40.0,
+          583.1197509765625,
+          465.3384094238281
+        ],
+        "includes_caption": true,
+        "width_px": 850,
+        "height_px": 1277
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_01_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          591.1197509765625,
+          735.0
+        ],
+        "includes_caption": true,
+        "width_px": 1711,
+        "height_px": 2094
+      },
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_01_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          300.0,
+          262.0,
+          540.0,
+          466.0
+        ],
+        "includes_caption": true,
+        "width_px": 744,
+        "height_px": 636
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Equivalent circuit for Si-Si02 microstrip cou- pled lines in skin effect mode",
+    "page": 2,
+    "file": "figure_02.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean_single_column_crop_with_full_circuit_and_caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.412,
+      "width_column_ratio": 0.825,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_02_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          317.05987548828125,
+          40.0,
+          583.1197509765625,
+          202.72491455078125
+        ],
+        "includes_caption": true,
+        "width_px": 799,
+        "height_px": 489
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_02_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          591.1197509765625,
+          735.0
+        ],
+        "includes_caption": true,
+        "width_px": 1711,
+        "height_px": 2094
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Synthesis of a ladder network from the dis- tributed model for turns of a spiral inductor",
+    "page": 3,
+    "file": "figure_03.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean_single_column_crop_with_distributed_and_ladder_networks",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.413,
+      "width_column_ratio": 0.827,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_03_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          296.799560546875,
+          409.3441162109375
+        ],
+        "includes_caption": true,
+        "width_px": 804,
+        "height_px": 1109
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_03_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          594.59912109375,
+          736.9193115234375
+        ],
+        "includes_caption": true,
+        "width_px": 1721,
+        "height_px": 2100
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Comparison of (a) inductance and (b) quality factor for simulations without Si substrate effects (-) versus measured data (\u25ca) [9] for a 5 nH spiral with \u03c3_Si = 10 S/m",
+    "page": 3,
+    "file": "figure_04.png",
+    "selected_candidate": "z_manual",
+    "selection_note": "manual_clip_recovered_missing_fig4_on_page3_right_column",
+    "caption_bbox_pt": [
+      308.2,
+      478.9,
+      533.6,
+      524.3
+    ],
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.366,
+      "width_column_ratio": 0.732,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "manual",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "z_manual",
+        "file": "candidates/figure_04_z_manual.png",
+        "method": "manual_clip",
+        "clip_pt": [
+          300.0,
+          60.0,
+          545.0,
+          527.0
+        ],
+        "includes_caption": true,
+        "width_px": 759,
+        "height_px": 1425
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_04_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          594.6,
+          736.9
+        ],
+        "includes_caption": true,
+        "width_px": 1721,
+        "height_px": 2100
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Comparison of (a) inductance and (b) quality factor for simulations with (-. distributed, .. lad- der) and without (- -) Si substra.te effects, versus measured data (-)",
+    "page": 4,
+    "file": "figure_05.png",
+    "selected_candidate": "a_column_vector",
+    "selection_note": "clean_single_column_crop_with_both_a_and_b_plots_and_caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.412,
+      "width_column_ratio": 0.823,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": null,
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "caption",
+      "caption_layout": "single_column",
+      "content_layout": "ambiguous"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          313.2799987792969,
+          512.232666015625
+        ],
+        "includes_caption": true,
+        "width_px": 853,
+        "height_px": 1417
+      },
+      {
+        "id": "z_page_inset",
+        "file": "candidates/figure_05_z_page_inset.png",
+        "method": "page_inset_fallback",
+        "clip_pt": [
+          21.0,
+          37.0,
+          591.0,
+          734.7593994140625
+        ],
+        "includes_caption": true,
+        "width_px": 1710,
+        "height_px": 2094
+      }
+    ]
+  }
+]

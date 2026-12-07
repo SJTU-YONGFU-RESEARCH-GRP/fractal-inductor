@@ -1,0 +1,800 @@
+[
+  {
+    "figure_number": "1",
+    "caption": "Simpli\ufb01ed microstrip spiral inductor layout (three turns).",
+    "page": 3,
+    "file": "figure_01.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete 3-turn layout diagram with ports, dimensions, and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.399,
+      "width_column_ratio": 0.799,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.353,
+      "width_reference_ratio": 0.705,
+      "spans_midline": false,
+      "bbox": [
+        73.31999969482422,
+        59.58561706542969,
+        263.7926940917969,
+        211.44012451171875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_01_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          295.0,
+          231.07958984375
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 574
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_01_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          36.02000045776367,
+          40.0,
+          274.7926940917969,
+          231.07958984375
+        ],
+        "includes_caption": true,
+        "width_px": 717,
+        "height_px": 574
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_01_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          36.02000045776367,
+          41.58561706542969,
+          274.7926940917969,
+          231.07958984375
+        ],
+        "includes_caption": true,
+        "width_px": 717,
+        "height_px": 570
+      }
+    ]
+  },
+  {
+    "figure_number": "2",
+    "caption": "Lumped-element circuit model for one turn of a spiral inductor.",
+    "page": 4,
+    "file": "figure_02.png",
+    "selected_candidate": "f_near_caption_full_drawing",
+    "selection_note": "complete full-width 1-turn distributed circuit model and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.464,
+      "width_column_ratio": 0.928,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.827,
+      "width_reference_ratio": 0.827,
+      "spans_midline": true,
+      "bbox": [
+        76.80000305175781,
+        55.020111083984375,
+        523.4398803710938,
+        295.0201110839844
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_02_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.779701232910156,
+          583.0,
+          314.47955322265625
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 813
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_02_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          43.779701232910156,
+          534.4398803710938,
+          314.47955322265625
+        ],
+        "includes_caption": true,
+        "width_px": 1496,
+        "height_px": 813
+      }
+    ]
+  },
+  {
+    "figure_number": "3",
+    "caption": "Compact lumped-element circuit model for a spiral inductor (Nt = 4:5, W = 10 \u0016m, S = 5 \u0016m).",
+    "page": 4,
+    "file": "figure_03.png",
+    "selected_candidate": "d_full_width_raster",
+    "selection_note": "complete compact pi-model schematic with all element values and caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.683,
+      "width_column_ratio": 1.365,
+      "spans_midline": true,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.551,
+      "width_reference_ratio": 0.551,
+      "spans_midline": true,
+      "bbox": [
+        151.4398956298828,
+        329.16009521484375,
+        448.7998046875,
+        491.64007568359375
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_03_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          315.47955322265625,
+          583.0,
+          511.2195739746094
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 588
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_03_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          36.02000045776367,
+          315.47955322265625,
+          459.7998046875,
+          511.2195739746094
+        ],
+        "includes_caption": true,
+        "width_px": 1272,
+        "height_px": 588
+      }
+    ]
+  },
+  {
+    "figure_number": "4",
+    "caption": "Simulated one-port impedances for a 5 nH inductor (Nt = 4:5, W = 10 \u0016m, S = 5 \u0016m).",
+    "page": 6,
+    "file": "figure_04.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "complete dual-axis impedance plot with legend and caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.636,
+      "width_column_ratio": 1.272,
+      "spans_midline": true,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.635,
+      "width_reference_ratio": 0.635,
+      "spans_midline": true,
+      "bbox": [
+        128.6999969482422,
+        55.02020263671875,
+        471.419921875,
+        286.14019775390625
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_04_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.779701232910156,
+          583.0,
+          305.7795715332031
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 787
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_04_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          43.779701232910156,
+          482.419921875,
+          305.7795715332031
+        ],
+        "includes_caption": true,
+        "width_px": 1340,
+        "height_px": 787
+      }
+    ]
+  },
+  {
+    "figure_number": "5",
+    "caption": "Inductor layouts used for characterization experiments.",
+    "page": 6,
+    "file": "figure_05.png",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean crop without Fig 4 caption bleed at top",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.388,
+      "width_column_ratio": 0.775,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "right",
+      "width_page_ratio": 0.439,
+      "width_reference_ratio": 0.879,
+      "spans_midline": false,
+      "bbox": [
+        312.95989990234375,
+        325.05828857421875,
+        550.2326049804688,
+        462.840087890625
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "right",
+      "source": "content",
+      "caption_layout": "single_column",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_05_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          299.05816650390625,
+          300.7795715332031,
+          583.0,
+          494.7776184082031
+        ],
+        "includes_caption": true,
+        "width_px": 852,
+        "height_px": 583
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_05_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          299.05816650390625,
+          300.7795715332031,
+          561.2326049804688,
+          494.7776184082031
+        ],
+        "includes_caption": true,
+        "width_px": 787,
+        "height_px": 583
+      },
+      {
+        "id": "e_near_caption_drawing",
+        "file": "candidates/figure_05_e_near_caption_drawing.png",
+        "method": "drawing_near_caption",
+        "clip_pt": [
+          299.05816650390625,
+          307.05828857421875,
+          561.2326049804688,
+          494.7776184082031
+        ],
+        "includes_caption": true,
+        "width_px": 787,
+        "height_px": 564
+      }
+    ]
+  },
+  {
+    "figure_number": "6",
+    "caption": "Q-factor as a function of metal width (L = 5 nH).",
+    "page": 7,
+    "file": "figure_06.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "complete Q vs width plot with legend and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.397,
+      "width_column_ratio": 0.794,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.635,
+      "width_reference_ratio": 0.635,
+      "spans_midline": true,
+      "bbox": [
+        128.6999969482422,
+        55.020111083984375,
+        471.41998291015625,
+        286.860107421875
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_06_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          583.0,
+          306.37957763671875
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 800
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_06_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          40.0,
+          482.41998291015625,
+          306.37957763671875
+        ],
+        "includes_caption": true,
+        "width_px": 1340,
+        "height_px": 800
+      }
+    ]
+  },
+  {
+    "figure_number": "7",
+    "caption": "Q-factor as a function of metal spacing (L = 5 nH).",
+    "page": 8,
+    "file": "figure_07.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "complete Q vs spacing plot with legend and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.408,
+      "width_column_ratio": 0.815,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.634,
+      "width_reference_ratio": 0.634,
+      "spans_midline": true,
+      "bbox": [
+        128.8800048828125,
+        55.02018737792969,
+        471.3598937988281,
+        286.6200866699219
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_07_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.779701232910156,
+          583.0,
+          306.1395568847656
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 788
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_07_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          43.779701232910156,
+          482.3598937988281,
+          306.1395568847656
+        ],
+        "includes_caption": true,
+        "width_px": 1340,
+        "height_px": 788
+      }
+    ]
+  },
+  {
+    "figure_number": "8",
+    "caption": "Q-factor for different metal thickness (L = 1:8 nH).",
+    "page": 9,
+    "file": "figure_08.png",
+    "selected_candidate": "b_full_width_vector",
+    "selection_note": "complete Q vs metal thickness plot with legend and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.402,
+      "width_column_ratio": 0.804,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.632,
+      "width_reference_ratio": 0.632,
+      "spans_midline": true,
+      "bbox": [
+        129.60000610351562,
+        55.02020263671875,
+        470.639892578125,
+        286.14019775390625
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_08_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          40.0,
+          583.0,
+          305.7795715332031
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 798
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_08_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          40.0,
+          481.639892578125,
+          305.7795715332031
+        ],
+        "includes_caption": true,
+        "width_px": 1337,
+        "height_px": 798
+      }
+    ]
+  },
+  {
+    "figure_number": "9",
+    "caption": "Q-factor as a function of oxide thickness (L = 1:8 nH).",
+    "page": 10,
+    "file": "figure_09.png",
+    "selected_candidate": "d_full_width_raster",
+    "selection_note": "complete Q vs oxide thickness plot with legend and caption",
+    "caption_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.428,
+      "width_column_ratio": 0.857,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.634,
+      "width_reference_ratio": 0.634,
+      "spans_midline": true,
+      "bbox": [
+        129.0,
+        62.94010925292969,
+        471.239990234375,
+        293.5801086425781
+      ],
+      "probe": "full_band_unfiltered",
+      "midline_bridge": true
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content_midline_bridge",
+      "caption_layout": "single_column",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_09_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.779701232910156,
+          583.0,
+          313.1595764160156
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 809
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_09_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          29.0,
+          44.94010925292969,
+          583.0,
+          313.1595764160156
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 806
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_09_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          44.94010925292969,
+          482.239990234375,
+          313.1595764160156
+        ],
+        "includes_caption": true,
+        "width_px": 1339,
+        "height_px": 806
+      }
+    ]
+  },
+  {
+    "figure_number": "10",
+    "caption": "Measured one-port impedance versus substrate resistivity (L = 5 nH).",
+    "page": 10,
+    "file": "figure_10.png",
+    "selected_candidate": "d_full_width_raster",
+    "selection_note": "complete dual-axis impedance vs substrate resistivity plot with legend and caption",
+    "caption_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.512,
+      "width_column_ratio": 1.024,
+      "spans_midline": true,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "full_width",
+      "column": null,
+      "width_page_ratio": 0.637,
+      "width_reference_ratio": 0.637,
+      "spans_midline": true,
+      "bbox": [
+        128.0998992919922,
+        333.78021240234375,
+        472.019775390625,
+        565.6201171875
+      ],
+      "probe": "caption_column_plus_wide"
+    },
+    "figure_span": {
+      "span": "full_width",
+      "column": null,
+      "source": "content",
+      "caption_layout": "full_width",
+      "content_layout": "full_width"
+    },
+    "candidates": [
+      {
+        "id": "b_full_width_vector",
+        "file": "candidates/figure_10_b_full_width_vector.png",
+        "method": "full_width_region_above_caption",
+        "clip_pt": [
+          29.0,
+          314.1595764160156,
+          583.0,
+          585.1395874023438
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 814
+      },
+      {
+        "id": "d_full_width_raster",
+        "file": "candidates/figure_10_d_full_width_raster.png",
+        "method": "full_width_raster_union",
+        "clip_pt": [
+          29.0,
+          315.78021240234375,
+          583.0,
+          585.1395874023438
+        ],
+        "includes_caption": true,
+        "width_px": 1662,
+        "height_px": 809
+      },
+      {
+        "id": "f_near_caption_full_drawing",
+        "file": "candidates/figure_10_f_near_caption_full_drawing.png",
+        "method": "drawing_near_caption_full",
+        "clip_pt": [
+          36.02000045776367,
+          315.78021240234375,
+          483.019775390625,
+          585.1395874023438
+        ],
+        "includes_caption": true,
+        "width_px": 1342,
+        "height_px": 809
+      }
+    ]
+  },
+  {
+    "figure_number": "11",
+    "caption": "Q-factor surface at 1.9 GHz.",
+    "page": 12,
+    "file": "figure_11.png",
+    "selected_candidate": "c_column_raster",
+    "selection_note": "complete 3D Q-factor surface plot with axes and caption",
+    "caption_layout": {
+      "layout": "ambiguous",
+      "column": "left",
+      "width_page_ratio": 0.241,
+      "width_column_ratio": 0.482,
+      "spans_midline": false,
+      "centered": false
+    },
+    "content_layout": {
+      "layout": "single_column",
+      "column": "left",
+      "width_page_ratio": 0.454,
+      "width_reference_ratio": 0.908,
+      "spans_midline": false,
+      "bbox": [
+        46.08000183105469,
+        59.579986572265625,
+        291.1199951171875,
+        235.97998046875
+      ],
+      "probe": "caption_column"
+    },
+    "figure_span": {
+      "span": "single_column",
+      "column": "left",
+      "source": "content",
+      "caption_layout": "ambiguous",
+      "content_layout": "single_column"
+    },
+    "candidates": [
+      {
+        "id": "a_column_vector",
+        "file": "candidates/figure_11_a_column_vector.png",
+        "method": "column_region_above_caption",
+        "clip_pt": [
+          29.0,
+          43.779701232910156,
+          295.0,
+          255.49957275390625
+        ],
+        "includes_caption": true,
+        "width_px": 798,
+        "height_px": 636
+      },
+      {
+        "id": "c_column_raster",
+        "file": "candidates/figure_11_c_column_raster.png",
+        "method": "column_raster_union",
+        "clip_pt": [
+          35.08000183105469,
+          43.779701232910156,
+          302.1199951171875,
+          255.49957275390625
+        ],
+        "includes_caption": true,
+        "width_px": 802,
+        "height_px": 636
+      }
+    ]
+  }
+]

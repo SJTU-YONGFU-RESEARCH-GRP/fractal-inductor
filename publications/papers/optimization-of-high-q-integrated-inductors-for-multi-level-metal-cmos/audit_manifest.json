@@ -1,0 +1,178 @@
+{
+  "pdf": "/home/yongfu/proj/inductor-exploration/publications/papers/optimization-of-high-q-integrated-inductors-for-multi-level-metal-cmos/paper.pdf",
+  "page_count": 4,
+  "figure_caption_count": 5,
+  "unique_figure_numbers": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6"
+  ],
+  "table_caption_count": 6,
+  "unique_table_numbers": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "figures": [
+    {
+      "number": "1",
+      "caption": "Circular M3/M2/M1 series inductor layout",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "I ZI vs frequency for 3LW3 turn inductor",
+      "page": 3
+    },
+    {
+      "number": "4",
+      "caption": "LC ring oscillator stage",
+      "page": 4
+    },
+    {
+      "number": "5",
+      "caption": "Spectral output of LCVCO",
+      "page": 4
+    },
+    {
+      "number": "6",
+      "caption": "Varactor cross section",
+      "page": 4
+    }
+  ],
+  "tables": [
+    {
+      "number": "1",
+      "caption": "Basic inductor equations",
+      "page": 1
+    },
+    {
+      "number": "2",
+      "caption": "Process parameters",
+      "page": 1
+    },
+    {
+      "number": "3",
+      "caption": "Comparison of inductor characteristics for different substrates",
+      "page": 2
+    },
+    {
+      "number": "4",
+      "caption": "Comparison of multiple layer inductors",
+      "page": 2
+    },
+    {
+      "number": "5",
+      "caption": "Circular vs square inductor layout.",
+      "page": 2
+    },
+    {
+      "number": "6",
+      "caption": "Calculation of L, R and C",
+      "page": 3
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 3842,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "1",
+          "caption": "Circular M3/M2/M1 series inductor layout",
+          "page": 1
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "1",
+          "caption": "Basic inductor equations",
+          "page": 1
+        },
+        {
+          "number": "2",
+          "caption": "Process parameters",
+          "page": 1
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 4700,
+      "raster_image_count": 1,
+      "figure_captions": [],
+      "table_captions": [
+        {
+          "number": "3",
+          "caption": "Comparison of inductor characteristics for different substrates",
+          "page": 2
+        },
+        {
+          "number": "4",
+          "caption": "Comparison of multiple layer inductors",
+          "page": 2
+        },
+        {
+          "number": "5",
+          "caption": "Circular vs square inductor layout.",
+          "page": 2
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 2833,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "2",
+          "caption": "I ZI vs frequency for 3LW3 turn inductor",
+          "page": 3
+        }
+      ],
+      "table_captions": [
+        {
+          "number": "6",
+          "caption": "Calculation of L, R and C",
+          "page": 3
+        }
+      ],
+      "reference_lines": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 498,
+      "raster_image_count": 1,
+      "figure_captions": [
+        {
+          "number": "4",
+          "caption": "LC ring oscillator stage",
+          "page": 4
+        },
+        {
+          "number": "5",
+          "caption": "Spectral output of LCVCO",
+          "page": 4
+        },
+        {
+          "number": "6",
+          "caption": "Varactor cross section",
+          "page": 4
+        }
+      ],
+      "table_captions": [],
+      "reference_lines": 0
+    }
+  ],
+  "figure_number_gaps": [
+    3
+  ]
+}
