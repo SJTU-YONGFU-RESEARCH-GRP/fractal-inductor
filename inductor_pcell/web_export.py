@@ -24,6 +24,7 @@ from .catalog import (
     BroadsideTapQuarterTile,
     CenterTapped3TurnSpiral,
     CommonModeChoke_2L,
+    CompactCoplanarBalun,
     CoupledHairpinResonator,
     CoupledMeanderQuarterTile,
     CoupledSegmentTile,
@@ -37,13 +38,17 @@ from .catalog import (
     Differential3TurnOctagonal,
     DifferentialSymmetricInductor,
     DifferentialTaperedInductor,
+    DifferentialTaperedSpiral_2T,
     DualBandNestedInductor,
+    DualModeReconfigurableCoil,
     DualCTBroadsideBalun,
     DualLayerFigure8Inductor,
+    DualLayerModeTile,
     DualLayerSolenoidInductor,
     EdgeBroadsideHybridTransformer,
     Figure8BroadsideTransformer,
     Figure8DifferentialInductor,
+    FoldedDipoleSpiral,
     FractalMeanderTile,
     FractalTurnTile,
     Hybrid90BranchCoupler,
@@ -72,6 +77,7 @@ from .catalog import (
     Quadrature4PortCoupler90,
     QuadrupoleFigure8Inductor,
     RatRace180Hybrid,
+    Ruthroff1to4Balun,
     QuarterBroadsideTile,
     QuarterSpiralTile,
     SerpentineMeanderTile,
@@ -90,6 +96,7 @@ from .catalog import (
     StepDownTransformer_2to1,
     StepUpTransformer_1to3,
     Symmetric3PortSplitter,
+    Symmetric3Turn_CT,
     SymmetricHalfTurnTile,
     TapJunctionTile,
     TaperedBroadsideTransformer,
@@ -316,6 +323,15 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ],
     )
 
+    mode_tile = DualLayerModeTile()
+    edge_broadside_2x1 = AbutmentComposer(
+        "Abutted_2x1_EdgeBroadsideLine",
+        [
+            TilePlacement(mode_tile, row=0, col=0, rot_deg=0),
+            TilePlacement(mode_tile, row=0, col=1, mirror_x=True),
+        ],
+    )
+
     fm = FractalMeanderTile()
     fm_port = FractalMeanderTile(port_w=True)
     ft = FractalTurnTile()
@@ -330,12 +346,16 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
     )
 
     return [
+        ("Symmetric3Turn_CT", "3-Turn Symmetric CT Diff Inductor", "standalone", "3-turn symmetric differential octagonal inductor with alternating M1 crossovers and primary-layer North CT", Symmetric3Turn_CT()),
+        ("Ruthroff1to4Balun", "1:4 Ruthroff Broadside Balun", "standalone", "2-port 1:4 impedance (1:2 turns) broadside-coupled Ruthroff transmission-line transformer", Ruthroff1to4Balun()),
+        ("DualModeReconfigurableCoil", "Dual-Mode Reconfigurable Tapped Coil", "standalone", "2-layer series-aiding tapped inductor with North mode-switch tap (TAP_MODE) on primary_layer", DualModeReconfigurableCoil()),
         ("SingleLayerSpiral_1T", "1-Turn Planar Spiral", "standalone", "1-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=1, exit_via_underpass=True)),
         ("SingleLayerSpiral_2T", "2-Turn Planar Spiral", "standalone", "2-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=2, exit_via_underpass=True)),
         ("SingleLayerSpiral_3T", "3-Turn Planar Spiral", "standalone", "3-turn planar spiral with maximized via array underpass", SingleLayerSpiral(turns=3, exit_via_underpass=True)),
         ("Spiral_3T_CT", "3-Turn Center-Tapped Spiral", "standalone", "3-turn planar spiral on M2 with M1 underpass exit and North M1 center tap", CenterTapped3TurnSpiral()),
         ("OctagonalTaperedSpiral", "Tapered-Width 2-Turn Spiral", "standalone", "Width-tapered 2-turn spiral (wide outer turn for low Rdc, narrow inner turn for low eddy loss)", OctagonalTaperedSpiral()),
         ("BalancedTwinSpiral_1P", "Balanced Twin-Spiral Choke", "standalone", "Counter-wound twin 1.5-turn spirals on M2 joined by a symmetric M1 bridge for EMI cancellation", BalancedTwinSpiral()),
+        ("FoldedDipole_1P", "Folded-Dipole Pinched Inductor", "standalone", "Compact 50%-footprint pinched-waist bow-tie 1-port inductor (M2 || M1) for high f_SRF", FoldedDipoleSpiral()),
         ("DualBandNestedInductor", "Dual-Band Nested Tapped Inductor", "standalone", "2-turn nested dual-band inductor with mid-turn North tap (TAP_MID) for switched L_low/L_high", DualBandNestedInductor()),
         ("RatRace180Hybrid", "Planar 180° Rat-Race Hybrid", "standalone", "4-port planar 180-degree rat-race ring hybrid with meandered 3-lambda/4 delay arm", RatRace180Hybrid()),
         ("DiffSym2T_CT", "2-Turn Center-Tapped Diff Inductor", "standalone", "2-turn symmetric differential inductor with primary-layer South center tap and North crossover", DiffSym2T_CT()),
@@ -346,7 +366,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("StepUpTransformer_1to3", "1:3 Step-Up Hybrid Transformer", "standalone", "2-port 1:3 step-up hybrid transformer (1-turn M1 primary + 3-turn M2 secondary)", StepUpTransformer_1to3()),
         ("Differential3TurnOctagonal", "3-Turn Differential Octagonal", "standalone", "1-port 3-turn symmetric differential octagonal inductor with alternating crossovers", Differential3TurnOctagonal()),
         ("Quadrature4PortCoupler90", "4-Port 90° Quadrature Branch-Line", "standalone", "4-port planar 90-degree branch-line quadrature hybrid coupler on primary_layer", Quadrature4PortCoupler90()),
-        ("DifferentialTaperedInductor", "Width-Tapered Differential Inductor", "standalone", "1-port 2-turn width-tapered differential symmetric inductor on primary_layer", DifferentialTaperedInductor()),
+        ("DifferentialTaperedSpiral_2T", "Width-Tapered 2T Diff Spiral", "standalone", "1-port 2-turn width-tapered differential symmetric inductor on primary_layer", DifferentialTaperedSpiral_2T()),
         ("DualCTBroadsideBalun", "Dual-CT Broadside 1:1 Balun", "standalone", "2-port broadside 1:1 balun with symmetric primary (N) and secondary (S) center taps", DualCTBroadsideBalun()),
         ("DiffMeanderChoke_CT", "Center-Tapped Differential Meander Choke", "standalone", "1-port symmetric differential meander choke with North primary-layer center tap", DiffMeanderChoke_CT()),
         ("InterleavedMarchandBalun", "Coplanar Interleaved Marchand Balun", "standalone", "2-port coplanar interleaved re-entrant Marchand balun on primary_layer for high f_SRF", InterleavedMarchandBalun()),
@@ -368,6 +388,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("ParallelFigure8", "Parallel Figure-8 Inductor", "standalone", "Parallel-connected 2-lobe counter-wound Figure-8 inductor for ultra-low ESR and EMI cancellation", ParallelFigure8Inductor()),
         ("QuadrupoleDiffInductor", "Quadrupole 4-Lobe Differential Inductor", "standalone", "2x2 checkerboard counter-wound quadrupole inductor for octupole far-field EMI cancellation", QuadrupoleFigure8Inductor()),
         ("InterleavedTransformer", "Interleaved 2-Port Transformer", "standalone", "Planar interleaved 2-port transformer with M1 exit bridges", InterleavedTransformer()),
+        ("CompactCoplanarBalun", "Compact 50%-Cell Coplanar Balun", "standalone", "Compact 50%-footprint coplanar edge-coupled 1:1 transformer/balun for high f_SRF", CompactCoplanarBalun()),
         ("TopMetalTransformer", "Top-Metal Interleaved Transformer", "standalone", "2-port interleaved transformer with all 4 signal ports on primary_layer via M1 underpass", PlanarTopMetalTransformer()),
         ("BroadsideTransformer", "Broadside Stacked Transformer", "standalone", "2-layer broadside-coupled vertical transformer (M2 over M1)", BroadsideStackedTransformer()),
         ("BroadsideDiffTransformer_CT", "Center-Tapped Broadside Transformer", "standalone", "2-port broadside-coupled differential transformer with symmetric South M1 center tap", BroadsideCenterTappedTransformer()),
@@ -377,6 +398,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("PlanarMarchandBalun", "Planar Marchand Balun", "standalone", "2-layer broadside-coupled Marchand/Guanella single-ended-to-differential balun", PlanarMarchandBalun()),
         ("StackedSpiral_2Lx2", "2-Layer Stacked Spiral", "standalone", "2-layer series-aiding stacked spiral (constructive mutual flux, ~3x inductance density)", StackedSpiralInductor(turns_per_layer=2)),
         ("StackedTapered_2L", "2-Layer Stacked Tapered Spiral", "standalone", "2-layer series-aiding tapered-width spiral (1.35x wide M2 outer + 1.0x M1 inner, both ports on M2)", StackedTaperedSpiral()),
+        ("DiffTapered_2T", "2-Turn Differential Tapered Inductor", "standalone", "2-turn symmetric differential inductor with 1.35x wide outer turn on M2, 1.0x inner turn, M1 North crossover, and South M1 center tap", DifferentialTaperedInductor(center_tap=True)),
         ("StackedDualBand_2L", "2-Layer Dual-Band Tapped Spiral", "standalone", "2-turn M2 outer spiral + 1-turn M1 inner loop with East inter-layer tap", StackedDualBandInductor()),
         ("BroadsideDualSpiral_Xfmr", "2:2 Broadside Dual-Spiral Transformer", "standalone", "2-port 2:2 symmetric broadside-stacked transformer (1.75-turn M2 over M1, zero vias)", BroadsideDualSpiralTransformer()),
         ("StackedAutotransformer", "Stacked Tapped Autotransformer", "standalone", "3-terminal 2-layer series-aiding tapped autotransformer with edge tap", StackedAutotransformer()),
@@ -415,6 +437,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("Abutted_2x2_ParallelSpiral", "2×2 Abutted Parallel-Shunted Spiral", "abutted", "2x2 rotated ParallelQuarterTile array shunting M2 || M1 for ultra-low ESR", parallel_2x2),
         ("Abutted_3x1_CoupledLine", "3×1 Abutted Coupled Line", "abutted", "3x1 chained CoupledSegmentTile broadside coupler", coupled_3x1),
         ("Abutted_2x1_MeanderCoupler", "2×1 Abutted Meander Coupler", "abutted", "2x1 chained MeanderBroadsideTile high-density broadside meander coupler", meander_coupler_2x1),
+        ("Abutted_2x1_EdgeBroadsideLine", "2×1 Abutted Mode-Converter Line", "abutted", "2x1 mirrored DualLayerModeTile converting broadside to coplanar edge-coupled mode", edge_broadside_2x1),
         ("Abutted_2x1_TwistedCoupler", "2×1 Abutted Twisted Coupler", "abutted", "2x1 chained CrossoverBridgeTile twisted differential coupler", twisted_2x1),
         ("Abutted_2x1_TappedLine", "2×1 Abutted Tapped Line", "abutted", "2x1 chained TapJunctionTile multi-tap line", tapped_2x1),
         ("QuarterSpiralTile", "Quarter Spiral Motif", "motif", "Incomplete 90-degree quarter-turn motif (valid upon 2x2 abutment)", q_closed),
@@ -435,6 +458,7 @@ def _catalog_entries() -> List[Tuple[str, str, str, str, PCell]]:
         ("TwinLoopTile", "Twin-Loop Figure-8 Motif", "motif", "Twisted half-figure-8 motif with M2/M1 crossover (valid upon 2x1 abutment)", twin_fwd),
         ("MeanderedDiffTile", "Differential Meander Motif", "motif", "Left-half differential meander motif (valid upon 2x1 mirror)", meander_diff),
         ("MeanderBroadsideTile", "Broadside Meander Coupler Motif", "motif", "2-layer broadside-coupled serpentine meander motif with W/E abutment", MeanderBroadsideTile()),
+        ("DualLayerModeTile", "Broadside-to-Edge Mode Motif", "motif", "Broadside (W) to coplanar edge-coupled (E) mode-converter motif (valid upon 2x1 mirror)", mode_tile),
         ("CrossoverBridgeTile", "M2/M1 Crossover Bridge Motif", "motif", "2-layer M2<->M1 swap bridge tile for multi-tile routing", CrossoverBridgeTile()),
         ("TapJunctionTile", "Center-Tap Junction Motif", "motif", "T-junction center-tap tile with W/E abutment and South tap", TapJunctionTile()),
     ]

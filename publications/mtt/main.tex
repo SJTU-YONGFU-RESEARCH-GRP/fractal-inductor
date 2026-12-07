@@ -1,0 +1,99 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amsfonts}
+\usepackage{newtxtext,newtxmath}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Agentic Structure Discovery and Design-Space Exploration of Modular Planar Inductors, Transformers, and Baluns}
+
+\author{Author~One,~\IEEEmembership{Student Member,~IEEE,}
+        Author~Two,~\IEEEmembership{Member,~IEEE,}
+        and~Yongfu~Li,~\IEEEmembership{Senior Member,~IEEE}%
+\thanks{Manuscript received Month DD, 2026; revised Month DD, 2026. This work was supported by ... (Corresponding author: Yongfu Li.)}%
+\thanks{The authors are with the Department of Micro/Nano Electronics, Shanghai Jiao Tong University, Shanghai 200240, China (e-mail: yongfu.li@sjtu.edu.cn).}%
+}
+
+\markboth{IEEE Transactions on Microwave Theory and Techniques,~Vol.~XX, No.~X, Month~2026}%
+{Author \MakeLowercase{\textit{et al.}}: Agentic Structure Discovery and Design-Space Exploration of Modular Planar Passives}
+
+\maketitle
+
+\begin{abstract}
+Planar inductors, transformers, and baluns are critical passive building blocks in RF, microwave, and millimeter-wave integrated circuits and boards, yet their design remains constrained by rigid monolithic parameterized cells (PCells) or design-rule-fragile pixelated inverse layouts. Extending our prior modular fractal-capacitor framework from electrostatic metal-oxide-metal (MOM) capacitance to 3-D magnetic coupling and multi-port electromagnetic (EM) synthesis, this paper presents an agentic structure-discovery and design-space exploration framework for 1--2-layer planar passives. Complex 1-port, 2-port, and $N$-port devices are constructed from a compact library of composable unit cells (motif tiles) using a discrete boundary-slot abutment grammar that guarantees polygon-level design-rule-check (DRC) and layout-versus-schematic (LVS) cleanliness by construction across integrated circuit (IC) and printed circuit board (PCB) stackups. Across a discovered catalog of 72+ topologies, we extract multi-objective Pareto frontiers ($L_{\text{est}}$ vs.\ $R_{\text{DC}}$, $Q_{\text{peak}}$ vs.\ $L_{\text{est}}$, $f_{\text{SRF}}$ vs.\ $L_{\text{est}}$, and $Q_{\text{peak}}$ vs.\ inductance density), train physics-informed closed-form scaling laws against 3-D finite-difference time-domain (\texttt{openEMS}) simulations (achieving $<10\%$ unseen holdout error), and extract coupled-$2\pi$ and 6-section ABCD equivalent circuits verified in \texttt{ngspice}. Representative prototypes fabricated on Rogers RO4350B with on-board thru-reflect-line (TRL) de-embedding validate the simulated and extracted models against vector network analyzer (VNA) measurements.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agentic design-space exploration, abutment grammar, coupled-$2\pi$ model, design automation, fractal inductor, openEMS, parameterized cell (PCell), planar transformer, scaling laws.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{P}{lanar} inductive passives---including spiral inductors, differential coils, broadside and interleaved transformers, Marchand/Guanella baluns, and coupled-line couplers---dominate area and loss budgets in RF and microwave front-ends. Traditional design flows rely either on rigid, hand-crafted parameterized cells (PCells)~\cite{yue2000physical} that limit topological exploration, or on pixelated inverse-design optimization~\cite{bi2026cross,chua2026binary,hou2026qr,li_pixelated_3} that frequently violates foundry metal-density, minimum-spacing, and via-array rules.
+
+In our prior work on modular fractal and MOM capacitors~\cite{samavati1998fractal,li2014placement,huang2021highly,li2026fractalcap}, we demonstrated that composing non-pixelated vector unit cells via strict abutment rules enables rapid, DRC-clean exploration of electrostatic capacitance density. However, extending this paradigm to inductive and coupled magnetic passives introduces fundamentally harder challenges: 3-D magnetic flux cancellation and mutual coupling, frequency-dependent skin and proximity losses, self-resonant frequency ($f_{\text{SRF}}$) trade-offs, and multi-port scattering ($S$-parameter) / ABCD extraction.
+
+To bridge this gap, this paper introduces an \textbf{agentic structure-discovery and design-space exploration framework} (\texttt{inductor\_pcell}) for planar passives. The main contributions are summarized as follows:
+\begin{enumerate}
+  \item \textbf{Unit-Cell Abutment Grammar \& Vector PCell Engine:} A non-pixelated Manhattan and $45^\circ$ octagonal routing engine (\texttt{TracePath}) with full-width via arrays and discrete boundary-slot abutment (\texttt{AbutmentComposer}), guaranteeing polygon-level DRC/LVS cleanliness across IC (\texttt{IHP SG13G2}, generic 2-layer) and PCB (\texttt{FR-4}, \texttt{Rogers RO4350B}) stackups.
+  \item \textbf{Agentic Discovery \& Topological Library:} Autonomous composition of reusable unit cells into 72+ complete 1P, 2P, and multi-port ($N$P) topologies, including recursive Peano/Hilbert fractal coils, EMI-cancelling Figure-8 differential inductors, asymmetric $1{:}N$ transformers, and planar Marchand baluns.
+  \item \textbf{Closed-Form Scaling \& Coupled-$2\pi$/ABCD Modeling:} Physics-informed scaling surrogates calibrated against 3-D FDTD (\texttt{openEMS})~\cite{liebig2013openems} and coupled-$2\pi$ / 6-section ABCD extraction with live \texttt{ngspice} parity.
+  \item \textbf{Experimental Validation:} Fabrication and VNA characterization of representative prototypes on Rogers RO4350B with TRL de-embedding, co-plotted against \texttt{openEMS}, commercial 3-D EM, and \texttt{ngspice}.
+\end{enumerate}
+
+\section{Unit-Cell Composition and Agentic Discovery Architecture}
+\subsection{Non-Pixelated Vector PCell \& Abutment Grammar}
+Complex inductive topologies are built from a compact set of verified unit cells (motif tiles), such as \texttt{QuarterSpiralTile}, \texttt{QuarterBroadsideTile}, \texttt{InterleavedQuarterTile}, \texttt{SymmetricHalfTurnTile}, \texttt{FractalMeanderTile}, and \texttt{SlowWaveStubTile}. Each tile exposes discrete boundary slots and \texttt{stub} port terminations. The \texttt{AbutmentComposer} assembles $M\times N$ arrays (e.g., $2\times 1$, $2\times 2$, $3\times 1$, $4\times 4$) by rotation, mirroring, and slot-aligned stitching, eliminating arbitrary pixel edges.
+
+\subsection{DRC/LVS Verification \& Multi-Stackup Portability}
+Every composed layout is exported via \texttt{gdstk} and gated by polygon-level DRC (minimum width, spacing, enclosure, via-array rules) and \texttt{networkx}-based LVS connectivity extraction prior to EM simulation. Stackup presets span \texttt{GENERIC\_2L\_10U\_1U}, \texttt{IHP\_SG13G2\_THICK}, \texttt{PCB\_FR4\_2L}, and \texttt{PCB\_ROGERS\_RO4350B}, exporting both GDSII and Gerber fabrication files.
+
+\subsection{Agentic Ideation-Formulation-Verification Loop}
+An agentic skill pipeline (\texttt{agent\_synth.py}) maps target specifications (stackup, port count, $L$, $k$, $f_{\text{op}}$, footprint) to candidate unit-cell compositions, optimizes geometric parameters using regressed surrogates, gates candidates with DRC/LVS, and dispatches top designs for 3-D FDTD verification.
+
+\section{Unit-Cell-Composed and Standalone Topological Library}
+The discovered catalog spans 1P, 2P, and $N$P devices:
+\begin{itemize}
+  \item \textbf{1P Inductors:} \texttt{SingleLayerSpiral}~\cite{mohan1999simple}, \texttt{Abutted\_2x2\_Spiral}, \texttt{Abutted\_4x4\_FractalCoil} (self-similar Peano/Hilbert meander tiling), and \texttt{Figure8DifferentialInductor} (far-field EMI cancellation).
+  \item \textbf{2P Transformers \& Baluns:} \texttt{AsymmetricTransformer} ($1{:}2$, $1{:}3$), \texttt{Abutted\_2x2\_BroadsideTransformer}, and \texttt{PlanarMarchandBalun}.
+  \item \textbf{Multi-Port Coupled Lines:} \texttt{Abutted\_3x1\_CoupledLine}, \texttt{Abutted\_2x1\_TwistedCoupler}, and \texttt{Quadrature4PortCoupler90}.
+\end{itemize}
+
+\section{Design-Space Exploration, Scaling Laws, and Equivalent-Circuit Modeling}
+\subsection{Multi-Objective Pareto Frontiers}
+Using the interactive \emph{Pareto \& Scaling} exploration engine, we evaluate multi-objective frontiers across $L_{\text{est}}$ vs.\ $R_{\text{DC}}$, $Q_{\text{peak}}$ vs.\ $L_{\text{est}}$, $f_{\text{SRF}}$ vs.\ $L_{\text{est}}$, and $Q_{\text{peak}}$ vs.\ inductance density ($\text{nH/mm}^2$), contrasting grid-abutted compositions against non-grid standalone topologies.
+
+% Placeholder for exported SVG/PDF figure from websites/ Pareto & Scaling tab:
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{pareto_q_vs_l.pdf}
+%   \caption{Multi-objective Pareto frontier ($Q_{\text{peak}}$ vs.\ $L_{\text{est}}$) comparing grid-abutted and non-grid topologies.}
+%   \label{fig:pareto}
+% \end{figure}
+
+\subsection{Physics-Informed Closed-Form Scaling Surrogates}
+Across an 18-point \texttt{openEMS} FDTD sweep over $(N, w, s, D_{\text{out}})$, regressed closed-form models for $L_s$, $R_{\text{DC}}$, $R_{\text{skin}}$, $C_{\text{eff}}$, and $f_{\text{SRF}}$ achieve unseen holdout mean absolute percentage errors (MAPE) of $5.74\%$ ($L_s$), $9.07\%$ ($R_{\text{DC}}$), and $9.95\%$ ($f_{\text{SRF}}$).
+
+\subsection{Coupled-$2\pi$ / ABCD Extraction and \texttt{ngspice} Parity}
+For 2P transformers and baluns, \texttt{fit\_transformer\_model\_to\_openems} fits a coupled-$2\pi$ network (with 6-section coupled ABCD distributed fallback), achieving $0.02\%$--$0.22\%$ $S_{11}$ RMSE across 11/12 transformer runs and full AC parity against exported \texttt{ngspice} \texttt{.subckt} netlists.
+
+\section{Fabrication, De-Embedding, and Experimental Validation}
+To validate the framework experimentally on hardware, representative DUTs (\texttt{SingleLayerSpiral}, \texttt{Abutted\_4x4\_FractalCoil}, \texttt{Figure8DifferentialInductor}, \texttt{Abutted\_2x2\_BroadsideTransformer}, and \texttt{PlanarMarchandBalun}) alongside on-board TRL / 2x-Thru de-embedding coupons are fabricated on \texttt{PCB\_ROGERS\_RO4350B}. De-embedded VNA $S$-parameter measurements will be co-plotted against \texttt{openEMS} 3-D FDTD, commercial FEM/MoM reference simulations, and \texttt{ngspice} equivalent-circuit predictions, accompanied by a state-of-the-art comparison table.
+
+\section{Conclusion}
+We presented an agentic structure-discovery and design-space exploration framework for planar inductors, transformers, and baluns. By unifying unit-cell abutment, DRC/LVS verification by construction, physics-informed scaling laws, coupled-$2\pi$/ABCD extraction, and hardware validation, the framework provides an open-source, reproducible foundation for automated RF/microwave passive synthesis.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

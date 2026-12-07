@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import List, Optional
 from ..geometry import BendStyle, PCellSpec, Point2D, Port, TracePath, ViaArray, max_via_array
 from ..pcell import PCell
@@ -4645,7 +4646,154 @@ class AsymmetricTransformer_2to3(PCell):
         )
 
 
+@dataclass
 class DifferentialTaperedInductor(PCell):
+    """2-turn symmetric differential inductor with tapered conductor widths.
+
+    The outer turn on ``primary_layer`` uses a 1.35x wider trace to reduce
+    skin-effect and DC resistance around the largest perimeter, while the
+    inner turn uses the nominal width to preserve core flux area and limit
+    inner-turn eddy-current crowding. Includes a symmetric ``secondary_layer``
+    North crossover and an optional South ``secondary_layer`` center tap.
+    """
+
+    size_um: float = 200.0
+    trace_w_um: float = 10.0
+    spacing_um: float = 5.0
+    taper_ratio: float = 1.35
+    center_tap: bool = True
+    bend_style: Literal["manhattan", "octagonal"] = "octagonal"
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        m1 = stackup.get_layer(stackup.secondary_layer)
+        m2 = stackup.get_layer(stackup.primary_layer)
+        vspec = stackup.get_via(stackup.default_via)
+        w_in = max(
+            self.trace_w_um,
+            m1.min_width_um,
+            m2.min_width_um,
+            vspec.width_um + 2.0 * vspec.enclosure_um,
+        )
+        w_out = round(self.taper_ratio * w_in, 3)
+        s = max(self.spacing_um, m1.min_space_um, m2.min_space_um)
+        pitch_oi = 0.5 * w_out + 0.5 * w_in + 1.5 * s
+
+        min_span = 2.0 * (w_out + 2.5 * s) + 2.0 * pitch_oi + 8.0 * w_out + 6.0 * s
+        cw = ch = max(self.size_um, min_span)
+        cx, cy = 0.5 * cw, 0.5 * ch
+
+        margin = max(2.0 * s, 1.5 * w_out)
+        l_out, r_out = margin, cw - margin
+        b_out, t_out = margin, ch - margin
+        l_in, r_in = l_out + pitch_oi, r_out - pitch_oi
+        b_in, t_in = b_out + pitch_oi, t_out - pitch_oi
+
+        gap = max(w_out + 2.5 * s, 2.0 * pitch_oi)
+        p_off = max(0.5 * w_out + 0.5 * w_in + s, w_out + s)
+        bs = self.bend_style
+
+        left_outer = TracePath(
+            points=(
+                (cx - p_off, 0.0),
+                (cx - p_off, b_out),
+                (l_out, b_out),
+                (l_out, t_out),
+                (cx - gap, t_out),
+            ),
+            width_um=w_out,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        cross_m2 = TracePath(
+            points=((cx - gap, t_out), (cx + gap, t_in)),
+            width_um=w_in,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+        right_inner = TracePath(
+            points=(
+                (cx + gap, t_in),
+                (r_in, t_in),
+                (r_in, b_in),
+                (cx, b_in),
+            ),
+            width_um=w_in,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        left_inner = TracePath(
+            points=(
+                (cx, b_in),
+                (l_in, b_in),
+                (l_in, t_in),
+                (cx - gap, t_in),
+            ),
+            width_um=w_in,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        cross_m1 = TracePath(
+            points=((cx - gap, t_in), (cx + gap, t_out)),
+            width_um=w_in,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+        right_outer = TracePath(
+            points=(
+                (cx + gap, t_out),
+                (r_out, t_out),
+                (r_out, b_out),
+                (cx + p_off, b_out),
+                (cx + p_off, 0.0),
+            ),
+            width_um=w_out,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+
+        traces = [left_outer, cross_m2, right_inner, left_inner, cross_m1, right_outer]
+        vias = [
+            max_via_array((cx - gap, t_in), w_in, vspec, net_name="coil"),
+            max_via_array((cx + gap, t_out), w_in, vspec, net_name="coil"),
+        ]
+        ports = [
+            Port(name="P1", side="S", xy=(cx - p_off, 0.0), layer=stackup.primary_layer, width_um=w_out, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(cx + p_off, 0.0), layer=stackup.primary_layer, width_um=w_out, angle_deg=270.0, role="signal", net_name="coil"),
+        ]
+        if self.center_tap:
+            ct_m1 = TracePath(
+                points=((cx, b_in), (cx, 0.0)),
+                width_um=w_in,
+                layer=stackup.secondary_layer,
+                net_name="coil",
+                bend_style="manhattan",
+            )
+            traces.append(ct_m1)
+            vias.append(max_via_array((cx, b_in), w_in, vspec, net_name="coil"))
+            ports.append(Port(name="CT", side="S", xy=(cx, 0.0), layer=stackup.secondary_layer, width_um=w_in, angle_deg=270.0, role="tap", net_name="coil"))
+
+        return PCellSpec(
+            name=f"DiffTapered_2T_{self.bend_style}",
+            traces=traces,
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={
+                "topology": "differential_tapered_inductor",
+                "turns": 2,
+                "taper_ratio": self.taper_ratio,
+                "center_tap": self.center_tap,
+            },
+        )
+
+
+class DifferentialTaperedSpiral_2T(PCell):
     """1-port 2-turn width-tapered differential symmetric inductor on primary_layer."""
 
     def __init__(
@@ -4663,7 +4811,7 @@ class DifferentialTaperedInductor(PCell):
         s = self.space_um or stackup.default_space_um
         cw, ch = stackup.default_cell_size_um
         w_out = 1.25 * w
-        w_in = max(stackup.rules_for(stackup.primary_layer).min_width_um, 0.85 * w)
+        w_in = max(stackup.get_layer(stackup.primary_layer).min_width_um, 0.85 * w)
         pitch = 0.5 * (w_out + w_in) + s
 
         margin = max(2.0, s)
@@ -4736,7 +4884,7 @@ class DifferentialTaperedInductor(PCell):
             Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w_out, angle_deg=270.0, role="signal", net_name="diff_tap"),
         ]
         return PCellSpec(
-            name=f"DifferentialTaperedInductor_{self.bend_style}",
+            name=f"DifferentialTaperedSpiral_2T_{self.bend_style}",
             traces=[p1_out, p1_cross, p1_in, p2_out, underpass, p2_in],
             vias=vias,
             ports=ports,
@@ -5012,4 +5160,313 @@ class CompactCoplanarBalun(PCell):
             ports=ports,
             cell_size_um=(cw, ch),
             metadata={"topology": "compact_coplanar_balun", "coupling_mode": "coplanar_edge_50pct"},
+        )
+
+
+class Symmetric3Turn_CT(PCell):
+    """3-turn symmetric differential octagonal inductor with alternating crossovers and North CT.
+
+    Left and right half-windings mirror each other on ``primary_layer`` (M2)
+    with localized ``max_via_array`` transitions onto ``secondary_layer`` (M1)
+    at the North and South crossover bridges (placed on straight horizontal
+    segments well clear of 45-degree chamfered corners). All three ports
+    (``P1``, ``P2``, ``CT``) terminate on ``primary_layer``.
+    """
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        l0 = 0.5 * w + margin
+        r0 = cw - 0.5 * w - margin
+        b0 = 0.5 * w + margin
+        t0 = ch - 0.5 * w - margin
+
+        l1, r1, b1, t1 = l0 + pitch, r0 - pitch, b0 + pitch, t0 - pitch
+        l2, r2, b2, t2 = l1 + pitch, r1 - pitch, b1 + pitch, t1 - pitch
+
+        cx = 0.5 * cw
+        x_p1 = cx - 0.6 * pitch
+        x_p2 = cx + 0.6 * pitch
+        x_xo_l = cx - 2.5 * w
+        x_xo_r = cx + 2.5 * w
+        x_mid_l = cx - 0.5 * w
+        x_mid_r = cx + 0.5 * w
+        bs: BendStyle = "manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style
+
+        # Turn 1 (outer): P1/P2 -> North crossover 1
+        l_t1 = TracePath(
+            points=((x_p1, 0.0), (x_p1, b0), (l0, b0), (l0, t0), (x_mid_l, t0), (x_mid_r, t1), (x_xo_r, t1)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        r_t1 = TracePath(
+            points=((x_p2, 0.0), (x_p2, b0), (r0, b0), (r0, t0), (x_xo_r, t0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        xo_n1_m1 = TracePath(
+            points=((x_xo_r, t0), (x_xo_l, t1)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+
+        # Turn 2 (middle): North crossover 1 -> South crossover 2
+        l_t2 = TracePath(
+            points=((x_xo_l, t1), (l1, t1), (l1, b1), (x_xo_l, b1)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        r_t2 = TracePath(
+            points=((x_xo_r, t1), (r1, t1), (r1, b1), (x_mid_r, b1), (x_mid_l, b2), (x_xo_l, b2)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        xo_s2_m1 = TracePath(
+            points=((x_xo_l, b1), (x_xo_r, b2)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+
+        # Turn 3 (inner): South crossover 2 -> North CT
+        l_t3 = TracePath(
+            points=((x_xo_l, b2), (l2, b2), (l2, t2), (cx, t2)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        r_t3 = TracePath(
+            points=((x_xo_r, b2), (r2, b2), (r2, t2), (cx, t2)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        # CT exits straight North on M1 under t1/t0 then rises to M2 at North edge?
+        # Wait: t2 < t1 < t0, so exiting North from (cx, t2) on M2 would cross t1/t0!
+        # Route CT on M1 from (cx, t2) to (cx, ch - 0.5*w) or (cx, t0 + 0.5*w) -> no, M1 has xo_n1_m1 at (cx, 0.5*(t0+t1))!
+        # Instead, exit CT straight South? No, South has P1/P2 and xo_s2_m1.
+        # Offset CT via to (cx, t2 - 0.5*w)? No, xo_n1_m1 is diagonal between (x_xo_r, t0) and (x_xo_l, t1),
+        # so at x=cx it passes at y=0.5*(t0+t1). Thus M1 at x=cx is OCCUPIED between t1 and t0!
+        # Solution: route CT on M1 to East or West, OR keep CT at (cx, t2) -> (l2 + pitch, t2) -> North?
+        # Even cleaner: place CT at North by shifting xo_n1_m1 slightly? No, xo_n1_m1 MUST cross (x_xo_l, t0)->(x_xo_r, t1).
+        # Instead, terminate CT on M2 at (cx, t2) -> drop to M1 at (cx - 2*pitch, t2) -> exit North to (cx - 2*pitch, ch) -> M2!
+        # Let's check: at x_ct = cx - 2.2 * pitch (well left of x_xo_l = cx - 1.5*w):
+        # M1 is COMPLETELY FREE from t2 to ch!
+        x_ct = l2 + 1.5 * w
+        ct_via = (x_ct, t2)
+        ct_m1 = TracePath(
+            points=(ct_via, (x_ct, ch - 0.5 * w)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+        ct_m2 = TracePath(
+            points=((x_ct, ch - 0.5 * w), (x_ct, ch)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array((x_xo_r, t0), w, vspec, net_name="coil"),
+            max_via_array((x_xo_l, t1), w, vspec, net_name="coil"),
+            max_via_array((x_xo_l, b1), w, vspec, net_name="coil"),
+            max_via_array((x_xo_r, b2), w, vspec, net_name="coil"),
+            max_via_array(ct_via, w, vspec, net_name="coil"),
+            max_via_array((x_ct, ch - 0.5 * w), w, vspec, net_name="coil"),
+        ]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="CT", side="N", xy=(x_ct, ch), layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"Symmetric3Turn_CT_{self.bend_style}",
+            traces=[l_t1, r_t1, xo_n1_m1, l_t2, r_t2, xo_s2_m1, l_t3, r_t3, ct_m1, ct_m2],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "symmetric_3turn_ct", "turns": 3, "symmetry": "differential_ct"},
+        )
+
+
+class Ruthroff1to4Balun(PCell):
+    """2-port 1:4 impedance (1:2 turns) broadside-coupled Ruthroff-style transformer.
+
+    A 1-turn ``primary_layer`` (M2) outer winding couples broadside to a
+    2-turn crossing-free ``secondary_layer`` (M1) winding (zero vias),
+    achieving 1:4 impedance transformation with compact footprint.
+    """
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        l0 = 0.5 * w + margin
+        r0 = cw - 0.5 * w - margin
+        b0 = 0.5 * w + margin
+        t0 = ch - 0.5 * w - margin
+        l1, r1, b1, t1 = l0 + pitch, r0 - pitch, b0 + pitch, t0 - pitch
+        bs: BendStyle = "manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style
+
+        pri = TracePath(
+            points=((0.0, t0), (r0, t0), (r0, b0), (0.0, b0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="pri",
+            bend_style=bs,
+        )
+        sec = TracePath(
+            points=((cw, t0), (l0, t0), (l0, b1), (r1, b1), (r1, t1), (l1, t1), (l1, b0), (cw, b0)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="sec",
+            bend_style=bs,
+        )
+        ports = [
+            Port(name="P1_P", side="W", xy=(0.0, t0), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P1_N", side="W", xy=(0.0, b0), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="signal", net_name="pri"),
+            Port(name="P2_P", side="E", xy=(cw, t0), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+            Port(name="P2_N", side="E", xy=(cw, b0), layer=stackup.secondary_layer, width_um=w, angle_deg=0.0, role="signal", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"Ruthroff1to4Balun_{self.bend_style}",
+            traces=[pri, sec],
+            vias=[],
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "ruthroff_1to4_balun", "turns_ratio": "1:2", "coupling_mode": "broadside_2turn"},
+        )
+
+
+class DualModeReconfigurableCoil(PCell):
+    """2-layer series-aiding tapped inductor with North mode-switch tap (TAP_MODE).
+
+    Outer turn on ``primary_layer`` (M2) connects to ``TAP_MODE`` at North via
+    a localized ``max_via_array`` on the straight top segment, then continues on
+    an inner ``secondary_layer`` (M1) turn returning to ``P2`` on ``primary_layer``.
+    """
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        margin = max(2.0, s)
+        l0 = 0.5 * w + margin
+        r0 = cw - 0.5 * w - margin
+        b0 = 0.5 * w + margin
+        t0 = ch - 0.5 * w - margin
+        l1, r1, b1, t1 = l0 + pitch, r0 - pitch, b0 + pitch, t0 - pitch
+
+        cx = 0.5 * cw
+        x_p1 = cx - 0.7 * pitch
+        x_p2 = cx + 0.7 * pitch
+        bs: BendStyle = "manhattan" if stackup.substrate.kind.startswith("pcb") else self.bend_style
+
+        p_tap = (cx, t0)
+        p_exit = (x_p2, b1)
+
+        outer_m2 = TracePath(
+            points=((x_p1, 0.0), (x_p1, b0), (l0, b0), (l0, t0), (r0, t0), (r0, b0), (x_p2 + 1.2 * pitch, b0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        # Tap branch goes North from p_tap on M2
+        tap_m2 = TracePath(
+            points=(p_tap, (cx, ch)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+        # Inner M1 turn starts at p_tap (via from outer_m2) and winds CW inside
+        inner_m1 = TracePath(
+            points=(p_tap, (cx, t1), (r1, t1), (r1, b1), p_exit),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="coil",
+            bend_style=bs,
+        )
+        p2_m2 = TracePath(
+            points=(p_exit, (x_p2, 0.0)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="coil",
+            bend_style="manhattan",
+        )
+
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [
+            max_via_array(p_tap, w, vspec, net_name="coil"),
+            max_via_array(p_exit, w, vspec, net_name="coil"),
+        ]
+        ports = [
+            Port(name="P1", side="S", xy=(x_p1, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="P2", side="S", xy=(x_p2, 0.0), layer=stackup.primary_layer, width_um=w, angle_deg=270.0, role="signal", net_name="coil"),
+            Port(name="TAP_MODE", side="N", xy=(cx, ch), layer=stackup.primary_layer, width_um=w, angle_deg=90.0, role="tap", net_name="coil"),
+        ]
+        return PCellSpec(
+            name=f"DualModeReconfigurableCoil_{self.bend_style}",
+            traces=[outer_m2, tap_m2, inner_m1, p2_m2],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"topology": "dual_mode_reconfigurable_coil", "layers": "M2_outer_M1_inner"},
         )
