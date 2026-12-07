@@ -2,17 +2,17 @@
 * Topology kind: 1-port | Cell: 200000.0x200000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt Abutted_2x2_QuadChoke_PCB_ROGERS_RO4350B P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_sa_dc P1 _sa_dc {0.04885*scale_r}
-R_sa_sk1 _sa_dc _sa_sk1 {24.597*scale_r}
-L_sa_sk1 _sa_dc _sa_sk1 {0.7147n*scale_l}
-L_sa _sa_sk1 _mid {14.9233n*scale_l}
-R_sb_dc _mid _sb_dc {0.04885*scale_r}
-R_sb_sk1 _sb_dc _sb_sk1 {24.597*scale_r}
-L_sb_sk1 _sb_dc _sb_sk1 {0.7147n*scale_l}
-L_sb _sb_sk1 P2 {2.737n*scale_l}
-Cp1 P1 _mid {82.07f*scale_c}
-Cp2 _mid P2 {82.07f*scale_c}
-C_mid _mid GND {83.61f*scale_c}
-C_p1_ox P1 GND {50.22f*scale_c}
-C_p2_ox P2 GND {50.22f*scale_c}
+R_sa_dc P1 _sa_dc {2.9072*scale_r}
+R_sa_sk1 _sa_dc _sa_sk1 {8.19515*scale_r}
+L_sa_sk1 _sa_dc _sa_sk1 {25n*scale_l}
+L_sa _sa_sk1 _mid {200n*scale_l}
+R_sb_dc _mid _sb_dc {2.9072*scale_r}
+R_sb_sk1 _sb_dc _sb_sk1 {8.19515*scale_r}
+L_sb_sk1 _sb_dc _sb_sk1 {25n*scale_l}
+L_sb _sb_sk1 P2 {400n*scale_l}
+Cp1 P1 _mid {31.21f*scale_c}
+Cp2 _mid P2 {31.21f*scale_c}
+C_mid _mid GND {1309.2f*scale_c}
+C_p1_ox P1 GND {856.35f*scale_c}
+C_p2_ox P2 GND {856.35f*scale_c}
 .ends Abutted_2x2_QuadChoke_PCB_ROGERS_RO4350B

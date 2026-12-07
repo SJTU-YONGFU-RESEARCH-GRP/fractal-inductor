@@ -2,15 +2,17 @@
 * Topology kind: 1-port | Cell: 1000.0x1000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt HybridSeriesParallel_2L_GENERIC_2L_10U_1U P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_s_dc P1 _s_dc {2.979*scale_r}
-R_s_sk1 _s_dc _s_sk1 {25.7578*scale_r}
-L_s_sk1 _s_dc _s_sk1 {0.0002n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {586.406*scale_r}
-L_s_sk2 _s_sk1 _s_sk2 {0.0002n*scale_l}
-L_s _s_sk2 P2 {0.1344n*scale_l}
-Cp P1 P2 {45.79f*scale_c}
-C_p1_ox P1 _p1_sub {27020.8f*scale_c}
-R_p1_sub _p1_sub GND {300.4*scale_r}
-C_p2_ox P2 _p2_sub {27020.8f*scale_c}
-R_p2_sub _p2_sub GND {300.4*scale_r}
+R_sa_dc P1 _sa_dc {2.19585*scale_r}
+R_sa_sk1 _sa_dc _sa_sk1 {65.7501*scale_r}
+L_sa_sk1 _sa_dc _sa_sk1 {0.99575n*scale_l}
+L_sa _sa_sk1 _mid {0.9677n*scale_l}
+R_sb_dc _mid _sb_dc {2.19585*scale_r}
+R_sb_sk1 _sb_dc _sb_sk1 {65.7501*scale_r}
+L_sb_sk1 _sb_dc _sb_sk1 {0.99575n*scale_l}
+L_sb _sb_sk1 P2 {2.1807n*scale_l}
+Cp1 P1 _mid {133.71f*scale_c}
+Cp2 _mid P2 {133.71f*scale_c}
+C_mid _mid GND {1.62f*scale_c}
+C_p1_ox P1 GND {0.05f*scale_c}
+C_p2_ox P2 GND {0.05f*scale_c}
 .ends HybridSeriesParallel_2L_GENERIC_2L_10U_1U
