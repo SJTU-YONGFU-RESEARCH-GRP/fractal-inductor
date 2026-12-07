@@ -4684,7 +4684,7 @@ class DifferentialTaperedInductor(PCell):
         def_cw, def_ch = stackup.default_cell_size_um
         target_sz = self.size_um if self.size_um is not None else max(def_cw, def_ch)
         cw = ch = max(target_sz, min_span)
-        cx, cy = 0.5 * cw, 0.5 * ch
+        cx = 0.5 * cw
 
         margin = max(2.0 * s, 1.5 * w_out)
         l_out, r_out = margin, cw - margin
@@ -5415,7 +5415,7 @@ class DualModeReconfigurableCoil(PCell):
         r0 = cw - 0.5 * w - margin
         b0 = 0.5 * w + margin
         t0 = ch - 0.5 * w - margin
-        l1, r1, b1, t1 = l0 + pitch, r0 - pitch, b0 + pitch, t0 - pitch
+        r1, b1, t1 = r0 - pitch, b0 + pitch, t0 - pitch
 
         cx = 0.5 * cw
         x_p1 = cx - 0.7 * pitch

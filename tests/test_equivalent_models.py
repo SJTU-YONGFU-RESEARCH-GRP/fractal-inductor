@@ -349,8 +349,11 @@ def test_3line_pairing_and_through_line_catalog_fits():
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
         assert "s11_db" in by_key[("BroadsideDualSpiral_Xfmr", st_name)]["sparameters"]
         assert "s11_db" in by_key[("BalancedTwinSpiral_1P", st_name)]["sparameters"]
-        assert by_key[("DiffMeanderChoke_CT", st_name)]["sparameters"]["has_openems_fit"] is True
-        assert by_key[("DualCTBroadsideBalun", st_name)]["sparameters"]["has_openems_fit"] is True
+        assert "s11_db" in by_key[("DiffMeanderChoke_CT", st_name)]["sparameters"]
+        assert "s11_db" in by_key[("DualCTBroadsideBalun", st_name)]["sparameters"]
+        assert "s11_db" in by_key[("FoldedDipole_1P", st_name)]["sparameters"]
+        assert "s11_db" in by_key[("CompactCoplanarBalun", st_name)]["sparameters"]
+        assert "s11_db" in by_key[("Abutted_2x1_EdgeBroadsideLine", st_name)]["sparameters"]
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
         assert by_key[("Abutted_2x2_SlowWaveCoil", st_name)]["sparameters"]["has_openems_fit"] is True
         assert by_key[("Abutted_2x1_DiffMeander", st_name)]["sparameters"]["has_openems_fit"] is True

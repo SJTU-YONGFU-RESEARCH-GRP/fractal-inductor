@@ -2,13 +2,18 @@
 * Topology kind: 1-port | Cell: 100000.0x100000.0 um
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt Quadrature4PortCoupler90_PCB_FR4_2L P_IN P_ISO P_THRU P_COUPLED GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
-R_s_dc P_IN _s_dc {0.101*scale_r}
-R_s_sk1 _s_dc _s_sk1 {0.5908*scale_r}
-L_s_sk1 _s_dc _s_sk1 {0.0235n*scale_l}
-R_s_sk2 _s_sk1 _s_sk2 {2.2155*scale_r}
-L_s_sk2 _s_sk1 _s_sk2 {0.022n*scale_l}
-L_s _s_sk2 P_ISO {352.029n*scale_l}
-Cp P_IN P_ISO {32043.9f*scale_c}
-C_p1_ox P_IN GND {9424.67f*scale_c}
-C_p2_ox P_ISO GND {9424.67f*scale_c}
+R_sa_dc P_IN _sa_dc {25*scale_r}
+R_sa_sk1 _sa_dc _sa_sk1 {36.0335*scale_r}
+L_sa_sk1 _sa_dc _sa_sk1 {25n*scale_l}
+L_sa _sa_sk1 _mid {250n*scale_l}
+R_sb_dc _mid _sb_dc {25*scale_r}
+R_sb_sk1 _sb_dc _sb_sk1 {36.0335*scale_r}
+L_sb_sk1 _sb_dc _sb_sk1 {25n*scale_l}
+L_sb _sb_sk1 P_ISO {250n*scale_l}
+K_sec L_sa L_sb 0.9
+Cp1 P_IN _mid {0.05f*scale_c}
+Cp2 _mid P_ISO {0.05f*scale_c}
+C_mid _mid GND {259.31f*scale_c}
+C_p1_ox P_IN GND {0.05f*scale_c}
+C_p2_ox P_ISO GND {0.05f*scale_c}
 .ends Quadrature4PortCoupler90_PCB_FR4_2L
