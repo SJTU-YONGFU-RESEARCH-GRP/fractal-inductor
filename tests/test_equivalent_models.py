@@ -258,7 +258,7 @@ def test_ngspice_ac_parity_1port_and_2port(tmp_path):
 
 def test_website_catalog_includes_schematics_and_spice():
     catalog = json.loads(Path("websites/data/catalog.json").read_text(encoding="utf-8"))
-    assert len(catalog["items"]) == 416
+    assert len(catalog["items"]) == 460
     assert catalog.get("scaling_regression") is not None
     assert catalog["scaling_regression"]["metrics"]["ls_nh"]["test_mape_pct"] < 10.0
     for it in catalog["items"]:
@@ -349,6 +349,8 @@ def test_3line_pairing_and_through_line_catalog_fits():
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK"):
         assert "s11_db" in by_key[("BroadsideDualSpiral_Xfmr", st_name)]["sparameters"]
         assert "s11_db" in by_key[("BalancedTwinSpiral_1P", st_name)]["sparameters"]
+        assert by_key[("DiffMeanderChoke_CT", st_name)]["sparameters"]["has_openems_fit"] is True
+        assert by_key[("DualCTBroadsideBalun", st_name)]["sparameters"]["has_openems_fit"] is True
     for st_name in ("GENERIC_2L_10U_1U", "IHP_SG13G2_THICK", "PCB_ROGERS_RO4350B"):
         assert by_key[("Abutted_2x2_SlowWaveCoil", st_name)]["sparameters"]["has_openems_fit"] is True
         assert by_key[("Abutted_2x1_DiffMeander", st_name)]["sparameters"]["has_openems_fit"] is True
@@ -360,8 +362,12 @@ def test_phase5_new_topologies_all_stackups():
         BroadsideCenterTappedTransformer,
         BroadsideMeanderTransformer,
         CoupledSplitRingResonator,
+        DifferentialTaperedInductor,
+        DifferentialTaperedSpiral_2T,
+        DiffMeanderChoke_CT,
         DiffSym2T_CT,
         DualBandNestedInductor,
+        DualCTBroadsideBalun,
         Figure8DifferentialInductor,
         FractalMeanderTile,
         FractalTurnTile,
@@ -407,6 +413,7 @@ def test_phase5_new_topologies_all_stackups():
         AsymmetricTransformer(sec_turns=2),
         StackedStepUpTransformer(),
         StackedTaperedSpiral(),
+        DifferentialTaperedInductor(center_tap=True),
         PlanarMarchandBalun(),
         ParallelFigure8Inductor(),
         PlanarTopMetalTransformer(),
@@ -422,6 +429,9 @@ def test_phase5_new_topologies_all_stackups():
         TaperedBroadsideTransformer(),
         ParallelDoubleLoopInductor(),
         InterleavedTransformer_2T(),
+        DifferentialTaperedSpiral_2T(),
+        DualCTBroadsideBalun(),
+        DiffMeanderChoke_CT(),
         fractal_4x4,
     ):
         for st in (GENERIC_2L_10U_1U, IHP_SG13G2_THICK, PCB_FR4_2L, PCB_ROGERS_RO4350B):

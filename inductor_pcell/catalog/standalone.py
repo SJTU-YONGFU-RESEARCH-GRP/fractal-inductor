@@ -4657,9 +4657,9 @@ class DifferentialTaperedInductor(PCell):
     North crossover and an optional South ``secondary_layer`` center tap.
     """
 
-    size_um: float = 200.0
-    trace_w_um: float = 10.0
-    spacing_um: float = 5.0
+    size_um: Optional[float] = None
+    trace_w_um: Optional[float] = None
+    spacing_um: Optional[float] = None
     taper_ratio: float = 1.35
     center_tap: bool = True
     bend_style: Literal["manhattan", "octagonal"] = "octagonal"
@@ -4668,18 +4668,22 @@ class DifferentialTaperedInductor(PCell):
         m1 = stackup.get_layer(stackup.secondary_layer)
         m2 = stackup.get_layer(stackup.primary_layer)
         vspec = stackup.get_via(stackup.default_via)
+        base_w = self.trace_w_um if self.trace_w_um is not None else stackup.default_width_um
+        base_s = self.spacing_um if self.spacing_um is not None else stackup.default_space_um
         w_in = max(
-            self.trace_w_um,
+            base_w,
             m1.min_width_um,
             m2.min_width_um,
             vspec.width_um + 2.0 * vspec.enclosure_um,
         )
         w_out = round(self.taper_ratio * w_in, 3)
-        s = max(self.spacing_um, m1.min_space_um, m2.min_space_um)
+        s = max(base_s, m1.min_space_um, m2.min_space_um)
         pitch_oi = 0.5 * w_out + 0.5 * w_in + 1.5 * s
 
         min_span = 2.0 * (w_out + 2.5 * s) + 2.0 * pitch_oi + 8.0 * w_out + 6.0 * s
-        cw = ch = max(self.size_um, min_span)
+        def_cw, def_ch = stackup.default_cell_size_um
+        target_sz = self.size_um if self.size_um is not None else max(def_cw, def_ch)
+        cw = ch = max(target_sz, min_span)
         cx, cy = 0.5 * cw, 0.5 * ch
 
         margin = max(2.0 * s, 1.5 * w_out)
