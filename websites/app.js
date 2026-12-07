@@ -70,7 +70,7 @@ function renderCard(it) {
   const kindPill =
     it.category === "motif"
       ? `<span class="pill pill-purple">motif</span>`
-      : `<span class="pill pill-cyan">${it.device_kind}</span>`;
+      : `<span class="pill pill-cyan">${formatPortBadge(it.device_kind)}</span>`;
   const drcPill = it.drc_passed
     ? `<span class="pill pill-lime">DRC OK</span>`
     : `<span class="pill pill-coral">DRC FAIL</span>`;
@@ -97,6 +97,10 @@ function renderCard(it) {
   `;
 }
 
+function formatPortBadge(kind) {
+  return String(kind || "").replace(/^(\d+)-(?:port|terminal)$/i, "$1P");
+}
+
 function renderGallery() {
   const container = document.getElementById("gallery-sections");
   const filtered = catalogData.items.filter((it) => {
@@ -108,7 +112,8 @@ function renderGallery() {
         (it.display_name || it.id).toLowerCase().includes(q) ||
         it.id.toLowerCase().includes(q) ||
         it.description.toLowerCase().includes(q) ||
-        it.device_kind.toLowerCase().includes(q)
+        it.device_kind.toLowerCase().includes(q) ||
+        formatPortBadge(it.device_kind).toLowerCase().includes(q)
       );
     }
     return true;
@@ -535,7 +540,7 @@ function openDetailModal(itemId) {
     gerberBtn.style.display = "none";
   }
   document.getElementById("modal-badges").innerHTML = `
-    <span class="pill pill-cyan">${it.device_kind}</span>
+    <span class="pill pill-cyan">${formatPortBadge(it.device_kind)}</span>
     <span class="pill ${it.drc_passed ? "pill-lime" : "pill-coral"}">${it.drc_passed ? "DRC PASS" : "DRC FAIL"}</span>
     <span class="pill ${it.lvs_passed ? "pill-lime" : "pill-coral"}">${it.lvs_passed ? "LVS PASS" : "LVS FAIL"}</span>
     <span class="pill pill-yellow">${it.em_source}</span>
@@ -687,7 +692,8 @@ function renderTable() {
       return (
         it.id.toLowerCase().includes(q) ||
         it.category.toLowerCase().includes(q) ||
-        it.device_kind.toLowerCase().includes(q)
+        it.device_kind.toLowerCase().includes(q) ||
+        formatPortBadge(it.device_kind).toLowerCase().includes(q)
       );
     }
     return true;
@@ -698,7 +704,7 @@ function renderTable() {
       <tr data-item-id="${it.id}" style="cursor:pointer;" title="Click to inspect layout, pi-model & S-parameters">
         <td style="font-weight:800;">${it.display_name || it.id}</td>
         <td><span class="pill">${it.category === "standalone" ? "Non-Grid" : it.category === "abutted" ? "Grid-Abutted" : "Motif"}</span></td>
-        <td>${it.device_kind}</td>
+        <td>${formatPortBadge(it.device_kind)}</td>
         <td class="mono">${it.cell_size_um[0]}&times;${it.cell_size_um[1]}</td>
         <td class="mono">${it.metrics.wire_length_um}</td>
         <td class="mono">${it.metrics.r_dc_ohm}</td>
