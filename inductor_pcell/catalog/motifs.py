@@ -1197,3 +1197,66 @@ class CoupledMeanderQuarterTile(PCell):
             cell_size_um=(cw, ch),
             metadata={"motif": "quarter_broadside_meander"},
         )
+
+
+class DualLayerModeTile(PCell):
+    """Broadside (W) to coplanar edge-coupled (E) mode-converter tile; 2x1 mirror forms a balanced line."""
+
+    def __init__(
+        self,
+        width_um: Optional[float] = None,
+        space_um: Optional[float] = None,
+        bend_style: BendStyle = "octagonal",
+    ) -> None:
+        self.width_um = width_um
+        self.space_um = space_um
+        self.bend_style = bend_style
+
+    def build(self, stackup: Stackup = GENERIC_2L_10U_1U) -> PCellSpec:
+        w = self.width_um or stackup.default_width_um
+        s = self.space_um or stackup.default_space_um
+        cw, ch = stackup.default_cell_size_um
+        pitch = w + s
+
+        cy = 0.5 * ch
+        y_top = cy + 0.8 * pitch
+        y_bot = cy - 0.8 * pitch
+        x_mid = 0.5 * cw
+
+        pri = TracePath(
+            points=((0.0, cy), (0.35 * cw, cy), (0.55 * cw, y_top), (cw, y_top)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="pri",
+            bend_style=self.bend_style,
+        )
+        sec_m1 = TracePath(
+            points=((0.0, cy), (x_mid, cy), (x_mid, y_bot)),
+            width_um=w,
+            layer=stackup.secondary_layer,
+            net_name="sec",
+            bend_style="manhattan",
+        )
+        sec_m2 = TracePath(
+            points=((x_mid, y_bot), (cw, y_bot)),
+            width_um=w,
+            layer=stackup.primary_layer,
+            net_name="sec",
+            bend_style="manhattan",
+        )
+        vspec = stackup.get_via(stackup.default_via)
+        vias = [max_via_array((x_mid, y_bot), w, vspec, net_name="sec")]
+        ports = [
+            Port(name="PRI_W", side="W", xy=(0.0, cy), layer=stackup.primary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="pri"),
+            Port(name="SEC_W", side="W", xy=(0.0, cy), layer=stackup.secondary_layer, width_um=w, angle_deg=180.0, role="abut", net_name="sec"),
+            Port(name="PRI_E", side="E", xy=(cw, y_top), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="pri"),
+            Port(name="SEC_E", side="E", xy=(cw, y_bot), layer=stackup.primary_layer, width_um=w, angle_deg=0.0, role="abut", net_name="sec"),
+        ]
+        return PCellSpec(
+            name=f"DualLayerModeTile_{self.bend_style}",
+            traces=[pri, sec_m1, sec_m2],
+            vias=vias,
+            ports=ports,
+            cell_size_um=(cw, ch),
+            metadata={"motif": "broadside_to_edge_mode_tile"},
+        )
