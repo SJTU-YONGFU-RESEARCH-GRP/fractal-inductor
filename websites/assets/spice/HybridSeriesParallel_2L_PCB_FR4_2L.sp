@@ -3,16 +3,16 @@
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt HybridSeriesParallel_2L_PCB_FR4_2L P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
 R_sa_dc P1 _sa_dc {0.0743*scale_r}
-R_sa_sk1 _sa_dc _sa_sk1 {100*scale_r}
-L_sa_sk1 _sa_dc _sa_sk1 {0.77645n*scale_l}
-L_sa _sa_sk1 _mid {4.2762n*scale_l}
+R_sa_sk1 _sa_dc _sa_sk1 {9.45825*scale_r}
+L_sa_sk1 _sa_dc _sa_sk1 {0.30065n*scale_l}
+L_sa _sa_sk1 _mid {6.2576n*scale_l}
 R_sb_dc _mid _sb_dc {0.0743*scale_r}
-R_sb_sk1 _sb_dc _sb_sk1 {100*scale_r}
-L_sb_sk1 _sb_dc _sb_sk1 {0.77645n*scale_l}
-L_sb _sb_sk1 P2 {6.4312n*scale_l}
-Cp1 P1 _mid {101.97f*scale_c}
-Cp2 _mid P2 {101.97f*scale_c}
-C_mid _mid GND {3.27f*scale_c}
-C_p1_ox P1 GND {0.05f*scale_c}
-C_p2_ox P2 GND {0.05f*scale_c}
+R_sb_sk1 _sb_dc _sb_sk1 {9.45825*scale_r}
+L_sb_sk1 _sb_dc _sb_sk1 {0.30065n*scale_l}
+L_sb _sb_sk1 P2 {5.4604n*scale_l}
+Cp1 P1 _mid {628.52f*scale_c}
+Cp2 _mid P2 {628.52f*scale_c}
+C_mid _mid GND {57.45f*scale_c}
+C_p1_ox P1 GND {34.97f*scale_c}
+C_p2_ox P2 GND {34.97f*scale_c}
 .ends HybridSeriesParallel_2L_PCB_FR4_2L

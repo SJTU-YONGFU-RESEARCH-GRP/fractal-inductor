@@ -3,16 +3,16 @@
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt Abutted_2x1_DiffMeander_PCB_FR4_2L P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
 R_sa_dc P1 _sa_dc {0.04905*scale_r}
-R_sa_sk1 _sa_dc _sa_sk1 {0.0396*scale_r}
-L_sa_sk1 _sa_dc _sa_sk1 {0.03025n*scale_l}
-L_sa _sa_sk1 _mid {4.3261n*scale_l}
+R_sa_sk1 _sa_dc _sa_sk1 {0.9401*scale_r}
+L_sa_sk1 _sa_dc _sa_sk1 {0.11215n*scale_l}
+L_sa _sa_sk1 _mid {2.5085n*scale_l}
 R_sb_dc _mid _sb_dc {0.04905*scale_r}
-R_sb_sk1 _sb_dc _sb_sk1 {0.0396*scale_r}
-L_sb_sk1 _sb_dc _sb_sk1 {0.03025n*scale_l}
-L_sb _sb_sk1 P2 {13.8329n*scale_l}
-Cp1 P1 _mid {0.15f*scale_c}
-Cp2 _mid P2 {0.15f*scale_c}
-C_mid _mid GND {117f*scale_c}
-C_p1_ox P1 GND {40.35f*scale_c}
-C_p2_ox P2 GND {40.35f*scale_c}
+R_sb_sk1 _sb_dc _sb_sk1 {0.9401*scale_r}
+L_sb_sk1 _sb_dc _sb_sk1 {0.11215n*scale_l}
+L_sb _sb_sk1 P2 {15.5454n*scale_l}
+Cp1 P1 _mid {22.17f*scale_c}
+Cp2 _mid P2 {22.17f*scale_c}
+C_mid _mid GND {6.24f*scale_c}
+C_p1_ox P1 GND {0.05f*scale_c}
+C_p2_ox P2 GND {0.05f*scale_c}
 .ends Abutted_2x1_DiffMeander_PCB_FR4_2L

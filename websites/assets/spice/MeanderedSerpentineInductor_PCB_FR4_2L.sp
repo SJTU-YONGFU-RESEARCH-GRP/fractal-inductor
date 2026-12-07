@@ -3,16 +3,16 @@
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt MeanderedSerpentineInductor_PCB_FR4_2L P1 P2 GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
 R_sa_dc P1 _sa_dc {0.02485*scale_r}
-R_sa_sk1 _sa_dc _sa_sk1 {0.11285*scale_r}
-L_sa_sk1 _sa_dc _sa_sk1 {0.0301n*scale_l}
-L_sa _sa_sk1 _mid {1.4598n*scale_l}
+R_sa_sk1 _sa_dc _sa_sk1 {0.17565*scale_r}
+L_sa_sk1 _sa_dc _sa_sk1 {0.02845n*scale_l}
+L_sa _sa_sk1 _mid {1.4887n*scale_l}
 R_sb_dc _mid _sb_dc {0.02485*scale_r}
-R_sb_sk1 _sb_dc _sb_sk1 {0.11285*scale_r}
-L_sb_sk1 _sb_dc _sb_sk1 {0.0301n*scale_l}
-L_sb _sb_sk1 P2 {3.5175n*scale_l}
+R_sb_sk1 _sb_dc _sb_sk1 {0.17565*scale_r}
+L_sb_sk1 _sb_dc _sb_sk1 {0.02845n*scale_l}
+L_sb _sb_sk1 P2 {3.4867n*scale_l}
 Cp1 P1 _mid {0.05f*scale_c}
 Cp2 _mid P2 {0.05f*scale_c}
-C_mid _mid GND {104.78f*scale_c}
+C_mid _mid GND {103.17f*scale_c}
 C_p1_ox P1 GND {0.05f*scale_c}
 C_p2_ox P2 GND {0.05f*scale_c}
 .ends MeanderedSerpentineInductor_PCB_FR4_2L

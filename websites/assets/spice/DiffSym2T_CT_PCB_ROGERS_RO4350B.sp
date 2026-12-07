@@ -3,16 +3,16 @@
 * Override scale_l/scale_r/scale_c on X-instance or regenerate from PCell sizing
 .subckt DiffSym2T_CT_PCB_ROGERS_RO4350B P1 P2 CT GND params: scale_l=1.0 scale_r=1.0 scale_c=1.0
 R_h1_dc P1 _h1_dc {0.04655*scale_r}
-R_h1_sk1 _h1_dc _h1_sk1 {0.4073*scale_r}
-L_h1_sk1 _h1_dc _h1_sk1 {0.06595n*scale_l}
-L_h1 _h1_sk1 CT {5.06815n*scale_l}
+R_h1_sk1 _h1_dc _h1_sk1 {2.95815*scale_r}
+L_h1_sk1 _h1_dc _h1_sk1 {0.14885n*scale_l}
+L_h1 _h1_sk1 CT {4.99904n*scale_l}
 R_h2_dc CT _h2_dc {0.04655*scale_r}
-R_h2_sk1 _h2_dc _h2_sk1 {0.4073*scale_r}
-L_h2_sk1 _h2_dc _h2_sk1 {0.06595n*scale_l}
-L_h2 _h2_sk1 P2 {5.06815n*scale_l}
+R_h2_sk1 _h2_dc _h2_sk1 {2.95815*scale_r}
+L_h2_sk1 _h2_dc _h2_sk1 {0.14885n*scale_l}
+L_h2 _h2_sk1 P2 {4.99904n*scale_l}
 K_sym L_h1 L_h2 0.35
-Cp P1 P2 {18.1f*scale_c}
-C_p1_ox P1 GND {45.52f*scale_c}
-C_p2_ox P2 GND {45.52f*scale_c}
-C_ct_ox CT GND {22.76f*scale_c}
+Cp P1 P2 {145.09f*scale_c}
+C_p1_ox P1 GND {7.14f*scale_c}
+C_p2_ox P2 GND {7.14f*scale_c}
+C_ct_ox CT GND {3.57f*scale_c}
 .ends DiffSym2T_CT_PCB_ROGERS_RO4350B
