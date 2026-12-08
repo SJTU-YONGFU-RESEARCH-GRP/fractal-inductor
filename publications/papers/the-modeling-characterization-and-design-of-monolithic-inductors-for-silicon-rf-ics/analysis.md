@@ -258,40 +258,39 @@ Asset: [Image](./tables/table_ii.png) (image-only table in PDF; transcribed manu
 
 ## References
 
-1. T. M. Hyltin, "Microstrip transmission on semiconductor dielectrics," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-13, pp. 777–781, Nov. 1965.
-2. P. R. Gray and R. G. Meyer, "Future directions in silicon IC's for RF personal communications," in *Proc. Custom Integrated Circuits Conf.*, Santa Clara, CA, 1995, pp. 83–89.
-3. G. G. Rabjohn, "Monolithic microwave transformers," M.Eng. thesis, Carleton University, Apr. 1991.
-4. J. R. Long and M. A. Copeland, "Modeling of monolithic inductors and transformers for silicon RFIC design," in *Proc. IEEE MTT-S Int. Symp. Tech. Wireless Appl.*, Vancouver, Canada, Feb. 1995, pp. 129–134.
-5. J. R. Long and M. A. Copeland, "Modeling, characterization and design of monolithic inductors for silicon RFIC's," in *Proc. Custom Integrated Circuits Conf.*, San Diego, CA, 1996, pp. 185–188.
-6. H. Hasegawa, M. Furukawa, and H. Yanai, "Properties of microstriplines on Si–SiO2 system," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869–881, Nov. 1971.
-7. S. Chaki, S. Aono, N. Andoh, Y. Sasaki, N. Tanino, and O. Ishihara, "Experimental study on spiral inductors," in *Proc. IEEE Microwave Symp. Dig. MTT-S*, Orlando, FL, 1995, pp. 753–756.
-8. I. Bahl and P. Bhartia, *Microwave Solid State Circuit Design*. New York, NY: Wiley, 1988, ch. 2.
-9. R. A. Pucel, "Design considerations for monolithic microwave circuits," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-29, pp. 513–534, June 1981.
-10. N. M. Nguyen and R. G. Meyer, "Si IC-compatible inductors and LC passive filters," *IEEE J. Solid-State Circuits*, vol. 25, pp. 1028–1031, Aug. 1990.
-11. N. M. Nguyen and R. G. Meyer, "A silicon bipolar monolithic RF bandpass amplifier," *IEEE J. Solid-State Circuits*, vol. 27, pp. 123–127, Jan. 1992.
-12. N. M. Nguyen and R. G. Meyer, "A 1.8 GHz LC voltage-controlled oscillator," *IEEE J. Solid-State Circuits*, vol. 27, pp. 444–450, Mar. 1992.
-13. K. Negus, B. Koupal, J. Wholey, K. Carter, D. Millicker, C. Snapp, and N. Marion, "Highly integrated transmitter RFIC with monolithic narrowband tuning for digital cellular handsets," in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1994, pp. 38–39.
-14. T. D. Stetzler, I. G. Post, J. H. Havens, and M. Koyama, "A 2.7–4.5 V single chip GSM transceiver RF integrated circuit," *IEEE J. Solid-State Circuits*, vol. 30, pp. 1421–1429, Dec. 1995.
-15. C. Marshall et al., "A 2.7 V GSM transceiver IC with on-chip filtering," in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1995, pp. 148–149.
-16. K. B. Ashby, I. A. Koullias, W. C. Finley, J. J. Bastek, and S. Moinian, "High Q inductors for wireless applications in a complementary silicon bipolar process," *IEEE J. Solid-State Circuits*, vol. 31, pp. 4–9, Jan. 1996.
-17. J. N. Burghartz, M. Souyer, and K. A. Jenkins, "Microwave inductors and capacitors in standard multilevel interconnect silicon technology," *IEEE Trans. Microwave Theory Tech.*, vol. 44, pp. 100–104, Jan. 1996.
-18. L. E. Larson, M. Case, S. Rosenbaum, D. Rensch, et al., "Si/SiGe HBT technology for low-cost monolithic microwave integrated circuits," in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1996, pp. 80–81.
-19. J. Y.-C. Chang, A. A. Abidi, and M. Gaitan, "Large suspended inductors on silicon and their use in a 2-um CMOS RF amplifier," *IEEE Electron Device Lett.*, vol. 14, pp. 246–248, May 1993.
-20. D. Lovelace, N. Camillieri, and G. Kannell, "Silicon MMIC inductor modeling for high volume, low cost applications," *Microwave J.*, pp. 60–71, Aug. 1994.
-21. *EM-Sonnet Software User's Manual*, Version 2.3, Sonnet Software Inc., Apr. 10, 1992.
-22. H. M. Greenhouse, "Design of planar rectangular microelectronic inductors," *IEEE Trans. Parts, Hybrids, Packaging*, vol. PHP-10, pp. 101–109, June 1974.
-23. D. Krafesik and D. Dawson, "A closed-form expression for representing the distributed nature of the spiral inductor," in *Proc. IEEE-MTT Monolithic Circuits Symp. Dig.*, 1986, pp. 87–91.
-24. R. Hadaway et al., "A sub-micron BiCMOS technology for telecommunications," *J. Microelectronic Eng.*, vol. 15, pp. 513–516, 1991.
-25. J. C. Maxwell, *A Treatise on Electricity and Magnetism*, Parts III and IV. New York, NY: Dover, 1st ed. 1873, 3rd ed. 1891, reprinted 1954.
-26. F. W. Grover, *Inductance Calculations*. Princeton, NJ: Van Nostrand, 1946, reprinted by Dover Publications, New York, NY, 1954.
-27. D. Kammler, "Calculation of characteristic admittances and coupling coefficients for strip transmission lines," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-16, pp. 925–937, Nov. 1968.
-28. E. Pettenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, "CAD models of lumped elements on GaAs up to 18 GHz," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-36, pp. 294–304, Feb. 1988.
-29. R. J. P. Douville and D. S. James, "Experimental study of symmetric microstrip bends and their compensation," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-26, pp. 175–181, Mar. 1978.
-30. E. Frlan, "Miniature hybrid microwave integrated circuit passive component analysis using computer-aided design techniques," M.Eng. thesis, Carleton University, 1989.
-31. W. H. Hayt and J. E. Kemmerly, *Engineering Circuit Analysis*, 3rd ed. New York, NY: McGraw-Hill, 1978.
-32. D. R. Lide, Ed., *CRC Handbook of Chemistry and Physics*. New York, NY: CRC, 1996, pp. 12-46–12-49.
-33. N. D. Arora, J. R. Hauser, and D. J. Roulston, "Electron and hole mobilities in Si as a function of concentration and temperature," *IEEE Trans. Electron Devices*, vol. ED-29, pp. 292–295, 1982.
-
+1. T. M. Hyltin, "Microstrip transmission on semiconductor dielectrics," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-13, pp. 777–781, Nov. 1965 DOI: [10.1109/tmtt.1965.1126104](https://doi.org/10.1109/tmtt.1965.1126104) `[resolved]`
+2. P. R. Gray and R. G. Meyer, "Future directions in silicon IC's for RF personal communications," in *Proc. Custom Integrated Circuits Conf.*, Santa Clara, CA, 1995, pp. 83–89 DOI: [10.1109/cicc.1995.518142](https://doi.org/10.1109/cicc.1995.518142) `[resolved]`
+3. G. G. Rabjohn, "Monolithic microwave transformers," M.Eng. thesis, Carleton University, Apr. 1991 DOI: not found `[unresolved]`
+4. J. R. Long and M. A. Copeland, "Modeling of monolithic inductors and transformers for silicon RFIC design," in *Proc. IEEE MTT-S Int. Symp. Tech. Wireless Appl.*, Vancouver, Canada, Feb. 1995, pp. 129–134 DOI: [10.1109/mtttwa.1995.512338](https://doi.org/10.1109/mtttwa.1995.512338) `[resolved]`
+5. J. R. Long and M. A. Copeland, "Modeling, characterization and design of monolithic inductors for silicon RFIC's," in *Proc. Custom Integrated Circuits Conf.*, San Diego, CA, 1996, pp. 185–188 DOI: [10.1109/cicc.1996.510539](https://doi.org/10.1109/cicc.1996.510539) `[resolved]`
+6. H. Hasegawa, M. Furukawa, and H. Yanai, "Properties of microstriplines on Si–SiO2 system," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869–881, Nov. 1971 DOI: [10.1109/tmtt.1971.1127658](https://doi.org/10.1109/tmtt.1971.1127658) `[resolved]`
+7. S. Chaki, S. Aono, N. Andoh, Y. Sasaki, N. Tanino, and O. Ishihara, "Experimental study on spiral inductors," in *Proc. IEEE Microwave Symp. Dig. MTT-S*, Orlando, FL, 1995, pp. 753–756 DOI: [10.1109/mwsym.1995.405998](https://doi.org/10.1109/mwsym.1995.405998) `[resolved]`
+8. I. Bahl and P. Bhartia, *Microwave Solid State Circuit Design*. New York, NY: Wiley, 1988, ch. 2 DOI: not found `[unresolved]`
+9. R. A. Pucel, "Design considerations for monolithic microwave circuits," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-29, pp. 513–534, June 1981 DOI: [10.1109/tmtt.1981.1130387](https://doi.org/10.1109/tmtt.1981.1130387) `[resolved]`
+10. N. M. Nguyen and R. G. Meyer, "Si IC-compatible inductors and LC passive filters," *IEEE J. Solid-State Circuits*, vol. 25, pp. 1028–1031, Aug. 1990 DOI: [10.1109/4.58301](https://doi.org/10.1109/4.58301) `[resolved]`
+11. N. M. Nguyen and R. G. Meyer, "A silicon bipolar monolithic RF bandpass amplifier," *IEEE J. Solid-State Circuits*, vol. 27, pp. 123–127, Jan. 1992 DOI: [10.1109/4.109567](https://doi.org/10.1109/4.109567) `[resolved]`
+12. N. M. Nguyen and R. G. Meyer, "A 1.8 GHz LC voltage-controlled oscillator," *IEEE J. Solid-State Circuits*, vol. 27, pp. 444–450, Mar. 1992 DOI: [10.1109/4.121569](https://doi.org/10.1109/4.121569) `[resolved]`
+13. K. Negus, B. Koupal, J. Wholey, K. Carter, D. Millicker, C. Snapp, and N. Marion, "Highly integrated transmitter RFIC with monolithic narrowband tuning for digital cellular handsets," in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1994, pp. 38–39 DOI: [10.1109/isscc.1994.344737](https://doi.org/10.1109/isscc.1994.344737) `[resolved]`
+14. T. D. Stetzler, I. G. Post, J. H. Havens, and M. Koyama, "A 2.7–4.5 V single chip GSM transceiver RF integrated circuit," *IEEE J. Solid-State Circuits*, vol. 30, pp. 1421–1429, Dec. 1995 DOI: [10.1109/4.482189](https://doi.org/10.1109/4.482189) `[resolved]`
+15. C. Marshall et al., "A 2.7 V GSM transceiver IC with on-chip filtering," in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1995, pp. 148–149 DOI: not found `[unresolved]`
+16. K. B. Ashby, I. A. Koullias, W. C. Finley, J. J. Bastek, and S. Moinian, "High Q inductors for wireless applications in a complementary silicon bipolar process," *IEEE J. Solid-State Circuits*, vol. 31, pp. 4–9, Jan. 1996 DOI: [10.1109/4.485838](https://doi.org/10.1109/4.485838) `[resolved]`
+17. J. N. Burghartz, M. Souyer, and K. A. Jenkins, "Microwave inductors and capacitors in standard multilevel interconnect silicon technology," *IEEE Trans. Microwave Theory Tech.*, vol. 44, pp. 100–104, Jan. 1996 DOI: [10.1109/22.481391](https://doi.org/10.1109/22.481391) `[resolved]`
+18. L. E. Larson, M. Case, S. Rosenbaum, D. Rensch, et al., "Si/SiGe HBT technology for low-cost monolithic microwave integrated circuits," in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1996, pp. 80–81 DOI: [10.1109/isscc.1996.488522](https://doi.org/10.1109/isscc.1996.488522) `[resolved]`
+19. J. Y.-C. Chang, A. A. Abidi, and M. Gaitan, "Large suspended inductors on silicon and their use in a 2-um CMOS RF amplifier," *IEEE Electron Device Lett.*, vol. 14, pp. 246–248, May 1993 DOI: [10.1109/55.215182](https://doi.org/10.1109/55.215182) `[resolved]`
+20. D. Lovelace, N. Camillieri, and G. Kannell, "Silicon MMIC inductor modeling for high volume, low cost applications," *Microwave J.*, pp. 60–71, Aug. 1994 DOI: not found `[unresolved]`
+21. *EM-Sonnet Software User's Manual*, Version 2.3, Sonnet Software Inc., Apr. 10, 1992 DOI: not found `[unresolved]`
+22. H. M. Greenhouse, "Design of planar rectangular microelectronic inductors," *IEEE Trans. Parts, Hybrids, Packaging*, vol. PHP-10, pp. 101–109, June 1974 DOI: [10.1109/tphp.1974.1134841](https://doi.org/10.1109/tphp.1974.1134841) `[resolved]`
+23. D. Krafesik and D. Dawson, "A closed-form expression for representing the distributed nature of the spiral inductor," in *Proc. IEEE-MTT Monolithic Circuits Symp. Dig.*, 1986, pp. 87–91 DOI: [10.1109/mcs.1986.1114485](https://doi.org/10.1109/mcs.1986.1114485) `[resolved]`
+24. R. Hadaway et al., "A sub-micron BiCMOS technology for telecommunications," *J. Microelectronic Eng.*, vol. 15, pp. 513–516, 1991 DOI: [10.1016/0167-9317(91)90273-g](https://doi.org/10.1016/0167-9317(91)90273-g) `[resolved]`
+25. J. C. Maxwell, *A Treatise on Electricity and Magnetism*, Parts III and IV. New York, NY: Dover, 1st ed. 1873, 3rd ed. 1891, reprinted 1954 DOI: not found `[unresolved]`
+26. F. W. Grover, *Inductance Calculations*. Princeton, NJ: Van Nostrand, 1946, reprinted by Dover Publications, New York, NY, 1954 DOI: not found `[unresolved]`
+27. D. Kammler, "Calculation of characteristic admittances and coupling coefficients for strip transmission lines," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-16, pp. 925–937, Nov. 1968 DOI: [10.1109/tmtt.1968.1126828](https://doi.org/10.1109/tmtt.1968.1126828) `[resolved]`
+28. E. Pettenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, "CAD models of lumped elements on GaAs up to 18 GHz," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-36, pp. 294–304, Feb. 1988 DOI: [10.1109/22.3518](https://doi.org/10.1109/22.3518) `[resolved]`
+29. R. J. P. Douville and D. S. James, "Experimental study of symmetric microstrip bends and their compensation," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-26, pp. 175–181, Mar. 1978 DOI: [10.1109/tmtt.1978.1129340](https://doi.org/10.1109/tmtt.1978.1129340) `[resolved]`
+30. E. Frlan, "Miniature hybrid microwave integrated circuit passive component analysis using computer-aided design techniques," M.Eng. thesis, Carleton University, 1989 DOI: [10.22215/etd/1989-01619](https://doi.org/10.22215/etd/1989-01619) `[resolved]`
+31. W. H. Hayt and J. E. Kemmerly, *Engineering Circuit Analysis*, 3rd ed. New York, NY: McGraw-Hill, 1978 DOI: not found `[unresolved]`
+32. D. R. Lide, Ed., *CRC Handbook of Chemistry and Physics*. New York, NY: CRC, 1996, pp. 12-46–12-49 DOI: not found `[unresolved]`
+33. N. D. Arora, J. R. Hauser, and D. J. Roulston, "Electron and hole mobilities in Si as a function of concentration and temperature," *IEEE Trans. Electron Devices*, vol. ED-29, pp. 292–295, 1982 DOI: [10.1109/t-ed.1982.20698](https://doi.org/10.1109/t-ed.1982.20698) `[resolved]`
 ## Extraction notes
 
 - Pass 0: scaffold; extract figures/tables; `audit_manifest.json` generated (13 pages, 11 figures, 2 tables).

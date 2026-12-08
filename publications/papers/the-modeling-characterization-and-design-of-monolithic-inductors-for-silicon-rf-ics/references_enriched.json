@@ -1,0 +1,332 @@
+[
+  {
+    "index": 1,
+    "raw": "T. M. Hyltin, \"Microstrip transmission on semiconductor dielectrics,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-13, pp. 777\u2013781, Nov. 1965",
+    "doi": "10.1109/tmtt.1965.1126104",
+    "status": "resolved",
+    "title": "Microstrip Transmission On Semiconductor Dielectrics",
+    "score": 101.286545,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1965.1126104"
+  },
+  {
+    "index": 2,
+    "raw": "P. R. Gray and R. G. Meyer, \"Future directions in silicon IC's for RF personal communications,\" in *Proc. Custom Integrated Circuits Conf.*, Santa Clara, CA, 1995, pp. 83\u201389",
+    "doi": "10.1109/cicc.1995.518142",
+    "status": "resolved",
+    "title": "Future directions in silicon ICs for RF personal communications",
+    "score": 90.50581,
+    "title_overlap": 0.833,
+    "url": "https://doi.org/10.1109/cicc.1995.518142"
+  },
+  {
+    "index": 3,
+    "raw": "G. G. Rabjohn, \"Monolithic microwave transformers,\" M.Eng. thesis, Carleton University, Apr. 1991",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Monolithic microwave transformers.",
+    "score": 57.605347,
+    "title_overlap": 1.0,
+    "reason": "low_score:57.6"
+  },
+  {
+    "index": 4,
+    "raw": "J. R. Long and M. A. Copeland, \"Modeling of monolithic inductors and transformers for silicon RFIC design,\" in *Proc. IEEE MTT-S Int. Symp. Tech. Wireless Appl.*, Vancouver, Canada, Feb. 1995, pp. 129\u2013134",
+    "doi": "10.1109/mtttwa.1995.512338",
+    "status": "resolved",
+    "title": "Modeling of monolithic inductors and transformers for silicon RFIC design",
+    "score": 100.28566,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mtttwa.1995.512338"
+  },
+  {
+    "index": 5,
+    "raw": "J. R. Long and M. A. Copeland, \"Modeling, characterization and design of monolithic inductors for silicon RFIC's,\" in *Proc. Custom Integrated Circuits Conf.*, San Diego, CA, 1996, pp. 185\u2013188",
+    "doi": "10.1109/cicc.1996.510539",
+    "status": "resolved",
+    "title": "Modeling, characterization and design of monolithic inductors for silicon RFICs",
+    "score": 99.5347,
+    "title_overlap": 0.75,
+    "url": "https://doi.org/10.1109/cicc.1996.510539"
+  },
+  {
+    "index": 6,
+    "raw": "H. Hasegawa, M. Furukawa, and H. Yanai, \"Properties of microstriplines on Si\u2013SiO2 system,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869\u2013881, Nov. 1971",
+    "doi": "10.1109/tmtt.1971.1127658",
+    "status": "resolved",
+    "title": "Properties of Microstrip Line on Si-SiO/sub 2/ System",
+    "score": 90.32236,
+    "title_overlap": 0.25,
+    "url": "https://doi.org/10.1109/tmtt.1971.1127658"
+  },
+  {
+    "index": 7,
+    "raw": "S. Chaki, S. Aono, N. Andoh, Y. Sasaki, N. Tanino, and O. Ishihara, \"Experimental study on spiral inductors,\" in *Proc. IEEE Microwave Symp. Dig. MTT-S*, Orlando, FL, 1995, pp. 753\u2013756",
+    "doi": "10.1109/mwsym.1995.405998",
+    "status": "resolved",
+    "title": "Experimental study on spiral inductors",
+    "score": 133.03723,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mwsym.1995.405998"
+  },
+  {
+    "index": 8,
+    "raw": "I. Bahl and P. Bhartia, *Microwave Solid State Circuit Design*. New York, NY: Wiley, 1988, ch. 2",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Design Considerations in Microstrip Antenna Fabrication",
+    "score": 40.461212,
+    "title_overlap": 0.067,
+    "reason": "low_score:40.5"
+  },
+  {
+    "index": 9,
+    "raw": "R. A. Pucel, \"Design considerations for monolithic microwave circuits,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-29, pp. 513\u2013534, June 1981",
+    "doi": "10.1109/tmtt.1981.1130387",
+    "status": "resolved",
+    "title": "Design Considerations for Monolithic Microwave Circuits",
+    "score": 106.75206,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1981.1130387"
+  },
+  {
+    "index": 10,
+    "raw": "N. M. Nguyen and R. G. Meyer, \"Si IC-compatible inductors and LC passive filters,\" *IEEE J. Solid-State Circuits*, vol. 25, pp. 1028\u20131031, Aug. 1990",
+    "doi": "10.1109/4.58301",
+    "status": "resolved",
+    "title": "Si IC-compatible inductors and LC passive filters",
+    "score": 126.06326,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.58301"
+  },
+  {
+    "index": 11,
+    "raw": "N. M. Nguyen and R. G. Meyer, \"A silicon bipolar monolithic RF bandpass amplifier,\" *IEEE J. Solid-State Circuits*, vol. 27, pp. 123\u2013127, Jan. 1992",
+    "doi": "10.1109/4.109567",
+    "status": "resolved",
+    "title": "A Si bipolar monolithic RF bandpass amplifier",
+    "score": 107.18231,
+    "title_overlap": 0.8,
+    "url": "https://doi.org/10.1109/4.109567"
+  },
+  {
+    "index": 12,
+    "raw": "N. M. Nguyen and R. G. Meyer, \"A 1.8 GHz LC voltage-controlled oscillator,\" *IEEE J. Solid-State Circuits*, vol. 27, pp. 444\u2013450, Mar. 1992",
+    "doi": "10.1109/4.121569",
+    "status": "resolved",
+    "title": "A 1.8-GHz monolithic LC voltage-controlled oscillator",
+    "score": 104.19803,
+    "title_overlap": 0.8,
+    "url": "https://doi.org/10.1109/4.121569"
+  },
+  {
+    "index": 13,
+    "raw": "K. Negus, B. Koupal, J. Wholey, K. Carter, D. Millicker, C. Snapp, and N. Marion, \"Highly integrated transmitter RFIC with monolithic narrowband tuning for digital cellular handsets,\" in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1994, pp. 38\u201339",
+    "doi": "10.1109/isscc.1994.344737",
+    "status": "resolved",
+    "title": "Highly-integrated transmitter RFIC with monolithic narrowband tuning for digital cellular handsets",
+    "score": 175.83595,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/isscc.1994.344737"
+  },
+  {
+    "index": 14,
+    "raw": "T. D. Stetzler, I. G. Post, J. H. Havens, and M. Koyama, \"A 2.7\u20134.5 V single chip GSM transceiver RF integrated circuit,\" *IEEE J. Solid-State Circuits*, vol. 30, pp. 1421\u20131429, Dec. 1995",
+    "doi": "10.1109/4.482189",
+    "status": "resolved",
+    "title": "A 2.7-4.5 V single chip GSM transceiver RF integrated circuit",
+    "score": 136.20807,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.482189"
+  },
+  {
+    "index": 15,
+    "raw": "C. Marshall et al., \"A 2.7 V GSM transceiver IC with on-chip filtering,\" in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1995, pp. 148\u2013149",
+    "doi": null,
+    "status": "unresolved",
+    "title": "A 2.7 V GSM transceiver ICs with on-chip filtering",
+    "score": 62.296852,
+    "title_overlap": 0.8,
+    "reason": "low_score:62.3"
+  },
+  {
+    "index": 16,
+    "raw": "K. B. Ashby, I. A. Koullias, W. C. Finley, J. J. Bastek, and S. Moinian, \"High Q inductors for wireless applications in a complementary silicon bipolar process,\" *IEEE J. Solid-State Circuits*, vol. 31, pp. 4\u20139, Jan. 1996",
+    "doi": "10.1109/4.485838",
+    "status": "resolved",
+    "title": "High Q inductors for wireless applications in a complementary silicon bipolar process",
+    "score": 142.55875,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.485838"
+  },
+  {
+    "index": 17,
+    "raw": "J. N. Burghartz, M. Souyer, and K. A. Jenkins, \"Microwave inductors and capacitors in standard multilevel interconnect silicon technology,\" *IEEE Trans. Microwave Theory Tech.*, vol. 44, pp. 100\u2013104, Jan. 1996",
+    "doi": "10.1109/22.481391",
+    "status": "resolved",
+    "title": "Microwave inductors and capacitors in standard multilevel interconnect silicon technology",
+    "score": 126.042816,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.481391"
+  },
+  {
+    "index": 18,
+    "raw": "L. E. Larson, M. Case, S. Rosenbaum, D. Rensch, et al., \"Si/SiGe HBT technology for low-cost monolithic microwave integrated circuits,\" in *Proc. Int. Solid-State Circuits Conf.*, San Francisco, CA, 1996, pp. 80\u201381",
+    "doi": "10.1109/isscc.1996.488522",
+    "status": "resolved",
+    "title": "Si/SiGe HBT technology for low-cost monolithic microwave integrated circuits",
+    "score": 115.6032,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/isscc.1996.488522"
+  },
+  {
+    "index": 19,
+    "raw": "J. Y.-C. Chang, A. A. Abidi, and M. Gaitan, \"Large suspended inductors on silicon and their use in a 2-um CMOS RF amplifier,\" *IEEE Electron Device Lett.*, vol. 14, pp. 246\u2013248, May 1993",
+    "doi": "10.1109/55.215182",
+    "status": "resolved",
+    "title": "Large suspended inductors on silicon and their use in a 2- mu m CMOS RF amplifier",
+    "score": 123.3589,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/55.215182"
+  },
+  {
+    "index": 20,
+    "raw": "D. Lovelace, N. Camillieri, and G. Kannell, \"Silicon MMIC inductor modeling for high volume, low cost applications,\" *Microwave J.*, pp. 60\u201371, Aug. 1994",
+    "doi": null,
+    "status": "unresolved",
+    "title": "MMIC Design Techniques for Low-Cost High-Volume Commercial Modules",
+    "score": 43.10128,
+    "title_overlap": 0.385,
+    "reason": "low_score:43.1"
+  },
+  {
+    "index": 21,
+    "raw": "*EM-Sonnet Software User's Manual*, Version 2.3, Sonnet Software Inc., Apr. 10, 1992",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Sonnet Software Inc. - Advertisement",
+    "score": 49.463448,
+    "title_overlap": 0.375,
+    "reason": "low_score:49.5"
+  },
+  {
+    "index": 22,
+    "raw": "H. M. Greenhouse, \"Design of planar rectangular microelectronic inductors,\" *IEEE Trans. Parts, Hybrids, Packaging*, vol. PHP-10, pp. 101\u2013109, June 1974",
+    "doi": "10.1109/tphp.1974.1134841",
+    "status": "resolved",
+    "title": "Design of Planar Rectangular Microelectronic Inductors",
+    "score": 113.77137,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tphp.1974.1134841"
+  },
+  {
+    "index": 23,
+    "raw": "D. Krafesik and D. Dawson, \"A closed-form expression for representing the distributed nature of the spiral inductor,\" in *Proc. IEEE-MTT Monolithic Circuits Symp. Dig.*, 1986, pp. 87\u201391",
+    "doi": "10.1109/mcs.1986.1114485",
+    "status": "resolved",
+    "title": "A Closed-Form Expression for Representing the Distributed Nature of the Spiral Inductor",
+    "score": 98.5726,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mcs.1986.1114485"
+  },
+  {
+    "index": 24,
+    "raw": "R. Hadaway et al., \"A sub-micron BiCMOS technology for telecommunications,\" *J. Microelectronic Eng.*, vol. 15, pp. 513\u2013516, 1991",
+    "doi": "10.1016/0167-9317(91)90273-g",
+    "status": "resolved",
+    "title": "A sub-micron BiCMOS technology for telecommunications",
+    "score": 79.00732,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1016/0167-9317(91)90273-g"
+  },
+  {
+    "index": 25,
+    "raw": "J. C. Maxwell, *A Treatise on Electricity and Magnetism*, Parts III and IV. New York, NY: Dover, 1st ed. 1873, 3rd ed. 1891, reprinted 1954",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Title Pages",
+    "score": 46.87809,
+    "title_overlap": 0.0,
+    "reason": "low_score:46.9"
+  },
+  {
+    "index": 26,
+    "raw": "F. W. Grover, *Inductance Calculations*. Princeton, NJ: Van Nostrand, 1946, reprinted by Dover Publications, New York, NY, 1954",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Kropotkin's Revolutionary Pamphlets. Edited by Rodger N. Baldwin. New York: Dover Publications. 1970. 307 pp. paperback, $2.50. Anarchism and Other Essays. Emma Goldman. New York: Dover Publications, 1969. 271 pp. paperback, $2.50. The Russian Anarchists. Paul Avrich. Princeton: Princeton University Press, 1967. 303 pp. $2.95",
+    "score": 40.380787,
+    "title_overlap": 0.135,
+    "reason": "low_score:40.4"
+  },
+  {
+    "index": 27,
+    "raw": "D. Kammler, \"Calculation of characteristic admittances and coupling coefficients for strip transmission lines,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-16, pp. 925\u2013937, Nov. 1968",
+    "doi": "10.1109/tmtt.1968.1126828",
+    "status": "resolved",
+    "title": "Calculation of Characteristic Admittances and Coupling Coefficients for Strip Transmission Lines",
+    "score": 128.82298,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1968.1126828"
+  },
+  {
+    "index": 28,
+    "raw": "E. Pettenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, \"CAD models of lumped elements on GaAs up to 18 GHz,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-36, pp. 294\u2013304, Feb. 1988",
+    "doi": "10.1109/22.3518",
+    "status": "resolved",
+    "title": "CAD models of lumped elements on GaAs up to 18 GHz",
+    "score": 145.72507,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.3518"
+  },
+  {
+    "index": 29,
+    "raw": "R. J. P. Douville and D. S. James, \"Experimental study of symmetric microstrip bends and their compensation,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-26, pp. 175\u2013181, Mar. 1978",
+    "doi": "10.1109/tmtt.1978.1129340",
+    "status": "resolved",
+    "title": "Experimental Study of Symmetric Microstrip Bends and Their Compensation",
+    "score": 101.82428,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1978.1129340"
+  },
+  {
+    "index": 30,
+    "raw": "E. Frlan, \"Miniature hybrid microwave integrated circuit passive component analysis using computer-aided design techniques,\" M.Eng. thesis, Carleton University, 1989",
+    "doi": "10.22215/etd/1989-01619",
+    "status": "resolved",
+    "title": "Miniature hybrid microwave integrated circuit passive component analysis using computer-aided design techniques.",
+    "score": 115.143005,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.22215/etd/1989-01619"
+  },
+  {
+    "index": 31,
+    "raw": "W. H. Hayt and J. E. Kemmerly, *Engineering Circuit Analysis*, 3rd ed. New York, NY: McGraw-Hill, 1978",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Wood Engineering and Construction Handbook. 3rd ed.991Keith Faherty, Thomas Williamson. <i>Wood Engineering and Construction Handbook. 3rd ed.</i>. New York, NY: McGraw\u2010Hill Handbooks 1999. pp. 889, ISBN: 0\u201007\u2010022070\u20100 \u00a371.99",
+    "score": 48.31327,
+    "title_overlap": 0.261,
+    "reason": "low_score:48.3"
+  },
+  {
+    "index": 32,
+    "raw": "D. R. Lide, Ed., *CRC Handbook of Chemistry and Physics*. New York, NY: CRC, 1996, pp. 12-46\u201312-49",
+    "doi": null,
+    "status": "unresolved",
+    "title": "CRC Handbook of Chemistry and Physics",
+    "score": 53.120346,
+    "title_overlap": 0.5,
+    "reason": "low_score:53.1"
+  },
+  {
+    "index": 33,
+    "raw": "N. D. Arora, J. R. Hauser, and D. J. Roulston, \"Electron and hole mobilities in Si as a function of concentration and temperature,\" *IEEE Trans. Electron Devices*, vol. ED-29, pp. 292\u2013295, 1982",
+    "doi": "10.1109/t-ed.1982.20698",
+    "status": "resolved",
+    "title": "Electron and hole mobilities in silicon as a function of concentration and temperature",
+    "score": 113.56557,
+    "title_overlap": 0.857,
+    "url": "https://doi.org/10.1109/t-ed.1982.20698"
+  }
+]

@@ -179,17 +179,17 @@ This paper contains **no numbered tables** (`table_caption_count: 0`). The two e
 
 ## References
 
-1. J. N. Burghartz, M. Soyuer, and K. A. Jenkins, "Microwave Inductors and Capacitors in Standard Multilevel Interconnect Silicon Technology," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-44, pp. 100-104, Jan. 1996.
-2. J. Lin et al., "Accurate Design of Inductors on Multi-Chip Module using High-Resistivity Silicon Substrate," *Proc. IEEE 1996 Mtg. EPEP*, pp. 187-189, Oct. 1996.
-3. J. Y.-C. Chang, A. Abidi, and M. Gaitan, "Large Suspended Inductors on Silicon and Their Use in a 2-μm CMOS RF Amplifier," *IEEE Electron Device Letters*, Vol. 14, No. 5, pp. 246-248, May 1993.
-4. H. Hasegawa et al., "Properties of Microstrip Line on Si-SiO2 System," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-19, pp. 869-881, Nov. 1971.
-5. J. P. K. Gilb and C. A. Balanis, "MIS Slow-Wave Structures Over a Wide Range of Parameters," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-40, No. 12, pp. 2148-2154, Dec. 1992.
-6. E. Pettenpaul et al., "CAD Models of Lumped Elements on GaAs up to 18 GHz," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-36, pp. 294-304, Feb. 1988.
-7. H. M. Greenhouse, "Design of Planar Rectangular Microelectronic Inductors," *IEEE Trans. Parts, Hybrids, and Packaging*, Vol. PHP-10, pp. 101-109, June 1974.
-8. A. E. Ruehli, "Equivalent Circuit Models for Three-Dimensional Multiconductor Systems," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-22, pp. 216-221, Mar. 1974.
-9. J. R. Long and M. A. Copeland, "The Modeling, Characterization, and Design of Monolithic Inductors for Silicon RF IC's," *IEEE J. Solid-State Circuits*, Vol. 32, No. 3, pp. 357-369, Mar. 1997.
-10. H. A. Wheeler, "Formulas for the skin effect," *Proc. IRE*, Vol. 30, pp. 412-424, Sept. 1942.
-11. R. T. Kollipara and V. K. Tripathi, "Spectral Domain Analysis of Multiconductor Structures with Rectangular and Trapezoidal Cross Sections," *Microwave and Optics Letters*, John Wiley, Jan. 1990.
+1. J. N. Burghartz, M. Soyuer, and K. A. Jenkins, "Microwave Inductors and Capacitors in Standard Multilevel Interconnect Silicon Technology," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-44, pp. 100-104, Jan. 1996 DOI: [10.1109/22.481391](https://doi.org/10.1109/22.481391) `[resolved]`
+2. J. Lin et al., "Accurate Design of Inductors on Multi-Chip Module using High-Resistivity Silicon Substrate," *Proc. IEEE 1996 Mtg. EPEP*, pp. 187-189, Oct. 1996 DOI: [10.1109/epep.1996.564826](https://doi.org/10.1109/epep.1996.564826) `[resolved]`
+3. J. Y.-C. Chang, A. Abidi, and M. Gaitan, "Large Suspended Inductors on Silicon and Their Use in a 2-μm CMOS RF Amplifier," *IEEE Electron Device Letters*, Vol. 14, No. 5, pp. 246-248, May 1993 DOI: [10.1109/55.215182](https://doi.org/10.1109/55.215182) `[resolved]`
+4. H. Hasegawa et al., "Properties of Microstrip Line on Si-SiO2 System," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-19, pp. 869-881, Nov. 1971 DOI: [10.1109/tmtt.1971.1127658](https://doi.org/10.1109/tmtt.1971.1127658) `[resolved]`
+5. J. P. K. Gilb and C. A. Balanis, "MIS Slow-Wave Structures Over a Wide Range of Parameters," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-40, No. 12, pp. 2148-2154, Dec. 1992 DOI: [10.1109/22.179875](https://doi.org/10.1109/22.179875) `[resolved]`
+6. E. Pettenpaul et al., "CAD Models of Lumped Elements on GaAs up to 18 GHz," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-36, pp. 294-304, Feb. 1988 DOI: [10.1109/22.3518](https://doi.org/10.1109/22.3518) `[resolved]`
+7. H. M. Greenhouse, "Design of Planar Rectangular Microelectronic Inductors," *IEEE Trans. Parts, Hybrids, and Packaging*, Vol. PHP-10, pp. 101-109, June 1974 DOI: [10.1109/tphp.1974.1134841](https://doi.org/10.1109/tphp.1974.1134841) `[resolved]`
+8. A. E. Ruehli, "Equivalent Circuit Models for Three-Dimensional Multiconductor Systems," *IEEE Trans. Microwave Theory Tech.*, Vol. MTT-22, pp. 216-221, Mar. 1974 DOI: [10.1109/tmtt.1974.1128204](https://doi.org/10.1109/tmtt.1974.1128204) `[resolved]`
+9. J. R. Long and M. A. Copeland, "The Modeling, Characterization, and Design of Monolithic Inductors for Silicon RF IC's," *IEEE J. Solid-State Circuits*, Vol. 32, No. 3, pp. 357-369, Mar. 1997 DOI: [10.1109/4.557634](https://doi.org/10.1109/4.557634) `[resolved]`
+10. H. A. Wheeler, "Formulas for the skin effect," *Proc. IRE*, Vol. 30, pp. 412-424, Sept. 1942 DOI: [10.1109/jrproc.1942.232015](https://doi.org/10.1109/jrproc.1942.232015) `[resolved]`
+11. R. T. Kollipara and V. K. Tripathi, "Spectral Domain Analysis of Multiconductor Structures with Rectangular and Trapezoidal Cross Sections," *Microwave and Optics Letters*, John Wiley, Jan. 1990 DOI: [10.1002/mop.4650030103](https://doi.org/10.1002/mop.4650030103) `[resolved]`
 ## Extraction notes
 
 - Pass 0: scaffold; extract figures/tables; `audit_manifest.json` generated (note: PDF is a scanned 1998 IEEE Xplore document with an OCR text layer; `audit_manifest.json` captured 4 of 5 figures `[1, 2, 3, 5]` and flagged `figure_number_gaps: [4]`, with 0 tables).

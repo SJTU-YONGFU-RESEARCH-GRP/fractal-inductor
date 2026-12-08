@@ -284,16 +284,15 @@ $$w_{\text{opt},n} = \sqrt[3]{\frac{r_s(f)}{2 C g_n^2 f^2}} \qquad (12)$$
 
 ## References
 
-1. R. M. Warner and J. N. Fordemwalt, Eds., "Integrated Circuits Design. Principles and Fabrication," New York: McGraw-Hill, 1965, p. 267. DOI: not found `[unresolved]`
-2. N. M. Nguyen and R. G. Meyer, "Si IC compatible inductors and LC passive filters," *IEEE J. Solid-State Circuits*, vol. 25, pp. 1028–1031, Aug. 1990. DOI: not found `[unresolved]`
-3. J. Y. C. Chang, A. A. Abidi, and M. Gaitan, "Large suspended inductors on silicon and their use in a 2-µm CMOS RF amplifier," *IEEE Electron Device Lett.*, vol. 14, pp. 246–248, May 1993. DOI: not found `[unresolved]`
-4. C. Y. Chi and G. M. Rebeiz, "Planar microwave and millimeter wave lumped element and coupled line filters using micromachining techniques," *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 730–738, Apr. 1995. DOI: not found `[unresolved]`
-5. A. Rofougaran, J. Y. C. Chang, M. Rofougaran, and A. A. Abidi, "A 1 GHz CMOS RF front-end IC for a direct conversion wireless receiver," *IEEE J. Solid-State Circuits*, vol. 31, pp. 880–889, July 1996. DOI: not found `[unresolved]`
-6. J. M. López-Villegas, J. Samitier, J. Bausells, A. Merlos, C. Cané, and R. Knöche, "Study of integrated RF passive components performed using CMOS and Si micromachining technologies," *J. Micromech. Microeng.*, vol. 7, pp. 162–164, 1997. DOI: not found `[unresolved]`
-7. T. M. Weller, L. P. B. Katehi, and G. M. Rebeiz, "High performance microshield line components," *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 534–543, 1995. DOI: not found `[unresolved]`
-8. R. F. Drayton and L. P. B. Katehi, "Development of self-packaged high frequency circuits using micromachining techniques," *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 2073–2080, 1995. DOI: not found `[unresolved]`
-9. J. Craninckx and S. J. Steyaert, "A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors," *IEEE J. Solid-State Circuits*, vol. 32, pp. 736–744, May 1997. DOI: not found `[unresolved]`
-
+1. R. M. Warner and J. N. Fordemwalt, Eds., "Integrated Circuits Design. Principles and Fabrication," New York: McGraw-Hill, 1965, p. 267 DOI: not found `[unresolved]`
+2. N. M. Nguyen and R. G. Meyer, "Si IC compatible inductors and LC passive filters," *IEEE J. Solid-State Circuits*, vol. 25, pp. 1028–1031, Aug. 1990 DOI: [10.1109/4.58301](https://doi.org/10.1109/4.58301) `[resolved]`
+3. J. Y. C. Chang, A. A. Abidi, and M. Gaitan, "Large suspended inductors on silicon and their use in a 2-µm CMOS RF amplifier," *IEEE Electron Device Lett.*, vol. 14, pp. 246–248, May 1993 DOI: [10.1109/55.215182](https://doi.org/10.1109/55.215182) `[resolved]`
+4. C. Y. Chi and G. M. Rebeiz, "Planar microwave and millimeter wave lumped element and coupled line filters using micromachining techniques," *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 730–738, Apr. 1995 DOI: [10.1109/22.375218](https://doi.org/10.1109/22.375218) `[resolved]`
+5. A. Rofougaran, J. Y. C. Chang, M. Rofougaran, and A. A. Abidi, "A 1 GHz CMOS RF front-end IC for a direct conversion wireless receiver," *IEEE J. Solid-State Circuits*, vol. 31, pp. 880–889, July 1996 DOI: [10.1109/4.508199](https://doi.org/10.1109/4.508199) `[resolved]`
+6. J. M. López-Villegas, J. Samitier, J. Bausells, A. Merlos, C. Cané, and R. Knöche, "Study of integrated RF passive components performed using CMOS and Si micromachining technologies," *J. Micromech. Microeng.*, vol. 7, pp. 162–164, 1997 DOI: [10.1088/0960-1317/7/3/022](https://doi.org/10.1088/0960-1317/7/3/022) `[resolved]`
+7. T. M. Weller, L. P. B. Katehi, and G. M. Rebeiz, "High performance microshield line components," *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 534–543, 1995 DOI: [10.1109/22.372098](https://doi.org/10.1109/22.372098) `[resolved]`
+8. R. F. Drayton and L. P. B. Katehi, "Development of self-packaged high frequency circuits using micromachining techniques," *IEEE Trans. Microwave Theory Tech.*, vol. 43, pp. 2073–2080, 1995 DOI: [10.1109/22.414543](https://doi.org/10.1109/22.414543) `[resolved]`
+9. J. Craninckx and S. J. Steyaert, "A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors," *IEEE J. Solid-State Circuits*, vol. 32, pp. 736–744, May 1997 DOI: [10.1109/4.568844](https://doi.org/10.1109/4.568844) `[resolved]`
 ## Extraction notes
 
 - Pass 0: scaffold; extract figures/tables (`capture_figures.py`, `capture_tables.py`); `audit_manifest.json` generated (8 pages, 14 figure captions, 0 table captions).

@@ -1,0 +1,322 @@
+[
+  {
+    "index": 1,
+    "raw": "B.-K. Kim et al., \"Monolithic planar RF inductor and waveguide structures on silicon with performance comparable to those in GaAs MMIC,\" in *IEDM Tech. Dig.*, Dec. 1995, pp. 717\u2013720",
+    "doi": "10.1109/iedm.1995.499319",
+    "status": "resolved",
+    "title": "Monolithic planar RF inductor and waveguide structures on silicon with performance comparable to those in GaAs MMIC",
+    "score": 103.0776,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/iedm.1995.499319"
+  },
+  {
+    "index": 2,
+    "raw": "R. B. Merrill et al., \"Optimization of high Q integrated inductors in multi-level metal CMOS,\" in *IEDM Tech. Dig.*, Dec. 1995, pp. 983\u2013986",
+    "doi": "10.1109/iedm.1995.499381",
+    "status": "resolved",
+    "title": "Optimization of high Q integrated inductors for multi-level metal CMOS",
+    "score": 78.05134,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/iedm.1995.499381"
+  },
+  {
+    "index": 3,
+    "raw": "J. N. Burghartz, M. Soyuer, and K. A. Jenkins, \"Integrated RF and microwave components in BiCMOS technology,\" *IEEE Trans. Electron Devices*, vol. 43, pp. 1559\u20131570, Sept. 1996",
+    "doi": "10.1109/16.535350",
+    "status": "resolved",
+    "title": "Integrated RF and microwave components in BiCMOS technology",
+    "score": 125.52518,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/16.535350"
+  },
+  {
+    "index": 4,
+    "raw": "R. Groves, D. L. Harame, and D. Jadus, \"Temperature dependence of Q and inductance in spiral inductors fabricated in a silicon-germanium/BiCMOS technology,\" *IEEE J. Solid-State Circuits*, vol. 32, pp. 1455\u20131459, Sept. 1997",
+    "doi": "10.1109/4.628763",
+    "status": "resolved",
+    "title": "Temperature dependence of Q and inductance in spiral inductors fabricated in a silicon-germanium/BiCMOS technology",
+    "score": 154.76094,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.628763"
+  },
+  {
+    "index": 5,
+    "raw": "M. Park et al., \"High Q microwave inductors in CMOS double-metal technology,\" in *IEDM Tech. Dig.*, Dec. 1997, pp. 59\u201362",
+    "doi": null,
+    "status": "unresolved",
+    "title": "High Q microwave inductors in CMOS double-metal technology and its substrate bias effects for 2 GHz RF ICs application",
+    "score": 64.32619,
+    "title_overlap": 0.5,
+    "reason": "low_score:64.3"
+  },
+  {
+    "index": 6,
+    "raw": "D. Lovelace, N. Camilleri, and G. Kannell, \"Silicon MMIC inductor modeling for high volume, low cost applications,\" *Microw. J.*, pp. 60\u201371, Aug. 1994",
+    "doi": null,
+    "status": "unresolved",
+    "title": "MMIC Design Techniques for Low-Cost High-Volume Commercial Modules",
+    "score": 35.675823,
+    "title_overlap": 0.385,
+    "reason": "low_score:35.7"
+  },
+  {
+    "index": 7,
+    "raw": "K. B. Ashby et al., \"High Q inductors for wireless applications in a complementary silicon bipolar process,\" *IEEE J. Solid-State Circuits*, vol. 31, pp. 4\u20139, Jan. 1996",
+    "doi": "10.1109/4.485838",
+    "status": "resolved",
+    "title": "High Q inductors for wireless applications in a complementary silicon bipolar process",
+    "score": 96.35646,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.485838"
+  },
+  {
+    "index": 8,
+    "raw": "J. Crols, P. Kinget, J. Craninckx, and M. S. J. Steyaert, \"An analytical model of planar inductors on lowly doped silicon substrates for high frequency analog design up to 3 GHz,\" in *1996 Symp. VLSI Circuits Dig. Tech. Papers*, June 1996, pp. 28\u201329",
+    "doi": "10.1109/vlsic.1996.507703",
+    "status": "resolved",
+    "title": "An analytical model of planar inductors on lowly doped silicon substrates for high frequency analog design up to 3 GHz",
+    "score": 171.20644,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/vlsic.1996.507703"
+  },
+  {
+    "index": 9,
+    "raw": "J. R. Long and M. A. Copeland, \"The modeling, characterization, and design of monolithic inductors for silicon RFIC's,\" *J. Solid-State Circuits*, vol. 32, pp. 357\u2013369, Mar. 1997",
+    "doi": "10.1109/4.557634",
+    "status": "resolved",
+    "title": "The modeling, characterization, and design of monolithic inductors for silicon RF IC's",
+    "score": 97.62676,
+    "title_overlap": 0.857,
+    "url": "https://doi.org/10.1109/4.557634"
+  },
+  {
+    "index": 10,
+    "raw": "A. M. Niknejad and R. G. Meyer, \"Analysis and optimization of monolithic inductors and transformers for RF ICs,\" in *Proc. IEEE 1997 Custom Integrated Circuits Conf.*, May 1997, pp. 375\u2013378",
+    "doi": "10.1109/cicc.1997.606650",
+    "status": "resolved",
+    "title": "Analysis and optimization of monolithic inductors and transformers for RF ICs",
+    "score": 115.121155,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/cicc.1997.606650"
+  },
+  {
+    "index": 11,
+    "raw": "R. D. Lutz et al., \"Modeling of spiral inductors on lossy substrates for RFIC applications,\" in *Proc. 1998 Radio Frequency Integrated Circuits Symp.*, June 1998, pp. 313\u2013316",
+    "doi": "10.1109/rfic.1998.682341",
+    "status": "resolved",
+    "title": "Modeling of spiral inductors on lossy substrates for RFIC applications",
+    "score": 105.44041,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/rfic.1998.682341"
+  },
+  {
+    "index": 12,
+    "raw": "J. Lescot, J. Haidar, and F. Ndagijimana, \"Accurate and fast modeling of planar inductors in CMOS technologies,\" in *Proc. 29th Eur. Solid State Device Research Conf.*, Sept. 1999",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Voltage-controlled Substrate Structure for Integrated Inductors in Standard Digital CMOS Technologies",
+    "score": 44.987724,
+    "title_overlap": 0.214,
+    "reason": "low_score:45.0"
+  },
+  {
+    "index": 13,
+    "raw": "C. P. Yue et al., \"A physical model for planar spiral inductors on silicon,\" in *IEDM Tech. Dig.*, Dec. 1996, pp. 155\u2013158",
+    "doi": null,
+    "status": "unresolved",
+    "title": "A physical model for planar spiral inductors on silicon",
+    "score": 64.34152,
+    "title_overlap": 1.0,
+    "reason": "low_score:64.3"
+  },
+  {
+    "index": 14,
+    "raw": "F. W. Grover, *Inductance Calculations*. New York, NY: Van Nostrand, 1962",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Comprehensive analytical chemistry, volume 1B: classical analysis Edited by Cecil L. Wilson and David W. Wilson. Elsevier Publishing Company, Amsterdam: D. Van Nostrand Company, Ltd., London: D. Van Nostrand Company, Inc., New York, 1960. Pp. xxii + 878. 155s",
+    "score": 34.1121,
+    "title_overlap": 0.138,
+    "reason": "low_score:34.1"
+  },
+  {
+    "index": 15,
+    "raw": "H. M. Greenhouse, \"Design of planar rectangular microelectronic inductors,\" *IEEE Trans. Parts, Hybrids, Pack.*, vol. PHP-10, pp. 101\u2013109, June 1974",
+    "doi": "10.1109/tphp.1974.1134841",
+    "status": "resolved",
+    "title": "Design of Planar Rectangular Microelectronic Inductors",
+    "score": 106.06896,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tphp.1974.1134841"
+  },
+  {
+    "index": 16,
+    "raw": "F. E. Terman, *Radio Engineering Handbook*. New York: McGraw-Hill, 1943",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Psychological Factors in Marital Happiness. By <i>L. M. Terman.</i> (New York: McGraw-Hill Book Company, 1938.)",
+    "score": 36.54364,
+    "title_overlap": 0.312,
+    "reason": "low_score:36.5"
+  },
+  {
+    "index": 17,
+    "raw": "P. Li, \"PA new closed form formula for inductance calculation in microstrip line spiral inductor design,\" in *Electrical Performance of Electronic Packaging Conf. Dig.*, Dec. 1996, pp. 58\u201360",
+    "doi": "10.1109/epep.1996.564778",
+    "status": "resolved",
+    "title": "A new closed form formula for inductance calculation in microstrip line spiral inductor design",
+    "score": 130.42587,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/epep.1996.564778"
+  },
+  {
+    "index": 18,
+    "raw": "T. H. Lee, *The Design of CMOS Radio-Frequency Integrated Circuits*. Cambridge, U.K.: Cambridge Univ. Press, 1998",
+    "doi": null,
+    "status": "unresolved",
+    "title": "The Design of CMOS Radio-Frequency Integrated Circuits",
+    "score": 51.984566,
+    "title_overlap": 0.545,
+    "reason": "low_score:52.0"
+  },
+  {
+    "index": 19,
+    "raw": "H. A. Wheeler, \"Formulas for the skin effect,\" in *Proc. I. R. E.*, vol. 30, Sept. 1942, pp. 412\u2013424",
+    "doi": "10.1109/jrproc.1942.232015",
+    "status": "resolved",
+    "title": "Formulas for the Skin Effect",
+    "score": 69.28337,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/jrproc.1942.232015"
+  },
+  {
+    "index": 20,
+    "raw": "J. A. Tegopoulos and E. E. Kriezis, *Eddy Currents in Linear Conducting Media*. New York, NY: Elsevier, 1985",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Eddy currents: theory and applications",
+    "score": 45.994286,
+    "title_overlap": 0.154,
+    "reason": "low_score:46.0"
+  },
+  {
+    "index": 21,
+    "raw": "*Maxwell 2D Parameter Extractor User's Reference*: Ansoft Corp., 1997",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Parameter Emulation of Superconductive Motor Based on Ansoft Maxwell",
+    "score": 28.283617,
+    "title_overlap": 0.25,
+    "reason": "low_score:28.3"
+  },
+  {
+    "index": 22,
+    "raw": "R. A. Pucel, D. J. Mass\u00e9, and C. P. Hartwig, \"Losses in microstrip,\" *IEEE Trans. Microwave Theory Tech.*, vol. 16, pp. 342\u2013350, June 1968",
+    "doi": "10.1109/tmtt.1968.1126691",
+    "status": "resolved",
+    "title": "Losses in Microstrip",
+    "score": 94.190926,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1968.1126691"
+  },
+  {
+    "index": 23,
+    "raw": "R. Faraji-Dana and Y. L. Chow, \"The current distribution and ac resistance of a microstrip structure,\" *IEEE Trans. Microwave Theory Tech.*, vol. 38, pp. 1268\u20131277, Sept. 1990",
+    "doi": "10.1109/22.58653",
+    "status": "resolved",
+    "title": "The current distribution and AC resistance of a microstrip structure",
+    "score": 113.53311,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.58653"
+  },
+  {
+    "index": 24,
+    "raw": "Y. Eo and W. R. Eisenstadt, \"High-speed VLSI interconnect modeling based on S-parameter measurements,\" *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 16, pp. 555\u2013562, Aug. 1993",
+    "doi": "10.1109/33.239889",
+    "status": "resolved",
+    "title": "High-speed VLSI interconnect modeling based on S-parameter measurements",
+    "score": 134.36896,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/33.239889"
+  },
+  {
+    "index": 25,
+    "raw": "R. H. Jansen et al., \"Theoretical and experimental broadband characterization of multiturn square spiral inductors in sandwich type GaAs MMIC,\" in *Proc. 15th Eur. Microwave Conf.*, 1985, pp. 946\u2013951",
+    "doi": "10.1109/euma.1985.333600",
+    "status": "resolved",
+    "title": "Theoretical and Experimental Broadband Characterisation of Multiturn Square Spiral Inductors in Sandwich Type GaAs MMICs",
+    "score": 111.011986,
+    "title_overlap": 0.714,
+    "url": "https://doi.org/10.1109/euma.1985.333600"
+  },
+  {
+    "index": 26,
+    "raw": "L. Wiemer and R. H. Jansen, \"Determination of coupling capacitance of underpasses, air bridges and crossings in MICs and MMICs,\" *Electron. Lett.*, vol. 23, pp. 344\u2013346, Mar. 1987",
+    "doi": "10.1049/el:19870254",
+    "status": "resolved",
+    "title": "Determination of coupling capacitance of underpasses, air bridges and crossings in MICs and MMICs",
+    "score": 135.35115,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1049/el:19870254"
+  },
+  {
+    "index": 27,
+    "raw": "I. T. Ho and S. K. Mullick, \"Analysis of transmission lines on integrated-circuit chips,\" *IEEE J. Solid-State Circuits*, vol. SC-2, pp. 201\u2013208, Dec. 1967",
+    "doi": "10.1109/jssc.1967.1049819",
+    "status": "resolved",
+    "title": "Analysis of Transmission Lines on Integrated-Circuit Chips",
+    "score": 101.88304,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/jssc.1967.1049819"
+  },
+  {
+    "index": 28,
+    "raw": "H. Hasegawa, M. Furukawa, and H. Yanai, \"Properties of microstrip line on Si-SiO2 system,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869\u2013881, Nov. 1971",
+    "doi": "10.1109/tmtt.1971.1127658",
+    "status": "resolved",
+    "title": "Properties of Microstrip Line on Si-SiO/sub 2/ System",
+    "score": 104.24826,
+    "title_overlap": 0.571,
+    "url": "https://doi.org/10.1109/tmtt.1971.1127658"
+  },
+  {
+    "index": 29,
+    "raw": "G. W. Hughes and R. M. White, \"Microwave properties of nonlinear MIS and Schottky-barrier microstrip,\" *IEEE Trans. Electron Devices*, vol. ED-22, pp. 945\u2013955, Oct. 1975",
+    "doi": "10.1109/t-ed.1975.18246",
+    "status": "resolved",
+    "title": "Microwave properties of nonlinear MIS and Schottky-barrier microstrip",
+    "score": 107.93757,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/t-ed.1975.18246"
+  },
+  {
+    "index": 30,
+    "raw": "J.-S. Yuan, W. R. Eisenstadt, and J. J. Liou, \"A novel lossy and dispersive interconnect model for integrated circuit simulation,\" *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 13, pp. 275\u2013280, June 1990",
+    "doi": "10.1109/33.56157",
+    "status": "resolved",
+    "title": "A novel lossy and dispersive interconnect model for integrated circuit simulation",
+    "score": 136.28853,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/33.56157"
+  },
+  {
+    "index": 31,
+    "raw": "C. P. Yue and S. S. Wong, \"A study on substrate effects of silicon-based RF passive components,\" in *1999 IEEE MTT-S Int. Microwave Symp. Dig.*, June 1999, pp. 1625\u20131628",
+    "doi": "10.1109/mwsym.1999.780281",
+    "status": "resolved",
+    "title": "A study on substrate effects of silicon-based RF passive components",
+    "score": 110.33038,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mwsym.1999.780281"
+  },
+  {
+    "index": 32,
+    "raw": "C. P. Yue and S. S. Wong, \"On-chip spiral inductors with patterned ground shields for Si-based RF IC's,\" *IEEE J. Solid-State Circuits*, vol. 33, pp. 743\u2013752, May 1998",
+    "doi": "10.1109/4.668989",
+    "status": "resolved",
+    "title": "On-chip spiral inductors with patterned ground shields for Si-based RF ICs",
+    "score": 129.92984,
+    "title_overlap": 0.875,
+    "url": "https://doi.org/10.1109/4.668989"
+  }
+]

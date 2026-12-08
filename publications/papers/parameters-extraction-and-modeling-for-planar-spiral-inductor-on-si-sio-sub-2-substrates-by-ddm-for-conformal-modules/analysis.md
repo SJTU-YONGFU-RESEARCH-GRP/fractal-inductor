@@ -193,20 +193,19 @@ Image clip: [table_i.png](./tables/table_i.png) (image-only table in source PDF;
 
 ## References
 
-1. W. C. Tang and Y. L. Chow, "Inductance formula of a square spiral inductor on grounded substrate by duality and synthetic asymptote," in *IEEE MTT-S Int. Microwave Symp. Dig.*, 2002, pp. 2069–2072.
-2. C. P. Yue and S. S. Wong, "Physical modeling of spiral inductors on silicon," *IEEE Trans. Electron Devices*, vol. 47, pp. 560–568, Mar. 2000.
-3. P. Pieters et al., "Accurate modeling of high-Q spiral inductors in thin film multiplayer technology for wireless telecommunication applications," *IEEE Trans. Microwave Theory Tech.*, vol. 49, pp. 589–599, Apr. 2001.
-4. A. M. Niknejad and R. G. Meyer, "Analysis of eddy-current losses over conductive substrates with applications to monolithic inductors and transformers," *IEEE Trans. Microwave Theory Tech.*, vol. 49, pp. 166–176, Jan. 2001.
-5. N. Papamichael and N. S. Stylianopoulos, "On the theory and application of a domain decomposition method for computing conformal modules," *J. Comput. Appl. Math.*, vol. 50, pp. 33–50, 1994.
-6. N. Papamichael and N. S. Stylianopoulos, "The asymptotic behavior of conformal modules of quadrilaterals with applications to the estimation of resistance values," *Constr. Approx.*, vol. 15, pp. 109–134, 1999.
-7. F. Bowman, *Introduction to Elliptic Functions*. London, U.K.: English Univ. Press, 1953.
-8. L. H. Howell and L. N. Trefethen, "A modified Schwarz–Christoffel transformation for elongated regions," *SIAM J. Sci. Stat. Comput.*, vol. 11, no. 5, pp. 928–949, Sept. 1990.
-9. H. Ymeri et al., "Accurate analytic expressions for frequency-dependent inductance and resistance of single on-chip interconnects on conductive silicon substrate," *Phys. Lett. A*, vol. 293, pp. 195–198, 2002.
-10. H. Hasegawa, M. Furukawa, and H. Yanai, "Properties of microstrip line on Si–SiO2 system," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869–881, Nov. 1971.
-11. H. A. Wheeler, "Transmission-line properties of strip on a dielectric sheet on a plane," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-25, pp. 631–647, Aug. 1977.
-12. K. C. Gupta, R. Garg, and I. J. Bahl, *Microstrip Lines and Slot-Lines*, 2nd ed. Dedham, MA: Artech House, 1996.
-13. J. Aguilera, J. de Nó, A. García-Alonso, F. Oehler, H. Hein, and J. Sauerer, "A guide for on-chip inductor design in a conventional CMOS process for RF applications," [Online]. Available: http://www.amwireless.com/archives 2001/v13n10/v13n10 pg56.pdf.
-
+1. W. C. Tang and Y. L. Chow, "Inductance formula of a square spiral inductor on grounded substrate by duality and synthetic asymptote," in *IEEE MTT-S Int. Microwave Symp. Dig.*, 2002, pp. 2069–2072 DOI: [10.1109/mwsym.2002.1012276](https://doi.org/10.1109/mwsym.2002.1012276) `[resolved]`
+2. C. P. Yue and S. S. Wong, "Physical modeling of spiral inductors on silicon," *IEEE Trans. Electron Devices*, vol. 47, pp. 560–568, Mar. 2000 DOI: [10.1109/16.824729](https://doi.org/10.1109/16.824729) `[resolved]`
+3. P. Pieters et al., "Accurate modeling of high-Q spiral inductors in thin film multiplayer technology for wireless telecommunication applications," *IEEE Trans. Microwave Theory Tech.*, vol. 49, pp. 589–599, Apr. 2001 DOI: [10.1109/22.915431](https://doi.org/10.1109/22.915431) `[resolved]`
+4. A. M. Niknejad and R. G. Meyer, "Analysis of eddy-current losses over conductive substrates with applications to monolithic inductors and transformers," *IEEE Trans. Microwave Theory Tech.*, vol. 49, pp. 166–176, Jan. 2001 DOI: [10.1109/22.900004](https://doi.org/10.1109/22.900004) `[resolved]`
+5. N. Papamichael and N. S. Stylianopoulos, "On the theory and application of a domain decomposition method for computing conformal modules," *J. Comput. Appl. Math.*, vol. 50, pp. 33–50, 1994 DOI: [10.1016/0377-0427(94)90288-7](https://doi.org/10.1016/0377-0427(94)90288-7) `[resolved]`
+6. N. Papamichael and N. S. Stylianopoulos, "The asymptotic behavior of conformal modules of quadrilaterals with applications to the estimation of resistance values," *Constr. Approx.*, vol. 15, pp. 109–134, 1999 DOI: [10.1007/s003659900100](https://doi.org/10.1007/s003659900100) `[resolved]`
+7. F. Bowman, *Introduction to Elliptic Functions*. London, U.K.: English Univ. Press, 1953 DOI: not found `[unresolved]`
+8. L. H. Howell and L. N. Trefethen, "A modified Schwarz–Christoffel transformation for elongated regions," *SIAM J. Sci. Stat. Comput.*, vol. 11, no. 5, pp. 928–949, Sept. 1990 DOI: [10.1137/0911054](https://doi.org/10.1137/0911054) `[resolved]`
+9. H. Ymeri et al., "Accurate analytic expressions for frequency-dependent inductance and resistance of single on-chip interconnects on conductive silicon substrate," *Phys. Lett. A*, vol. 293, pp. 195–198, 2002 DOI: [10.1016/s0375-9601(01)00820-9](https://doi.org/10.1016/s0375-9601(01)00820-9) `[resolved]`
+10. H. Hasegawa, M. Furukawa, and H. Yanai, "Properties of microstrip line on Si–SiO2 system," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869–881, Nov. 1971 DOI: [10.1109/tmtt.1971.1127658](https://doi.org/10.1109/tmtt.1971.1127658) `[resolved]`
+11. H. A. Wheeler, "Transmission-line properties of strip on a dielectric sheet on a plane," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-25, pp. 631–647, Aug. 1977 DOI: [10.1109/tmtt.1977.1129179](https://doi.org/10.1109/tmtt.1977.1129179) `[resolved]`
+12. K. C. Gupta, R. Garg, and I. J. Bahl, *Microstrip Lines and Slot-Lines*, 2nd ed. Dedham, MA: Artech House, 1996 DOI: not found `[unresolved]`
+13. J. Aguilera, J. de Nó, A. García-Alonso, F. Oehler, H. Hein, and J. Sauerer, "A guide for on-chip inductor design in a conventional CMOS process for RF applications," [Online]. Available: http://www.amwireless.com/archives 2001/v13n10/v13n10 pg56.pdf DOI: not found `[unresolved]`
 ## Extraction notes
 
 - Pass 0: scaffold; extract figures/tables; `audit_manifest.json` generated (4 pages, 4 figure captions, 1 table caption).

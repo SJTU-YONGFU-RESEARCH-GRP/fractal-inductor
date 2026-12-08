@@ -268,39 +268,38 @@ This paper contains **no formal numbered tables** (`table_caption_count: 0` in `
 
 ## References
 
-1. B.-K. Kim et al., "Monolithic planar RF inductor and waveguide structures on silicon with performance comparable to those in GaAs MMIC," in *IEDM Tech. Dig.*, Dec. 1995, pp. 717–720.
-2. R. B. Merrill et al., "Optimization of high Q integrated inductors in multi-level metal CMOS," in *IEDM Tech. Dig.*, Dec. 1995, pp. 983–986.
-3. J. N. Burghartz, M. Soyuer, and K. A. Jenkins, "Integrated RF and microwave components in BiCMOS technology," *IEEE Trans. Electron Devices*, vol. 43, pp. 1559–1570, Sept. 1996.
-4. R. Groves, D. L. Harame, and D. Jadus, "Temperature dependence of Q and inductance in spiral inductors fabricated in a silicon-germanium/BiCMOS technology," *IEEE J. Solid-State Circuits*, vol. 32, pp. 1455–1459, Sept. 1997.
-5. M. Park et al., "High Q microwave inductors in CMOS double-metal technology," in *IEDM Tech. Dig.*, Dec. 1997, pp. 59–62.
-6. D. Lovelace, N. Camilleri, and G. Kannell, "Silicon MMIC inductor modeling for high volume, low cost applications," *Microw. J.*, pp. 60–71, Aug. 1994.
-7. K. B. Ashby et al., "High Q inductors for wireless applications in a complementary silicon bipolar process," *IEEE J. Solid-State Circuits*, vol. 31, pp. 4–9, Jan. 1996.
-8. J. Crols, P. Kinget, J. Craninckx, and M. S. J. Steyaert, "An analytical model of planar inductors on lowly doped silicon substrates for high frequency analog design up to 3 GHz," in *1996 Symp. VLSI Circuits Dig. Tech. Papers*, June 1996, pp. 28–29.
-9. J. R. Long and M. A. Copeland, "The modeling, characterization, and design of monolithic inductors for silicon RFIC's," *J. Solid-State Circuits*, vol. 32, pp. 357–369, Mar. 1997.
-10. A. M. Niknejad and R. G. Meyer, "Analysis and optimization of monolithic inductors and transformers for RF ICs," in *Proc. IEEE 1997 Custom Integrated Circuits Conf.*, May 1997, pp. 375–378.
-11. R. D. Lutz et al., "Modeling of spiral inductors on lossy substrates for RFIC applications," in *Proc. 1998 Radio Frequency Integrated Circuits Symp.*, June 1998, pp. 313–316.
-12. J. Lescot, J. Haidar, and F. Ndagijimana, "Accurate and fast modeling of planar inductors in CMOS technologies," in *Proc. 29th Eur. Solid State Device Research Conf.*, Sept. 1999.
-13. C. P. Yue et al., "A physical model for planar spiral inductors on silicon," in *IEDM Tech. Dig.*, Dec. 1996, pp. 155–158.
-14. F. W. Grover, *Inductance Calculations*. New York, NY: Van Nostrand, 1962.
-15. H. M. Greenhouse, "Design of planar rectangular microelectronic inductors," *IEEE Trans. Parts, Hybrids, Pack.*, vol. PHP-10, pp. 101–109, June 1974.
-16. F. E. Terman, *Radio Engineering Handbook*. New York: McGraw-Hill, 1943.
-17. P. Li, "PA new closed form formula for inductance calculation in microstrip line spiral inductor design," in *Electrical Performance of Electronic Packaging Conf. Dig.*, Dec. 1996, pp. 58–60.
-18. T. H. Lee, *The Design of CMOS Radio-Frequency Integrated Circuits*. Cambridge, U.K.: Cambridge Univ. Press, 1998.
-19. H. A. Wheeler, "Formulas for the skin effect," in *Proc. I. R. E.*, vol. 30, Sept. 1942, pp. 412–424.
-20. J. A. Tegopoulos and E. E. Kriezis, *Eddy Currents in Linear Conducting Media*. New York, NY: Elsevier, 1985.
-21. *Maxwell 2D Parameter Extractor User's Reference*: Ansoft Corp., 1997.
-22. R. A. Pucel, D. J. Massé, and C. P. Hartwig, "Losses in microstrip," *IEEE Trans. Microwave Theory Tech.*, vol. 16, pp. 342–350, June 1968.
-23. R. Faraji-Dana and Y. L. Chow, "The current distribution and ac resistance of a microstrip structure," *IEEE Trans. Microwave Theory Tech.*, vol. 38, pp. 1268–1277, Sept. 1990.
-24. Y. Eo and W. R. Eisenstadt, "High-speed VLSI interconnect modeling based on S-parameter measurements," *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 16, pp. 555–562, Aug. 1993.
-25. R. H. Jansen et al., "Theoretical and experimental broadband characterization of multiturn square spiral inductors in sandwich type GaAs MMIC," in *Proc. 15th Eur. Microwave Conf.*, 1985, pp. 946–951.
-26. L. Wiemer and R. H. Jansen, "Determination of coupling capacitance of underpasses, air bridges and crossings in MICs and MMICs," *Electron. Lett.*, vol. 23, pp. 344–346, Mar. 1987.
-27. I. T. Ho and S. K. Mullick, "Analysis of transmission lines on integrated-circuit chips," *IEEE J. Solid-State Circuits*, vol. SC-2, pp. 201–208, Dec. 1967.
-28. H. Hasegawa, M. Furukawa, and H. Yanai, "Properties of microstrip line on Si-SiO2 system," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869–881, Nov. 1971.
-29. G. W. Hughes and R. M. White, "Microwave properties of nonlinear MIS and Schottky-barrier microstrip," *IEEE Trans. Electron Devices*, vol. ED-22, pp. 945–955, Oct. 1975.
-30. J.-S. Yuan, W. R. Eisenstadt, and J. J. Liou, "A novel lossy and dispersive interconnect model for integrated circuit simulation," *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 13, pp. 275–280, June 1990.
-31. C. P. Yue and S. S. Wong, "A study on substrate effects of silicon-based RF passive components," in *1999 IEEE MTT-S Int. Microwave Symp. Dig.*, June 1999, pp. 1625–1628.
-32. C. P. Yue and S. S. Wong, "On-chip spiral inductors with patterned ground shields for Si-based RF IC's," *IEEE J. Solid-State Circuits*, vol. 33, pp. 743–752, May 1998.
-
+1. B.-K. Kim et al., "Monolithic planar RF inductor and waveguide structures on silicon with performance comparable to those in GaAs MMIC," in *IEDM Tech. Dig.*, Dec. 1995, pp. 717–720 DOI: [10.1109/iedm.1995.499319](https://doi.org/10.1109/iedm.1995.499319) `[resolved]`
+2. R. B. Merrill et al., "Optimization of high Q integrated inductors in multi-level metal CMOS," in *IEDM Tech. Dig.*, Dec. 1995, pp. 983–986 DOI: [10.1109/iedm.1995.499381](https://doi.org/10.1109/iedm.1995.499381) `[resolved]`
+3. J. N. Burghartz, M. Soyuer, and K. A. Jenkins, "Integrated RF and microwave components in BiCMOS technology," *IEEE Trans. Electron Devices*, vol. 43, pp. 1559–1570, Sept. 1996 DOI: [10.1109/16.535350](https://doi.org/10.1109/16.535350) `[resolved]`
+4. R. Groves, D. L. Harame, and D. Jadus, "Temperature dependence of Q and inductance in spiral inductors fabricated in a silicon-germanium/BiCMOS technology," *IEEE J. Solid-State Circuits*, vol. 32, pp. 1455–1459, Sept. 1997 DOI: [10.1109/4.628763](https://doi.org/10.1109/4.628763) `[resolved]`
+5. M. Park et al., "High Q microwave inductors in CMOS double-metal technology," in *IEDM Tech. Dig.*, Dec. 1997, pp. 59–62 DOI: not found `[unresolved]`
+6. D. Lovelace, N. Camilleri, and G. Kannell, "Silicon MMIC inductor modeling for high volume, low cost applications," *Microw. J.*, pp. 60–71, Aug. 1994 DOI: not found `[unresolved]`
+7. K. B. Ashby et al., "High Q inductors for wireless applications in a complementary silicon bipolar process," *IEEE J. Solid-State Circuits*, vol. 31, pp. 4–9, Jan. 1996 DOI: [10.1109/4.485838](https://doi.org/10.1109/4.485838) `[resolved]`
+8. J. Crols, P. Kinget, J. Craninckx, and M. S. J. Steyaert, "An analytical model of planar inductors on lowly doped silicon substrates for high frequency analog design up to 3 GHz," in *1996 Symp. VLSI Circuits Dig. Tech. Papers*, June 1996, pp. 28–29 DOI: [10.1109/vlsic.1996.507703](https://doi.org/10.1109/vlsic.1996.507703) `[resolved]`
+9. J. R. Long and M. A. Copeland, "The modeling, characterization, and design of monolithic inductors for silicon RFIC's," *J. Solid-State Circuits*, vol. 32, pp. 357–369, Mar. 1997 DOI: [10.1109/4.557634](https://doi.org/10.1109/4.557634) `[resolved]`
+10. A. M. Niknejad and R. G. Meyer, "Analysis and optimization of monolithic inductors and transformers for RF ICs," in *Proc. IEEE 1997 Custom Integrated Circuits Conf.*, May 1997, pp. 375–378 DOI: [10.1109/cicc.1997.606650](https://doi.org/10.1109/cicc.1997.606650) `[resolved]`
+11. R. D. Lutz et al., "Modeling of spiral inductors on lossy substrates for RFIC applications," in *Proc. 1998 Radio Frequency Integrated Circuits Symp.*, June 1998, pp. 313–316 DOI: [10.1109/rfic.1998.682341](https://doi.org/10.1109/rfic.1998.682341) `[resolved]`
+12. J. Lescot, J. Haidar, and F. Ndagijimana, "Accurate and fast modeling of planar inductors in CMOS technologies," in *Proc. 29th Eur. Solid State Device Research Conf.*, Sept. 1999 DOI: not found `[unresolved]`
+13. C. P. Yue et al., "A physical model for planar spiral inductors on silicon," in *IEDM Tech. Dig.*, Dec. 1996, pp. 155–158 DOI: not found `[unresolved]`
+14. F. W. Grover, *Inductance Calculations*. New York, NY: Van Nostrand, 1962 DOI: not found `[unresolved]`
+15. H. M. Greenhouse, "Design of planar rectangular microelectronic inductors," *IEEE Trans. Parts, Hybrids, Pack.*, vol. PHP-10, pp. 101–109, June 1974 DOI: [10.1109/tphp.1974.1134841](https://doi.org/10.1109/tphp.1974.1134841) `[resolved]`
+16. F. E. Terman, *Radio Engineering Handbook*. New York: McGraw-Hill, 1943 DOI: not found `[unresolved]`
+17. P. Li, "PA new closed form formula for inductance calculation in microstrip line spiral inductor design," in *Electrical Performance of Electronic Packaging Conf. Dig.*, Dec. 1996, pp. 58–60 DOI: [10.1109/epep.1996.564778](https://doi.org/10.1109/epep.1996.564778) `[resolved]`
+18. T. H. Lee, *The Design of CMOS Radio-Frequency Integrated Circuits*. Cambridge, U.K.: Cambridge Univ. Press, 1998 DOI: not found `[unresolved]`
+19. H. A. Wheeler, "Formulas for the skin effect," in *Proc. I. R. E.*, vol. 30, Sept. 1942, pp. 412–424 DOI: [10.1109/jrproc.1942.232015](https://doi.org/10.1109/jrproc.1942.232015) `[resolved]`
+20. J. A. Tegopoulos and E. E. Kriezis, *Eddy Currents in Linear Conducting Media*. New York, NY: Elsevier, 1985 DOI: not found `[unresolved]`
+21. *Maxwell 2D Parameter Extractor User's Reference*: Ansoft Corp., 1997 DOI: not found `[unresolved]`
+22. R. A. Pucel, D. J. Massé, and C. P. Hartwig, "Losses in microstrip," *IEEE Trans. Microwave Theory Tech.*, vol. 16, pp. 342–350, June 1968 DOI: [10.1109/tmtt.1968.1126691](https://doi.org/10.1109/tmtt.1968.1126691) `[resolved]`
+23. R. Faraji-Dana and Y. L. Chow, "The current distribution and ac resistance of a microstrip structure," *IEEE Trans. Microwave Theory Tech.*, vol. 38, pp. 1268–1277, Sept. 1990 DOI: [10.1109/22.58653](https://doi.org/10.1109/22.58653) `[resolved]`
+24. Y. Eo and W. R. Eisenstadt, "High-speed VLSI interconnect modeling based on S-parameter measurements," *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 16, pp. 555–562, Aug. 1993 DOI: [10.1109/33.239889](https://doi.org/10.1109/33.239889) `[resolved]`
+25. R. H. Jansen et al., "Theoretical and experimental broadband characterization of multiturn square spiral inductors in sandwich type GaAs MMIC," in *Proc. 15th Eur. Microwave Conf.*, 1985, pp. 946–951 DOI: [10.1109/euma.1985.333600](https://doi.org/10.1109/euma.1985.333600) `[resolved]`
+26. L. Wiemer and R. H. Jansen, "Determination of coupling capacitance of underpasses, air bridges and crossings in MICs and MMICs," *Electron. Lett.*, vol. 23, pp. 344–346, Mar. 1987 DOI: [10.1049/el:19870254](https://doi.org/10.1049/el:19870254) `[resolved]`
+27. I. T. Ho and S. K. Mullick, "Analysis of transmission lines on integrated-circuit chips," *IEEE J. Solid-State Circuits*, vol. SC-2, pp. 201–208, Dec. 1967 DOI: [10.1109/jssc.1967.1049819](https://doi.org/10.1109/jssc.1967.1049819) `[resolved]`
+28. H. Hasegawa, M. Furukawa, and H. Yanai, "Properties of microstrip line on Si-SiO2 system," *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869–881, Nov. 1971 DOI: [10.1109/tmtt.1971.1127658](https://doi.org/10.1109/tmtt.1971.1127658) `[resolved]`
+29. G. W. Hughes and R. M. White, "Microwave properties of nonlinear MIS and Schottky-barrier microstrip," *IEEE Trans. Electron Devices*, vol. ED-22, pp. 945–955, Oct. 1975 DOI: [10.1109/t-ed.1975.18246](https://doi.org/10.1109/t-ed.1975.18246) `[resolved]`
+30. J.-S. Yuan, W. R. Eisenstadt, and J. J. Liou, "A novel lossy and dispersive interconnect model for integrated circuit simulation," *IEEE Trans. Comp., Hybrids, Manufact. Technol.*, vol. 13, pp. 275–280, June 1990 DOI: [10.1109/33.56157](https://doi.org/10.1109/33.56157) `[resolved]`
+31. C. P. Yue and S. S. Wong, "A study on substrate effects of silicon-based RF passive components," in *1999 IEEE MTT-S Int. Microwave Symp. Dig.*, June 1999, pp. 1625–1628 DOI: [10.1109/mwsym.1999.780281](https://doi.org/10.1109/mwsym.1999.780281) `[resolved]`
+32. C. P. Yue and S. S. Wong, "On-chip spiral inductors with patterned ground shields for Si-based RF IC's," *IEEE J. Solid-State Circuits*, vol. 33, pp. 743–752, May 1998 DOI: [10.1109/4.668989](https://doi.org/10.1109/4.668989) `[resolved]`
 ## Extraction notes
 
 - Pass 0: scaffold; extracted 12 figures and 0 tables; `audit_manifest.json` generated (9 pages, native text with embedded math glyphs).

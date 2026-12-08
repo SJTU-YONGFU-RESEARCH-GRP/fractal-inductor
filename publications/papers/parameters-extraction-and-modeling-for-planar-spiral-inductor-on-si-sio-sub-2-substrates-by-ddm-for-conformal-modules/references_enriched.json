@@ -1,0 +1,132 @@
+[
+  {
+    "index": 1,
+    "raw": "W. C. Tang and Y. L. Chow, \"Inductance formula of a square spiral inductor on grounded substrate by duality and synthetic asymptote,\" in *IEEE MTT-S Int. Microwave Symp. Dig.*, 2002, pp. 2069\u20132072",
+    "doi": "10.1109/mwsym.2002.1012276",
+    "status": "resolved",
+    "title": "Inductance formula of a square spiral inductor on grounded substrate by duality and synthetic asymptote",
+    "score": 139.60068,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mwsym.2002.1012276"
+  },
+  {
+    "index": 2,
+    "raw": "C. P. Yue and S. S. Wong, \"Physical modeling of spiral inductors on silicon,\" *IEEE Trans. Electron Devices*, vol. 47, pp. 560\u2013568, Mar. 2000",
+    "doi": "10.1109/16.824729",
+    "status": "resolved",
+    "title": "Physical modeling of spiral inductors on silicon",
+    "score": 104.53214,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/16.824729"
+  },
+  {
+    "index": 3,
+    "raw": "P. Pieters et al., \"Accurate modeling of high-Q spiral inductors in thin film multiplayer technology for wireless telecommunication applications,\" *IEEE Trans. Microwave Theory Tech.*, vol. 49, pp. 589\u2013599, Apr. 2001",
+    "doi": "10.1109/22.915431",
+    "status": "resolved",
+    "title": "Accurate modeling of high-Q spiral inductors in thin-film multilayer technology for wireless telecommunication applications",
+    "score": 107.54937,
+    "title_overlap": 0.846,
+    "url": "https://doi.org/10.1109/22.915431"
+  },
+  {
+    "index": 4,
+    "raw": "A. M. Niknejad and R. G. Meyer, \"Analysis of eddy-current losses over conductive substrates with applications to monolithic inductors and transformers,\" *IEEE Trans. Microwave Theory Tech.*, vol. 49, pp. 166\u2013176, Jan. 2001",
+    "doi": "10.1109/22.900004",
+    "status": "resolved",
+    "title": "Analysis of eddy-current losses over conductive substrates with applications to monolithic inductors and transformers",
+    "score": 131.78418,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.900004"
+  },
+  {
+    "index": 5,
+    "raw": "N. Papamichael and N. S. Stylianopoulos, \"On the theory and application of a domain decomposition method for computing conformal modules,\" *J. Comput. Appl. Math.*, vol. 50, pp. 33\u201350, 1994",
+    "doi": "10.1016/0377-0427(94)90288-7",
+    "status": "resolved",
+    "title": "On the theory and application of a domain decomposition method for computing conformal modules",
+    "score": 90.60536,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1016/0377-0427(94)90288-7"
+  },
+  {
+    "index": 6,
+    "raw": "N. Papamichael and N. S. Stylianopoulos, \"The asymptotic behavior of conformal modules of quadrilaterals with applications to the estimation of resistance values,\" *Constr. Approx.*, vol. 15, pp. 109\u2013134, 1999",
+    "doi": "10.1007/s003659900100",
+    "status": "resolved",
+    "title": "The Asymptotic Behavior of Conformal Modules of Quadrilaterals with Applications to the Estimation of Resistance Values",
+    "score": 124.51123,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1007/s003659900100"
+  },
+  {
+    "index": 7,
+    "raw": "F. Bowman, *Introduction to Elliptic Functions*. London, U.K.: English Univ. Press, 1953",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Introduction to Elliptic Functions. By F. Bowman. Pp. 115. 12s. 6d. 1953. (English Universities Press)",
+    "score": 44.23763,
+    "title_overlap": 0.583,
+    "reason": "low_score:44.2"
+  },
+  {
+    "index": 8,
+    "raw": "L. H. Howell and L. N. Trefethen, \"A modified Schwarz\u2013Christoffel transformation for elongated regions,\" *SIAM J. Sci. Stat. Comput.*, vol. 11, no. 5, pp. 928\u2013949, Sept. 1990",
+    "doi": "10.1137/0911054",
+    "status": "resolved",
+    "title": "A Modified Schwarz\u2013Christoffel Transformation for Elongated Regions",
+    "score": 117.528824,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1137/0911054"
+  },
+  {
+    "index": 9,
+    "raw": "H. Ymeri et al., \"Accurate analytic expressions for frequency-dependent inductance and resistance of single on-chip interconnects on conductive silicon substrate,\" *Phys. Lett. A*, vol. 293, pp. 195\u2013198, 2002",
+    "doi": "10.1016/s0375-9601(01)00820-9",
+    "status": "resolved",
+    "title": "Accurate analytic expressions for frequency-dependent inductance and resistance of single on-chip interconnects on conductive silicon substrate",
+    "score": 115.35001,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1016/s0375-9601(01)00820-9"
+  },
+  {
+    "index": 10,
+    "raw": "H. Hasegawa, M. Furukawa, and H. Yanai, \"Properties of microstrip line on Si\u2013SiO2 system,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 869\u2013881, Nov. 1971",
+    "doi": "10.1109/tmtt.1971.1127658",
+    "status": "resolved",
+    "title": "Properties of Microstrip Line on Si-SiO/sub 2/ System",
+    "score": 104.24811,
+    "title_overlap": 0.571,
+    "url": "https://doi.org/10.1109/tmtt.1971.1127658"
+  },
+  {
+    "index": 11,
+    "raw": "H. A. Wheeler, \"Transmission-line properties of strip on a dielectric sheet on a plane,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-25, pp. 631\u2013647, Aug. 1977",
+    "doi": "10.1109/tmtt.1977.1129179",
+    "status": "resolved",
+    "title": "Transmission-Line Properties of a Strip on a Dielectric Sheet on a Plane",
+    "score": 103.02305,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1977.1129179"
+  },
+  {
+    "index": 12,
+    "raw": "K. C. Gupta, R. Garg, and I. J. Bahl, *Microstrip Lines and Slot-Lines*, 2nd ed. Dedham, MA: Artech House, 1996",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Radar Reflectivity of Land and Sea \u2014 2nd edition. M. W. Long. Artech House, Incorporated, Dedham, MA.1983. 385 pp. Illustrated. \u00a326.00.",
+    "score": 42.83828,
+    "title_overlap": 0.19,
+    "reason": "low_score:42.8"
+  },
+  {
+    "index": 13,
+    "raw": "J. Aguilera, J. de N\u00f3, A. Garc\u00eda-Alonso, F. Oehler, H. Hein, and J. Sauerer, \"A guide for on-chip inductor design in a conventional CMOS process for RF applications,\" [Online]. Available: http://www.amwireless.com/archives 2001/v13n10/v13n10 pg56.pdf",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Integra\u00e7\u00e3o de blocos RF CMOS com indutores usando tecnologia Flip Chip.",
+    "score": 41.813934,
+    "title_overlap": 0.133,
+    "reason": "low_score:41.8"
+  }
+]
