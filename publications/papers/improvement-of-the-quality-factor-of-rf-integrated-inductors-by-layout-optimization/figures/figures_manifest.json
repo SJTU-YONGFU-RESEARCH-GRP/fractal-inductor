@@ -5,7 +5,7 @@
     "page": 2,
     "file": "figure_02.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full cross-section + legend + 2-line caption, clean margins",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -86,7 +86,7 @@
     "page": 2,
     "file": "figure_01.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full micrograph + full 4-line caption, clean margins, no bleed",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -167,7 +167,7 @@
     "page": 2,
     "file": "figure_03.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full Leq plot + full 3-line caption, clean margins",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -234,7 +234,7 @@
     "page": 3,
     "file": "figure_04.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full Q plot + full 2-line caption, clean margins",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -301,7 +301,7 @@
     "page": 3,
     "file": "figure_05.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full mesh schematic including (a)/(b) labels + 2-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -455,7 +455,7 @@
     "page": 4,
     "file": "figure_09.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full 20-nH width-sweep plot + full 3-line caption with all 5 marker glyphs",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -724,7 +724,7 @@
     "page": 6,
     "file": "figure_10.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full optimized 8-turn layout + 500 um scale bar + 2-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -805,7 +805,7 @@
     "page": 6,
     "file": "figure_11.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full 20-nH simulated Q plot + full 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -886,7 +886,7 @@
     "page": 6,
     "file": "figure_12.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full test IC micrograph + full 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -953,7 +953,7 @@
     "page": 7,
     "file": "figure_13.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full measured 34-nH Q plot + full 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -1020,7 +1020,7 @@
     "page": 7,
     "file": "figure_14.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "full simulated 34-nH Q plot + full 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",

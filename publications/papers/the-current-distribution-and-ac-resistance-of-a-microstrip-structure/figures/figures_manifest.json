@@ -5,7 +5,7 @@
     "page": 1,
     "file": "figure_01.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: excludes author line above Fig. 1 with white padding",
+    "selection_note": "verified: clean schematic and caption, excludes author line",
     "caption_layout": {
       "layout": "ambiguous",
       "column": "right",
@@ -73,7 +73,7 @@
     "page": 2,
     "file": "figure_02.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: excludes page number 1269 above Fig. 2 with white padding",
+    "selection_note": "verified: clean strip BC schematic, excludes page number",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -141,7 +141,7 @@
     "page": 3,
     "file": "figure_03.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: fixes flush top edge above Upper Edge label with 12px white padding",
+    "selection_note": "verified: full-width 3-edge boundary field plot with clean headroom",
     "caption_layout": {
       "layout": "full_width",
       "column": null,
@@ -209,7 +209,7 @@
     "page": 4,
     "file": "figure_04.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: excludes running header above Upper Edge with white padding",
+    "selection_note": "verified: full-width w/h sweep plot, excludes running header",
     "caption_layout": {
       "layout": "full_width",
       "column": null,
@@ -277,7 +277,7 @@
     "page": 5,
     "file": "figure_06.png",
     "selected_candidate": "a_column_vector",
-    "selection_note": "clean right-column vector plot and caption",
+    "selection_note": "verified: clean right-column Jg(x) plot and caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -331,7 +331,7 @@
     "page": 5,
     "file": "figure_07.png",
     "selected_candidate": "a_column_vector",
-    "selection_note": "clean right-column schematic and two-line caption",
+    "selection_note": "verified: clean right-column effective cross-section schematic",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -385,7 +385,7 @@
     "page": 6,
     "file": "figure_10.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: excludes page number 1273 above Fig. 10 with white padding",
+    "selection_note": "verified: clean right-column ground-plane schematic, excludes page number",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -453,7 +453,7 @@
     "page": 6,
     "file": "figure_08.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: excludes running header above Fig. 8 with white padding",
+    "selection_note": "verified: clean left-column comparison with [8] and [9], excludes header",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -521,7 +521,7 @@
     "page": 6,
     "file": "figure_11.png",
     "selected_candidate": "a_column_vector",
-    "selection_note": "clean right-column plot and caption",
+    "selection_note": "verified: clean right-column Rg/Rs vs w/h plot",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -575,7 +575,7 @@
     "page": 6,
     "file": "figure_09.png",
     "selected_candidate": "a_column_vector",
-    "selection_note": "clean left-column plot and caption",
+    "selection_note": "verified: clean left-column Rs/Rdc vs P plot",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -629,7 +629,7 @@
     "page": 7,
     "file": "figure_12.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: separates left-column Fig. 12 from side-by-side Fig. 13",
+    "selection_note": "verified: clean left-column Rg fit plot, separated from Fig. 13",
     "caption_layout": {
       "layout": "full_width",
       "column": null,
@@ -703,7 +703,7 @@
     "page": 9,
     "file": "figure_14.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip: separates left-column Fig. 14 from side-by-side Fig. 15",
+    "selection_note": "verified: clean left-column discretization schematic, separated from Fig. 15",
     "caption_layout": {
       "layout": "full_width",
       "column": null,

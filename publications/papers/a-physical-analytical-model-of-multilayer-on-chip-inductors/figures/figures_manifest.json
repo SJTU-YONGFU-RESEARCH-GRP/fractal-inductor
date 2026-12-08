@@ -5,7 +5,7 @@
     "page": 1,
     "file": "figure_01.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "clean lumped circuit diagram and caption without title bleed",
+    "selection_note": "clean lumped pi-model circuit diagram and caption without title bleed",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -86,7 +86,7 @@
     "page": 2,
     "file": "figure_02.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "clean cross section diagram and full 2-line caption without header",
+    "selection_note": "clean metal cross section diagram and full 2-line caption without header",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",

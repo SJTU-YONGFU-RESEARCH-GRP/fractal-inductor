@@ -1,0 +1,83 @@
+[
+  {
+    "index": 1,
+    "raw": "N. Camiller et al., IEEE MTT-S Int. Microwave Symp. Dig., 1993, pp. 545-548",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Silicon MOSFETs, the microwave device technology for the 1990s",
+    "score": 43.59473,
+    "title_overlap": 0.077,
+    "reason": "low_score:43.6"
+  },
+  {
+    "index": 2,
+    "raw": "R. Schneiderman, Microwaves & RF, pp. 31-36, Oct. 1994",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Understanding microwaves",
+    "score": 26.085318,
+    "title_overlap": 0.25,
+    "reason": "low_score:26.1"
+  },
+  {
+    "index": 3,
+    "raw": "N. M. Nguyen et al., IEEE J. Sol. St. Circuits, pp. 123-127, Vol. 27, 1992",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=N.+M.+Nguyen+et+al.%2C+IEEE+J.+Sol.+St.+Circuits%2C+pp.+123-127%2C+Vol.+27%2C+1992&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "J. N. Burghartz et al., IEEE Trans. Microwave and Theory Tech., Vol. 44, No. 1, pp. 100-104, 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz+et+al.%2C+IEEE+Trans.+Microwave+and+Theory+Tech.%2C+Vol.+44%2C+No.+1%2C+pp.+100-104%2C+1996&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "J. N. Burghartz et al., Techn. Dig. IEDM, 1996, pp. 99-102",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Microwave inductors and capacitors in standard multilevel interconnect silicon technology",
+    "score": 26.33089,
+    "title_overlap": 0.0,
+    "reason": "low_score:26.3"
+  },
+  {
+    "index": 6,
+    "raw": "M. Park et al., IEEE Microwave and Guided Wave Lett., Vol. 7, No. 2, pp. 45-47, Feb. 1997",
+    "doi": null,
+    "status": "unresolved",
+    "title": "High Q CMOS-compatible microwave inductors using double-metal interconnection silicon technology",
+    "score": 49.327133,
+    "title_overlap": 0.067,
+    "reason": "low_score:49.3"
+  },
+  {
+    "index": 7,
+    "raw": "M. Park et al., IEEE MTT-S Int. Microwave Symp. Dig., June 1997, pp. 129-132",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Optimization of high Q CMOS-compatible microwave inductors using silicon CMOS technology",
+    "score": 42.755104,
+    "title_overlap": 0.062,
+    "reason": "low_score:42.8"
+  },
+  {
+    "index": 8,
+    "raw": "M. Park et al., Electronics Lett., Vol. 32, No. 18, pp. 1731-1732, Aug. 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+Park+et+al.%2C+Electronics+Lett.%2C+Vol.+32%2C+No.+18%2C+pp.+1731-1732%2C+Aug.+1996&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "P. J. van Wijnen et al., IEEE Bipolar Circuits and Technol. Meet., 1987, pp. 70-73",
+    "doi": null,
+    "status": "unresolved",
+    "title": "High frequency characterization of small geometry bipolar transistors",
+    "score": 35.411247,
+    "title_overlap": 0.077,
+    "reason": "low_score:35.4"
+  }
+]

@@ -5,7 +5,7 @@
     "page": 2,
     "file": "figure_01.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "clean single-column schematic and full caption with tight horizontal bounds",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -72,7 +72,7 @@
     "page": 2,
     "file": "figure_02.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "clean single-column schematic and full caption with tight horizontal bounds",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -139,7 +139,7 @@
     "page": 2,
     "file": "figure_03.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "clean single-column schematic and full caption with tight horizontal bounds",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -205,8 +205,8 @@
     "caption": "Deembedding procedure: the DUT with pads minus open probing pads equals to the DUT itself.",
     "page": 3,
     "file": "figure_05.png",
-    "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean single-column deembedding diagram and full caption with tightest top margin",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -286,8 +286,8 @@
     "caption": "Schematic of layers definitions of fabrication in this paper (not to scale) Metal 5 (1.5-\u0016m thick) and Metal 4 (0.57-\u0016m thick) are used in spiral inductors. Metal 1 (0.5-\u0016m thick) and via12 (1-\u0016m thick) are used in metal poles. Trench isolation inside silicon substrates is formed between the p-well and n-well.",
     "page": 3,
     "file": "figure_04.png",
-    "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean single-column layer schematic and full caption with tightest top margin",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -368,7 +368,7 @@
     "page": 4,
     "file": "figure_06.png",
     "selected_candidate": "f_near_caption_full_drawing",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "clean full-width 3-panel Smith chart and full caption with tight horizontal bounds",
     "caption_layout": {
       "layout": "full_width",
       "column": null,
@@ -515,8 +515,8 @@
     "caption": "Fourth-order ladder-type model for inductors.",
     "page": 5,
     "file": "figure_08.png",
-    "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selected_candidate": "e_near_caption_drawing",
+    "selection_note": "clean single-column ladder model schematic and full caption with tightest top margin",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",

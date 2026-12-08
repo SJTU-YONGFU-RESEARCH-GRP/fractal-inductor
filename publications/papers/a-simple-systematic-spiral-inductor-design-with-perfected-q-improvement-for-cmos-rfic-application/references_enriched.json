@@ -1,0 +1,90 @@
+[
+  {
+    "index": 1,
+    "raw": "J. Craninckx and M. S. J. Steyaert, \"A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors,\" *IEEE J. Solid-State Circuits*, vol. 32, no. 5, pp. 736\u2013744, May 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Craninckx+and+M.+S.+J.+Steyaert%2C+%22A+1.8-GHz+low-phase-noise+CMOS+VCO+using+optimized+hollow+spiral+inductors%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+32%2C+no.+5%2C+pp.+736%E2%80%93744%2C+May+1997&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "E. Ragonese, G. Girlando, and G. Palmisano, \"A very accurate design of monolithic inductors in a 2D EM simulator,\" in *IEEE Electronics, Circuits, Systems Technique Dig.*, vol. 3, 2002, pp. 1199\u20131202",
+    "doi": "10.1109/icecs.2002.1046468",
+    "status": "resolved",
+    "title": "A very accurate design of monolithic inductors in a 2D EM simulator",
+    "score": 134.57726,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/icecs.2002.1046468"
+  },
+  {
+    "index": 3,
+    "raw": "J. R. Long and M. A. Copeland, \"The modeling, characterization, and design of monolithic inductors for silicon RF IC's,\" *IEEE J. Solid-State Circuits*, vol. 32, no. 3, pp. 357\u2013369, Mar. 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+R.+Long+and+M.+A.+Copeland%2C+%22The+modeling%2C+characterization%2C+and+design+of+monolithic+inductors+for+silicon+RF+IC%27s%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+32%2C+no.+3%2C+pp.+357%E2%80%93369%2C+Mar.+1997&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "C. P. Yue and S. S. Wong, \"Physical modeling of spiral inductors on silicon,\" *IEEE Trans. Electron Devices*, vol. 47, no. 3, pp. 560\u2013568, Mar. 2000",
+    "doi": "10.1109/16.824729",
+    "status": "resolved",
+    "title": "Physical modeling of spiral inductors on silicon",
+    "score": 104.53419,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/16.824729"
+  },
+  {
+    "index": 5,
+    "raw": "H. M. Greenhouse, \"Design of planar rectangular microelectronic inductors,\" *IEEE Trans. Parts, Hybrids, Packag.*, vol. PHP-10, no. 2, pp. 101\u2013109, 1974",
+    "doi": "10.1109/tphp.1974.1134841",
+    "status": "resolved",
+    "title": "Design of Planar Rectangular Microelectronic Inductors",
+    "score": 116.54027,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tphp.1974.1134841"
+  },
+  {
+    "index": 6,
+    "raw": "J. B. Yoon, B. K. Kim, C. H. Han, E. Yoon, and C. K. Kim, \"Surface micromachined solenoid on-Si and on-glass inductors for RF applications,\" *IEEE Electron Device Lett.*, vol. 20, no. 9, pp. 487\u2013489, Sep. 1999",
+    "doi": "10.1109/55.784461",
+    "status": "resolved",
+    "title": "Surface micromachined solenoid on-Si and on-glass inductors for RF applications",
+    "score": 133.02483,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/55.784461"
+  },
+  {
+    "index": 7,
+    "raw": "C. M. Nam and Y. S. Kwon, \"High-performance planar inductor on thick oxidized porous silicon (OPS) substrate,\" *IEEE Microwave Guided Wave Lett.*, vol. 7, no. 8, pp. 236\u2013238, Aug. 1997",
+    "doi": "10.1109/75.605489",
+    "status": "resolved",
+    "title": "High-performance planar inductor on thick oxidized porous silicon (OPS) substrate",
+    "score": 132.24294,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/75.605489"
+  },
+  {
+    "index": 8,
+    "raw": "T. Yoshitomi, Y. Sugawara, E. Morifuji, T. Ohguro, H. Kimijima, T. Morimoto, H. S. Momose, Y. Katsumata, and H. Iwai, \"On-chip spiral inductors with diffused shields using channel-stop implant,\" in *Int. Electron Devices Meeting Tech. Dig.*, 1998, pp. 540\u2013543",
+    "doi": "10.1109/iedm.1998.746416",
+    "status": "resolved",
+    "title": "On-chip spiral inductors with diffused shields using channel-stop implant",
+    "score": 185.95683,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/iedm.1998.746416"
+  },
+  {
+    "index": 9,
+    "raw": "C. P. Yue and S. S. Wong, \"On-chip spiral inductors with patterned ground shields for Si-based RF ICs,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 5, pp. 743\u2013752, May 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue+and+S.+S.+Wong%2C+%22On-chip+spiral+inductors+with+patterned+ground+shields+for+Si-based+RF+ICs%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+no.+5%2C+pp.+743%E2%80%93752%2C+May+1998&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "C. P. Liao, T. H. Huang, C. Y. Lee, D. Tang, S. M. Lan, T. N. Yang, and L. F. Lin, \"Method of creating local semi-insulating regions on silicon wafers for device isolation and realization of high-Q inductors,\" *IEEE Electron Device Lett.*, vol. 19, no. 12, pp. 461\u2013462, Dec. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Liao%2C+T.+H.+Huang%2C+C.+Y.+Lee%2C+D.+Tang%2C+S.+M.+Lan%2C+T.+N.+Yang%2C+and+L.+F.+Lin%2C+%22Method+of+creating+local+semi-insulating+regions+on+silicon+wafers+for+device+isolation+and+realization+of+high-Q+inductors%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+19%2C+no.+12%2C+pp.+461%E2%80%93462%2C+Dec.+1998&rows=1"
+  }
+]

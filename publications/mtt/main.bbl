@@ -26,9 +26,10 @@ C.~P. Yue and S.~S. Wong, ``Physical modeling of spiral inductors on silicon,''
   \emph{IEEE Trans. Electron Devices}, vol.~47, no.~3, pp. 560--568, Mar. 2000.
 
 \bibitem{bi2026cross}
-J.~Bi \emph{et~al.}, ``Cross-resolution inverse design of planar filters via a
-  data-efficient frequency-query surrogate and edge anti-aliasing pixelated
-  layout,'' \emph{IEEE Trans. Microw. Theory Techn.}, vol.~74, Sep. 2026.
+J.~Bi, X.~Yu, X.~Zhou, J.~Xia \emph{et~al.}, ``Cross-resolution inverse design
+  of planar filters via a data-efficient frequency-query surrogate and edge
+  anti-aliasing pixelated layout,'' \emph{IEEE Trans. Microw. Theory Techn.},
+  vol.~74, no.~10, pp. 8741--8755, Oct. 2026.
 
 \bibitem{chua2026binary}
 F.~Q. Chua, C.~Wang, J.~Zhang, K.~K. Cheah, H.~Ramiah, and Y.~Li, ``A binary
@@ -83,5 +84,43 @@ T.~Liebig, A.~Rennings, S.~Held, and D.~Erni, ``{openEMS} --- a free and open
 S.~S. Mohan, M.~del Mar~Hershenson, S.~P. Boyd, and T.~H. Lee, ``Simple
   accurate expressions for planar spiral inductances,'' \emph{IEEE J.
   Solid-State Circuits}, vol.~34, no.~10, pp. 1419--1424, Oct. 1999.
+
+\bibitem{schwindt1994computer}
+R.~Schwindt and C.~Nguyen, ``Computer-aided analysis and design of a planar
+  multilayer {Marchand} balun,'' \emph{IEEE Trans. Microw. Theory Techn.},
+  vol.~42, no.~7, pp. 1429--1434, Jul. 1994.
+
+\bibitem{ang2001analysis}
+K.~S. Ang and I.~D. Robertson, ``Analysis and design of impedance-transforming
+  planar {Marchand} baluns,'' \emph{IEEE Trans. Microw. Theory Techn.},
+  vol.~49, no.~2, pp. 402--406, Feb. 2001.
+
+\bibitem{chiou2008low}
+H.-K. Chiou and T.-Y. Yang, ``Low-loss and broadband asymmetric
+  broadside-coupled balun for mixer design in 0.18-$\mu$m {CMOS} technology,''
+  \emph{IEEE Trans. Microw. Theory Techn.}, vol.~56, no.~4, pp. 835--848, Apr.
+  2008.
+
+\bibitem{cao2002frequency}
+Y.~Cao, R.~Groves, N.~Zamdmer, J.-O. Plouchart \emph{et~al.},
+  ``Frequency-independent equivalent circuit model for on-chip spiral
+  inductors,'' in \emph{Proc. IEEE Custom Integr. Circuits Conf. (CICC)}, 2002,
+  pp. 217--220.
+
+\bibitem{huang2006frequency}
+F.~Huang, J.~Lu, N.~Jiang, X.~Zhang \emph{et~al.}, ``Frequency-independent
+  asymmetric double-$\pi$ equivalent circuit for on-chip spiral inductors:
+  Physics-based modeling and parameter extraction,'' \emph{IEEE J. Solid-State
+  Circuits}, vol.~41, no.~10, pp. 2272--2283, Oct. 2006.
+
+\bibitem{deng2010fourport}
+Z.~Deng and A.~M. Niknejad, ``A 4-port-inductor-based {VCO} coupling method for
+  phase noise reduction,'' in \emph{Proc. IEEE Custom Integr. Circuits Conf.
+  (CICC)}, 2010, pp. 1--4.
+
+\bibitem{engen1979thru}
+G.~F. Engen and C.~A. Hoer, ``Thru-reflect-line: An improved technique for
+  calibrating the dual six-port automatic network analyzer,'' \emph{IEEE Trans.
+  Microw. Theory Techn.}, vol.~27, no.~12, pp. 987--993, Dec. 1979.
 
 \end{thebibliography}

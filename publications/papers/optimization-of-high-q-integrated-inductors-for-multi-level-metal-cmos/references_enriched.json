@@ -1,0 +1,39 @@
+[
+  {
+    "index": 1,
+    "raw": "J. Cranincks, M. Steyaert, \"A CMOS 1.8 GHz Low Phase Noise Voltage Controlled Oscillator with Prescaler,\" ISSCC Digest of Technical Papers, pp. 266-267, Feb. 1995",
+    "doi": "10.1109/isscc.1995.535550",
+    "status": "resolved",
+    "title": "A CMOS 1.8 GHz low-phase-noise voltage-controlled oscillator with prescaler",
+    "score": 108.55076,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/isscc.1995.535550"
+  },
+  {
+    "index": 2,
+    "raw": "P. Basedau and Q. Huang, \"A 1 GHz, 1.5V monolithic Oscillator in 1 um CMOS,\" Proceedings of the 1994 European Solid State Circuits Conference, pp. 172-175, Sept. 1994",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=P.+Basedau+and+Q.+Huang%2C+%22A+1+GHz%2C+1.5V+monolithic+Oscillator+in+1+um+CMOS%2C%22+Proceedings+of+the+1994+European+Solid+State+Circuits+Conference%2C+pp.+172-175%2C+Sept.+1994&rows=1"
+  },
+  {
+    "index": 3,
+    "raw": "M. Soyuer, J. N. Burghartz, K. A. Jenkins, S. Ponnapalli, J. F. Ewen, W. E. Pence, \"Multilevel Monolithic Inductors in Silicon Technology,\" Electronics Letters, Vol. 31, no. 5, March 1995",
+    "doi": "10.1049/el:19950241",
+    "status": "resolved",
+    "title": "Multilevel monolithic inductors in silicon technology",
+    "score": 126.86598,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1049/el:19950241"
+  },
+  {
+    "index": 4,
+    "raw": "N. Nguyen, R. Meyer, \"A 1.8 GHz Monolithic LC Voltage-Controlled Oscillator,\" IEEE Journal of Solid State Circuits, Vol. 27, no. 3, March 1992",
+    "doi": "10.1109/4.121569",
+    "status": "resolved",
+    "title": "A 1.8-GHz monolithic LC voltage-controlled oscillator",
+    "score": 98.50079,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.121569"
+  }
+]

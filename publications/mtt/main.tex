@@ -65,7 +65,7 @@ An agentic skill pipeline (\texttt{agent\_synth.py}) maps target specifications 
 The discovered catalog spans 1P, 2P, and $N$P devices:
 \begin{itemize}
   \item \textbf{1P Inductors:} \texttt{SingleLayerSpiral}~\cite{mohan1999simple}, \texttt{Abutted\_2x2\_Spiral}, \texttt{Abutted\_4x4\_FractalCoil} (self-similar Peano/Hilbert meander tiling), and \texttt{Figure8DifferentialInductor} (far-field EMI cancellation).
-  \item \textbf{2P Transformers \& Baluns:} \texttt{AsymmetricTransformer} ($1{:}2$, $1{:}3$), \texttt{Abutted\_2x2\_BroadsideTransformer}, and \texttt{PlanarMarchandBalun}.
+  \item \textbf{2P Transformers \& Baluns:} \texttt{AsymmetricTransformer} ($1{:}2$, $1{:}3$), \texttt{Abutted\_2x2\_BroadsideTransformer}, and \texttt{PlanarMarchandBalun}~\cite{schwindt1994computer,ang2001analysis,chiou2008low}.
   \item \textbf{Multi-Port Coupled Lines:} \texttt{Abutted\_3x1\_CoupledLine}, \texttt{Abutted\_2x1\_TwistedCoupler}, and \texttt{Quadrature4PortCoupler90}.
 \end{itemize}
 
@@ -85,10 +85,10 @@ Using the interactive \emph{Pareto \& Scaling} exploration engine, we evaluate m
 Across an 18-point \texttt{openEMS} FDTD sweep over $(N, w, s, D_{\text{out}})$, regressed closed-form models for $L_s$, $R_{\text{DC}}$, $R_{\text{skin}}$, $C_{\text{eff}}$, and $f_{\text{SRF}}$ achieve unseen holdout mean absolute percentage errors (MAPE) of $5.74\%$ ($L_s$), $9.07\%$ ($R_{\text{DC}}$), and $9.95\%$ ($f_{\text{SRF}}$).
 
 \subsection{Coupled-$2\pi$ / ABCD Extraction and \texttt{ngspice} Parity}
-For 2P transformers and baluns, \texttt{fit\_transformer\_model\_to\_openems} fits a coupled-$2\pi$ network (with 6-section coupled ABCD distributed fallback), achieving $0.02\%$--$0.22\%$ $S_{11}$ RMSE across 11/12 transformer runs and full AC parity against exported \texttt{ngspice} \texttt{.subckt} netlists.
+For 2P transformers and baluns, \texttt{fit\_transformer\_model\_to\_openems} fits a coupled-$2\pi$ network~\cite{cao2002frequency,huang2006frequency} (with 6-section coupled ABCD distributed fallback), achieving $0.02\%$--$0.22\%$ $S_{11}$ RMSE across 11/12 transformer runs and full AC parity against exported \texttt{ngspice} \texttt{.subckt} netlists.
 
 \section{Fabrication, De-Embedding, and Experimental Validation}
-To validate the framework experimentally on hardware, representative DUTs (\texttt{SingleLayerSpiral}, \texttt{Abutted\_4x4\_FractalCoil}, \texttt{Figure8DifferentialInductor}, \texttt{Abutted\_2x2\_BroadsideTransformer}, and \texttt{PlanarMarchandBalun}) alongside on-board TRL / 2x-Thru de-embedding coupons are fabricated on \texttt{PCB\_ROGERS\_RO4350B}. De-embedded VNA $S$-parameter measurements will be co-plotted against \texttt{openEMS} 3-D FDTD, commercial FEM/MoM reference simulations, and \texttt{ngspice} equivalent-circuit predictions, accompanied by a state-of-the-art comparison table.
+To validate the framework experimentally on hardware, representative DUTs (\texttt{SingleLayerSpiral}, \texttt{Abutted\_4x4\_FractalCoil}, \texttt{Figure8DifferentialInductor}~\cite{deng2010fourport}, \texttt{Abutted\_2x2\_BroadsideTransformer}, and \texttt{PlanarMarchandBalun}) alongside on-board TRL / 2x-Thru de-embedding coupons~\cite{engen1979thru} are fabricated on \texttt{PCB\_ROGERS\_RO4350B}. De-embedded VNA $S$-parameter measurements will be co-plotted against \texttt{openEMS} 3-D FDTD, commercial FEM/MoM reference simulations, and \texttt{ngspice} equivalent-circuit predictions, accompanied by a state-of-the-art comparison table.
 
 \section{Conclusion}
 We presented an agentic structure-discovery and design-space exploration framework for planar inductors, transformers, and baluns. By unifying unit-cell abutment, DRC/LVS verification by construction, physics-informed scaling laws, coupled-$2\pi$/ABCD extraction, and hardware validation, the framework provides an open-source, reproducible foundation for automated RF/microwave passive synthesis.

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.14159265-2.6-0.999992 (TeX Live 2020) (preloaded format=xelatex 2026.5.12)  7 DEC 2026 12:59
+This is XeTeX, Version 3.14159265-2.6-0.999992 (TeX Live 2020) (preloaded format=xelatex 2026.5.12)  8 DEC 2026 09:38
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1075,9 +1075,9 @@ led-
  []
 
 
-Underfull \hbox (badness 2913) in paragraph at lines 88--89
-\OT1/ntxtlf/m/n/10 2\OML/ntxmi/m/it/10 ^^Y$ \T1/ntxtlf/m/n/10 net-work (with 6-
-section cou-pled ABCD dis-tributed
+Underfull \hbox (badness 2626) in paragraph at lines 88--89
+\OT1/ntxtlf/m/n/10 2\OML/ntxmi/m/it/10 ^^Y$ \T1/ntxtlf/m/n/10 net-work [[]15[]]
+, [[]16[]] (with 6-section cou-pled ABCD
  []
 
 
@@ -1098,7 +1098,7 @@ xtt/m/n/10 Abutted_4x4_FractalCoil\T1/ntxtlf/m/n/10 ,
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 91--92
-\T1/ntxtt/m/n/10 Figure8DifferentialInductor\T1/ntxtlf/m/n/10 ,
+\T1/ntxtt/m/n/10 Figure8DifferentialInductor \T1/ntxtlf/m/n/10 [[]17[]],
  []
 
 
@@ -1109,12 +1109,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 91--92
 
 Underfull \hbox (badness 10000) in paragraph at lines 91--92
 \T1/ntxtt/m/n/10 PlanarMarchandBalun\T1/ntxtlf/m/n/10 ) along-side on-board TRL
-
+ /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 91--92
-\T1/ntxtlf/m/n/10 / 2x-Thru de-embedding coupons are fab-ri-cated on
+Underfull \hbox (badness 3492) in paragraph at lines 91--92
+\T1/ntxtlf/m/n/10 2x-Thru de-embedding coupons [[]18[]] are fab-ri-cated on
  []
 
 
@@ -1131,10 +1131,12 @@ enEMS \T1/ntxtlf/m/n/10 3-D
 
 (./main.bbl
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
-(Font)              scaled to size 8.0pt on input line 72.
+(Font)              scaled to size 8.0pt on input line 73.
 LaTeX Font Info:    Font shape `OT1/ntxtlf/m/n' will be
-(Font)              scaled to size 6.2pt on input line 72.
-) [2] (./main.aux)
+(Font)              scaled to size 6.2pt on input line 73.
+ [2]) [3
+
+] (./main.aux)
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -1142,12 +1144,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 6BE56CE23ED5BDD8A638ACC0904EF43B;3427.
  ) 
 Here is how much of TeX's memory you used:
- 13608 strings out of 478968
- 192842 string characters out of 5868621
- 512908 words of memory out of 5000000
- 33193 multiletter control sequences out of 15000+600000
+ 13615 strings out of 478968
+ 192966 string characters out of 5868621
+ 515334 words of memory out of 5000000
+ 33200 multiletter control sequences out of 15000+600000
  561620 words of font info for 148 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 71i,6n,77p,1812b,365s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 71i,6n,77p,1812b,495s stack positions out of 5000i,500n,10000p,200000b,80000s
 
-Output written on main.pdf (2 pages).
+Output written on main.pdf (3 pages).

@@ -1,0 +1,190 @@
+[
+  {
+    "index": 1,
+    "raw": "M. J. Yu, H. H. Wu, and Y. J. Chan, \"900 MHz/1.8 GHz thin-film microwave bandpass filter,\" in *Proc. Asia\u2013Pacific Microw. Conf.*, Dec. 1999, pp. 686\u2013689",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=M.+J.+Yu%2C+H.+H.+Wu%2C+and+Y.+J.+Chan%2C+%22900+MHz%2F1.8+GHz+thin-film+microwave+bandpass+filter%2C%22+in+%2AProc.+Asia%E2%80%93Pacific+Microw.+Conf.%2A%2C+Dec.+1999%2C+pp.+686%E2%80%93689&rows=1"
+  },
+  {
+    "index": 2,
+    "raw": "E. C. Park, S. H. Baek, T. S. Song, J. B. Yoon, and E. Yoon, \"Performance comparison of 5 GHz VCOs integrated by CMOS compatible high Q MEMS inductors,\" in *IEEE MTT-S Int. Microw. Symp. Dig.*, Jun. 2003, pp. 721\u2013724",
+    "doi": "10.1109/mwsym.2003.1212473",
+    "status": "resolved",
+    "title": "Performance comparison of 5GHz VCOs integrated by CMOS compatible high Q MEMS inductors",
+    "score": 136.55652,
+    "title_overlap": 0.818,
+    "url": "https://doi.org/10.1109/mwsym.2003.1212473"
+  },
+  {
+    "index": 3,
+    "raw": "Y. E. Chen, Y. K. Yoon, J. Laskar, and M. Allen, \"A 2.4 GHz integrated CMOS power amplifier with micromachined inductors,\" in *IEEE MTT-S Int. Microw. Symp. Dig.*, May 2001, pp. 523\u2013526",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Y.+E.+Chen%2C+Y.+K.+Yoon%2C+J.+Laskar%2C+and+M.+Allen%2C+%22A+2.4+GHz+integrated+CMOS+power+amplifier+with+micromachined+inductors%2C%22+in+%2AIEEE+MTT-S+Int.+Microw.+Symp.+Dig.%2A%2C+May+2001%2C+pp.+523%E2%80%93526&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "J. W. M. Rogers, V. Levenets, C. A. Pawlowicz, N. G. Tarr, T. J. Smy, and C. Plett, \"Post-processed Cu inductors with application to a completely integrated 2-GHz VCO,\" *IEEE Trans. Electron Devices*, vol. 48, no. 6, pp. 1284\u20131287, Jun. 2001",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+W.+M.+Rogers%2C+V.+Levenets%2C+C.+A.+Pawlowicz%2C+N.+G.+Tarr%2C+T.+J.+Smy%2C+and+C.+Plett%2C+%22Post-processed+Cu+inductors+with+application+to+a+completely+integrated+2-GHz+VCO%2C%22+%2AIEEE+Trans.+Electron+Devices%2A%2C+vol.+48%2C+no.+6%2C+pp.+1284%E2%80%931287%2C+Jun.+2001&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "C. P. Yue, C. Ryu, J. Lau, T. H. Lee, and S. S. Wong, \"A physical model for planar spiral inductors on silicon,\" in *Int. Electron Devices Meeting Tech. Dig.*, Dec. 1996, pp. 155\u2013158",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue%2C+C.+Ryu%2C+J.+Lau%2C+T.+H.+Lee%2C+and+S.+S.+Wong%2C+%22A+physical+model+for+planar+spiral+inductors+on+silicon%2C%22+in+%2AInt.+Electron+Devices+Meeting+Tech.+Dig.%2A%2C+Dec.+1996%2C+pp.+155%E2%80%93158&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "C. P. Yue and S. S. Wong, \"On-chip spiral inductors with patterned ground shields for Si-based RF ICs,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 5, pp. 743\u2013752, May 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue+and+S.+S.+Wong%2C+%22On-chip+spiral+inductors+with+patterned+ground+shields+for+Si-based+RF+ICs%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+no.+5%2C+pp.+743%E2%80%93752%2C+May+1998&rows=1"
+  },
+  {
+    "index": 7,
+    "raw": "X. Huo, K. J. Chen, and P. C. H. Chan, \"Silicon-based high-Q inductors incorporating electroplated copper and low-K BCB dielectric,\" *IEEE Electron Device Lett.*, vol. 23, no. 6, pp. 520\u2013522, Sep. 2002",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=X.+Huo%2C+K.+J.+Chen%2C+and+P.+C.+H.+Chan%2C+%22Silicon-based+high-Q+inductors+incorporating+electroplated+copper+and+low-K+BCB+dielectric%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+23%2C+no.+6%2C+pp.+520%E2%80%93522%2C+Sep.+2002&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "H. Jiang, Y. Wang, J. L. A. Yeh, and N. C. Tien, \"On chip spiral inductors suspended over deep copper-lined cavities,\" *IEEE Trans. Microw. Theory Tech.*, vol. 48, no. 12, pp. 2415\u20132423, Dec. 2000",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Jiang%2C+Y.+Wang%2C+J.+L.+A.+Yeh%2C+and+N.+C.+Tien%2C+%22On+chip+spiral+inductors+suspended+over+deep+copper-lined+cavities%2C%22+%2AIEEE+Trans.+Microw.+Theory+Tech.%2A%2C+vol.+48%2C+no.+12%2C+pp.+2415%E2%80%932423%2C+Dec.+2000&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "C. B. Sia, B. H. Ong, K. W. Chan, K. S. Yeo, J. G. Ma, and M. A. Do, \"Physical layout design optimization of integrated spiral inductors for silicon-based RFIC applications,\" *IEEE Trans. Electron Devices*, vol. 52, no. 12, pp. 2559\u20132567, Dec. 2005",
+    "doi": "10.1109/ted.2005.859638",
+    "status": "resolved",
+    "title": "Physical Layout Design Optimization of Integrated Spiral Inductors for Silicon-Based RFIC Applications",
+    "score": 152.3097,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/ted.2005.859638"
+  },
+  {
+    "index": 10,
+    "raw": "W. B. Kuhn and N. M. Ibrahim, \"Analysis of current crowding effects in multiturn spiral inductors,\" *IEEE Trans. Microw. Theory Tech.*, vol. 49, no. 1, pp. 31\u201339, Jan. 2001",
+    "doi": "10.1109/22.899959",
+    "status": "resolved",
+    "title": "Analysis of current crowding effects in multiturn spiral inductors",
+    "score": 100.42634,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.899959"
+  },
+  {
+    "index": 11,
+    "raw": "J. B. Yoon, B. K. Kim, C. H. Han, E. Yoon, and C. K. Kim, \"Surface micromachined solenoid on-Si and on-glass inductors for RF applications,\" *IEEE Electron Device Lett.*, vol. 20, no. 9, pp. 487\u2013489, Sep. 1999",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+B.+Yoon%2C+B.+K.+Kim%2C+C.+H.+Han%2C+E.+Yoon%2C+and+C.+K.+Kim%2C+%22Surface+micromachined+solenoid+on-Si+and+on-glass+inductors+for+RF+applications%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+20%2C+no.+9%2C+pp.+487%E2%80%93489%2C+Sep.+1999&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "C. S. Lin, Y. K. Fang, S. F. Chen, C. Y. Lin, M. C. Hsieh, C. M. Lai, T. H. Chou, and C. H. Chen, \"A deep submicrometer CMOS process compatible high-Q air-gap solenoid inductor with laterally laid structure,\" *IEEE Electron Device Lett.*, vol. 26, no. 3, pp. 160\u2013162, Mar. 2005",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+S.+Lin%2C+Y.+K.+Fang%2C+S.+F.+Chen%2C+C.+Y.+Lin%2C+M.+C.+Hsieh%2C+C.+M.+Lai%2C+T.+H.+Chou%2C+and+C.+H.+Chen%2C+%22A+deep+submicrometer+CMOS+process+compatible+high-Q+air-gap+solenoid+inductor+with+laterally+laid+structure%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+26%2C+no.+3%2C+pp.+160%E2%80%93162%2C+Mar.+2005&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "C. H. Chen, Y. K. Fang, C. W. Yang, and C. S. Tang, \"A deep submicron CMOS process compatible suspending high-Q inductor,\" *IEEE Electron Device Lett.*, vol. 22, no. 11, pp. 522\u2013523, Nov. 2001",
+    "doi": "10.1109/55.962650",
+    "status": "resolved",
+    "title": "A deep submicron CMOS process compatible suspending high-Q inductor",
+    "score": 126.79242,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/55.962650"
+  },
+  {
+    "index": 14,
+    "raw": "H. Ronkainen, H. Kattelus, E. Tarvainen, T. Riihisaari, M. Andersson, and P. Kuivalainen, \"IC compatible planar inductors on silicon,\" *Proc. Inst. Elect. Eng.\u2014Circuits, Devices, Syst.*, vol. 144, no. 1, pp. 29\u201335, Feb. 1997",
+    "doi": "10.1049/ip-cds:19970748",
+    "status": "resolved",
+    "title": "IC compatible planar inductors on silicon",
+    "score": 154.5153,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1049/ip-cds:19970748"
+  },
+  {
+    "index": 15,
+    "raw": "A. C. Watson, D. Melendy, P. Francis, K. Hwang, and A. Weisshaar, \"A comprehensive compact-modeling methodology for spiral inductors in silicon-based RFICs,\" *IEEE Trans. Microw. Theory Tech.*, vol. 52, no. 3, pp. 849\u2013857, Mar. 2004",
+    "doi": "10.1109/tmtt.2004.823594",
+    "status": "resolved",
+    "title": "A Comprehensive Compact-Modeling Methodology for Spiral Inductors in Silicon-Based RFICs",
+    "score": 140.12265,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.2004.823594"
+  },
+  {
+    "index": 16,
+    "raw": "C. M. Tai and C. N. Liao, \"High-quality solenoid inductors on silicon wafers,\" in *Proc. Int. Commun., Circuits, Syst. Conf.*, Jun. 2006, pp. 866\u2013869",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+M.+Tai+and+C.+N.+Liao%2C+%22High-quality+solenoid+inductors+on+silicon+wafers%2C%22+in+%2AProc.+Int.+Commun.%2C+Circuits%2C+Syst.+Conf.%2A%2C+Jun.+2006%2C+pp.+866%E2%80%93869&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "J. B. Yoon, Y. S. Choi, B. I. Kim, Y. Eo, and E. Yoon, \"CMOS-compatible surface-micromachined suspended-spiral inductors for multigigahertz silicon RF ICs,\" *IEEE Electron Device Lett.*, vol. 23, no. 10, pp. 591\u2013593, Oct. 2002",
+    "doi": "10.1109/led.2002.803767",
+    "status": "resolved",
+    "title": "CMOS-compatible surface-micromachined suspended-spiral inductors for multi-GHz silicon RF ICs",
+    "score": 158.20044,
+    "title_overlap": 0.75,
+    "url": "https://doi.org/10.1109/led.2002.803767"
+  },
+  {
+    "index": 18,
+    "raw": "H. M. Greenhouse, \"Design of planar rectangular microelectronic inductors,\" *IEEE Trans. Parts, Hybrids, Packag.*, vol. PHP-10, no. 2, pp. 101\u2013109, Jun. 1974",
+    "doi": "10.1109/tphp.1974.1134841",
+    "status": "resolved",
+    "title": "Design of Planar Rectangular Microelectronic Inductors",
+    "score": 116.5403,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tphp.1974.1134841"
+  },
+  {
+    "index": 19,
+    "raw": "Y. K. Koutsoyannopoulos and Y. Papananos, \"Systematic analysis and modeling of integrated inductors and transformers in RF IC design,\" *IEEE Trans. Circuits Syst. II, Analog Digit. Signal Process.*, vol. 47, no. 8, pp. 699\u2013713, Aug. 2000",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Y.+K.+Koutsoyannopoulos+and+Y.+Papananos%2C+%22Systematic+analysis+and+modeling+of+integrated+inductors+and+transformers+in+RF+IC+design%2C%22+%2AIEEE+Trans.+Circuits+Syst.+II%2C+Analog+Digit.+Signal+Process.%2A%2C+vol.+47%2C+no.+8%2C+pp.+699%E2%80%93713%2C+Aug.+2000&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "F. W. Grover, *Inductance Calculations*. New York: Van Nostrand, 1946",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=F.+W.+Grover%2C+%2AInductance+Calculations%2A.+New+York%3A+Van+Nostrand%2C+1946&rows=1"
+  },
+  {
+    "index": 21,
+    "raw": "Y. S. Choi and J. B. Yoon, \"Experimental analysis of the effect of metal thickness on the quality factor in integrated spiral inductors for RF ICs,\" *IEEE Electron Device Lett.*, vol. 25, no. 2, pp. 76\u201379, Feb. 2004",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Y.+S.+Choi+and+J.+B.+Yoon%2C+%22Experimental+analysis+of+the+effect+of+metal+thickness+on+the+quality+factor+in+integrated+spiral+inductors+for+RF+ICs%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+25%2C+no.+2%2C+pp.+76%E2%80%9379%2C+Feb.+2004&rows=1"
+  },
+  {
+    "index": 22,
+    "raw": "R. F. Dana and Y. L. Chow, \"The current distribution and AC resistance of a microstrip structure,\" *IEEE Trans. Microw. Theory Tech.*, vol. 38, no. 9, pp. 1268\u20131277, Sep. 1990",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+F.+Dana+and+Y.+L.+Chow%2C+%22The+current+distribution+and+AC+resistance+of+a+microstrip+structure%2C%22+%2AIEEE+Trans.+Microw.+Theory+Tech.%2A%2C+vol.+38%2C+no.+9%2C+pp.+1268%E2%80%931277%2C+Sep.+1990&rows=1"
+  },
+  {
+    "index": 23,
+    "raw": "Y. S. Choi, E. Yoon, and J. B. Yoon, \"Encapsulation of the micromachined air-suspended inductors,\" in *IEEE MTT-S Int. Microw. Symp. Dig.*, Jun. 2003, pp. 1637\u20131640",
+    "doi": "10.1109/mwsym.2003.1210452",
+    "status": "resolved",
+    "title": "Encapsulation of the micromachined air-suspended inductors",
+    "score": 120.46633,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mwsym.2003.1210452"
+  }
+]

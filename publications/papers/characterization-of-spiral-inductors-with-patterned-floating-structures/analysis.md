@@ -284,4 +284,11 @@ Compares extracted fourth-order ladder-model parameters and measured RF figures 
 
 ### Pass 3: Figure selection
 
-Pending Pass 3 confirmation of all 8 figures via `select_figure.py`.
+- Fig. 1 (`figure_01.png`): `c_column_raster` — clean single-column schematic and full caption with tight horizontal bounds.
+- Fig. 2 (`figure_02.png`): `c_column_raster` — clean single-column schematic and full caption with tight horizontal bounds.
+- Fig. 3 (`figure_03.png`): `c_column_raster` — clean single-column schematic and full caption with tight horizontal bounds.
+- Fig. 4 (`figure_04.png`): `e_near_caption_drawing` — clean single-column layer schematic and full caption with tightest top margin.
+- Fig. 5 (`figure_05.png`): `e_near_caption_drawing` — clean single-column deembedding diagram and full caption with tightest top margin.
+- Fig. 6 (`figure_06.png`): `f_near_caption_full_drawing` — clean full-width 3-panel Smith chart and full caption with tight horizontal bounds.
+- Fig. 7 (`figure_07.png`): `e_near_caption_drawing` — tight drawing near caption excludes Fig. 6 caption bleed at top.
+- Fig. 8 (`figure_08.png`): `e_near_caption_drawing` — clean single-column ladder model schematic and full caption with tightest top margin.

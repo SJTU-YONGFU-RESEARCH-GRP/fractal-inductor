@@ -5,7 +5,7 @@
     "page": 2,
     "file": "figure_01.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip with white-pad 12 to include full caption line 3",
+    "selection_note": "manual_clip with white-pad 12 includes full 3-line caption and RLC schematic",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -92,7 +92,7 @@
     "page": 2,
     "file": "figure_02.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "clean single-column cross-section and caption with no neighbor bleed",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -321,7 +321,7 @@
     "page": 3,
     "file": "figure_04.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "complete simulated QF curves, legend, axes, and 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -388,7 +388,7 @@
     "page": 4,
     "file": "figure_06.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "complete (a) impedance and (b) QF contour plots with 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -536,7 +536,7 @@
     "page": 5,
     "file": "figure_07.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "complete optimal geometry plot and 3-line caption below Table I",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -617,7 +617,7 @@
     "page": 5,
     "file": "figure_09.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "complete (a) and (b) measured QF plots with 4-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -684,7 +684,7 @@
     "page": 6,
     "file": "figure_11.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "complete lumped-circuit model and 2-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "right",
@@ -757,7 +757,7 @@
     "page": 6,
     "file": "figure_12.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip with white-pad 12 to include full caption line 2",
+    "selection_note": "manual_clip with white-pad 12 includes full 2-line caption and L_s plot",
     "caption_layout": {
       "layout": "ambiguous",
       "column": "right",
@@ -844,7 +844,7 @@
     "page": 6,
     "file": "figure_10.png",
     "selected_candidate": "c_column_raster",
-    "selection_note": "auto_heuristic_pending_agent_review",
+    "selection_note": "complete (a) and (b) extracted Q_phi plots with 3-line caption",
     "caption_layout": {
       "layout": "single_column",
       "column": "left",
@@ -911,7 +911,7 @@
     "page": 6,
     "file": "figure_13.png",
     "selected_candidate": "z_manual",
-    "selection_note": "manual_clip with white-pad 12 to include full 5-line caption",
+    "selection_note": "manual_clip with white-pad 12 includes full 5-line caption and S21 plot",
     "caption_layout": {
       "layout": "ambiguous",
       "column": "right",

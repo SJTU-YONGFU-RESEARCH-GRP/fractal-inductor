@@ -1,0 +1,228 @@
+[
+  {
+    "index": 1,
+    "raw": "T. Chen, W. Huang et al., \"Automated Synthesis of On-Chip Lumped-Element RF Low-Pass Filters: From Classical to Quasi-Reflectionless and Flat-Group-Delay Designs,\" IEEE Transactions on Microwave Theory and Techniques, pp. 1\u201314, 2026",
+    "doi": "10.1109/tmtt.2026.3660967",
+    "status": "resolved",
+    "title": "Automated Synthesis of On-Chip Lumped-Element RF Low-Pass Filters: From Classical to Quasi-Reflectionless and Flat-Group-Delay Designs",
+    "score": 130.06184,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.2026.3660967"
+  },
+  {
+    "index": 2,
+    "raw": "Y. He, X. Chen, and G. Fu, \"Design of Ultra-Wideband Reconfigurable Microwave Phase Shifter,\" in 2022 International Conference on Microwave and Millimeter Wave Technology (ICMMT), 2022, pp. 1\u20133",
+    "doi": "10.1109/icmmt55580.2022.10022063",
+    "status": "resolved",
+    "title": "Design of Ultra-Wideband Reconfigurable Microwave Phase Shifter",
+    "score": 128.7154,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/icmmt55580.2022.10022063"
+  },
+  {
+    "index": 3,
+    "raw": "N. Vitee, H. Ramiah et al., \"A 3.15-mW +16.0-dBm IIP3 22-dB CG Inductively Source Degenerated Balun-LNA Mixer With Integrated Transformer-Based Gate Inductor and IM2 Injection Technique,\" IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 28, no. 3, pp. 700\u2013713, 2020",
+    "doi": "10.1109/tvlsi.2019.2950961",
+    "status": "resolved",
+    "title": "A 3.15-mW +16.0-dBm IIP3 22-dB CG Inductively Source Degenerated Balun-LNA Mixer With Integrated Transformer-Based Gate Inductor and IM2 Injection Technique",
+    "score": 212.01018,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tvlsi.2019.2950961"
+  },
+  {
+    "index": 4,
+    "raw": "X. Wang, Y. Tao et al., \"Design of High-Data-Density Chipless RFID Tag Embedded in QR Code,\" IEEE Transactions on Antennas and Propagation, vol. 70, no. 3, pp. 2189\u20132198, 2022",
+    "doi": "10.1109/tap.2021.3111335",
+    "status": "resolved",
+    "title": "Design of High-Data-Density Chipless RFID Tag Embedded in QR Code",
+    "score": 122.13875,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2021.3111335"
+  },
+  {
+    "index": 5,
+    "raw": "D. Betancourt, M. Barahona et al., \"Design of Printed Chipless-RFID Tags With QR-Code Appearance Based on Genetic Algorithm,\" IEEE Transactions on Antennas and Propagation, vol. 65, no. 5, pp. 2190\u20132195, 2017",
+    "doi": "10.1109/tap.2017.2684193",
+    "status": "resolved",
+    "title": "Design of Printed Chipless-RFID Tags With QR-Code Appearance Based on Genetic Algorithm",
+    "score": 130.51505,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2017.2684193"
+  },
+  {
+    "index": 6,
+    "raw": "D. R. Reising, M. A. Temple, and J. A. Jackson, \"Authorized and Rogue Device Discrimination Using Dimensionally Reduced RF-DNA Fingerprints,\" IEEE Transactions on Information Forensics and Security, vol. 10, no. 6, pp. 1180\u20131192, 2015",
+    "doi": "10.1109/tifs.2015.2400426",
+    "status": "resolved",
+    "title": "Authorized and Rogue Device Discrimination Using Dimensionally Reduced RF-DNA Fingerprints",
+    "score": 145.99939,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tifs.2015.2400426"
+  },
+  {
+    "index": 7,
+    "raw": "S. Tomasin, H. Zhang et al., \"Challenge-Response Physical Layer Authentication over Partially Controllable Channels,\" IEEE Communications Magazine, vol. 60, no. 12, pp. 138\u2013144, 2022",
+    "doi": "10.1109/mcom.001.2200339",
+    "status": "resolved",
+    "title": "Challenge-Response Physical Layer Authentication over Partially Controllable Channels",
+    "score": 113.8038,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mcom.001.2200339"
+  },
+  {
+    "index": 8,
+    "raw": "W. E. Cobb, E. D. Laspe et al., \"Intrinsic Physical-Layer Authentication of Integrated Circuits,\" IEEE Transactions on Information Forensics and Security, vol. 7, no. 1, pp. 14\u201324, 2012",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+E.+Cobb%2C+E.+D.+Laspe+et+al.%2C+%22Intrinsic+Physical-Layer+Authentication+of+Integrated+Circuits%2C%22+IEEE+Transactions+on+Information+Forensics+and+Security%2C+vol.+7%2C+no.+1%2C+pp.+14%E2%80%9324%2C+2012&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "S. Jenei, B. Nauwelaers, and S. Decoutere, \"Physics-based closed-form inductance expression for compact modeling of integrated spiral inductors,\" IEEE Journal of Solid-State Circuits, vol. 37, no. 1, pp. 77\u201380, 2002",
+    "doi": "10.1109/4.974547",
+    "status": "resolved",
+    "title": "Physics-based closed-form inductance expression for compact modeling of integrated spiral inductors",
+    "score": 149.01498,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.974547"
+  },
+  {
+    "index": 10,
+    "raw": "C. Yue and S. Wong, \"On-chip spiral inductors with patterned ground shields for Si-based RF ICs,\" IEEE Journal of Solid-State Circuits, vol. 33, no. 5, pp. 743\u2013752, 1998",
+    "doi": "10.1109/4.668989",
+    "status": "resolved",
+    "title": "On-chip spiral inductors with patterned ground shields for Si-based RF ICs",
+    "score": 139.01285,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.668989"
+  },
+  {
+    "index": 11,
+    "raw": "C.-C. Lim, H. Ramiah et al., \"A high-Q spiral inductor with dual-layer patterned floating shield in a class-B VCO achieving a 190.5-dBc/Hz FoM,\" in 2016 IEEE International Symposium on Circuits and Systems (ISCAS), 2016, pp. 2759\u20132762",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.-C.+Lim%2C+H.+Ramiah+et+al.%2C+%22A+high-Q+spiral+inductor+with+dual-layer+patterned+floating+shield+in+a+class-B+VCO+achieving+a+190.5-dBc%2FHz+FoM%2C%22+in+2016+IEEE+International+Symposium+on+Circuits+and+Systems+%28ISCAS%29%2C+2016%2C+pp.+2759%E2%80%932762&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "B. Liu, H. Aliakbarian et al., \"An Efficient Method for Antenna Design Optimization Based on Evolutionary Computation and Machine Learning Techniques,\" IEEE Transactions on Antennas and Propagation, vol. 62, no. 1, pp. 7\u201318, 2014",
+    "doi": "10.1109/tap.2013.2283605",
+    "status": "resolved",
+    "title": "An Efficient Method for Antenna Design Optimization Based on Evolutionary Computation and Machine Learning Techniques",
+    "score": 97.304306,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2013.2283605"
+  },
+  {
+    "index": 13,
+    "raw": "Y. Liu, B. Liu et al., \"An Efficient Method for Antenna Design Based on a Self-Adaptive Bayesian Neural Network-Assisted Global Optimization Technique,\" IEEE Transactions on Antennas and Propagation, vol. 70, no. 12, pp. 11375\u201311388, 2022",
+    "doi": "10.1109/tap.2022.3211732",
+    "status": "resolved",
+    "title": "An Efficient Method for Antenna Design Based on a Self-Adaptive Bayesian Neural Network-Assisted Global Optimization Technique",
+    "score": 117.84542,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2022.3211732"
+  },
+  {
+    "index": 14,
+    "raw": "B. Liu, M. O. Akinsolu et al., \"An Efficient Method for Complex Antenna Design Based on a Self Adaptive Surrogate Model-Assisted Optimization Technique,\" IEEE Transactions on Antennas and Propagation, vol. 69, no. 4, pp. 2302\u20132315, 2021",
+    "doi": "10.1109/tap.2021.3051034",
+    "status": "resolved",
+    "title": "An Efficient Method for Complex Antenna Design Based on a Self Adaptive Surrogate Model-Assisted Optimization Technique",
+    "score": 109.67371,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2021.3051034"
+  },
+  {
+    "index": 15,
+    "raw": "P. Rocca, L. Manica, and A. Massa, \"An Improved Excitation Matching Method Based on an Ant Colony Optimization for Suboptimal-Free Clustering in Sum-Difference Compromise Synthesis,\" IEEE Transactions on Antennas and Propagation, vol. 57, no. 8, pp. 2297\u20132306, 2009",
+    "doi": "10.1109/tap.2009.2024489",
+    "status": "resolved",
+    "title": "An Improved Excitation Matching Method Based on an Ant Colony Optimization for Suboptimal-Free Clustering in Sum-Difference Compromise Synthesis",
+    "score": 158.60695,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tap.2009.2024489"
+  },
+  {
+    "index": 16,
+    "raw": "A. A. Minasian and T. S. Bird, \"Particle Swarm Optimization of Microstrip Antennas for Wireless Communication Systems,\" IEEE Transactions on Antennas and Propagation, vol. 61, no. 12, pp. 6214\u20136217, 2013",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+A.+Minasian+and+T.+S.+Bird%2C+%22Particle+Swarm+Optimization+of+Microstrip+Antennas+for+Wireless+Communication+Systems%2C%22+IEEE+Transactions+on+Antennas+and+Propagation%2C+vol.+61%2C+no.+12%2C+pp.+6214%E2%80%936217%2C+2013&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "D. Lin Yi Lu, L. Maman et al., \"Optimization of Antenna Array Configurations Using Deep Learning,\" IEEE Open Journal of Antennas and Propagation, vol. 6, no. 5, pp. 1367\u20131374, 2025",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=D.+Lin+Yi+Lu%2C+L.+Maman+et+al.%2C+%22Optimization+of+Antenna+Array+Configurations+Using+Deep+Learning%2C%22+IEEE+Open+Journal+of+Antennas+and+Propagation%2C+vol.+6%2C+no.+5%2C+pp.+1367%E2%80%931374%2C+2025&rows=1"
+  },
+  {
+    "index": 18,
+    "raw": "K. Stoyka, G. Di Capua et al., \"Identification of ferrite core inductors parameters by evolutionary algorithms,\" in 2015 IEEE 13th International Conference on Industrial Informatics (INDIN), 2015, pp. 1648\u20131653",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+Stoyka%2C+G.+Di+Capua+et+al.%2C+%22Identification+of+ferrite+core+inductors+parameters+by+evolutionary+algorithms%2C%22+in+2015+IEEE+13th+International+Conference+on+Industrial+Informatics+%28INDIN%29%2C+2015%2C+pp.+1648%E2%80%931653&rows=1"
+  },
+  {
+    "index": 19,
+    "raw": "S. K. Mandal, A. Goyel, and A. Gupta, \"Swarm optimization based on-chip inductor optimization,\" in 2009 4th International Conference on Computers and Devices for Communication (CODEC), 2009, pp. 1\u20134",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Suppression of stimulated Brillouin scattering using optimization techniques",
+    "score": 51.367123,
+    "title_overlap": 0.1,
+    "reason": "low_score:51.4"
+  },
+  {
+    "index": 20,
+    "raw": "X. Shen, J. Kong et al., \"Multi-Objective Optimal Design of a DC Inductor Using Particle Swarm Optimization Techniques,\" in 2024 IEEE Design Methodologies Conference (DMC), 2024, pp. 1\u20136",
+    "doi": "10.1109/dmc62632.2024.10812124",
+    "status": "resolved",
+    "title": "Multi-Objective Optimal Design of a DC Inductor Using Particle Swarm Optimization Techniques",
+    "score": 128.91791,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/dmc62632.2024.10812124"
+  },
+  {
+    "index": 21,
+    "raw": "T. Wang, Y. Wang, and K. Chen, \"A global genetic algorithm based optimization technique for spiral inductor on silicon design,\" in Fifth World Congress on Intelligent Control and Automation (IEEE Cat. No.04EX788), vol. 3, 2004",
+    "doi": "10.1109/wcica.2004.1341954",
+    "status": "resolved",
+    "title": "A global genetic algorithm based optimization technique for spiral inductor on silicon design",
+    "score": 127.06324,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/wcica.2004.1341954"
+  },
+  {
+    "index": 22,
+    "raw": "K. Deb, A. Pratap et al., \"A fast and elitist multiobjective genetic algorithm: NSGA-II,\" IEEE Transactions on Evolutionary Computation, vol. 6, no. 2, pp. 182\u2013197, 2002",
+    "doi": "10.1109/4235.996017",
+    "status": "resolved",
+    "title": "A fast and elitist multiobjective genetic algorithm: NSGA-II",
+    "score": 111.21094,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4235.996017"
+  },
+  {
+    "index": 23,
+    "raw": "K. Deb and H. Jain, \"An Evolutionary Many-Objective Optimization Algorithm Using Reference-Point-Based Nondominated Sorting Approach, Part I: Solving Problems With Box Constraints,\" IEEE Transactions on Evolutionary Computation, vol. 18, no. 4, pp. 577\u2013601, 2014",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=K.+Deb+and+H.+Jain%2C+%22An+Evolutionary+Many-Objective+Optimization+Algorithm+Using+Reference-Point-Based+Nondominated+Sorting+Approach%2C+Part+I%3A+Solving+Problems+With+Box+Constraints%2C%22+IEEE+Transactions+on+Evolutionary+Computation%2C+vol.+18%2C+no.+4%2C+pp.+577%E2%80%93601%2C+2014&rows=1"
+  },
+  {
+    "index": 24,
+    "raw": "T. Liebig, A. Rennings et al., \"openEMS \u2013 a free and open source equivalent-circuit (EC) FDTD simulation platform supporting cylindrical coordinates suitable for the analysis of traveling wave MRI applications,\" International Journal of Numerical Modelling: Electronic Networks, Devices and Fields, vol. 26, no. 6, pp. 680\u2013696, 2013",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=T.+Liebig%2C+A.+Rennings+et+al.%2C+%22openEMS+%E2%80%93+a+free+and+open+source+equivalent-circuit+%28EC%29+FDTD+simulation+platform+supporting+cylindrical+coordinates+suitable+for+the+analysis+of+traveling+wave+MRI+applications%2C%22+International+Journal+of+Numerical+Modelling%3A+Electronic+Networks%2C+Devices+and+Fields%2C+vol.+26%2C+no.+6%2C+pp.+680%E2%80%93696%2C+2013&rows=1"
+  },
+  {
+    "index": 25,
+    "raw": "Eberhart and Y. Shi, \"Particle swarm optimization: developments, applications and resources,\" in Proceedings of the 2001 Congress on Evolutionary Computation (IEEE Cat. No.01TH8546), vol. 1, 2001, pp. 81\u201386 vol. 1",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Eberhart+and+Y.+Shi%2C+%22Particle+swarm+optimization%3A+developments%2C+applications+and+resources%2C%22+in+Proceedings+of+the+2001+Congress+on+Evolutionary+Computation+%28IEEE+Cat.+No.01TH8546%29%2C+vol.+1%2C+2001%2C+pp.+81%E2%80%9386+vol.+1&rows=1"
+  }
+]

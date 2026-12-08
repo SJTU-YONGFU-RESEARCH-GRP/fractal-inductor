@@ -1,0 +1,226 @@
+[
+  {
+    "index": 1,
+    "raw": "J. R. James, R. S. Hall, and C. Wood, *Microstrip Antenna*. London: Peter Peregrinus, 1981, p. 26",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Microstrip Antenna Theory and Design",
+    "score": 51.798985,
+    "title_overlap": 0.182,
+    "reason": "low_score:51.8"
+  },
+  {
+    "index": 2,
+    "raw": "M. G. Stubbs, Y. L. Chow, and G. E. Howard, \"Use of a spatial field technique for the analysis of active MMICs,\" in *Proc. 17th European Microwave Conf.* (Rome, Italy), 1987",
+    "doi": "10.1109/euma.1987.333724",
+    "status": "resolved",
+    "title": "Use of a Spatial Field Technique for the Analysis of Active MMICS",
+    "score": 100.41341,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/euma.1987.333724"
+  },
+  {
+    "index": 3,
+    "raw": "R. H. Jansen, \"A novel CAD tool and concept compatible with the requirements of multilayer GaAs MMIC technology,\" *IEEE MTT-S Int. Microwave Symp. Dig.*, 1985, pp. 711\u2013714",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+H.+Jansen%2C+%22A+novel+CAD+tool+and+concept+compatible+with+the+requirements+of+multilayer+GaAs+MMIC+technology%2C%22+%2AIEEE+MTT-S+Int.+Microwave+Symp.+Dig.%2A%2C+1985%2C+pp.+711%E2%80%93714&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "H. A. Wheeler, \"Formulas for the skin effect,\" *Proc. IRE*, vol. 30, pp. 412\u2013424, Sept. 1942",
+    "doi": "10.1109/jrproc.1942.232015",
+    "status": "resolved",
+    "title": "Formulas for the Skin Effect",
+    "score": 83.11699,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/jrproc.1942.232015"
+  },
+  {
+    "index": 5,
+    "raw": "R. A. Pucel, D. J. Masse, and C. P. Hartwig, \"Losses in microstrip,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-16, pp. 342\u2013350, June 1968",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+A.+Pucel%2C+D.+J.+Masse%2C+and+C.+P.+Hartwig%2C+%22Losses+in+microstrip%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+MTT-16%2C+pp.+342%E2%80%93350%2C+June+1968&rows=1"
+  },
+  {
+    "index": 6,
+    "raw": "H. A. Wheeler, \"Transmission-line properties of a strip on a dielectric sheet on a plane,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-25, pp. 631\u2013647, Aug. 1977",
+    "doi": "10.1109/tmtt.1977.1129179",
+    "status": "resolved",
+    "title": "Transmission-Line Properties of a Strip on a Dielectric Sheet on a Plane",
+    "score": 103.1051,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1977.1129179"
+  },
+  {
+    "index": 7,
+    "raw": "S. J. Haefner, \"Alternating current resistance of rectangular conductors,\" *Proc. IRE*, vol. 25, pp. 434\u2013447, Apr. 1937",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+J.+Haefner%2C+%22Alternating+current+resistance+of+rectangular+conductors%2C%22+%2AProc.+IRE%2A%2C+vol.+25%2C+pp.+434%E2%80%93447%2C+Apr.+1937&rows=1"
+  },
+  {
+    "index": 8,
+    "raw": "P. Waldow and I. Wolff, \"The skin effect at high frequency,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-33, pp. 1076\u20131082, Oct. 1985",
+    "doi": "10.1109/tmtt.1985.1133172",
+    "status": "resolved",
+    "title": "The Skin-Effect at High Frequencies",
+    "score": 88.58815,
+    "title_overlap": 0.6,
+    "url": "https://doi.org/10.1109/tmtt.1985.1133172"
+  },
+  {
+    "index": 9,
+    "raw": "A. C. Cangellaris, \"The importance of skin effect in microstrip lines at high frequencies,\" in *IEEE MTT-S Int. Microwave Symp. Dig.*, 1988, vol. 1, pp. 197\u2013198",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+C.+Cangellaris%2C+%22The+importance+of+skin+effect+in+microstrip+lines+at+high+frequencies%2C%22+in+%2AIEEE+MTT-S+Int.+Microwave+Symp.+Dig.%2A%2C+1988%2C+vol.+1%2C+pp.+197%E2%80%93198&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "E. Gaal, \"Current distribution on a strip line,\" *Acta. Tech. (Budapest)*, vol. 38, pp. 387\u2013397, 1962",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Henri Poincar\u00e9 und die Quantentheorie",
+    "score": 29.55632,
+    "title_overlap": 0.0,
+    "reason": "low_score:29.6"
+  },
+  {
+    "index": 11,
+    "raw": "W. Wiesbeck, \"Berechnung und messung der stromverteilung auf ungeschirmten streifenleitungen,\" *Nachrichtentech. Z.*, vol. 25, pp. 1\u20136, 1972",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+Wiesbeck%2C+%22Berechnung+und+messung+der+stromverteilung+auf+ungeschirmten+streifenleitungen%2C%22+%2ANachrichtentech.+Z.%2A%2C+vol.+25%2C+pp.+1%E2%80%936%2C+1972&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "R. Faraji-Dana and Y. L. Chow, \"The edge condition of the field and ac resistance of a rectangular strip conductor,\" *Proc. Inst. Elec. Eng.*, vol. 137, pt. H, no. 2, pp. 133\u2013140, Apr. 1990",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+Faraji-Dana+and+Y.+L.+Chow%2C+%22The+edge+condition+of+the+field+and+ac+resistance+of+a+rectangular+strip+conductor%2C%22+%2AProc.+Inst.+Elec.+Eng.%2A%2C+vol.+137%2C+pt.+H%2C+no.+2%2C+pp.+133%E2%80%93140%2C+Apr.+1990&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "E. J. Denlinger, \"A frequency dependent solution for microstrip transmission lines,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-19, pp. 30\u201339, 1971",
+    "doi": "10.1109/tmtt.1971.1127442",
+    "status": "resolved",
+    "title": "A Frequency Dependent Solution for Microstrip Transmission Lines",
+    "score": 98.37645,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/tmtt.1971.1127442"
+  },
+  {
+    "index": 14,
+    "raw": "A. R. Djordjevic, T. K. Sarkar, and S. M. Rao, \"Analysis of finite conductivity cylindrical conductor excited by axially-independent TM electromagnetic field,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-33, pp. 960\u2013966, Oct. 1985",
+    "doi": "10.1109/tmtt.1985.1133156",
+    "status": "resolved",
+    "title": "Analysis of Finite Conductivity Cylindrical Conductors Excited by Axially-Independent TM Electromagnetic Field",
+    "score": 132.19131,
+    "title_overlap": 0.818,
+    "url": "https://doi.org/10.1109/tmtt.1985.1133156"
+  },
+  {
+    "index": 15,
+    "raw": "R. Mittra and T. Itoh, \"Analysis of microstrip transmission lines,\" in *Advances in Microwave*, L. Young and H. Sobol, Eds., vol. 8. New York: Academic Press, 1974, pp. 67\u2013141",
+    "doi": "10.1016/b978-0-12-027908-1.50008-6",
+    "status": "resolved",
+    "title": "Analysis of Microstrip Transmission Lines",
+    "score": 80.627975,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1016/b978-0-12-027908-1.50008-6"
+  },
+  {
+    "index": 16,
+    "raw": "Y. L. Chow, J. Yang, and R. Faraji-Dana, \"A multi-region field formulation and analysis of a thick microstripline with conductor loss,\" to be submitted for publication",
+    "doi": null,
+    "status": "unresolved",
+    "title": "The AC resistance of a microstripline and its ground plane",
+    "score": 46.25282,
+    "title_overlap": 0.077,
+    "reason": "low_score:46.3"
+  },
+  {
+    "index": 17,
+    "raw": "S. Ramo, J. R. Whinnery, and T. VanDuzer, *Fields and Waves in Communication Electronics*. New York: Wiley, 1984, pp. 147\u2013149",
+    "doi": null,
+    "status": "unresolved",
+    "title": "<i>Fields and Waves in Modern Radio</i>\n            . ed. 2. Simon Ramo and John R. Whinnery. Wiley, New York; Chapman &amp; Hall, London, 1953. 576 pp. Illus. $8.75",
+    "score": 48.789806,
+    "title_overlap": 0.292,
+    "reason": "low_score:48.8"
+  },
+  {
+    "index": 18,
+    "raw": "R. E. Collin, *Foundations for Microwave Engineering*. New York: McGraw-Hill, 1966, pp. 80 and 102",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+E.+Collin%2C+%2AFoundations+for+Microwave+Engineering%2A.+New+York%3A+McGraw-Hill%2C+1966%2C+pp.+80+and+102&rows=1"
+  },
+  {
+    "index": 19,
+    "raw": "H. B. Dwight, \"Skin effect in tabular and flat conductor,\" *AIEE Trans.*, vol. 37, pp. 1379\u20131403, June 1918",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+B.+Dwight%2C+%22Skin+effect+in+tabular+and+flat+conductor%2C%22+%2AAIEE+Trans.%2A%2C+vol.+37%2C+pp.+1379%E2%80%931403%2C+June+1918&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "R. Mittra and S. W. Lee, *Analytical Technique in the Theory of Guided Waves*. New York: Macmillan, 1971, pp. 4\u201311",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+Mittra+and+S.+W.+Lee%2C+%2AAnalytical+Technique+in+the+Theory+of+Guided+Waves%2A.+New+York%3A+Macmillan%2C+1971%2C+pp.+4%E2%80%9311&rows=1"
+  },
+  {
+    "index": 21,
+    "raw": "R. E. Collin, *Field Theory of Guided Waves*. New York: McGraw-Hill, 1960, pp. 10, 17\u201320",
+    "doi": null,
+    "status": "unresolved",
+    "title": "Field Theory of Guided Waves",
+    "score": 43.71268,
+    "title_overlap": 0.4,
+    "reason": "low_score:43.7"
+  },
+  {
+    "index": 22,
+    "raw": "E. J. Denlinger, \"Losses in microstrip lines,\" *IEEE Trans. Microwave Theory Tech.*, vol. MTT-28, pp. 513\u2013522, June 1980",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=E.+J.+Denlinger%2C+%22Losses+in+microstrip+lines%2C%22+%2AIEEE+Trans.+Microwave+Theory+Tech.%2A%2C+vol.+MTT-28%2C+pp.+513%E2%80%93522%2C+June+1980&rows=1"
+  },
+  {
+    "index": 23,
+    "raw": "R. F. Harrington, *Field Computation by Moment Method*. New York: McGraw-Hill, 1968, ch. 1",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=R.+F.+Harrington%2C+%2AField+Computation+by+Moment+Method%2A.+New+York%3A+McGraw-Hill%2C+1968%2C+ch.+1&rows=1"
+  },
+  {
+    "index": 24,
+    "raw": "J. R. Wait, *Electromagnetic Waves in Stratified Media*. Pergamon Press, 1970, p. 21",
+    "doi": null,
+    "status": "unresolved",
+    "title": "REFLECTION OF ELECTROMAGNETIC WAVES FROM HORIZONTALLY STRATIFIED MEDIA",
+    "score": 60.794525,
+    "title_overlap": 0.4,
+    "reason": "low_score:60.8"
+  },
+  {
+    "index": 25,
+    "raw": "J. R. Wait, \"Characteristic of antenna over lossy earth,\" in *Antenna Theory*, R. E. Collin and F. J. Zuker, Eds., part 2. New York: McGraw-Hill, 1969, p. 482",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+R.+Wait%2C+%22Characteristic+of+antenna+over+lossy+earth%2C%22+in+%2AAntenna+Theory%2A%2C+R.+E.+Collin+and+F.+J.+Zuker%2C+Eds.%2C+part+2.+New+York%3A+McGraw-Hill%2C+1969%2C+p.+482&rows=1"
+  },
+  {
+    "index": 26,
+    "raw": "A. Sommerfeld, *Partial Differential Equations in Physics*. New York: Academic Press, 1949, appendix vi",
+    "doi": null,
+    "status": "unresolved",
+    "title": "FOREWORD",
+    "score": 61.532364,
+    "title_overlap": 0.0,
+    "reason": "low_score:61.5"
+  }
+]

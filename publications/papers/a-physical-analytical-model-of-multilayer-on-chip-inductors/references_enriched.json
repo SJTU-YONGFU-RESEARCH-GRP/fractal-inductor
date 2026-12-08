@@ -1,0 +1,157 @@
+[
+  {
+    "index": 1,
+    "raw": "S. P. Yue and S. S. Wong, \"Physical modeling of spiral inductors on silicon,\" *IEEE Trans. Electron Devices*, vol. 47, no. 3, pp. 560\u2013568, Mar. 2000",
+    "doi": "10.1109/16.824729",
+    "status": "resolved",
+    "title": "Physical modeling of spiral inductors on silicon",
+    "score": 104.53602,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/16.824729"
+  },
+  {
+    "index": 2,
+    "raw": "A. M. Niknejad and R. G. Meyer, \"Analysis of eddy-current losses over conductive substrates with applications to monolithic inductors and transformers,\" *IEEE Trans. Microw. Theory Tech.*, vol. 49, no. 1, pp. 166\u2013176, Jan. 2001",
+    "doi": "10.1109/22.900004",
+    "status": "resolved",
+    "title": "Analysis of eddy-current losses over conductive substrates with applications to monolithic inductors and transformers",
+    "score": 123.60147,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.900004"
+  },
+  {
+    "index": 3,
+    "raw": "B. A. Floyd, C. M. Hung, and K. K. O, \"The effects of substrate resistivity on RF component and circuit performance,\" in *Proc. Int. Interconnect Technology Conf.*, 2000, pp. 164\u2013166",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=B.+A.+Floyd%2C+C.+M.+Hung%2C+and+K.+K.+O%2C+%22The+effects+of+substrate+resistivity+on+RF+component+and+circuit+performance%2C%22+in+%2AProc.+Int.+Interconnect+Technology+Conf.%2A%2C+2000%2C+pp.+164%E2%80%93166&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "M. Ozgur, M. E. Zaghloul, and M. Gaitan, \"Optimization of backside micromachined CMOS inductors for RF applications,\" in *Proc. IEEE Int. Circuits Systems Symp.*, vol. 5, May 2000, pp. 185\u2013188",
+    "doi": "10.1109/iscas.2000.857394",
+    "status": "resolved",
+    "title": "Optimization of backside micromachined CMOS inductors for RF applications",
+    "score": 116.58991,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/iscas.2000.857394"
+  },
+  {
+    "index": 5,
+    "raw": "A. M. Niknejad and R. G. Meyer, \"Analysis, design and optimization of spiral inductors and transformers for Si RF ICs,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 10, pp. 1470\u20131481, Oct. 1998",
+    "doi": "10.1109/4.720393",
+    "status": "resolved",
+    "title": "Analysis, design, and optimization of spiral inductors and transformers for Si RF ICs",
+    "score": 130.87486,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.720393"
+  },
+  {
+    "index": 6,
+    "raw": "G. Grau, U. Langmann, W. Winkler, D. Knoll, and K. Pressel, \"A 5.8 GHz Si/SiGe VCO with amplitude control for wireless LAN applications,\" *IEICE Trans. Electron.*, vol. E84-C, pp. 1437\u20131441, Oct. 2001",
+    "doi": "10.1109/bipol.1999.803550",
+    "status": "resolved",
+    "title": "A current-folded up-conversion mixer and a VCO with center-tapped inductor in a SiGe-HBT technology for 5 GHz wireless LAN applications",
+    "score": 78.57454,
+    "title_overlap": 0.353,
+    "url": "https://doi.org/10.1109/bipol.1999.803550"
+  },
+  {
+    "index": 7,
+    "raw": "J. Sieiro, J. M. Lopez-Villegas, J. Cabanillas, J. A. Osoriao, and J. Samitier, \"A physical frequency-dependent compact model for RF integrated inductors,\" *IEEE Trans. Microw. Theory Tech.*, vol. 50, no. 1, pp. 384\u2013392, Jan. 2002",
+    "doi": "10.1109/22.981290",
+    "status": "resolved",
+    "title": "A physical frequency-dependent compact model for RF integrated inductors",
+    "score": 131.09727,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.981290"
+  },
+  {
+    "index": 8,
+    "raw": "J. M. Lopez-Villegas, J. Samitier, C. Cane, and P. Losantos, \"Improvement of the quality factor of RF integrated inductors by layout optimization,\" *IEEE Trans. Microw. Theory Tech.*, vol. 48, no. 1, pp. 76\u201383, Jan. 2000",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+M.+Lopez-Villegas%2C+J.+Samitier%2C+C.+Cane%2C+and+P.+Losantos%2C+%22Improvement+of+the+quality+factor+of+RF+integrated+inductors+by+layout+optimization%2C%22+%2AIEEE+Trans.+Microw.+Theory+Tech.%2A%2C+vol.+48%2C+no.+1%2C+pp.+76%E2%80%9383%2C+Jan.+2000&rows=1"
+  },
+  {
+    "index": 9,
+    "raw": "W. B. Kuhn and N. M. Ibrahium, \"Analysis of current crowding effects in multiturn spiral inductors,\" *IEEE Trans. Microw. Theory Tech.*, vol. 49, no. 1, pp. 166\u2013176, Jan. 2001",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=W.+B.+Kuhn+and+N.+M.+Ibrahium%2C+%22Analysis+of+current+crowding+effects+in+multiturn+spiral+inductors%2C%22+%2AIEEE+Trans.+Microw.+Theory+Tech.%2A%2C+vol.+49%2C+no.+1%2C+pp.+166%E2%80%93176%2C+Jan.+2001&rows=1"
+  },
+  {
+    "index": 10,
+    "raw": "S. S. Mohan, M. M. Hershenson, S. P. Boyd, and T. H. Lee, \"Simple accurate expressions for planar spiral inductors,\" *IEEE J. Solid-State Circuits*, vol. 32, no. 3, pp. 357\u2013369, Mar. 1997",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+S.+Mohan%2C+M.+M.+Hershenson%2C+S.+P.+Boyd%2C+and+T.+H.+Lee%2C+%22Simple+accurate+expressions+for+planar+spiral+inductors%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+32%2C+no.+3%2C+pp.+357%E2%80%93369%2C+Mar.+1997&rows=1"
+  },
+  {
+    "index": 11,
+    "raw": "J. R. Long and M. A. Copeland, \"The modeling, characterization and design of monolithic inductors for silicon RF ICs,\" *IEEE J. Solid-State Circuits*, vol. 32, no. 3, pp. 357\u2013369, Mar. 1997",
+    "doi": "10.1109/4.557634",
+    "status": "resolved",
+    "title": "The modeling, characterization, and design of monolithic inductors for silicon RF IC's",
+    "score": 110.16462,
+    "title_overlap": 0.857,
+    "url": "https://doi.org/10.1109/4.557634"
+  },
+  {
+    "index": 12,
+    "raw": "W. C. Wu, Y. J. Chan, and C. K. Wang, \"An enhanced model for planar inductors in CMOS technology,\" in *Int. VLSI Technology, Systems, Applications Symp.*, 1999, pp. 143\u2013146",
+    "doi": "10.1109/vtsa.1999.786021",
+    "status": "resolved",
+    "title": "An enhanced model for planar inductors in CMOS technology",
+    "score": 87.802956,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/vtsa.1999.786021"
+  },
+  {
+    "index": 13,
+    "raw": "J. R. Long and M. Danesh, \"A uniform compact model for planar RF/MMIC interconnect, inductors and transformers,\" in *Proc. Bipolar/BiCMOS Circuits Technology Meeting*, Oct. 2001, pp. 167\u2013170",
+    "doi": "10.1109/bipol.2001.957883",
+    "status": "resolved",
+    "title": "A uniform compact model for planar RF/MMIC interconnect, inductors and transformers",
+    "score": 140.43184,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/bipol.2001.957883"
+  },
+  {
+    "index": 14,
+    "raw": "A. Zolfaghari, A. Chan, and B. Razavi, \"Stacked inductors and transformers in CMOS technology,\" *IEEE J. Solid-State Circuits*, vol. 36, no. 4, pp. 620\u2013627, Apr. 2001",
+    "doi": "10.1109/4.913740",
+    "status": "resolved",
+    "title": "Stacked inductors and transformers in CMOS technology",
+    "score": 113.089035,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.913740"
+  },
+  {
+    "index": 15,
+    "raw": "C. C. Tang, C. H. Wu, and S. I. Liu, \"Miniature 3-D inductors in standard CMOS process,\" *IEEE J. Solid-State Circuits*, vol. 37, no. 4, pp. 471\u2013479, Apr. 2002",
+    "doi": "10.1109/4.991385",
+    "status": "resolved",
+    "title": "Miniature 3-D inductors in standard CMOS process",
+    "score": 93.57173,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.991385"
+  },
+  {
+    "index": 16,
+    "raw": "F. W. Grover, *Inductance Calculations*. New York: Dover, 1962",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=F.+W.+Grover%2C+%2AInductance+Calculations%2A.+New+York%3A+Dover%2C+1962&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "E. Pettenpaul, H. Kapusta, A. Weisgerber, H. Mampe, J. Luginsland, and I. Wolff, \"CAD models of lumped elements on GaAs up to 18 GHz,\" *IEEE Trans. Microw. Theory Tech.*, vol. 36, no. 2, pp. 294\u2013304, Feb. 1988",
+    "doi": "10.1109/22.3518",
+    "status": "resolved",
+    "title": "CAD models of lumped elements on GaAs up to 18 GHz",
+    "score": 137.71547,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.3518"
+  }
+]

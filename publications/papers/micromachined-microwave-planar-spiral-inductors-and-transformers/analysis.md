@@ -298,13 +298,33 @@ Data: [PNG](./tables/table_i.png) (image-only table in PDF; transcribed from `ta
 
 ### Pass 2 audit log:
 
-- Page 1: Pending Pass 2 audit.
+- Page 1: Title, authors, affiliations, abstract, index terms, and Section I (Introduction) verified against `page01_render.png`.
+- Page 2: Fig. 1 (a)–(c) and Section II (Micromachining Description) verified against `page02_render.png`.
+- Page 3: Section II (cont.), Section III-A (Freestanding Microstrip), Eqs. (1a)–(2), Fig. 2, and Fig. 3 verified against `page03_render.png`.
+- Page 4: Figs. 4–6, Section III-B (Planar Spiral Inductor), and Eqs. (3)–(5) verified against `page04_render.png`.
+- Page 5: Table I, Fig. 7, Eq. (6), Section III-C (Planar Spiral Transformer), and Section IV (Results and Discussion) intro verified against `page05_render.png`.
+- Page 6: Figs. 8–10, Section IV (setup, HP8510B/SOLT), and Section IV-A (Freestanding Microstrip) verified against `page06_render.png`.
+- Page 7: Fig. 11, Section IV-B (Planar Spiral Inductor), Section IV-C (Planar Spiral Transformer), and Section V intro verified against `page07_render.png`.
+- Page 8: Fig. 12 (a)–(b), Section V (cont.), and Section V-A (Heat Distribution) verified against `page08_render.png`.
+- Page 9: Section V-B (Mechanical Stress), Section VI (Conclusions), Acknowledgment, and References [1]–[22] verified against `page09_render.png`.
+- Page 10: References [23]–[25] and author biographies verified against `page10_render.png`.
 
 ### Pass 3 accuracy audit:
 
-- Verified: Pending Pass 3 audit.
-- Corrected: Pending Pass 3 audit.
+- Verified: All 12 figures (Figs. 1–12), Table I (transcribed from `table_i.png`), Eqs. (1a)–(6), numerical metrics across 0.5–15 GHz, and all 25 references against the 10 rendered PDF pages.
+- Corrected: Confirmed Fig. 8 uses `a_column_vector` to avoid a stray right-column character present in the wider raster crop; no factual discrepancies found in the prose or Table I transcription.
 
 ### Pass 3: Figure selection
 
-Pending Pass 3 figure review.
+- Fig. 1: `f_near_caption_full_drawing` — Clean full-width crop of (a)–(c) layout/cross-section diagrams and caption with minimal horizontal whitespace.
+- Fig. 2: `c_column_raster` — Clean right-column crop of (a)–(c) lumped-element equivalent circuits and caption.
+- Fig. 3: `c_column_raster` — Clean right-column crop of effective permittivity vs. air-gap height plot, inset cross-section, and caption.
+- Fig. 4: `c_column_raster` — Clean left-column crop of 0.5-mm suspended microstrip SEM micrograph and caption.
+- Fig. 5: `c_column_raster` — Clean left-column crop of (a)–(b) L and C per-unit-length plots and caption.
+- Fig. 6: `c_column_raster` — Clean right-column crop of 12-nH spiral inductor SEM micrograph and caption.
+- Fig. 7: `f_near_caption_full_drawing` — Clean full-width crop of S-parameter plot, legend, inset model, and caption without excess right margin.
+- Fig. 8: `a_column_vector` — Clean left-column crop of (a)–(b) Q-factor plots and caption; avoids stray right-column character visible in `c_column_raster`.
+- Fig. 9: `c_column_raster` — Clean right-column crop of planar spiral transformer SEM micrograph and caption.
+- Fig. 10: `c_column_raster` — Clean right-column crop of (a)–(b) transformer S-parameter plots and caption.
+- Fig. 11: `d_full_width_raster` — Clean full-width crop of ANSYS 5.3 thermal nodal solution, legend, and caption.
+- Fig. 12: `f_near_caption_full_drawing` — Clean full-width crop of (a)–(b) temperature and stress FEM plots and caption.

@@ -1,0 +1,199 @@
+[
+  {
+    "index": 1,
+    "raw": "T. H. Lee and S. S. Wong, \"CMOS RF integrated circuits at 5 GHz and beyond,\" *Proc. IEEE*, vol. 88, no. 10, pp. 1560\u20131571, Oct. 2000",
+    "doi": "10.1109/5.888995",
+    "status": "resolved",
+    "title": "CMOS RF integrated circuits at 5 GHz and beyond",
+    "score": 96.67674,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/5.888995"
+  },
+  {
+    "index": 2,
+    "raw": "J. N. Burghartz, M. Hargrove, C. S. Webster, R. A. Groves, M. Keene, K. A. Jenkins, R. Logan, and E. Nowak, \"RF potential of a 0.18-\u03bcm CMOS logic device technology,\" *IEEE Trans. Electron Devices*, vol. 47, no. 4, pp. 864\u2013870, Apr. 2000",
+    "doi": "10.1109/16.831006",
+    "status": "resolved",
+    "title": "RF potential of a 0.18-\u03bcm CMOS logic device technology",
+    "score": 155.62035,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/16.831006"
+  },
+  {
+    "index": 3,
+    "raw": "L. F. Tiemeijer, H. M. J. Boots, R. J. Havens, A. J. Scholten, P. H. W. de Vreede, P. H. Woerlee, A. Heringa, and D. B. M. Klaassen, \"A record high 150 GHz $f_{\\max}$ realized at 0.18 \u03bcm gate length in an industrial RF-CMOS technology,\" in *IEEE Int. Electron Devices Meeting*, Dec. 2001, pp. 10.4.1\u201310.4.4",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=L.+F.+Tiemeijer%2C+H.+M.+J.+Boots%2C+R.+J.+Havens%2C+A.+J.+Scholten%2C+P.+H.+W.+de+Vreede%2C+P.+H.+Woerlee%2C+A.+Heringa%2C+and+D.+B.+M.+Klaassen%2C+%22A+record+high+150+GHz+%24f_%7B%5Cmax%7D%24+realized+at+0.18+%CE%BCm+gate+length+in+an+industrial+RF-CMOS+technology%2C%22+in+%2AIEEE+Int.+Electron+Devices+Meeting%2A%2C+Dec.+2001%2C+pp.+10.4.1%E2%80%9310.4.4&rows=1"
+  },
+  {
+    "index": 4,
+    "raw": "C. P. Yue and S. S. Wong, \"On-chip spiral inductors with patterned ground shields for Si-based RF IC's,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 5, pp. 743\u2013752, May 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.+P.+Yue+and+S.+S.+Wong%2C+%22On-chip+spiral+inductors+with+patterned+ground+shields+for+Si-based+RF+IC%27s%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+no.+5%2C+pp.+743%E2%80%93752%2C+May+1998&rows=1"
+  },
+  {
+    "index": 5,
+    "raw": "J. Craninckx and M. Steyaert, \"A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors,\" *IEEE J. Solid-State Circuits*, vol. 32, no. 5, pp. 736\u2013744, May 1997",
+    "doi": "10.1109/4.568844",
+    "status": "resolved",
+    "title": "A 1.8-GHz low-phase-noise CMOS VCO using optimized hollow spiral inductors",
+    "score": 152.49191,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.568844"
+  },
+  {
+    "index": 6,
+    "raw": "J. Y.-C. Chang, A. A. Abidi, and M. Gaitan, \"Large suspended inductors on silicon and their use in a 2-\u03bcm CMOS RF amplifier,\" *IEEE Electron Device Lett.*, vol. 14, no. 5, pp. 246\u2013248, May 1993",
+    "doi": "10.1109/55.215182",
+    "status": "resolved",
+    "title": "Large suspended inductors on silicon and their use in a 2- mu m CMOS RF amplifier",
+    "score": 123.36832,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/55.215182"
+  },
+  {
+    "index": 7,
+    "raw": "H. Lakdawala, X. Zhu, H. Luo, S. Santhanam, L. R. Carley, and G. K. Fedder, \"Micromachined high-Q inductors in a 0.18-\u03bcm copper interconnect low-k dielectric CMOS process,\" *IEEE J. Solid-State Circuits*, vol. 37, no. 3, pp. 394\u2013403, Mar. 2002",
+    "doi": "10.1109/4.987092",
+    "status": "resolved",
+    "title": "Micromachined high-Q inductors in a 0.18-\u03bcm copper interconnect low-k dielectric CMOS process",
+    "score": 156.10933,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.987092"
+  },
+  {
+    "index": 8,
+    "raw": "N. P. Pham, P. M. Sarro, K. T. Ng, and J. N. Burghartz, \"IC-compatible two-level bulk micromachining process module for RF silicon technology,\" *IEEE Trans. Electron Devices*, vol. 48, no. 8, pp. 1756\u20131764, Aug. 2001",
+    "doi": "10.1109/16.936704",
+    "status": "resolved",
+    "title": "IC-compatible two-level bulk micromachining process module for RF silicon technology",
+    "score": 154.68301,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/16.936704"
+  },
+  {
+    "index": 9,
+    "raw": "B. Kleveland, T. H. Lee, and S. S. Wong, \"50-GHz interconnect design in standard silicon technology,\" in *IEEE MTT-S Int. Microwave Symp. Dig.*, Jun. 1998, pp. 1913\u20131916",
+    "doi": "10.1109/mwsym.1998.700873",
+    "status": "resolved",
+    "title": "50-GHz interconnect design in standard silicon technology",
+    "score": 112.459,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/mwsym.1998.700873"
+  },
+  {
+    "index": 10,
+    "raw": "B. Kleveland, C. H. Diaz, D. Vock, L. Madden, T. H. Lee, and S. S. Wong, \"Monolithic CMOS distributed amplifier and oscillator,\" in *IEEE Int. Solid-State Circuits Conf. Tech. Dig.*, Feb. 1999, pp. 70\u201371",
+    "doi": "10.1109/isscc.1999.759106",
+    "status": "resolved",
+    "title": "Monolithic CMOS distributed amplifier and oscillator",
+    "score": 120.52404,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/isscc.1999.759106"
+  },
+  {
+    "index": 11,
+    "raw": "J. N. Burghartz, M. Soyuer, K. A. Jenkins, and M. D. Hulvey, \"High-Q inductors in standard silicon interconnect technology and its application to an integrated RF power amplifier,\" in *IEEE Int. Electron Devices Meeting*, Dec. 1995, pp. 1015\u20131018",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz%2C+M.+Soyuer%2C+K.+A.+Jenkins%2C+and+M.+D.+Hulvey%2C+%22High-Q+inductors+in+standard+silicon+interconnect+technology+and+its+application+to+an+integrated+RF+power+amplifier%2C%22+in+%2AIEEE+Int.+Electron+Devices+Meeting%2A%2C+Dec.+1995%2C+pp.+1015%E2%80%931018&rows=1"
+  },
+  {
+    "index": 12,
+    "raw": "J. Burghartz, K. Jenkins, and M. Soyuer, \"Multilevel-spiral inductors using VLSI interconnect technology,\" *IEEE Electron Device Lett.*, vol. 17, no. 9, pp. 428\u2013430, Sep. 1996",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+Burghartz%2C+K.+Jenkins%2C+and+M.+Soyuer%2C+%22Multilevel-spiral+inductors+using+VLSI+interconnect+technology%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+17%2C+no.+9%2C+pp.+428%E2%80%93430%2C+Sep.+1996&rows=1"
+  },
+  {
+    "index": 13,
+    "raw": "A. Zolfaghari, A. Chan, and B. Razavi, \"Stacked inductors and transformers in CMOS technology,\" *IEEE J. Solid-State Circuits*, vol. 36, no. 4, pp. 620\u2013628, Apr. 2001",
+    "doi": "10.1109/4.913740",
+    "status": "resolved",
+    "title": "Stacked inductors and transformers in CMOS technology",
+    "score": 120.959526,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.913740"
+  },
+  {
+    "index": 14,
+    "raw": "C.-C. Tang, C.-H. Wu, and S.-I. Liu, \"Miniature 3-D inductors in standard CMOS process,\" *IEEE J. Solid-State Circuits*, vol. 37, no. 4, pp. 471\u2013480, Apr. 2002",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=C.-C.+Tang%2C+C.-H.+Wu%2C+and+S.-I.+Liu%2C+%22Miniature+3-D+inductors+in+standard+CMOS+process%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+37%2C+no.+4%2C+pp.+471%E2%80%93480%2C+Apr.+2002&rows=1"
+  },
+  {
+    "index": 15,
+    "raw": "S. Ramo, J. R. Whinnery, and T. V. Duzer, *Fields and Waves in Communication Electronics*. New York: Wiley, 1984, pp. 191\u2013191",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=S.+Ramo%2C+J.+R.+Whinnery%2C+and+T.+V.+Duzer%2C+%2AFields+and+Waves+in+Communication+Electronics%2A.+New+York%3A+Wiley%2C+1984%2C+pp.+191%E2%80%93191&rows=1"
+  },
+  {
+    "index": 16,
+    "raw": "H. Y. Tsui and J. Lau, \"Experimental results and die area efficient self-shielded on-chip vertical solenoid inductors for multiGHz CMOS RFIC,\" in *IEEE Radio Frequency Integrated Circuits Symp.*, Jun. 2003, pp. 243\u2013246",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.+Y.+Tsui+and+J.+Lau%2C+%22Experimental+results+and+die+area+efficient+self-shielded+on-chip+vertical+solenoid+inductors+for+multiGHz+CMOS+RFIC%2C%22+in+%2AIEEE+Radio+Frequency+Integrated+Circuits+Symp.%2A%2C+Jun.+2003%2C+pp.+243%E2%80%93246&rows=1"
+  },
+  {
+    "index": 17,
+    "raw": "D. C. Edelstein and J. N. Burghartz, \"Spiral and solenoidal inductor structures on silicon using Cu\u2013damascene interconnects,\" in *Proc. IEEE Int. Interconnect Technology Conf.*, Jun. 1998, pp. 18\u201320",
+    "doi": "10.1109/iitc.1998.704740",
+    "status": "resolved",
+    "title": "Spiral and solenoidal inductor structures on silicon using Cu-damascene interconnects",
+    "score": 131.33617,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/iitc.1998.704740"
+  },
+  {
+    "index": 18,
+    "raw": "J.-B. Yoon, B.-K. Kim, C.-H. Han, E. Yoon, and C.-K. Kim, \"Surface micromachined solenoid on-Si and on-glass inductors for RF applications,\" *IEEE Electron Device Lett.*, vol. 20, no. 9, pp. 487\u2013489, Sep. 1999",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.-B.+Yoon%2C+B.-K.+Kim%2C+C.-H.+Han%2C+E.+Yoon%2C+and+C.-K.+Kim%2C+%22Surface+micromachined+solenoid+on-Si+and+on-glass+inductors+for+RF+applications%2C%22+%2AIEEE+Electron+Device+Lett.%2A%2C+vol.+20%2C+no.+9%2C+pp.+487%E2%80%93489%2C+Sep.+1999&rows=1"
+  },
+  {
+    "index": 19,
+    "raw": "A. M. Niknejad and R. G. Meyer, \"Analysis, design, and optimization of spiral inductors and transformers for Si RF ICs,\" *IEEE J. Solid-State Circuits*, vol. 33, no. 10, pp. 1470\u20131481, Oct. 1998",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=A.+M.+Niknejad+and+R.+G.+Meyer%2C+%22Analysis%2C+design%2C+and+optimization+of+spiral+inductors+and+transformers+for+Si+RF+ICs%2C%22+%2AIEEE+J.+Solid-State+Circuits%2A%2C+vol.+33%2C+no.+10%2C+pp.+1470%E2%80%931481%2C+Oct.+1998&rows=1"
+  },
+  {
+    "index": 20,
+    "raw": "H.-S. Tsai, J. Lin, R. C. Frye, K. L. Tai, M. Y. Lau, D. Kossives, F. Hrycenko, and Y.-K. Chen, \"Investigation of current crowding effect on spiral inductors,\" in *IEEE MTT-S Wireless Applications Technologies Symp. Dig.*, Feb. 1997, pp. 139\u2013142",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=H.-S.+Tsai%2C+J.+Lin%2C+R.+C.+Frye%2C+K.+L.+Tai%2C+M.+Y.+Lau%2C+D.+Kossives%2C+F.+Hrycenko%2C+and+Y.-K.+Chen%2C+%22Investigation+of+current+crowding+effect+on+spiral+inductors%2C%22+in+%2AIEEE+MTT-S+Wireless+Applications+Technologies+Symp.+Dig.%2A%2C+Feb.+1997%2C+pp.+139%E2%80%93142&rows=1"
+  },
+  {
+    "index": 21,
+    "raw": "W. B. Kuhn and N. M. Ibrahim, \"Analysis of current crowding effects in multiturn spiral inductors,\" *IEEE Trans. Microw. Theory Tech.*, vol. 49, no. 1, pp. 31\u201338, Jan. 2001",
+    "doi": "10.1109/22.899959",
+    "status": "resolved",
+    "title": "Analysis of current crowding effects in multiturn spiral inductors",
+    "score": 105.13321,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/22.899959"
+  },
+  {
+    "index": 22,
+    "raw": "J. N. Burghartz, \"Progress in RF inductors on silicon\u2014Understanding substrate losses,\" in *IEEE Int. Electron Devices Meeting*, Dec. 1998, pp. 523\u2013526",
+    "doi": null,
+    "status": "error",
+    "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=J.+N.+Burghartz%2C+%22Progress+in+RF+inductors+on+silicon%E2%80%94Understanding+substrate+losses%2C%22+in+%2AIEEE+Int.+Electron+Devices+Meeting%2A%2C+Dec.+1998%2C+pp.+523%E2%80%93526&rows=1"
+  },
+  {
+    "index": 23,
+    "raw": "S.-M. Yim, T. Chen, and K. O, \"The effects of a ground shield on the characteristics and performance of spiral inductors,\" *IEEE J. Solid-State Circuits*, vol. 37, no. 2, pp. 237\u2013244, Feb. 2002",
+    "doi": "10.1109/4.982430",
+    "status": "resolved",
+    "title": "The effects of a ground shield on the characteristics and performance of spiral inductors",
+    "score": 102.61888,
+    "title_overlap": 1.0,
+    "url": "https://doi.org/10.1109/4.982430"
+  }
+]
